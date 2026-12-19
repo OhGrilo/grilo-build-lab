@@ -1,0 +1,103 @@
+# Grilo Build Lab
+
+Planejador de builds de **Path of Exile 2**, em português, para quem acha o Path of Building complicado. Funciona com qualquer classe que já tenha ascensão no jogo.
+
+Você escolhe ou cola a sua build. O app lê a árvore, os itens e as habilidades, faz as contas e diz o que procurar.
+
+## Instalar (só na primeira vez)
+
+Precisa de Windows. Abra o Terminal e rode um comando de cada vez:
+
+```powershell
+winget install Git.Git
+```
+```powershell
+winget install OpenJS.NodeJS.LTS
+```
+```powershell
+winget install DEVCOM.LuaJIT
+```
+
+Feche o Terminal, abra de novo e baixe o projeto. O GitHub vai pedir o seu login:
+
+```powershell
+git clone https://github.com/OhGrilo/grilo-build-lab C:\Grilo
+```
+
+## Abrir
+
+Na pasta `C:\Grilo`, dê dois cliques em **Abrir Grilo Build Lab.cmd**. O app abre no navegador, em http://127.0.0.1:5173. Deixe a janela preta aberta enquanto usa; para fechar o app, feche essa janela.
+
+Se a página não carregar de primeira, espere alguns segundos e aperte F5.
+
+## Como usar
+
+A tela inicial tem três caminhos:
+
+| Quero… | Escolha |
+|---|---|
+| Criar um personagem novo | **Começar do zero** |
+| Trocar de ascensão, arma ou habilidade | **Mudar minha build** |
+| Continuar com a minha build e deixar ela mais forte | **Melhorar a build atual** |
+
+### Começar do zero
+
+1. Escolha classe, ascensão, arma e habilidade principal.
+2. Diga em que nível você está, ou clique em **Vou começar agora**.
+3. Siga a aba **Agora**: ela mostra o próximo ponto, as gemas e os itens daquele momento.
+
+As outras abas mostram o passo a passo completo, a árvore desenhada, os itens e os conflitos. Se a combinação ainda não foi calculada, clique em **Montar esta build** e espere de 2 a 4 minutos. Depois ela fica guardada.
+
+### Mudar minha build
+
+1. Abra o [poe.ninja](https://poe.ninja), menu **Builds**, procure o seu personagem e copie o endereço da página.
+2. Cole no app e clique em **Ler minha build**.
+3. Escolha a nova ascensão, arma ou habilidade.
+4. Clique em **Ver se vale a pena** e espere de 2 a 5 minutos.
+
+O app compara como você está hoje, como ficaria mudando e quanto renderia só melhorar a build atual.
+
+### Melhorar a build atual
+
+1. Cole o link do poe.ninja ou o código do Path of Building (nele, fica em **Import/Export Build**) e clique em **Ler minha build**.
+2. Confira **Como esta build funciona**: o app diz qual habilidade mata, qual congela e o que liga tudo. Se a principal estiver errada, troque em **Habilidade principal**.
+3. Clique em **Analisar minha build e achar os melhores itens** e espere de 2 a 5 minutos.
+4. Na aba **Itens e joias**, compare três colunas: como está hoje, custo-benefício e alto investimento.
+
+### Comprar um item
+
+1. No item sugerido, escolha quanto quer pagar e a moeda, e clique em **Buscar**. O mercado oficial abre com a busca preenchida. Entre na sua conta e passe pela verificação "sou humano", se aparecer.
+2. Se não vier nada, clique em **Veio vazio?**, que faz uma busca mais aberta.
+3. Achou um item? Copie e cole em **Achou uma peça? Veja antes de comprar**, depois clique em **Medir na minha build**. O app mostra quanto você ganha ou perde.
+
+O app não compra nada e não vê os anúncios: quem decide é você.
+
+## Como o app decide
+
+1. Lê **a árvore inteira** e soma o que ela fortalece. Se a árvore acumula evasão, ele não pede armadura.
+2. Descobre o papel de cada habilidade e protege as peças que fazem a build funcionar.
+3. Testa itens, joias, passivas e suportes um a um e também em conjunto.
+4. Dá prioridade ao dano em **Melhorar a build atual**, sem esquecer resistências e vida efetiva. Nos outros caminhos, equilibra dano e defesa.
+
+## O que ele ainda não faz
+
+- **Os números são estimativas** contra chefe. Use para comparar opções, não como o dano exato do jogo.
+- **As builds prontas não foram testadas dentro do jogo.**
+- **Impale é uma estimativa própria**, porque o Path of Building não calcula. Outros efeitos que ele não entende aparecem na lista "coisas que o cálculo não mede".
+- **O dano de lacaios** conta um lacaio só, e as builds de arco com Rain of Arrows aparecem com dano otimista.
+- **Os dados são do patch 1.0.0C**, de dezembro de 2026. Depois de um patch, precisam ser atualizados.
+
+## Mexer no projeto
+
+Abra a pasta `C:\Grilo` no Claude Code e peça em português o que quer mudar. As instruções do projeto já vão junto.
+
+- **Antes de mexer:** "traga a versão mais nova"
+- **Quando terminar:** "envie minhas mudanças"
+
+Cada um usa a própria cópia: a mudança só aparece para o outro depois de enviada e trazida. Os personagens que você lê ficam só no seu computador.
+
+Detalhes técnicos: [LEIA-ME.md](LEIA-ME.md). Guia para a IA: [GUIA-PARA-IA.md](GUIA-PARA-IA.md).
+
+## Fontes e licenças
+
+Dados do jogo: [PoE2DB](https://poe2db.tw/us/) (CC BY-NC-SA 3.0, sem uso comercial). Cálculo: Path of Building PoE2 ([licença MIT](pob/LICENSE.md)). Personagens e preços: [poe.ninja](https://poe.ninja). Path of Exile 2 é da Grinding Gear Games; este projeto não tem ligação com ela.
