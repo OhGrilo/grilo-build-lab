@@ -1,0 +1,427 @@
+-- Grilo Build Lab: liga os pontos da árvore entre si e com a habilidade, a arma e os suportes.
+-- Um ponto pode CRIAR um estado (Shock, Rage, cargas...) ou um recurso (mana, evasão...) e outro pode USAR. Sozinhos valem pouco; juntos, muito.
+-- O Path of Building só conta "contra inimigo com X" se X estiver ligado na configuração. Aqui X liga sozinho quando a própria build o cria, e só então.
+-- Estado firme: dura quase toda a luta. Rajada: só em parte da luta contra chefe (congelado, preso...), então pesa um quarto na nota e não entra no DPS mostrado.
+local G = ... -- { log, grupo(), dps(o) }
+local M, log = {}, G.log
+local max, min, floor = math.max, math.min, math.floor
+
+-- cfg: opções do Path of Building que o estado liga. no: texto de ponto que cria. sup: suportes que criam. hab: texto da habilidade que cria.
+-- saida: lê no resultado do cálculo se o golpe mantém o estado. usa: texto de quem aproveita. outra: precisa de uma segunda habilidade (dita no guia).
+local function chance(campo, dur)
+  return function(o)
+    local x = o.MainHand and o.MainHand[campo .. "OnHit"] and o.MainHand or o
+    local crit = min(100, x.CritChance or o.CritChance or 0) / 100
+    local c = max(0, x[campo .. "OnHit"] or 0) * (1 - crit) + max(0, x[campo .. "OnCrit"] or 0) * crit
+    return 1 - (1 - min(1, c / 100)) ^ max(1, (x.HitSpeed or x.Speed or o.Speed or 1) * dur) >= 0.7
+  end
+end
+local function parte(tipo, minimo)
+  return function(o)
+    local x = o.MainHand and o.MainHand.PhysicalHitAverage and o.MainHand or o
+    local t = 0 for _, k in ipairs({ "Physical", "Fire", "Cold", "Lightning", "Chaos" }) do t = t + (x[k .. "HitAverage"] or 0) end
+    return t > 0 and (x[tipo .. "HitAverage"] or 0) / t >= minimo
+  end
+end
+local ESTADOS = {
+  { id = "choque", nome = "Shock", cfg = { conditionEnemyShocked = true, conditionShockedEnemyRecently = true }, saida = chance("ShockChance", 4), no = { "Targets you Electrocute are Shocked" },
+    usa = { "Shocked Enem", "Magnitude of Shock", "Shocked an Enemy", "you've Shocked", "Elemental Ailment on Enemy", "affected by Elemental Ailments", "affected by Ailments", "Shocks at the same time" }, porque = "o alvo com Shock recebe mais dano de tudo" },
+  { id = "queima", nome = "Ignite", cfg = { conditionEnemyIgnited = true, conditionIgnitedEnemyRecently = true, conditionEnemyBurning = true }, saida = chance("IgniteChance", 4),
+    usa = { "Ignited Enem", "Burning Enem", "you've Ignited", "Ignited by you", "Elemental Ailment on Enemy", "affected by Elemental Ailments", "affected by Ailments" }, porque = "a build mantém o alvo queimando" },
+  { id = "frio", nome = "Chill", cfg = { conditionEnemyChilled = true, conditionChilledEnemyRecently = true }, saida = parte("Cold", 0.2),
+    usa = { "Chilled Enem", "you've Chilled", "Elemental Ailment on Enemy", "affected by Elemental Ailments", "affected by Ailments" }, porque = "o dano de frio deixa o alvo lento" },
+  { id = "sangra", nome = "Bleeding", cfg = { conditionEnemyBleeding = true }, saida = chance("BleedChance", 5), usa = { "Bleeding Enem", "affected by Ailments" }, porque = "o alvo fica sangrando" },
+  { id = "veneno", nome = "Poison", cfg = { conditionEnemyPoisoned = true }, saida = chance("PoisonChance", 2), usa = { "Poisoned [Ee]nem", "affected by Ailments" }, porque = "o alvo fica envenenado" },
+  { id = "quebra", nome = "Armour Break", cfg = { conditionEnemyArmourBroken = true }, no = { "^Break Armour equal" }, sup = { "Armour Break II", "Armour Break III", "Uul-Netol's Embrace" }, hab = { "Breaks? Armour", "[Bb]reaking .-[Aa]rmour" },
+    usa = { "Broken Armour" }, porque = "a armadura do alvo fica quebrada" },
+  { id = "cega", nome = "Blind", cfg = { conditionEnemyBlinded = true }, hab = { "[Bb]lind" }, usa = { "Blinded Enem", "Blind Effect", "Blinded enemy" }, porque = "o alvo fica cego e erra mais" },
+  { id = "atordoado", nome = "Daze", cfg = { conditionEnemyDazed = true }, sup = { "Daze", "Concussive Spells" }, hab = { "Daz" }, usa = { "Dazed Enem", "Magnitude of Daze" }, porque = "o alvo fica em Daze" },
+  { id = "maim", nome = "Maim", cfg = { conditionEnemyMaimed = true }, no = { "chance to Maim on Hit$", "Break are Maimed" }, sup = { "Maim" }, hab = { "Maim" }, usa = { "Maimed Enem" }, porque = "o alvo fica lento por Maim" },
+  { id = "hinder", nome = "Hinder", cfg = { conditionEnemyHindered = true }, no = { "chance to Hinder" }, hab = { "Hinder" }, usa = { "Hindered Enem" }, porque = "o alvo fica lento por Hinder" },
+  { id = "wither", nome = "Wither", cfg = { multiplierWitheredStackCount = 5 }, sup = { "Withering Touch" }, hab = { "Wither" }, usa = { "Wither" }, porque = "cada Wither aumenta o dano de caos" },
+  { id = "wither1", nome = "Wither (1 acúmulo)", cfg = { multiplierWitheredStackCount = 1 }, no = { "are Withered for" }, usa = { "Wither" }, porque = "quem chega perto já fica com Wither" },
+  { id = "expFogo", nome = "Exposure de fogo", cfg = { conditionEnemyFireExposure = true }, sup = { "Fire Exposure" }, no = { "in your Presence have Exposure" }, usa = { "Exposure" }, porque = "a resistência do alvo cai" },
+  { id = "expFrio", nome = "Exposure de frio", cfg = { conditionEnemyColdExposure = true }, sup = { "Cold Exposure" }, no = { "in your Presence have Exposure" }, usa = { "Exposure" }, porque = "a resistência do alvo cai" },
+  { id = "expRaio", nome = "Exposure de raio", cfg = { conditionEnemyLightningExposure = true }, sup = { "Lightning Exposure" }, no = { "in your Presence have Exposure" }, usa = { "Exposure" }, porque = "a resistência do alvo cai" },
+  { id = "rage", nome = "Rage", cfg = { multiplierRage = 20 }, no = { "^Gain %d+ Rage on Melee Hit$", "^Regenerate .*maximum Rage per second" }, corpo = true, sup = { "Rage I", "Rage II", "Rage III" }, hab = { "[Gg]enerates? Rage", "[Gg]rants? Rage", "[Gg]ain Rage" },
+    usa = { "Rage also grants", "aximum Rage", "Rage loss", "loss of Rage" }, porque = "cada golpe junta Rage, e Rage aumenta o dano de ataque" },
+  { id = "poder", nome = "Power Charges", cfg = { usePowerCharges = true, conditionGainedPowerChargeRecently = true }, no = { "^Gain a Power Charge", "Gain Power Charges instead of Frenzy" }, hab = { "[Gg]ener.-Power Charge", "[Gg]rant.-Power Charge", "[Gg]ain.-Power Charge" },
+    usa = { "Power Charge" }, porque = "ganha e gasta cargas de poder" },
+  { id = "frenesi", nome = "Frenzy Charges", cfg = { useFrenzyCharges = true, conditionGainedFrenzyChargeRecently = true }, no = { "Gain Frenzy Charges instead of Endurance" }, hab = { "[Gg]ener.-Frenzy Charge", "[Gg]rant.-Frenzy Charge", "[Gg]ain.-Frenzy Charge" },
+    usa = { "Frenzy Charge" }, porque = "ganha e gasta cargas de frenesi" },
+  { id = "resist", nome = "Endurance Charges", cfg = { useEnduranceCharges = true }, no = { "^Gain an Endurance Charge", "Gain Endurance Charges instead" }, sup = { "Enduring Impact I", "Enduring Impact II" }, hab = { "[Gg]ener.-Endurance Charge", "[Gg]rant.-Endurance Charge", "[Gg]ain.-Endurance Charge" },
+    usa = { "Endurance Charge" }, porque = "ganha e gasta cargas de resistência" },
+  { id = "critico", nome = "Crítico constante", cfg = { conditionCritRecently = true }, ligaEu = { "CritInPast8Sec" }, saida = function(o)
+      local x = o.MainHand and o.MainHand.CritChance and o.MainHand or o
+      return 1 - (1 - min(100, x.CritChance or 0) / 100) ^ max(1, (x.Speed or 1) * 4) >= 0.8
+    end, usa = { "dealt a Critical Hit" }, porque = "a build dá crítico o tempo todo" },
+  { id = "rouba", nome = "Leech", cfg = { conditionLeechingLife = true, conditionLeeching = true }, saida = function(o) return (o.LifeLeechGainRate or o.LifeLeechRate or 0) > 0 end, usa = { "while Leeching" }, porque = "a build rouba vida batendo" },
+  { id = "marca", nome = "Mark", ligaInimigo = { "Marked" }, gemaTag = "Mark", outra = "uma marca (Mark)", serve = function(c) return c.ataque end, usa = { "Enem%a+ you Mark", "Marked" }, porque = "o chefe fica marcado" },
+  { id = "maldicao", nome = "Curse", cfg = { conditionEnemyCursed = true }, gemaTag = "Curse", outra = "uma maldição (Curse)", serve = function(c) return c.magia end, usa = { "Cursed [Ee]nem" }, porque = "o alvo fica amaldiçoado" },
+  { id = "alterna", nome = "Corpo a corpo + arremesso", cfg = {}, ligaEu = { "HitProjectileRecently", "HitMeleeRecently" }, outra = "um golpe de lança do outro tipo (corpo a corpo ou arremesso) antes do principal", serve = function(c) return c.lanca end,
+    usa = { "Projectile Attack Hit in the past", "Melee Hit in the past" }, porque = "a lança alterna golpe e arremesso" },
+  { id = "infusao", nome = "Elemental Infusion", cfg = { conditionInfusionConsumedRecently = true }, outra = "uma magia de outro elemento, para criar a Infusion", serve = function(c) return c.desc:find("Infus") ~= nil and c.magia end, usa = { "consumed an Elemental Infusion" }, porque = "a magia gasta Infusions" },
+  { id = "totem", nome = "Totem ativo", cfg = { conditionHaveTotem = true, conditionSummonedTotemRecently = true }, tag = "Totem", gemaTag = "Totem", usa = { "have a Totem", "summoned a Totem", "per Summoned Totem" }, porque = "sempre há um totem de pé" },
+  -- rajadas
+  { id = "congela", nome = "Freeze", rajada = true, cfg = { conditionEnemyFrozen = true }, saida = parte("Cold", 0.4), sup = { "Freeze" }, hab = { "Freez" }, usa = { "Frozen", "Immobilised" }, porque = "congela o alvo por instantes" },
+  { id = "eletrocuta", nome = "Electrocute", rajada = true, cfg = { conditionEnemyElectrocuted = true }, sup = { "Electrocute", "Eonyr's Thunder", "Neural Overload" }, hab = { "Electrocut" }, usa = { "Electrocute", "Immobilised" }, porque = "eletrocuta o alvo por instantes" },
+  { id = "prende", nome = "Pin", rajada = true, cfg = { conditionEnemyPinned = true, conditionPinnedEnemyRecently = true }, no = { "Projectile Damage builds Pin", "Spell Critical Hits build Pin" }, noSe = function(c, n) local s = table.concat(n.sd or {}, " ") if s:find("Spell Critical") then return c.magia end return c.tags:find("Projectile") ~= nil end, sup = { "Pin I", "Pin II", "Pin III", "Pin" }, hab = { "%f[%a]Pin" }, usa = { "Pinned", "Immobilised" }, porque = "prende o alvo no lugar" },
+  { id = "derruba", nome = "Heavy Stun", rajada = true, cfg = { conditionEnemyHeavyStunned = true, conditionEnemyStunned = true, conditionStunnedEnemyRecently = true }, serve = function(c) return c.pesado end, usa = { "Heavy Stunned", "Stunned Enem", "Stunned an Enemy", "Immobilised" }, porque = "derruba o alvo de tempos em tempos" },
+  { id = "grito", nome = "Warcry", rajada = true, cfg = { conditionEmpowered = true, conditionUsedWarcryRecently = true, multiplierWarcryUsedRecently = 1 }, gemaTag = "Warcry", outra = "um grito de guerra (Warcry)", serve = function(c) return c.ataque and c.corpo and not c.forma end, usa = { "Empowered Attacks", "Warcried", "Warcry you've used" }, porque = "o grito fortalece os próximos golpes" },
+}
+-- Recursos: alguém junta (feed) e alguém transforma em dano ou defesa (conv).
+local RECURSOS = {
+  { id = "mana", nome = "Mana", conv = { "per %d+ maximum Mana", "taken from Mana before Life", "of maximum Mana as", "equal to .-maximum Mana" }, feed = { "maximum Mana" }, porque = "a mana vira dano ou defesa" },
+  { id = "escudo", nome = "Energy Shield", conv = { "per %d+ maximum Energy Shield", "of maximum Energy Shield", "Energy Shield as", "protects Mana" }, feed = { "maximum Energy Shield", "increased Energy Shield" }, porque = "o escudo também serve para outra coisa" },
+  { id = "evasao", nome = "Evasion", conv = { "Evasion Rating .-Deflection", "Deflection Rating equal", "Evasion .-Armour instead", "per %d+ .-Evasion" }, feed = { "Evasion Rating", "Evasion and" }, porque = "a evasão vira desvio, armadura ou Spirit" },
+  { id = "armadura", nome = "Armour", conv = { "of Armour also appl", "per %d+ .-Armour", "Armour .-instead" }, feed = { "increased Armour" }, porque = "a armadura protege também de outros tipos de dano" },
+  { id = "precisao", nome = "Accuracy", conv = { "excess chance to Hit", "Accuracy Rating is Doubled" }, feed = { "Accuracy Rating" }, porque = "a precisão que sobra vira crítico" },
+  { id = "atributo", nome = "Atributos", conv = { "per %d+ Strength", "per %d+ Dexterity", "per %d+ Intelligence", "equal to your Strength", "equal to your Dexterity", "equal to your Intelligence", "lowest Attribute" }, feed = { "to Strength", "to Dexterity", "to Intelligence", "to all Attributes", "increased Strength", "increased Dexterity", "increased Intelligence", "increased Attributes" }, porque = "os atributos viram dano ou defesa" },
+  { id = "vida", nome = "Vida", conv = { "per %d+ [Mm]aximum Life", "of maximum Life as" }, feed = { "maximum Life" }, porque = "a vida também vira dano ou escudo" },
+  { id = "lacaios", nome = "Aliados por perto", conv = { "for each Minion in your Presence" }, feed = { "additional .-Minion" }, porque = "cada aliado aumenta o seu dano" },
+}
+M.ESTADOS, M.RECURSOS = ESTADOS, RECURSOS
+local POR_ID = {} for _, e in ipairs(ESTADOS) do POR_ID[e.id] = e end
+
+local function acha(texto, lista) for _, p in ipairs(lista or {}) do if texto:find(p) then return true end end return false end
+local cachePapel = {}
+-- papel(node): o que o ponto cria, usa, transforma (conv) e junta (feed)
+function M.papel(node)
+  local chave = table.concat(node.sd or {}, "\n")
+  local p = cachePapel[chave]
+  if p then return p end
+  p = { cria = {}, usa = {}, conv = {}, feed = {} }
+  for _, l in ipairs(node.sd or {}) do
+    for _, e in ipairs(ESTADOS) do
+      if acha(l, e.no) then p.cria[e.id] = true end
+      if acha(l, e.usa) then p.usa[e.id] = true p.rajada = p.rajada or e.rajada end
+    end
+    for _, e in ipairs(RECURSOS) do if acha(l, e.conv) then p.conv[e.id] = true elseif acha(l, e.feed) then p.feed[e.id] = true end end
+  end
+  cachePapel[chave] = p
+  return p
+end
+
+---------------------------------------------------------------- contexto da habilidade principal e das outras
+local function contexto()
+  local lista = build.skillsTab and build.skillsTab.socketGroupList or {}
+  local gr
+  for _, x in ipairs(lista) do if x == G.grupo() then gr = x end end
+  gr = gr or lista[build.mainSocketGroup or 1]
+  local c = { desc = "", tags = "", sup = {}, outras = {}, arma = "" }
+  for _, g in ipairs(gr and gr.gemList or {}) do
+    local ge = g.gemData and g.gemData.grantedEffect
+    if ge and g.enabled ~= false then
+      if ge.support then c.sup[g.gemData.name] = true
+      elseif not c.gema then c.desc = ge.description or "" c.tags = g.gemData.tagString or "" c.gema = g.gemData.name c.tipo = g.gemData.gemType end
+    end
+  end
+  for _, x in ipairs(lista) do if x ~= gr and x.enabled ~= false then for _, g in ipairs(x.gemList or {}) do
+    local ge = g.gemData and g.gemData.grantedEffect
+    if ge and g.enabled ~= false and not ge.support then c.outras[#c.outras + 1] = { nome = g.gemData.name, desc = ge.description or "", tags = g.gemData.tagString or "" } end
+  end end end
+  c.ataque, c.magia, c.corpo = c.tags:find("Attack") ~= nil, c.tags:find("Spell") ~= nil, c.tags:find("Melee") ~= nil
+  c.lacaio = (c.tags:find("Minion") or c.tipo == "Minion") and true or false
+  if c.lacaio then c.ataque, c.magia = false, false end
+  local sl = build.itemsTab and build.itemsTab.slots["Weapon 1"] local it = sl and build.itemsTab.items[sl.selItemId]
+  c.arma = it and it.base and it.base.type or ""
+  c.lanca = c.arma == "Spear" and c.ataque
+  c.forma = c.arma == "Talisman" or c.tags:find("Shapeshift") ~= nil
+  c.pesado = c.corpo and (c.arma:find("Mace") or c.arma:find("Staff") or c.forma or c.arma == "Two Hand Sword" or c.tags:find("Slam")) and true or false
+  return c
+end
+M.contexto = contexto
+
+local function assinatura()
+  local t = {}
+  for _, x in ipairs(build.skillsTab and build.skillsTab.socketGroupList or {}) do if x.enabled ~= false then
+    for _, g in ipairs(x.gemList or {}) do if g.enabled ~= false then t[#t + 1] = g.nameSpec or "" end end
+    t[#t + 1] = x == G.grupo() and "*" or "|"
+  end end
+  local sl = build.itemsTab and build.itemsTab.slots["Weapon 1"]
+  return table.concat(t, ",") .. "#" .. tostring(sl and sl.selItemId)
+end
+-- suporte que aproveita um estado mas impede a própria habilidade de criá-lo: só serve se outra habilidade criar
+local ANULA = { ["Exploit Weakness"] = "quebra", ["Armour Implosion"] = "quebra", ["Haemocrystals"] = "sangra", ["Blood Reave"] = "sangra", ["Bloodlust"] = "sangra", ["Bleed IV"] = "sangra", ["Immolate"] = "queima", ["Flame Pillar"] = "queima", ["Innocence's Ambition"] = "queima", ["Blindside"] = "cega" }
+local cacheFontes = {}
+-- quem cria cada estado fora da árvore: suporte, habilidade, outra habilidade do personagem, ou a própria rotação
+local function fontesFixas()
+  local a = assinatura()
+  if cacheFontes.a == a and cacheFontes.b == build.itemsTab then return cacheFontes.f, cacheFontes.c end
+  local c, f = contexto(), {}
+  c.anula = {} for s in pairs(c.sup) do if ANULA[s] then c.anula[ANULA[s]] = true end end
+  for _, e in ipairs(ESTADOS) do
+    local q
+    if not c.lacaio and not c.anula[e.id] then
+      for _, s in ipairs(e.sup or {}) do if c.sup[s] then q = { tipo = "suporte", nome = s } break end end
+      if not q and acha(c.desc, e.hab) then q = { tipo = "habilidade", nome = c.gema } end
+      if e.tag and c.tags:find(e.tag) then q = { tipo = "habilidade", nome = c.gema } end
+      if e.corpo and q and not (c.ataque and c.corpo) then q = nil end
+    end
+    if not q then for _, o in ipairs(c.outras) do
+      if (e.gemaTag and o.tags:find(e.gemaTag)) or (not e.corpo and acha(o.desc, e.hab)) then q = { tipo = "habilidade", nome = o.nome } break end
+    end end
+    if not q and e.serve and e.serve(c) then q = e.outra and { tipo = "outra", nome = e.outra } or { tipo = "habilidade", nome = c.gema } end
+    f[e.id] = q
+  end
+  cacheFontes = { a = a, b = build.itemsTab, f = f, c = c }
+  return f, c
+end
+
+---------------------------------------------------------------- liga os estados no cálculo
+local opcoes
+local function modsDoEstado(e)
+  if e.mods then return e.mods end
+  if not opcoes then opcoes = {} for _, v in ipairs(LoadModule("Modules/ConfigOptions")) do if v.var then opcoes[v.var] = v end end end
+  local eu, ini = new("ModList"):ModList(), new("ModList"):ModList()
+  for var, val in pairs(e.cfg or {}) do if opcoes[var] and opcoes[var].apply then opcoes[var].apply(val, eu, ini, build) end end
+  for _, n in ipairs(e.ligaEu or {}) do eu:NewMod("Condition:" .. n, "FLAG", true, "Config") end
+  for _, n in ipairs(e.ligaInimigo or {}) do ini:NewMod("Condition:" .. n, "FLAG", true, "Config", { type = "Condition", var = "Effective" }) end
+  e.mods = { eu = eu, ini = ini }
+  return e.mods
+end
+local base, prontas, minhas = nil, {}, {}
+local function listaCom(set) -- set = {id = true}
+  local ct = build.configTab
+  if not minhas[ct.modList] then base = { eu = ct.modList, ini = ct.enemyModList } prontas, minhas = {}, {} end
+  local ids = {} for id in pairs(set) do ids[#ids + 1] = id end table.sort(ids)
+  local k = table.concat(ids, ",")
+  local p = prontas[k]
+  if not p then
+    p = { eu = new("ModList"):ModList(), ini = new("ModList"):ModList() }
+    p.eu:AddList(base.eu) p.ini:AddList(base.ini)
+    for _, id in ipairs(ids) do local m = modsDoEstado(POR_ID[id]) p.eu:AddList(m.eu) p.ini:AddList(m.ini) end
+    prontas[k] = p minhas[p.eu] = true
+  end
+  ct.modList, ct.enemyModList = p.eu, p.ini
+end
+M.desligado = os.getenv("GRILO_SEM_LIGACAO") and true or false
+
+-- estados que valem agora: fontes fixas, pontos alocados, pontos em teste e o que o resultado mostra
+local alocados = { t = {} }
+local function lerAlocados()
+  local t, usaRajada = {}, false
+  for _, n in pairs(build.spec and build.spec.allocNodes or {}) do
+    local p = M.papel(n)
+    for id in pairs(p.cria) do t[id] = n end
+    if p.rajada then usaRajada = true end
+  end
+  alocados = { t = t, usaRajada = usaRajada }
+end
+local SUP_RAJADA = { ["Biting Frost I"] = true, ["Biting Frost II"] = true, ["Pin II"] = true, ["Sitting Duck"] = true }
+local function estadosDe(o, add, rem)
+  local f, c = fontesFixas()
+  local firme, rajada, usaRajada = {}, {}, alocados.usaRajada
+  for s in pairs(c.sup) do if SUP_RAJADA[s] then usaRajada = true end end
+  local cria = {}
+  for id, n in pairs(alocados.t) do if not (rem and rem[n]) and (not POR_ID[id].noSe or POR_ID[id].noSe(c, n)) then cria[id] = true end end
+  for n in pairs(add or {}) do if type(n) == "table" then local p = M.papel(n) for id in pairs(p.cria) do if not POR_ID[id].noSe or POR_ID[id].noSe(c, n) then cria[id] = true end end if p.rajada then usaRajada = true end end end
+  for _, e in ipairs(ESTADOS) do
+    local on = f[e.id] ~= nil or (cria[e.id] and not c.lacaio and not c.anula[e.id] and (not e.corpo or (c.ataque and c.corpo)))
+    if not on and e.saida and o and not c.lacaio and not c.anula[e.id] and e.saida(o) then on = true end
+    if on then if e.rajada then rajada[e.id] = true else firme[e.id] = true end end
+  end
+  return firme, rajada, usaRajada and next(rajada) ~= nil
+end
+local function igual(a, b) for k in pairs(a) do if not b[k] then return false end end for k in pairs(b) do if not a[k] then return false end end return true end
+local atual = {}
+-- mede com os estados que a build (com os pontos em teste) consegue manter
+function M.calcular(f, override)
+  if M.desligado then return f(override, false) end
+  local add, rem = override and override.addNodes, override and override.removeNodes
+  local firme, rajada, usa = estadosDe(build.calcsTab.mainOutput, add, rem)
+  listaCom(firme)
+  local o = f(override, false)
+  local f2, r2, u2 = estadosDe(o, add, rem)
+  if not igual(f2, firme) then firme, rajada, usa = f2, r2, u2 listaCom(firme) o = f(override, false) else rajada, usa = r2, u2 end
+  if usa then
+    local tudo = {} for k in pairs(firme) do tudo[k] = true end for k in pairs(rajada) do tudo[k] = true end
+    listaCom(tudo)
+    o.GriloRajada = G.dps(f(override, false))
+  end
+  listaCom(atual)
+  return o
+end
+-- depois de mexer na build: refaz o resultado principal com os estados certos
+function M.depois(rodar)
+  if M.desligado then return end
+  lerAlocados()
+  for _ = 1, 2 do
+    local firme = estadosDe(build.calcsTab.mainOutput)
+    if igual(firme, atual) and minhas[build.configTab.modList] then break end
+    atual = firme listaCom(atual) rodar()
+  end
+end
+function M.zerar() atual = {} cacheFontes = {} alocados = { t = {} } base = nil prontas, minhas = {}, {} end
+function M.ativos() return estadosDe(build.calcsTab.mainOutput) end
+function M.nomes() local f, r = M.ativos() local t = {} for k in pairs(f) do t[#t + 1] = k end for k in pairs(r) do t[#t + 1] = k .. "?" end table.sort(t) return table.concat(t, " ") end
+
+---------------------------------------------------------------- textos que o Path of Building não lê, mas que valem para esta habilidade
+local function slam(c) return c.tags:find("Slam") and not c.lacaio and not c.tags:find("Totem") end
+local function gastaFrenesi(c) return c.desc:find("[Cc]onsum.-Frenzy Charge") end
+local TRADUZ = {
+  { "^(%d+)%% increased Damage with Ambushing Skills", function(c) return c.desc:find("Ambush") end, "%d%% increased Damage" },
+  { "^(%d+)%% increased Critical Damage Bonus with Ambushing Skills", function(c) return c.desc:find("Ambush") end, "%d%% increased Critical Damage Bonus" },
+  { "^Skills which create Fissures deal (%d+)%% increased Damage", function(c) return c.desc:find("[Ff]issure") end, "%d%% increased Damage" },
+  { "^Fragment Skills deal (%d+)%% increased Damage", function(c) return c.desc:find("[Ff]ragment") and c.arma == "Crossbow" end, "%d%% increased Damage" },
+  { "^(%d+)%% increased Damage with Shield Skills", function(c) return c.tags:find("Shield") or (c.gema or ""):find("Shield") end, "%d%% increased Damage" },
+  -- tremor secundário de Slam: estimativa, cada 1% de chance vale 0,5% de dano
+  { "^(%d+)%% Surpassing chance for Slam Skills you use yourself to cause an Aftershock", slam, "%d%% more Damage", 0.5 },
+  { "^(%d+)%% Surpassing chance for Mace Slam Skills you use yourself to cause an Aftershock", function(c) return slam(c) and c.arma:find("Mace") end, "%d%% more Damage", 0.5 },
+  { "^(%d+)%% Surpassing chance for Shapeshift Slam Skills you use yourself to cause an Aftershock", function(c) return slam(c) and c.forma end, "%d%% more Damage", 0.5 },
+  { "^Skills that have consumed a Frenzy Charge Gain (%d+)%% of Damage as Extra Fire Damage", gastaFrenesi, "Gain %d%% of Damage as Extra Fire Damage" },
+  { "^Skills that have consumed a Frenzy Charge Gain (%d+)%% of Damage as Extra Cold Damage", gastaFrenesi, "Gain %d%% of Damage as Extra Cold Damage" },
+  { "^Skills that have consumed a Frenzy Charge Gain (%d+)%% of Damage as Extra Lightning Damage", gastaFrenesi, "Gain %d%% of Damage as Extra Lightning Damage" },
+}
+local trad = { feitos = {} }
+function M.traduzida(l) local c = contexto() for _, t in ipairs(TRADUZ) do if l:match(t[1]) and t[2](c) then return true end end return false end -- linha que o app já estima por conta própria
+function M.traduzir()
+  if M.desligado or not (build and build.spec and build.spec.nodes) then return end
+  local c = contexto()
+  local k = tostring(c.gema) .. c.arma
+  if trad.k == k and trad.spec == build.spec then -- remontar a árvore devolve a lista original do ponto: põe a tradução de volta
+    for _, x in ipairs(trad.feitos) do if x.n.modList ~= x.novo then x.antes = x.n.modList x.n.modList = x.novo end end
+    return
+  end
+  for _, x in ipairs(trad.feitos) do x.n.modList = x.antes end
+  trad = { feitos = {}, k = k, spec = build.spec }
+  for _, n in pairs(build.spec.nodes) do if n.modList and n.type ~= "Mastery" then
+    local extra
+    for _, l in ipairs(n.sd or {}) do for _, t in ipairs(TRADUZ) do
+      local v = l:match(t[1])
+      if v and t[2](c) then
+        local ml = modLib.parseMod(t[3]:format(floor(tonumber(v) * (t[4] or 1) + 0.5)))
+        for _, m in ipairs(ml or {}) do extra = extra or {} extra[#extra + 1] = modLib.setSource(m, "Tree:" .. n.id) end
+      end
+    end end
+    if extra then
+      local novo = new("ModList"):ModList() novo:AddList(n.modList) for _, m in ipairs(extra) do novo:AddMod(m) end
+      trad.feitos[#trad.feitos + 1] = { n = n, antes = n.modList, novo = novo } n.modList = novo
+    end
+  end end
+end
+
+---------------------------------------------------------------- pacotes: quem cria + quem usa, comprados juntos
+local function distancia(n) return n.path and #n.path > 0 and #n.path or 999 end
+local function perto(x, y) local a, b = distancia(x), distancia(y) if a ~= b then return a < b end return x.id < y.id end
+local function copia(t) local c = {} for k, v in pairs(t) do c[k] = v end return c end
+local function junta(add, n) local k = 0 for _, p in ipairs(n.path) do if not add[p] then add[p] = true k = k + 1 end end return k end
+-- devolve a melhor jogada { alvos, pontos, valor por ponto, id }
+function M.melhorPacote(nota, calcular, base0, resta, valido)
+  local ativos = M.ativos()
+  local grupos = {}
+  for _, n in pairs(build.spec.nodes) do
+    if distancia(n) <= min(14, resta) and (n.type == "Notable" or n.type == "Keystone" or n.type == "Normal") and valido(n) then
+      local p = M.papel(n)
+      local function por(id, lado) local g = grupos[id] or { a = {}, b = {} } grupos[id] = g g[lado][#g[lado] + 1] = n end
+      for id in pairs(p.cria) do if not ativos[id] then por(id, "a") end end
+      for id in pairs(p.conv) do por(id, "a") end
+      if n.type ~= "Normal" then for id in pairs(p.usa) do por(id, "b") end for id in pairs(p.feed) do por(id, "b") end end
+    end
+  end
+  local melhor
+  local ids = {} for id in pairs(grupos) do ids[#ids + 1] = id end table.sort(ids)
+  for _, id in ipairs(ids) do
+    local g = grupos[id]
+    table.sort(g.a, perto) table.sort(g.b, perto)
+    for i = 1, #g.b > 0 and min(2, #g.a) or 0 do
+      local add = {}
+      local pts = junta(add, g.a[i])
+      local alvos, usado, vAtual = { g.a[i] }, {}, nil
+      for _ = 1, 3 do
+        local mb, mv, mAdd, mPts
+        for j = 1, min(6, #g.b) do
+          local b = g.b[j]
+          if not usado[b] and not add[b] then
+            local t = copia(add)
+            local q = pts + junta(t, b)
+            if q <= resta then
+              local v = (nota(calcular({ addNodes = t })) - base0) / q
+              if not mv or v > mv then mv, mb, mAdd, mPts = v, b, t, q end
+            end
+          end
+        end
+        if not mb or (vAtual and mv <= vAtual) then break end
+        vAtual, add, pts = mv, mAdd, mPts usado[mb] = true alvos[#alvos + 1] = mb
+      end
+      if vAtual and (not melhor or vAtual > melhor.valor) then melhor = { valor = vAtual, alvos = alvos, pontos = pts, id = id } end
+    end
+  end
+  return melhor
+end
+-- ponto de ascensão que cria um estado ou transforma um recurso: vale também pelo que destrava na árvore
+function M.bonusAscensao(node, nota, calcular, base0, sozinho)
+  if M.desligado then return 0 end
+  local p, ativos, total = M.papel(node), M.ativos(), 0
+  local lista = {}
+  for id in pairs(p.cria) do if not ativos[id] then lista[#lista + 1] = { id, "usa" } end end
+  for id in pairs(p.conv) do lista[#lista + 1] = { id, "feed" } end
+  table.sort(lista, function(a, b) return a[1] < b[1] end)
+  for _, x in ipairs(lista) do
+    local cs = {}
+    for _, n in pairs(build.spec.nodes) do if n.type == "Notable" and not n.alloc and not n.ascendancyName and distancia(n) <= 25 and M.papel(n)[x[2]][x[1]] then cs[#cs + 1] = n end end
+    table.sort(cs, perto)
+    if #cs > 0 then
+      local so, com = {}, {}
+      for i = 1, min(3, #cs) do so[cs[i]] = true com[cs[i]] = true end
+      for _, q in ipairs(node.path) do com[q] = true end
+      total = max(total, nota(calcular({ addNodes = com })) - nota(calcular({ addNodes = so })) - sozinho)
+    end
+  end
+  return 0.7 * max(0, total)
+end
+
+---------------------------------------------------------------- relatório: quem liga com quem na build pronta
+function M.relatorio(f, dps, nota, calcular)
+  local firme, rajada = M.ativos()
+  local fixas, c = fontesFixas()
+  local sai, todos = {}, {}
+  for _, n in pairs(build.spec.allocNodes) do if n.type ~= "ClassStart" and n.type ~= "AscendClassStart" then todos[#todos + 1] = n end end
+  table.sort(todos, function(a, b) return a.id < b.id end)
+  local function item(n) return { tipo = n.ascendancyName and "ascensao" or "ponto", nome = n.dn, id = n.id } end
+  local function conjunto(...) local t = {} for _, l in ipairs({ ... }) do for _, n in ipairs(l) do t[n] = true end end return t end
+  local function semGanho(id, liga) -- dps com a lista de estados mexida
+    local s = copia(firme) s[id] = liga or nil
+    listaCom(s) local v = dps(f(nil, false)) listaCom(atual) return v
+  end
+  local o0 = calcular(nil)
+  local cheio, b = dps(o0), nota(o0)
+  for _, e in ipairs(ESTADOS) do if firme[e.id] or rajada[e.id] then
+    local cria, usa = {}, {}
+    if fixas[e.id] then cria[1] = fixas[e.id] end
+    for _, n in ipairs(todos) do local p = M.papel(n) if p.cria[e.id] then cria[#cria + 1] = item(n) elseif p.usa[e.id] then usa[#usa + 1] = item(n) end end
+    if #cria == 0 then cria[1] = { tipo = "habilidade", nome = c.gema } end
+    local ganho = e.rajada and semGanho(e.id, true) / max(1, cheio) - 1 or cheio / max(1, semGanho(e.id)) - 1
+    if ganho >= 0.02 or #usa > 0 and ganho > -0.005 then -- estado que piora o dano não é ligação
+      sai[#sai + 1] = { id = e.id, nome = e.nome, porque = e.porque, rajada = e.rajada, cria = cria, usa = usa, ganho = floor(ganho * 100 + 0.5), outra = fixas[e.id] and fixas[e.id].tipo == "outra" and e.outra or nil }
+    end
+  end end
+  for _, e in ipairs(RECURSOS) do
+    local conv, feed = {}, {}
+    for _, n in ipairs(todos) do local p = M.papel(n) if p.conv[e.id] then conv[#conv + 1] = n elseif p.feed[e.id] and n.type ~= "Normal" then feed[#feed + 1] = n end end
+    if #conv > 0 and #feed > 0 then
+      local s = nota(calcular({ removeNodes = conjunto(conv) })) + nota(calcular({ removeNodes = conjunto(feed) })) - nota(calcular({ removeNodes = conjunto(conv, feed) })) - b
+      if -s > 0.005 then
+        local x, y = {}, {} for _, n in ipairs(feed) do x[#x + 1] = item(n) end for _, n in ipairs(conv) do y[#y + 1] = item(n) end
+        sai[#sai + 1] = { id = e.id, nome = e.nome, porque = e.porque, recurso = true, cria = x, usa = y, forca = floor(-s * 100 + 0.5) }
+      end
+    end
+  end
+  -- pares medidos: quanto os dois valem juntos além da soma de cada um sozinho
+  local bons, pares = {}, {}
+  for _, n in ipairs(todos) do if (n.type == "Notable" or n.type == "Keystone") and #(n.sd or {}) > 0 then
+    local l = b - nota(calcular({ removeNodes = { [n] = true } })) if l > 0.004 then bons[#bons + 1] = { n = n, perde = l } end
+  end end
+  table.sort(bons, function(x, y) return x.perde > y.perde end)
+  for i = 1, min(18, #bons) do for j = i + 1, min(18, #bons) do
+    local x, y = bons[i], bons[j]
+    -- juntos valem mais: tirar os dois custa menos que a soma de tirar cada um
+    local s = x.perde + y.perde - (b - nota(calcular({ removeNodes = { [x.n] = true, [y.n] = true } })))
+    if s > 0.006 then pares[#pares + 1] = { a = item(x.n), b = item(y.n), forca = floor(s * 1000 + 0.5) / 10 } end
+  end end
+  table.sort(pares, function(x, y) return x.forca > y.forca end)
+  local p8 = {} for i = 1, min(8, #pares) do p8[i] = pares[i] end
+  table.sort(sai, function(x, y) return (x.ganho or x.forca or 0) > (y.ganho or y.forca or 0) end)
+  return { estados = sai, pares = p8 }
+end
+return M

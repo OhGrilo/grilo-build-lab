@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grilo Build Lab 0.2</title>
+<link rel="stylesheet" href="app/estilo.css">
+</head>
+<body>
+<header class="topo">
+  <div class="marca"><span class="ouro">◈</span> GRILO <small>BUILD LAB 0.2</small></div>
+  <span id="selo-dados" class="selo"></span>
+</header>
+<main>
+  <section id="entrada" class="entrada" aria-label="O que você quer fazer?"></section>
+  <section id="importar" class="importar" aria-label="Seu personagem" hidden>
+    <form id="form-ninja">
+      <label><span id="rotulo-link"></span><input id="link-ninja" type="text" maxlength="600000" autocomplete="off" spellcheck="false"></label>
+      <button type="submit" id="ler-ninja" class="principal">Ler minha build</button>
+    </form>
+    <div id="ninja-estado" aria-live="polite"></div>
+  </section>
+  <section id="escolha" class="escolha" aria-label="Escolhas" hidden>
+    <label id="campo-classe">Classe<select id="classe"></select></label>
+    <label id="campo-asc">Ascensão<select id="asc"></select></label>
+    <label>Arma<select id="arma"></select></label>
+    <label><span id="rotulo-gema">Habilidade principal</span><select id="gema"></select></label>
+    <div id="campo-nivel" class="nivel-linha">
+      <label>Em que nível seu personagem está no jogo?<input id="nivel" type="number" inputmode="numeric" min="1" max="100" step="1"></label>
+      <button type="button" id="ir-comeco">Vou começar agora</button>
+      <button type="button" id="ir-fim">Ver o endgame</button>
+    </div>
+    <details id="campo-mais" class="mais">
+      <summary>Mais opções</summary>
+      <label>Último ato concluído (missões feitas)<select id="ato"></select></label>
+      <label>Pontos de passiva (o número que o jogo mostra)<input id="pontos" type="number" inputmode="numeric" min="0" max="200" step="1" placeholder="estimativa pelo nível"></label>
+      <label>Espírito disponível<input id="espirito" type="number" inputmode="numeric" min="0" max="500" step="1" placeholder="não informado"></label>
+    </details>
+  </section>
+  <section id="estilo" aria-live="polite"></section>
+  <nav id="abas" class="abas" aria-label="Seções"></nav>
+  <div id="conteudo" aria-live="polite"></div>
+</main>
+<footer id="rodape"></footer>
+<noscript>O Grilo Build Lab precisa de JavaScript ligado.</noscript>
+<script src="dados/arvore.js"></script>
+<script src="dados/gemas.js"></script>
+<script src="dados/gemas-pob.js"></script>
+<script src="dados/missoes.js"></script>
+<script src="dados/opcoes.js"></script>
+<script src="dados/mercado.js"></script>
+<script src="guias/shadow-infiltrator-besta.js"></script>
+<script src="guias/gerados.js"></script>
+<script src="motor/rota.js"></script>
+<script src="motor/conflitos.js"></script>
+<script src="motor/missoes.js"></script>
+<script src="motor/conjuntos.js"></script>
+<script src="motor/mecanicas.js"></script>
+<script src="app/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+// Classes, ascensões e armas que o otimizador conhece, e os nomes dos arquivos de resultado.
+'use strict';
+const path = require('path');
+const ASCENSOES = [
+  ['Witch', 'Infernalist'], ['Witch', 'Blood Mage'], ['Witch', 'Lich'], ['Witch', 'Abyssal Lich'],
+  ['Ranger', 'Deadeye'], ['Ranger', 'Pathfinder'], ['Duelist', 'Master at Arms'], ['Duelist', 'Knight'],
+  ['Shadow', 'Assassin'], ['Shadow', 'Infiltrator'], ['Warrior', 'Titan'], ['Warrior', 'Warbringer'], ['Warrior', 'Smith of Kitava'],
+  ['Sorceress', 'Stormweaver'], ['Sorceress', 'Chronomancer'], ['Sorceress', 'Disciple of Varashta'],
+  ['Huntress', 'Amazon'], ['Huntress', 'Spirit Walker'], ['Huntress', 'Ritualist'],
+  ['Mercenary', 'Tactician'], ['Mercenary', 'Witchhunter'], ['Mercenary', 'Gemling Legionnaire'],
+  ['Monk', 'Martial Artist'], ['Monk', 'Invoker'], ['Monk', 'Acolyte of Chayula'], ['Druid', 'Oracle'], ['Druid', 'Shaman']
+];
+const ARMA_NOME = {
+  bow: 'Arco e aljava', crossbow: 'Besta', spear: 'Lança e broquel', quarterstaff: 'Bastão de combate (quarterstaff)', dagger: 'Duas adagas',
+  sword1: 'Espada de uma mão e escudo', sword2: 'Espada de duas mãos', mace1: 'Maça de uma mão e escudo', mace2: 'Maça de duas mãos',
+  talisman: 'Talismã', staff: 'Cajado', wand: 'Varinha e foco', sceptre: 'Cetro e foco'
+};
+const LUAJIT = process.env.LUAJIT || [path.join(process.env.LOCALAPPDATA || '', 'Programs/LuaJIT/bin/luajit.exe')].find(p => require('fs').existsSync(p)) || 'luajit';
+const POB = path.join(__dirname, '..', 'pob');
+const ETAPA_A = path.join(__dirname, 'etapaA.json');
+const DIR = path.join(__dirname, 'escolhas');
+// Nos dados da árvore 1.0 a Abyssal Lich não tem nós próprios: usa o cálculo da Lich.
+const ascCalculo = asc => asc === 'Abyssal Lich' ? 'Lich' : asc;
+const limpo = t => t.replace(/[^A-Za-z0-9]/g, '');
+// gema "*" = a melhor habilidade com aquela arma
+const arquivo = (classe, asc, arma, gema) => {
+  const nome = path.join(DIR, `${classe}-${limpo(ascCalculo(asc))}-${arma}-${gema === '*' ? '_melhor' : limpo(gema)}.json`);
+  // O Windows não abre caminhos com mais de 260 letras: os longos viram um código curto.
+  return nome.length <= 255 ? nome : path.join(DIR, require('crypto').createHash('sha256').update([classe, ascCalculo(asc), arma, gema].join('|')).digest('hex').slice(0, 16) + '.json');
+};
+const argumentos = (classe, asc, arma, gema, saida) => ['grilo-otimizar.lua', 'escolha', classe, ascCalculo(asc), ETAPA_A, saida, arma, gema];
+module.exports = { ASCENSOES, ARMA_NOME, LUAJIT, POB, ETAPA_A, DIR, ascCalculo, arquivo, argumentos };

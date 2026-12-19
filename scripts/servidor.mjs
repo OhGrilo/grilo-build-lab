@@ -1,0 +1,284 @@
+// Servidor local do Grilo Build Lab: node scripts/servidor.mjs  →  http://127.0.0.1:5173
+// Só atende este computador, só arquivos da pasta do projeto, e calcula builds sob pedido com o Path of Building.
+import { createServer } from 'node:http';
+import { readFile, writeFile, rename, rm, mkdir } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync } from 'node:fs';
+import { spawn } from 'node:child_process';
+import { join, normalize, extname, dirname, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+import { lerEntrada, baixarXml, precos } from './ninja.mjs';
+
+const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
+const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json' };
+const PORTA = Number(process.env.PORTA) || 5173;
+const HOSTS = new Set([`127.0.0.1:${PORTA}`, `localhost:${PORTA}`]);
+const ORIGENS = new Set([...HOSTS].map(h => 'http://' + h));
+const SEGURANCA = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer', 'Cache-Control': 'no-cache',
+  'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" };
+
+// ---------- cálculo sob pedido ----------
+const require = createRequire(import.meta.url);
+const L = require('../otimizador/lista.js');
+const { montar, gemasDoApp } = require('../otimizador/montar-guias.js');
+const MAX_JUNTOS = 2, MAX_FILA = 10, LIMITE_MS = 10 * 60 * 1000;
+const pares = new Set(JSON.parse(readFileSync(L.ETAPA_A, 'utf8')).resultados.filter(e => e.dps > 0).map(e => e.arma + '|' + e.gema));
+const tarefas = new Map(); // arquivo de saída -> { estado, inicio, erro }
+const fila = []; let rodando = 0;
+
+// Só passa combinação que existe nas listas: nada do pedido vira caminho ou comando sem estar nelas.
+function validar(q) {
+  const t = k => typeof q[k] === 'string' ? q[k] : '';
+  const [classe, asc, arma, gema] = [t('classe'), t('asc'), t('arma'), t('gema')];
+  if (!L.ASCENSOES.some(([c, a]) => c === classe && a === asc) || !Object.hasOwn(L.ARMA_NOME, arma)) return null;
+  if (gema !== '*' && !pares.has(arma + '|' + gema)) return null;
+  return { classe, asc, arma, gema };
+}
+async function lerGuia(p) {
+  const ler = async arq => { try { return JSON.parse(await readFile(arq, 'utf8')); } catch { return null; } };
+  let res = await ler(L.arquivo(p.classe, p.asc, p.arma, p.gema));
+  // a habilidade pedida pode ser justamente a melhor daquela arma, já calculada
+  if (!res && p.gema !== '*') { const m = await ler(L.arquivo(p.classe, p.asc, p.arma, '*')); if (m && m.vencedor && m.vencedor.gema === p.gema) res = m; }
+  if (!res) return null;
+  if (res.erro || !res.vencedor) return { erro: res.erro || 'Nenhuma build calculada.' };
+  return { guia: montar({ ...res, ascensao: p.asc }, gemasDoApp()) };
+}
+function andar() {
+  while (rodando < MAX_JUNTOS && fila.length) {
+    const { args, saida, junto } = fila.shift(), t = tarefas.get(saida), tmp = saida + '.tmp';
+    rodando++; t.estado = 'calculando'; t.inicio = Date.now();
+    let fim = false;
+    const proc = spawn(L.LUAJIT, args(tmp), { cwd: L.POB, stdio: 'ignore', windowsHide: true });
+    const limite = setTimeout(() => proc.kill(), LIMITE_MS);
+    const segundo = junto ? junto.rodar() : null; // o mesmo pedido pelo caminho da vida 1, ao mesmo tempo
+    const acabar = async ok => {
+      if (fim) return; fim = true; clearTimeout(limite); rodando--;
+      try { if (ok && segundo) await junto.unir(tmp, await segundo); if (ok) { await rename(tmp, saida); tarefas.delete(saida); } else { await rm(tmp, { force: true }); Object.assign(t, { estado: 'erro', erro: 'O cálculo falhou. Tente de novo.' }); } }
+      catch { Object.assign(t, { estado: 'erro', erro: 'Não consegui guardar o resultado.' }); }
+      andar();
+    };
+    proc.on('error', () => { acabar(false).then(() => { t.erro = 'Não encontrei o LuaJIT neste computador: sem ele, só as builds já calculadas abrem.'; }); });
+    proc.on('close', code => acabar(code === 0 && existsSync(tmp)));
+  }
+}
+const CHEIO = 'Já há muitos cálculos na fila. Espere um terminar.';
+function enfileirar(saida, args, junto) {
+  if (fila.length >= MAX_FILA) return false;
+  tarefas.set(saida, { estado: 'fila', inicio: 0 }); fila.push({ args, saida, junto }); andar();
+  return true;
+}
+
+// ---------- personagem do poe.ninja ----------
+const PERS = join(RAIZ, 'otimizador', 'pers');
+const ID = /^[0-9a-f]{16}$/;
+const resumoHash = t => createHash('sha256').update(t).digest('hex').slice(0, 16);
+const lerJson = async arq => { try { return JSON.parse(await readFile(arq, 'utf8')); } catch { return null; } };
+let importando = false;
+function rodarLua(args, limite) {
+  return new Promise(ok => {
+    const proc = spawn(L.LUAJIT, args, { cwd: L.POB, stdio: 'ignore', windowsHide: true });
+    const tempo = setTimeout(() => proc.kill(), limite);
+    proc.on('error', () => { clearTimeout(tempo); ok(false); });
+    proc.on('close', c => { clearTimeout(tempo); ok(c === 0); });
+  });
+}
+// Chaos Inoculation só funciona como pacote (escudo no equipamento e na árvore), então é um cálculo à parte.
+// Fica o caminho com a maior nota; o outro vai junto, para a pessoa comparar.
+function caminhoVida1(v, pedido) {
+  const ped = pedido.replace(/\.pedido$/, '-v1.pedido'), tmp = pedido.replace(/\.pedido$/, '-v1.tmp');
+  const curto = r => ({ dps: r.depoisDeTudo.dps, ehp: r.depoisDeTudo.ehp, vida: r.depoisDeTudo.vida, es: r.depoisDeTudo.es });
+  return {
+    rodar: async () => { await writeFile(ped, JSON.stringify({ ...JSON.parse(await readFile(pedido, 'utf8')), vida1: true })); await rodarLua(['grilo-otimizar.lua', 'mudar', join(PERS, v.p.id + '.xml'), ped, tmp], LIMITE_MS); const r = await lerJson(tmp); await rm(tmp, { force: true }); await rm(ped, { force: true }); return r; },
+    unir: async (arq, b) => {
+      const a = await lerJson(arq); if (!a || !b || a.usaVida1 || a.saiuCI) return;
+      if (b.semVida1) a.vida1 = { motivo: b.semVida1 };
+      else if (b.nota > a.nota + 0.3 && b.depoisDeTudo.dps >= a.depoisDeTudo.dps && b.depoisDeTudo.ehp >= a.depoisDeTudo.ehp) { b.vida1 = { outro: curto(a) }; await writeFile(arq, JSON.stringify(b)); return; }
+      else a.vida1 = { testado: curto(b), perto: b.nota > a.nota };
+      await writeFile(arq, JSON.stringify(a));
+    }
+  };
+}
+// Abre a busca no navegador padrão da pessoa. Só aceita buscas do mercado oficial e não passa por shell.
+const MERCADO = /^https:\/\/www\.pathofexile\.com\/trade2\/search\/poe2\/[A-Za-z0-9+%._-]{1,80}\/[A-Za-z0-9_=-]{20,900}$/;
+function abrirMercado(link) {
+  if (typeof link !== 'string' || !MERCADO.test(link)) return false;
+  const [prog, args] = process.platform === 'win32' ? ['rundll32.exe', ['url.dll,FileProtocolHandler', link]] : process.platform === 'darwin' ? ['open', [link]] : ['xdg-open', [link]];
+  const proc = spawn(prog, args, { stdio: 'ignore', detached: true });
+  proc.on('error', () => { /* sem navegador padrão */ }); proc.unref();
+  return true;
+}
+// Personagem lido por uma versão antiga do app é lido de novo do mesmo arquivo.
+async function lerPersonagem(id) {
+  const saida = join(PERS, id + '.json'), arq = join(PERS, id + '.xml'); let p = await lerJson(saida);
+  if (p && p.v !== 7 && existsSync(arq) && await rodarLua(['grilo-otimizar.lua', 'personagem', arq, saida + '.tmp'], 90e3) && existsSync(saida + '.tmp')) {
+    p = { ...await lerJson(saida + '.tmp'), id, nome: p.nome, liga: p.liga };
+    await rm(saida + '.tmp', { force: true }); await writeFile(saida, JSON.stringify(p));
+  }
+  return p;
+}
+async function importar(link) {
+  const alvo = typeof link === 'string' ? lerEntrada(link) : null;
+  if (!alvo) return [400, 'Não reconheci este link. Cole o endereço do seu personagem no poe.ninja, um link de build do Path of Building (pobb.in, poe.ninja, maxroll ou poe2db) ou o código exportado por ele.'];
+  if (importando) return [429, 'Já estou lendo um personagem. Espere alguns segundos.'];
+  importando = true;
+  try {
+    let xml;
+    try { xml = await baixarXml(alvo); } catch (e) {
+      if (e.poe1) return [422, 'Esta build é do Path of Exile 1. O app só entende builds do Path of Exile 2.'];
+      if (alvo.tipo === 'codigo') return [400, 'O código do Path of Building está incompleto ou danificado. Copie de novo, inteiro.'];
+      if (alvo.tipo === 'pob') return [502, e.status === 404 ? 'Esta build não existe mais no site. Confira o link.' : 'O site da build não respondeu como esperado. Tente de novo, ou cole o código do Path of Building.'];
+      return [502, e.status === 404 ? 'O poe.ninja não encontrou este personagem. Confira o link e se o perfil está público.' : 'O poe.ninja não respondeu como esperado. Tente de novo em um minuto.'];
+    }
+    const id = resumoHash(xml), arq = join(PERS, id + '.xml'), saida = join(PERS, id + '.json');
+    let p = await lerPersonagem(id);
+    if (!p) {
+      await writeFile(arq, xml);
+      if (!await rodarLua(['grilo-otimizar.lua', 'personagem', arq, saida + '.tmp'], 90e3) || !existsSync(saida + '.tmp')) return [500, 'Não consegui ler esta build no Path of Building.'];
+      p = { ...await lerJson(saida + '.tmp'), id, nome: alvo.nome || 'Build do Path of Building', liga: alvo.liga };
+      await rm(saida + '.tmp', { force: true });
+      if (!L.ASCENSOES.some(([c]) => c === p.classe)) return [422, 'Ainda não sei mudar builds desta classe.'];
+      await writeFile(saida, JSON.stringify(p));
+    }
+    return [200, p];
+  } finally { importando = false; }
+}
+// Peça copiada do jogo ou do mercado: mede na build da pessoa. O texto só vai para o leitor de itens do Path of Building.
+let medindo = false;
+async function medirPeca(q) {
+  const p = typeof q.id === 'string' && ID.test(q.id) ? await lerPersonagem(q.id) : null;
+  if (!p) return [404, 'Leia o personagem de novo.'];
+  const texto = typeof q.texto === 'string' ? q.texto.replace(/\r/g, '').replace(/[^\n\x20-\uffff]/g, '').trim() : '';
+  if (/^(?:Raridade|Classe d[eo] Item)\s*:/mi.test(texto)) return [400, 'Este item foi copiado com o jogo em português, e o cálculo só entende o texto em inglês. Copie pelo mercado oficial (www.pathofexile.com) ou mude o idioma do jogo para inglês.'];
+  if (texto.length < 20 || !/^Rarity: \w+/m.test(texto)) return [400, 'Não parece um item copiado. No jogo, passe o mouse no item e aperte Ctrl+C. No mercado, use o botão de copiar do anúncio.'];
+  if (medindo) return [429, 'Já estou medindo uma peça. Espere alguns segundos.'];
+  medindo = true;
+  const base = join(PERS, `${q.id}-peca`);
+  try {
+    await writeFile(base + '.pedido', JSON.stringify({ texto, principal: (p.habilidades.find(h => h.principal) || {}).gema }));
+    const ok = await rodarLua(['grilo-otimizar.lua', 'peca', join(PERS, q.id + '.xml'), base + '.pedido', base + '.tmp'], 90e3), r = ok && await lerJson(base + '.tmp');
+    if (!r) return [500, 'Não consegui medir esta peça.'];
+    if (r.erro === 'item') return [422, 'Não reconheci este item. Confira se copiou o texto inteiro, em inglês.'];
+    if (r.erro === 'espaco') return [422, 'Esta peça não cabe em nenhum espaço da sua build.'];
+    return [200, r];
+  } finally { medindo = false; await Promise.all(['.pedido', '.tmp'].map(x => rm(base + x, { force: true }))); }
+}
+// O que uma habilidade faz pelo chefe antes do dano principal, tirado do texto do jogo.
+const PREPARA = /Freez|Electrocut|Pin(?:s|ning)? |Stun|Break(?:s|ing)? .{0,20}Armour|Armour Break|Curs|Mark|Exposure|Wither|Maim|Immobilis/i;
+const textoGema = (() => { let t; return n => ((t ??= gemasDoApp())[n] || {}).descricao || ''; })();
+function candidatasSecundarias(arma, uso, gema, armaAtual, gemaAtual) {
+  const todas = JSON.parse(readFileSync(L.ETAPA_A, 'utf8')).resultados.filter(e => e.dps > 0 && e.tipo !== 'Minion' && e.gema !== gemaAtual && (arma === 'auto' ? e.arma !== armaAtual : e.arma === arma)).sort((a, b) => b.dps - a.dps);
+  let l = gema ? todas.filter(e => e.gema === gema) : uso === 'chefe' ? todas.filter(e => PREPARA.test(textoGema(e.gema))) : todas.filter(e => /AoE/.test(e.tags || ''));
+  if (arma === 'auto') { const vistas = new Set(); l = l.filter(e => !vistas.has(e.arma) && vistas.add(e.arma)); }
+  return l.slice(0, 14).map(({ arma: a, gema: g, id, tags }) => ({ arma: a, gema: g, id, tags }));
+}
+// Confere o pedido de mudança contra o personagem e as listas do app.
+async function validarMudanca(q) {
+  const id = typeof q.id === 'string' && ID.test(q.id) ? q.id : null, p = id && await lerJson(join(PERS, id + '.json'));
+  if (!p) return null;
+  const { asc, arma } = q; let { gema } = q;
+  if (!L.ASCENSOES.some(([c, a]) => c === p.classe && a === asc) || typeof arma !== 'string' || !Object.hasOwn(L.ARMA_NOME, arma) || typeof gema !== 'string') return null;
+  const dele = arma === p.arma && p.habilidades.some(h => h.gema === gema && h.dps > 0);
+  if (gema === '*') { const g = await lerGuia({ classe: p.classe, asc, arma, gema }); gema = g && g.guia ? g.guia.gema : (JSON.parse(readFileSync(L.ETAPA_A, 'utf8')).resultados.find(e => e.arma === arma && e.dps > 0) || {}).gema; }
+  if (!gema || !(dele || pares.has(arma + '|' + gema))) return null;
+  const m = { asc: asc === p.ascensao ? asc : L.ascCalculo(asc), arma, gema, porItem: 10, foco: q.foco === 'itens' ? 'itens' : 'tudo' };
+  // Arma secundária (conjunto II): as habilidades que o cálculo vai medir saem da lista do app, nunca do pedido.
+  if (q.sec) {
+    if (q.sec !== 'auto' && !Object.hasOwn(L.ARMA_NOME, q.sec)) return null;
+    const uso = ['mapas', 'chefe'].includes(q.uso) ? q.uso : 'mapas', escolhida = typeof q.sgema === 'string' && q.sgema && q.sgema !== '*' ? q.sgema : null;
+    const c = candidatasSecundarias(q.sec, uso, escolhida, p.arma, gema);
+    if (!c.length) return null;
+    m.sec = { arma: q.sec, uso, gema: escolhida, candidatas: c };
+  }
+  return { p, m, saida: join(PERS, `${id}-${resumoHash('v26' + JSON.stringify(m) + new Date().toISOString().slice(0, 10)).slice(0, 10)}.json`) };
+}
+// Linhas de cada item que dependem de pontos da árvore ou da ascensão: o cálculo não pode tirar.
+const arvoreLida = (() => { let a; return () => { if (!a) { const t = readFileSync(join(RAIZ, 'dados', 'arvore.js'), 'utf8'); a = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)); } return a; }; })();
+function ligadasDe(p) {
+  require('../motor/mecanicas.js');
+  const A = arvoreLida(), nos = [...p.nos.map(x => x.id), ...(Array.isArray(p.ascensaoNos) ? p.ascensaoNos : [])].map(id => A.nos[id]).filter(Boolean).map(n => ({ nome: n.n, linhas: n.s || [] }));
+  return Object.fromEntries(Object.entries((globalThis.window || globalThis).Mecanicas.ligadas(p.itens, nos)).filter(([, v]) => v.linhas.length).map(([s, v]) => [s, v.linhas.map(x => x.linha)]));
+}
+function situacao(saida) {
+  const t = tarefas.get(saida);
+  if (!t) return { estado: 'nao' };
+  if (t.estado === 'erro') return { estado: 'erro', erro: t.erro };
+  return { estado: t.estado, segundos: t.inicio ? Math.round((Date.now() - t.inicio) / 1000) : 0 };
+}
+function lerCorpo(req, maximo = 1024) {
+  return new Promise((ok, falha) => {
+    let s = ''; req.setEncoding('utf8');
+    req.on('data', d => { s += d; if (s.length > maximo) { falha(new Error('grande')); req.destroy(); } });
+    req.on('end', () => { try { const j = JSON.parse(s); j && typeof j === 'object' ? ok(j) : falha(new Error('corpo')); } catch (e) { falha(e); } });
+    req.on('error', falha);
+  });
+}
+async function api(req, res, url) {
+  const json = (cod, obj) => res.writeHead(cod, { ...SEGURANCA, 'Content-Type': 'application/json' }).end(JSON.stringify(obj));
+  if (url.pathname === '/api/guia' && req.method === 'GET') {
+    const p = validar(Object.fromEntries(url.searchParams));
+    if (!p) return json(400, { estado: 'erro', erro: 'Combinação inválida.' });
+    const pronto = await lerGuia(p);
+    if (pronto) return json(200, pronto.erro ? { estado: 'erro', erro: pronto.erro } : { estado: 'pronto', guia: pronto.guia });
+    return json(200, situacao(L.arquivo(p.classe, p.asc, p.arma, p.gema)));
+  }
+  if (url.pathname === '/api/calcular' && req.method === 'POST') {
+    // Outro site aberto no navegador não pode mandar este computador calcular.
+    if (!ORIGENS.has(req.headers.origin) || !/^application\/json\b/.test(req.headers['content-type'] || '')) return json(403, { estado: 'erro', erro: 'Pedido recusado.' });
+    const p = validar(await lerCorpo(req));
+    if (!p) return json(400, { estado: 'erro', erro: 'Combinação inválida.' });
+    const saida = L.arquivo(p.classe, p.asc, p.arma, p.gema), t = tarefas.get(saida);
+    if (!existsSync(saida) && (!t || t.estado === 'erro')) {
+      if (!enfileirar(saida, tmp => L.argumentos(p.classe, p.asc, p.arma, p.gema, tmp))) return json(429, { estado: 'erro', erro: CHEIO });
+    }
+    return json(202, situacao(saida));
+  }
+  if (url.pathname === '/api/precos' && req.method === 'GET') {
+    const id = url.searchParams.get('id') || '', p = ID.test(id) && await lerJson(join(PERS, id + '.json'));
+    try { return json(200, await precos(p ? p.liga : '')); } catch { return json(502, { erro: 'O poe.ninja não respondeu.' }); }
+  }
+  if (url.pathname === '/api/personagem' && req.method === 'GET') {
+    const id = url.searchParams.get('id') || '', p = ID.test(id) && await lerPersonagem(id);
+    return p ? json(200, p) : json(404, { erro: 'Leia o personagem de novo.' });
+  }
+  if (url.pathname === '/api/mudar' && req.method === 'GET') {
+    const v = await validarMudanca(Object.fromEntries(url.searchParams));
+    if (!v) return json(400, { estado: 'erro', erro: 'Combinação inválida.' });
+    const r = await lerJson(v.saida);
+    return json(200, r ? { estado: 'pronto', mudanca: r } : situacao(v.saida));
+  }
+  if (req.method === 'POST' && (url.pathname === '/api/importar' || url.pathname === '/api/mudar' || url.pathname === '/api/abrir' || url.pathname === '/api/peca')) {
+    if (!ORIGENS.has(req.headers.origin) || !/^application\/json\b/.test(req.headers['content-type'] || '')) return json(403, { estado: 'erro', erro: 'Pedido recusado.' });
+    const corpo = await lerCorpo(req, url.pathname === '/api/importar' ? 6e5 : url.pathname === '/api/peca' ? 8000 : 1024);
+    if (url.pathname === '/api/abrir') return abrirMercado(corpo.link) ? json(200, { ok: true }) : json(400, { erro: 'Link recusado.' });
+    if (url.pathname === '/api/importar') { const [cod, r] = await importar(corpo.link); return json(cod, typeof r === 'string' ? { erro: r } : r); }
+    if (url.pathname === '/api/peca') { const [cod, r] = await medirPeca(corpo); return json(cod, typeof r === 'string' ? { erro: r } : r); }
+    const v = await validarMudanca(corpo);
+    if (!v) return json(400, { estado: 'erro', erro: 'Combinação inválida para este personagem.' });
+    const t = tarefas.get(v.saida);
+    if (!existsSync(v.saida) && (!t || t.estado === 'erro')) {
+      if (fila.length >= MAX_FILA) return json(429, { estado: 'erro', erro: CHEIO });
+      let lista = {}; try { lista = (await precos(v.p.liga)).itens; } catch { /* sem preços: só sugere itens raros */ }
+      const pedido = v.saida.replace(/\.json$/, '.pedido');
+      await writeFile(pedido, JSON.stringify({ ...v.m, principal: (v.p.habilidades.find(h => h.principal) || {}).gema, precos: lista, ligadas: v.m.foco === 'itens' ? ligadasDe(v.p) : {} }));
+      if (!enfileirar(v.saida, tmp => ['grilo-otimizar.lua', 'mudar', join(PERS, v.p.id + '.xml'), pedido, tmp], v.m.foco === 'tudo' && (v.p.atual || {}).vida !== 1 ? caminhoVida1(v, pedido) : undefined)) return json(429, { estado: 'erro', erro: CHEIO });
+    }
+    return json(202, situacao(v.saida));
+  }
+  return json(404, { estado: 'erro', erro: 'Não existe.' });
+}
+
+await mkdir(L.DIR, { recursive: true });
+await mkdir(PERS, { recursive: true });
+createServer(async (req, res) => {
+  try {
+    if (!HOSTS.has(req.headers.host)) { res.writeHead(403).end(); return; }
+    const url = new URL(req.url, 'http://x');
+    if (url.pathname.startsWith('/api/')) { await api(req, res, url); return; }
+    const caminho = decodeURIComponent(url.pathname);
+    const arquivo = normalize(join(RAIZ, caminho === '/' ? 'GriloBuildLab.html' : caminho));
+    if (!arquivo.startsWith(RAIZ + sep) || !TIPOS[extname(arquivo)] || !/^[\\/](GriloBuildLab\.html|(app|dados|guias|motor)[\\/][\w.-]+)$/.test(arquivo.slice(RAIZ.length))) { res.writeHead(404).end(); return; }
+    const corpo = await readFile(arquivo);
+    res.writeHead(200, { ...SEGURANCA, 'Content-Type': TIPOS[extname(arquivo)] }).end(corpo);
+  } catch (e) { if (e.code !== 'ENOENT') console.error(req.method, e); if (!res.headersSent) res.writeHead(404); res.end(); }
+}).listen(PORTA, '127.0.0.1', () => console.log(`Grilo Build Lab em http://127.0.0.1:${PORTA}`));
