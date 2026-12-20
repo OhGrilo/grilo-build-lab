@@ -169,6 +169,32 @@ import('../scripts/ninja.mjs').then(({ lerEntrada }) => {
   teste('link do poe.ninja', t('https://poe.ninja/poe2/profile/Conta-1234/character/Nome') === 'ninja' || t('https://poe.ninja/poe2/builds/liga/character/Conta-1234/Nome') === 'ninja');
   teste('link do pobb.in', t('https://pobb.in/AbC123_-') === 'pob');
   for (const x of ['http://pobb.in/AbC123', 'https://pobb.in.exemplo.com/AbC123', 'https://exemplo.com/pob/AbC123', 'http://127.0.0.1:5173/pob/a', 'file:///C:/a', '', 'zzz']) teste('link recusado: ' + x, t(x) === null);
+  // Quanto vale meu item: leitura do texto copiado do jogo e busca de parecidos.
+  require(R('dados/mercado-tudo.js'));
+  const Valor = require(R('motor/valor.js')), TM = window.MERCADO_TUDO, lerItem = t => Valor.ler(t, TM), achaMod = (it, re) => it.mods.find(m => re.test(m.linha));
+  {
+    const anel = lerItem('Item Class: Rings\nRarity: Rare\nDread Loop\nSapphire Ring\n--------\nItem Level: 79\n--------\n+28% to Cold Resistance (implicit)\n--------\nAdds 10 to 18 Physical Damage to Attacks\n+95 to maximum Life\n+31% to Fire Resistance\n+22% to all Elemental Resistances');
+    teste('anel: resistências somadas', anel.res === 28 + 31 + 66, anel.res);
+    teste('anel: dano usa a média', achaMod(anel, /^Adds/).valor === 14);
+    const q = Valor.busca(anel, 'perto');
+    teste('anel: busca com vida e resistência', q.stats[0].filters.some(f => f.id === 'explicit.stat_3299347043' && f.value.min === 85) && q.stats[0].filters.some(f => /total_elemental/.test(f.id)));
+    const arma = lerItem('Item Class: Two Hand Swords\r\nRarity: Rare\r\nDoom Edge\r\nGreatsword\r\n--------\r\nPhysical Damage: 150-250 (augmented)\r\nAttacks per Second: 1.50\r\n--------\r\nItem Level: 81\r\n--------\r\n{ Prefix Modifier "Merciless" (Tier: 1) }\r\n175(170-179)% increased Physical Damage\r\n20% reduced Attribute Requirements\r\n--------\r\nCorrupted');
+    teste('arma: dano por segundo', arma.totais[0].id === 'pdps' && arma.totais[0].valor === 300);
+    teste('arma: linha coberta pelo total', achaMod(arma, /Physical/).coberta && achaMod(arma, /Physical/).valor === 175);
+    teste('arma: reduced vira negativo', achaMod(arma, /Attribute/).valor === -20 && arma.corrompido);
+    const arco = lerItem('Item Class: Bows\nRarity: Rare\nA\nB\n--------\nItem Level: 81\n--------\nBow Attacks fire an additional Arrow\n');
+    teste('arco: flecha adicional', arco.mods.length === 1 && arco.mods[0].valor === 1);
+    const besta = lerItem('Item Class: Crossbows\nRarity: Rare\nA\nB\n--------\nItem Level: 81\n--------\nLoads 2 additional bolts\n');
+    teste('besta: virotes', besta.mods.length === 1 && besta.mods[0].valor === 2);
+    const tab = { 'Exalted Orb': 0.01, 'Uncut Skill Gem (Level 14)': 0.002, 'Astramentis|Stellar Amulet': 5 };
+    const orbe = lerItem('Item Class: Stackable Currency\nRarity: Currency\nExalted Orb\n--------\nStack Size: 1,037/20');
+    teste('moeda: preço e pilha', Valor.precoPronto(orbe, tab) === 0.01 && orbe.quantidade === 1037, orbe.quantidade);
+    teste('gema: preço pelo nível', Valor.precoPronto(lerItem('Item Class: Uncut Skill Gems\nRarity: Currency\nUncut Skill Gem\n--------\nLevel: 14'), tab) === 0.002);
+    teste('único: preço', Valor.precoPronto(lerItem('Item Class: Amulets\nRarity: Unique\nAstramentis\nStellar Amulet'), tab) === 5);
+    teste('raro: sem preço inventado', Valor.precoPronto(anel, tab) === null);
+    teste('não identificado', lerItem('Item Class: Rings\nRarity: Rare\nSapphire Ring\n--------\nUnidentified').fechado);
+    teste('português e lixo', lerItem('Classe do Item: Anéis\nRaridade: Raro\nX').erro === 'portugues' && lerItem('ola').erro === 'texto');
+  }
   console.log(`\n${ok} ok, ${falhas} falhas. Rota total: ${plano.total} pontos; ascensão: ${pa.total} pontos.`);
   for (const p of plano.passos) console.log(`  [${p.fase}] ${p.nome}: +${p.custo} (total ${p.acumulado})`);
   process.exit(falhas ? 1 : 0);

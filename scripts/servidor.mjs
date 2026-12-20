@@ -8,7 +8,7 @@ import { spawn } from 'node:child_process';
 import { join, normalize, extname, dirname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
-import { lerEntrada, baixarXml, precos } from './ninja.mjs';
+import { lerEntrada, baixarXml, precos, precosDeTudo } from './ninja.mjs';
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
 const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json' };
@@ -108,7 +108,7 @@ function caminhoApice(v, pedido) {
   };
 }
 // Abre a busca no navegador padrão da pessoa. Só aceita buscas do mercado oficial e não passa por shell.
-const MERCADO = /^https:\/\/www\.pathofexile\.com\/trade2\/search\/poe2\/[A-Za-z0-9+%._-]{1,80}\/[A-Za-z0-9_=-]{20,900}$/;
+const MERCADO = /^https:\/\/www\.pathofexile\.com\/trade2\/search\/poe2\/[A-Za-z0-9+%._-]{1,80}\/[A-Za-z0-9_=-]{20,1800}$/;
 function abrirMercado(link) {
   if (typeof link !== 'string' || !MERCADO.test(link)) return false;
   const [prog, args] = process.platform === 'win32' ? ['rundll32.exe', ['url.dll,FileProtocolHandler', link]] : process.platform === 'darwin' ? ['open', [link]] : ['xdg-open', [link]];
@@ -243,7 +243,7 @@ async function api(req, res, url) {
   }
   if (url.pathname === '/api/precos' && req.method === 'GET') {
     const id = url.searchParams.get('id') || '', p = ID.test(id) && await lerJson(join(PERS, id + '.json'));
-    try { return json(200, await precos(p ? p.liga : '')); } catch { return json(502, { erro: 'O poe.ninja não respondeu.' }); }
+    try { return json(200, await (url.searchParams.get('tudo') === '1' ? precosDeTudo : precos)(p ? p.liga : '')); } catch { return json(502, { erro: 'O poe.ninja não respondeu.' }); }
   }
   if (url.pathname === '/api/personagem' && req.method === 'GET') {
     const id = url.searchParams.get('id') || '', p = ID.test(id) && await lerPersonagem(id);
@@ -257,7 +257,7 @@ async function api(req, res, url) {
   }
   if (req.method === 'POST' && (url.pathname === '/api/importar' || url.pathname === '/api/mudar' || url.pathname === '/api/abrir' || url.pathname === '/api/peca')) {
     if (!ORIGENS.has(req.headers.origin) || !/^application\/json\b/.test(req.headers['content-type'] || '')) return json(403, { estado: 'erro', erro: 'Pedido recusado.' });
-    const corpo = await lerCorpo(req, url.pathname === '/api/importar' ? 6e5 : url.pathname === '/api/peca' ? 8000 : 1024);
+    const corpo = await lerCorpo(req, url.pathname === '/api/importar' ? 6e5 : url.pathname === '/api/peca' ? 8000 : 2048);
     if (url.pathname === '/api/abrir') return abrirMercado(corpo.link) ? json(200, { ok: true }) : json(400, { erro: 'Link recusado.' });
     if (url.pathname === '/api/importar') { const [cod, r] = await importar(corpo.link); return json(cod, typeof r === 'string' ? { erro: r } : r); }
     if (url.pathname === '/api/peca') { const [cod, r] = await medirPeca(corpo); return json(cod, typeof r === 'string' ? { erro: r } : r); }

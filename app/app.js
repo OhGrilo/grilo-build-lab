@@ -17,6 +17,7 @@
     zero: { nome: 'Começar do zero', texto: 'Escolha a classe, a arma e a habilidade. Receba a árvore, os itens e o passo a passo desde o nível 1.' },
     mudar: { nome: 'Mudar minha build', texto: 'Você já está no endgame e quer trocar de ascensão, de arma ou de habilidade.', rotulo: 'Cole o link do seu personagem no poe.ninja', exemplo: 'https://poe.ninja/poe2/profile/…/character/…' },
     melhorar: { nome: 'Melhorar a build atual', texto: 'Você gosta da sua build e quer saber que itens trocar para ela render mais.', rotulo: 'Cole o link ou o código do Path of Building (PoB)', exemplo: 'https://pobb.in/… ou o código que o PoB exporta' },
+    valor: { nome: 'Quanto vale meu item', texto: 'Caiu algo no mapa? Copie o item no jogo, cole aqui e veja por quanto itens parecidos estão anunciados.' },
   };
   const ABAS_LIDO = { mudar: [['resumo', 'Resumo'], ['fazer', 'O que fazer'], ['itens', 'Itens e joias'], ['numeros', 'Números']], melhorar: [['resumo', 'Resumo'], ['itens', 'Itens e joias'], ['fazer', 'Passivas e suportes'], ['numeros', 'Números']] };
   const ESTILOS = ['troca', 'mapas', 'chefe'];
@@ -111,7 +112,7 @@
   }
   function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify(estado)); salvamentoOk = true; } catch { salvamentoOk = false; } }
   let estado = carregar();
-  const chavePerfil = () => (estado.modo && estado.modo !== 'zero' ? estado.modo + '/' : '') + estado.classe + '/' + estado.asc;
+  const chavePerfil = () => (estado.modo && Object.hasOwn(ABAS_LIDO, estado.modo) ? estado.modo + '/' : '') + estado.classe + '/' + estado.asc;
   const perfil = () => (estado.perfis[chavePerfil()] ??= PERFIL_PADRAO());
   let lido = null; // personagem lido do poe.ninja ou do Path of Building
   let meu = null; // o mesmo, só nos caminhos que partem dele
@@ -465,10 +466,16 @@
     if (resto.length) q.stats.push({ type: 'count', value: { min: Math.max(1, resto.length - 1) }, filters: resto.map(f) });
     return q;
   }
-  async function linkMercado(q) {
+  async function linkMercado(q, ligaMercado) {
     const fluxo = new Blob([JSON.stringify(q)]).stream().pipeThrough(new CompressionStream('gzip')), b = new Uint8Array(await new Response(fluxo).arrayBuffer());
-    const liga = encodeURIComponent((precos && precos.mercado) || 'Conquerors of Wraeclast').replace(/%20/g, '+');
+    const liga = encodeURIComponent(ligaMercado || (precos && precos.mercado) || 'Conquerors of Wraeclast').replace(/%20/g, '+');
     return `https://www.pathofexile.com/trade2/search/poe2/${liga}/${btoa(String.fromCharCode(...b)).replace(/\+/g, '-').replace(/\//g, '_')}`;
+  }
+  async function abrirNoNavegador(e, aviso) {
+    const alvo = e.currentTarget.href; if (location.protocol === 'file:' || !alvo) return;
+    e.preventDefault(); aviso.textContent = 'Abrindo no seu navegador…';
+    try { const r = await fetch('/api/abrir', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ link: alvo }) }); aviso.textContent = r.ok ? 'Aberto no seu navegador.' : 'Não consegui abrir o navegador.'; }
+    catch { aviso.textContent = 'Não consegui abrir o navegador. Confira se o app está ligado.'; }
   }
   // Linha de busca dentro da própria sugestão: valor, moeda e Buscar. O resto da busca já vai preenchido.
   const MOEDAS = { divine: 'Divine', exalted: 'Exalted', chaos: 'Chaos' };
@@ -478,12 +485,7 @@
     const moeda = h('select', { 'aria-label': 'Moeda' }, Object.entries(MOEDAS).map(([id, n]) => h('option', { value: id, selected: (g ? g.m : barato ? 'chaos' : 'divine') === id }, n)));
     const ir = h('a', { class: 'botao', target: '_blank', rel: 'noopener noreferrer' }, 'Buscar ↗'), aviso = h('small', {});
     const mais = h('a', { target: '_blank', rel: 'noopener noreferrer' }, !raro && item.procura ? 'Veio vazio? Buscar com qualquer valor e em qualquer moeda ↗' : !raro || arma && arma.ampla.dps === arma.normal.dps && arma.ampla.niveis === arma.normal.niveis ? 'Veio vazio? Buscar em qualquer moeda ↗' : arma ? `Veio vazio? Buscar com ${arma.ampla.dps} de dano ${arma.ampla.niveis ? `e +${arma.ampla.niveis} de nível` : 'e sem exigir nível'}, em qualquer moeda ↗` : 'Veio vazio? Buscar com menos exigência e em qualquer moeda ↗');
-    const abrir = async e => {
-      const alvo = e.currentTarget.href; if (location.protocol === 'file:' || !alvo) return;
-      e.preventDefault(); aviso.textContent = 'Abrindo no seu navegador…';
-      try { const r = await fetch('/api/abrir', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ link: alvo }) }); aviso.textContent = r.ok ? 'Aberto no seu navegador.' : 'Não consegui abrir o navegador.'; }
-      catch { aviso.textContent = 'Não consegui abrir o navegador. Confira se o app está ligado.'; }
-    };
+    const abrir = e => abrirNoNavegador(e, aviso);
     ir.addEventListener('click', abrir); if (mais) mais.addEventListener('click', abrir);
     let vez = 0;
     const montar = async () => {
@@ -946,7 +948,7 @@
   // Cada caminho guarda as próprias escolhas: classe, ascensão, arma e habilidade.
   function usarModo(modo) {
     if (estado.modo) estado.sel[estado.modo] = { classe: estado.classe, asc: estado.asc, id: meu ? meu.id : null };
-    estado.modo = modo; meu = modo && modo !== 'zero' ? lido : null; precos = null; pedindoPrecos = false;
+    estado.modo = modo; meu = Object.hasOwn(ABAS_LIDO, modo) ? lido : null; precos = null; pedindoPrecos = false;
     const s = estado.sel[modo];
     if (meu && (!s || s.id !== meu.id)) escolhasDoPersonagem();
     else if (s) { estado.classe = s.classe; estado.asc = s.asc; }
@@ -960,8 +962,8 @@
   function tudo() { mostrarPersonagem(); montarEntrada(); montarEscolha(); desenhar(); }
   function receberPersonagem(p) {
     if (!personagemValido(p)) throw new Error('personagem');
-    lido = p; estado.personagem = p.id; precos = null; pedindoPrecos = false;
-    if (estado.modo && estado.modo !== 'zero') { meu = p; const s = estado.sel[estado.modo]; if (!s || s.id !== p.id) escolhasDoPersonagem(); }
+    lido = p; estado.personagem = p.id; precos = null; precosTudo = null; pedindoPrecos = false;
+    if (Object.hasOwn(ABAS_LIDO, estado.modo)) { meu = p; const s = estado.sel[estado.modo]; if (!s || s.id !== p.id) escolhasDoPersonagem(); }
     tudo();
   }
   // As três opções no topo. Escolhida uma, as outras encolhem e só aparecem os campos dela.
@@ -969,10 +971,10 @@
     const modo = estado.modo, m = MODOS[modo];
     $('entrada').className = 'entrada' + (modo ? ' escolhida' : '');
     $('entrada').replaceChildren(modo ? '' : h('h1', {}, 'O que você quer fazer?'), h('div', { class: 'opcoes' }, Object.entries(MODOS).map(([id, x]) => h('button', { type: 'button', 'aria-pressed': modo === id ? 'true' : 'false', onclick: () => { if (estado.modo !== id) { usarModo(id); tudo(); } } }, h('b', {}, x.nome), h('span', {}, x.texto)))));
-    const le = !!m && modo !== 'zero';
+    const le = Object.hasOwn(ABAS_LIDO, modo);
     $('importar').hidden = !le; $('form-ninja').hidden = !!meu;
     if (le) { $('rotulo-link').textContent = m.rotulo; $('link-ninja').placeholder = m.exemplo; }
-    $('escolha').hidden = !modo || le && !meu;
+    $('escolha').hidden = !modo || modo === 'valor' || le && !meu;
     $('escolha').className = 'escolha modo-' + modo;
     for (const id of ['campo-classe', 'campo-asc']) $(id).hidden = modo === 'melhorar';
     for (const id of ['campo-nivel', 'campo-mais']) $(id).hidden = modo !== 'zero';
@@ -1614,9 +1616,69 @@
     d.addEventListener('toggle', encher); if (aberta) { d.open = true; encher(); }
     return d;
   }
+  // ---------- quanto vale meu item ----------
+  // Moeda e único têm preço publicado no poe.ninja. Raro e mágico dependem dos atributos: o app monta a busca de parecidos e a pessoa vê os anúncios no mercado oficial.
+  let quadroValor = null, precosTudo = null, listaTudo = null;
+  function carregarValor() {
+    listaTudo ??= window.MERCADO_TUDO ? Promise.resolve() : new Promise((ok, falha) => { const s = h('script', { src: 'dados/mercado-tudo.js' }); s.onload = ok; s.onerror = () => { s.remove(); listaTudo = null; falha(new Error('lista')); }; document.head.append(s); });
+    if (precosTudo && Date.now() - precosTudo.em > 2 * 3600e3) precosTudo = null;
+    const precosOk = precosTudo || location.protocol === 'file:' ? Promise.resolve(precosTudo) : fetch('/api/precos?tudo=1' + (estado.personagem ? '&id=' + estado.personagem : '')).then(r => r.ok ? r.json() : null).then(j => { precosTudo = j && j.itens && typeof j.itens === 'object' ? { ...j, em: Date.now() } : null; return precosTudo; }).catch(() => null);
+    return Promise.all([listaTudo, precosOk]);
+  }
+  // Valor na moeda em que se negocia: abaixo de 1 Divine, em Chaos ou Exalted.
+  function emMoeda(v) {
+    const c = precosTudo && precosTudo.cambio; if (v >= 1 || !c) return div(v);
+    const ch = v * c.chaos, ex = v * c.exalted;
+    return ch >= 1 ? `${fmt(ch)} Chaos` : ex >= 0.1 ? `${fmt(ex)} Exalted` : 'menos de 0,1 Exalted';
+  }
+  function telaValor() {
+    if (quadroValor) return quadroValor;
+    const texto = h('textarea', { rows: 8, maxlength: 6000, spellcheck: 'false', 'aria-label': 'Texto do item copiado do jogo', placeholder: 'Clique aqui e aperte Ctrl+V' }), saida = h('div', { 'aria-live': 'polite' });
+    let vez = 0;
+    const avaliar = async () => {
+      const eu = ++vez; if (!texto.value.trim()) { saida.replaceChildren(); return; }
+      if (!window.MERCADO_TUDO || !precosTudo) saida.replaceChildren(h('p', {}, 'Buscando os preços…'));
+      try { await carregarValor(); } catch { if (eu === vez) saida.replaceChildren(h('p', {}, etiqueta('erro', 'Não deu certo'), ' Não consegui abrir a lista de atributos. Tente de novo.')); return; }
+      if (eu !== vez) return;
+      try { saida.replaceChildren(...[resultadoValor(Valor.ler(texto.value, window.MERCADO_TUDO))].flat(Infinity).filter(Boolean)); }
+      catch (err) { console.error(err); saida.replaceChildren(h('p', {}, etiqueta('erro', 'Não deu certo'), ' Não consegui ler este item.')); }
+    };
+    texto.addEventListener('input', avaliar);
+    texto.addEventListener('focus', () => texto.select()); // o próximo Ctrl+V troca o item anterior
+    quadroValor = h('section', { class: 'painel peca valor' }, h('h2', {}, 'Quanto vale meu item'),
+      h('p', {}, 'No jogo, em inglês: mouse em cima do item e Ctrl+C. Depois volte aqui e cole.'), texto, saida);
+    carregarValor().catch(() => { /* tenta de novo ao colar */ });
+    return quadroValor;
+  }
+  function resultadoValor(it) {
+    if (it.erro === 'portugues') return h('p', {}, etiqueta('aviso', 'Item em português'), ' O mercado só entende o texto em inglês. Mude o idioma do jogo para inglês e copie de novo.');
+    if (it.erro) return h('p', {}, etiqueta('aviso', 'Não parece um item'), ' No jogo, passe o mouse no item, aperte Ctrl+C e cole aqui.');
+    const unico = it.raridade === 'Unique', titulo = h('h3', {}, it.nome, it.base !== it.nome ? h('small', {}, ' · ' + it.base) : null, it.corrompido ? h('small', {}, ' · corrompido') : null);
+    if (it.fechado) return [titulo, h('p', {}, etiqueta('aviso', 'Não identificado'), ' Identifique o item no jogo e copie de novo: o valor depende dos atributos.')];
+    const v = Valor.precoPronto(it, precosTudo && precosTudo.itens), out = [titulo];
+    if (v !== null) out.push(h('p', { class: 'preco' }, h('b', {}, emMoeda(v)), it.quantidade > 1 ? ` cada · ${fmt(it.quantidade)} valem ${emMoeda(v * it.quantidade)}` : ''), h('p', {}, h('small', {}, `Preço do poe.ninja, liga ${precosTudo.liga}.${unico ? ' É o preço comum dele: um com atributos muito altos pode valer bem mais.' : ''}`)));
+    else if (!it.categoria || unico) out.push(h('p', {}, precosTudo ? 'O poe.ninja não tem preço para este item agora.' : 'Os preços do poe.ninja não carregaram.', ' Veja os anúncios no mercado:'));
+    if (v !== null && !unico) return out;
+    const usar = { mods: it.mods.map(m => m.marcado), totais: it.totais.map(() => !unico), res: it.res > 0 && !unico };
+    const ir = h('a', { class: 'botao', target: '_blank', rel: 'noopener noreferrer' }, unico ? 'Ver anúncios ↗' : 'Ver itens parecidos ↗'), mais = h('a', { target: '_blank', rel: 'noopener noreferrer' }, 'Veio vazio? Buscar com menos exigência ↗'), aviso = h('small', {});
+    let vez = 0;
+    const montar = async () => { const eu = ++vez, liga = precosTudo && precosTudo.mercado, a = await linkMercado(Valor.busca(it, 'perto', usar), liga), b = await linkMercado(Valor.busca(it, 'folga', usar), liga); if (eu === vez) { ir.setAttribute('href', a); mais.setAttribute('href', b); } };
+    for (const a of [ir, mais]) a.addEventListener('click', e => abrirNoNavegador(e, aviso));
+    const caixa = (rotulo, marcado, mudar) => h('li', {}, h('label', {}, h('input', { type: 'checkbox', checked: marcado, onchange: e => { mudar(e.target.checked); montar(); } }), ' ', rotulo));
+    const itens = [...it.totais.map((t, i) => caixa(`${fmt(t.valor)} ${t.nome}`, usar.totais[i], x => { usar.totais[i] = x; })),
+      it.res ? caixa(`${fmt(it.res)}% de resistência somando fogo, frio e raio`, usar.res, x => { usar.res = x; }) : null,
+      ...it.mods.map((m, i) => m.coberta || m.res || m.tipo === 'rune' ? null : caixa([m.linha, m.tipo === 'implicit' ? h('small', {}, ' (da base)') : null], usar.mods[i], x => { usar.mods[i] = x; }))].filter(Boolean);
+    if (itens.length) out.push(h('p', {}, unico ? 'Marque um atributo para ver só os que têm valor parecido:' : 'A busca usa o que está marcado. Desmarque o que não importa:'), h('ul', { class: 'atributos' }, itens));
+    if (it.semCodigo.length) out.push(h('p', {}, h('small', {}, `Ficou fora da busca: ${it.semCodigo.join(' · ')}`)));
+    montar();
+    out.push(h('div', { class: 'buscar' }, ir, itens.length ? h('small', {}, mais) : null, aviso));
+    if (!unico) out.push(h('p', {}, h('small', {}, 'O mercado abre do mais barato para o mais caro. Compare os primeiros anúncios com o seu item: é o preço pedido, não o de venda fechada. Desconfie de um muito mais barato que os outros.')));
+    return out;
+  }
   // ---------- desenho principal ----------
   function irPara(aba) { estado.aba = aba; desenhar(); window.scrollTo({ top: $('abas').offsetTop - 8, behavior: 'smooth' }); }
   function desenhar() {
+    if (estado.modo === 'valor') { $('abas').replaceChildren(); $('estilo').replaceChildren(); $('conteudo').replaceChildren(telaValor()); rodape(); return; }
     if (estado.modo !== 'zero') { desenharLido(); return; }
     $('estilo').replaceChildren();
     garantirBuild();

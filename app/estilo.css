@@ -124,14 +124,15 @@ footer button{min-height:36px;padding:6px 10px;font-size:13px}
 .opcoes button{display:flex;flex-direction:column;gap:6px;text-align:left;font-weight:400;padding:18px;border-radius:12px;background:var(--painel);border-color:var(--borda)}
 .opcoes button b{font:20px Georgia,serif;color:var(--ouro)}.opcoes button span{color:var(--suave);font-size:14.5px;line-height:1.45}
 .opcoes button[aria-pressed=true]{border-color:var(--ouro);background:#2a251c}
-.entrada.escolhida .opcoes button{padding:10px 14px}.entrada.escolhida .opcoes button b{font-size:16px}.entrada.escolhida .opcoes button span{display:none}
+.entrada .opcoes{grid-template-columns:repeat(2,1fr)}.entrada.escolhida .opcoes{grid-template-columns:repeat(4,1fr)}.entrada.escolhida .opcoes button{padding:10px 14px}.entrada.escolhida .opcoes button b{font-size:16px}.entrada.escolhida .opcoes button span{display:none}
 .escolha.modo-melhorar{grid-template-columns:1fr 1fr}.escolha select:disabled{opacity:1;color:var(--suave);background:#0f1721;border-style:dashed}
 .pergunta .opcoes button{padding:12px 14px}.pergunta .opcoes button b{font-size:16px}
 .miudo{min-height:32px;padding:3px 10px;font-size:13px;margin-left:8px}#ninja-estado .lido{margin:0}
 .pecas{margin-top:10px}.pecas summary{cursor:pointer;color:var(--ouro)}.pecas li{margin:6px 0}q{color:var(--suave);font-style:italic}.porque{margin-top:6px}
 .veredito .numeros div small{display:block;margin-bottom:4px;color:var(--ouro)}
 .numeros{margin-bottom:8px}
-@media (max-width:820px){.opcoes{grid-template-columns:1fr}.entrada.escolhida .opcoes{grid-template-columns:repeat(3,1fr)}.entrada.escolhida .opcoes button{padding:8px}.entrada.escolhida .opcoes button b{font-size:14px}}
+@media (max-width:820px){.opcoes,.entrada .opcoes{grid-template-columns:1fr}.entrada.escolhida .opcoes{grid-template-columns:repeat(2,1fr)}.entrada.escolhida .opcoes button{padding:8px}.entrada.escolhida .opcoes button b{font-size:14px}}
+.valor .preco b{font:28px Georgia,serif;color:var(--ouro)}.atributos{list-style:none;padding:0}.atributos li{margin:4px 0}.atributos label{flex-direction:row;gap:8px;align-items:baseline;font-size:15px;color:var(--texto);cursor:pointer}.atributos input{width:auto;min-height:0}
 .pergunta h3{margin-top:16px}.pergunta ul{margin:4px 0}.pergunta{margin-top:14px}
 .quero{margin-top:8px}.quero summary{display:inline-block;cursor:pointer;padding:6px 12px;border:1px solid var(--ouro);border-radius:6px;color:var(--ouro)}.quero h4{margin:12px 0 4px}.quero p{margin:8px 0 4px}
 .repoe{color:var(--menta)}.opcoes-apice{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.opcoes-apice button{text-align:left;flex:1 1 220px}

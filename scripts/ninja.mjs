@@ -77,3 +77,24 @@ export async function precos(ligaUrl) {
   guardados.set(ligaUrl, r);
   return r;
 }
+
+// Preços do que cai nos mapas e não depende de atributo: moedas, runas, essências, gemas e todos os únicos. Só quando a pessoa abre "Quanto vale meu item".
+const TROCA = ['Currency', 'Fragments', 'Runes', 'Essences', 'Expedition', 'Delirium', 'Ritual', 'Abyss', 'Idols', 'SoulCores', 'Breach', 'UncutGems', 'Verisium'];
+const OUTROS_UNICOS = ['UniqueFlasks', 'UniqueCharms', 'UniqueTablets', 'UniqueSanctumRelics'];
+const guardadosTudo = new Map();
+export async function precosDeTudo(ligaUrl) {
+  const base = await precos(ligaUrl), g = guardadosTudo.get(base.mercado);
+  if (g && Date.now() - g.em < 2 * 3600e3) return g;
+  const q = encodeURIComponent(base.mercado), itens = { ...base.itens }; let falhou = 0;
+  const por = (k, v) => { if (typeof k === 'string' && Number.isFinite(v) && v >= 0) itens[k] = Math.round(v * 1e6) / 1e6; };
+  const seguro = f => f().catch(() => { falhou++; });
+  await Promise.all([...TROCA.map(t => seguro(async () => {
+    const j = JSON.parse(await baixar(`${BASE}api/economy/exchange/current/overview?league=${q}&type=${t}`, MAX_PRECOS)), nomes = new Map((j.items || []).map(i => [i.id, i.name]));
+    for (const l of j.lines || []) por(nomes.get(l.id), l.primaryValue);
+  })), ...OUTROS_UNICOS.map(t => seguro(async () => {
+    for (const l of JSON.parse(await baixar(`${BASE}api/economy/stash/current/item/overview?league=${q}&type=${t}`, MAX_PRECOS)).lines || []) { por(l.name + '|' + l.baseType, l.primaryValue); por(l.name, l.primaryValue); }
+  }))]);
+  const r = { ...base, em: Date.now(), itens, faltou: falhou };
+  if (!falhou) guardadosTudo.set(base.mercado, r);
+  return r;
+}

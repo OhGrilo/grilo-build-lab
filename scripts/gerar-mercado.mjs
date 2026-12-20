@@ -19,3 +19,14 @@ for (const l of [...linhas].sort()) {
 }
 writeFileSync(R('dados/mercado.js'), '// Gerado por scripts/gerar-mercado.mjs — não edite à mão.\nwindow.MERCADO = ' + JSON.stringify(saida) + ';\n');
 console.log(Object.keys(saida).length, 'atributos;', sem.length ? 'sem código: ' + sem.join(' | ') : 'todos com código');
+// Todos os atributos, para a tela "Quanto vale meu item". g: códigos gerais; l: código local (o da própria peça);
+// n: quantos números valem (2 = média de "# to #"); p: qual número da linha é o valor.
+const tudo = {}, NUMS = /#|\d+(?:\.\d+)?/g, limpo = t => modelo(t.replace(/\\n/g, ' ').replace(/\\"/g, '"').replace(/\[([^\]|]+\|)?([^\]]+)\]/g, '$2')).replace(/\s+/g, ' ');
+for (const m of readFileSync(R('pob/Data/TradeSiteStats.lua'), 'utf8').matchAll(/\["id"\] = "(explicit|implicit|enchant|desecrated|rune)\.([^"]+)",\s*\["text"\] = "((?:[^"\\]|\\.)*)"/g)) {
+  let t = limpo(m[3]); const local = / \(local\)$/.test(t); t = t.replace(/ \(local\)$/, '');
+  const ns = m[3].match(NUMS) || [], p = ns.indexOf('#'), x = tudo[t] ??= { n: p < 0 ? 0 : /^\D*# to #/.test(m[3]) ? 2 : 1, ...(p > 0 ? { p } : {}) }, id = m[1] === 'explicit' ? m[2] : m[1] + '.' + m[2], k = local ? 'l' : 'g', l = x[k] ??= [];
+  const visto = l.some(a => a.replace(/^\w+\./, '') === m[2]); // o mesmo atributo em outra origem: vale o código comum
+  if (m[1] === 'explicit' ? !l.includes(id) : !visto && !l.some(a => !/\./.test(a))) l.push(id);
+}
+writeFileSync(R('dados/mercado-tudo.js'), '// Gerado por scripts/gerar-mercado.mjs — não edite à mão.\nwindow.MERCADO_TUDO = ' + JSON.stringify(tudo) + ';\n');
+console.log(Object.keys(tudo).length, 'atributos na lista completa');

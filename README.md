@@ -32,13 +32,14 @@ Se a página não carregar de primeira, espere alguns segundos e aperte F5.
 
 ## Como usar
 
-A tela inicial tem três caminhos:
+A tela inicial tem quatro caminhos:
 
 | Quero… | Escolha |
 |---|---|
 | Criar um personagem novo | **Começar do zero** |
 | Trocar de ascensão, arma ou habilidade | **Mudar minha build** |
 | Continuar com a minha build e deixar ela mais forte | **Melhorar a build atual** |
+| Saber o valor de um item que caiu no mapa | **Quanto vale meu item** |
 
 ### Começar do zero
 
@@ -64,6 +65,12 @@ O app compara como você está hoje, como ficaria mudando e quanto renderia só 
 3. Clique em **Analisar minha build e achar os melhores itens** e espere de 3 a 7 minutos.
 4. Na aba **Itens e joias**, compare três colunas: como está hoje, custo-benefício e alto investimento.
 5. Logo abaixo, **Máximo poder** mostra o teto da build trocando o conjunto todo: o que sai, de onde voltam os atributos que saíram junto e a ordem de troca em que nada desliga.
+
+### Quanto vale meu item
+
+1. No jogo, em inglês, passe o mouse no item e aperte **Ctrl+C**. Cole no app.
+2. Moedas, runas, essências, gemas e únicos: o valor aparece na hora (preço do poe.ninja).
+3. Raros e mágicos: deixe marcados os atributos que importam e clique em **Ver itens parecidos**. O mercado oficial abre com os anúncios parecidos e o preço pedido em cada um.
 
 ### Comprar um item
 

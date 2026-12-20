@@ -4,11 +4,12 @@ Leia este arquivo inteiro antes de responder ou mexer em qualquer coisa. Ele bas
 
 ## O que é
 
-O Grilo Build Lab é um planejador de builds de Path of Exile 2, em português do Brasil. Funciona para qualquer classe e ascensão, com três caminhos:
+O Grilo Build Lab é um planejador de builds de Path of Exile 2, em português do Brasil. Funciona para qualquer classe e ascensão, com quatro caminhos:
 
 1. **Começar do zero:** classe, ascensão, arma e habilidade, do nível 1 ao 90.
 2. **Mudar minha build:** lê o personagem pelo link do poe.ninja ou código do Path of Building e diz se a mudança compensa.
 3. **Melhorar a build atual:** mantém classe e ascensão; lê a árvore inteira e compara a build de hoje com um plano custo-benefício e um de alto investimento. Também mede uma peça colada pela pessoa.
+4. **Quanto vale meu item:** lê o item copiado do jogo. Moeda, runa, gema e único têm preço do poe.ninja; raro e mágico abrem a busca de parecidos no mercado oficial. Nunca invente preço para um raro.
 
 As fontes são três: PoE2DB (dados do jogo), Path of Building PoE2 sem janela (cálculo) e poe.ninja (personagens e preços).
 
@@ -66,6 +67,7 @@ O esperado é zero falhas, com 344 builds conferidas no segundo.
 | `scripts/servidor.mjs` | Servidor local, fila de cálculos e validação |
 | `scripts/ninja.mjs` | Lê personagem, código e preços |
 | `motor/` | Rota na árvore, conflitos e mecânicas |
+| `motor/valor.js` | Lê o item copiado do jogo e monta a busca de parecidos |
 | `pob/grilo-otimizar.lua` | Monta a build: ascensão, árvore, suportes, fases, segundo conjunto |
 | `pob/grilo-ligar.lua` | Ligações da árvore: quem cria e quem aproveita cada estado |
 | `pob/grilo-mudar.lua` | Muda ou melhora um personagem importado |
