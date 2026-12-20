@@ -90,6 +90,37 @@ local function cobre(d) for _, t in ipairs(COBRE) do if d and d:find(t, 1, true)
 -- Item que dá um keystone troca a regra da build: não entra como simples melhoria.
 local function daKeystone(it) for _, l in ipairs(X.linhasDoItem(it)) do if build.spec.tree.keystoneMap[l] then return l end end end
 local M = {}
+-- Atributos: quanto a build exige, quanto tem e quanto cada peça dá (pela linha e pela runa). Sem o exigido, a arma ou a gema desliga.
+local function atributosDasPecas(o)
+  local ATR, r = { "Str", "Dex", "Int" }, { tem = {}, exige = {}, de = {}, itens = {}, multArma = o.GlobalWeaponAttributeRequirements or 1 }
+  for _, k in ipairs(ATR) do
+    r.tem[k], r.exige[k] = o[k] or 0, o["Req" .. k] or 0
+    for _, s in ipairs(SLOTS) do if r.exige[k] > 0 and o[k .. "RequirementsOn" .. s] == r.exige[k] then r.de[k] = s end end
+  end
+  local function sem(raw, runas)
+    local t = {}
+    for l in (raw .. "\n"):gmatch("(.-)\r?\n") do
+      local atr = l:find("to Strength") or l:find("to Dexterity") or l:find("to Intelligence") or l:find("to all Attributes")
+      if not (atr and (runas or not l:find("{rune}"))) and not (runas and l:find("^Rune: ")) then t[#t + 1] = l end
+    end
+    return table.concat(t, "\n")
+  end
+  local base = calcular(nil)
+  for _, s in ipairs(SLOTS) do
+    local it = itemNoSlot(s)
+    local raw = it and it:BuildRaw()
+    if raw and (raw:find("to Strength") or raw:find("to Dexterity") or raw:find("to Intelligence") or raw:find("to all Attributes")) then
+      local x = { slot = s, nome = it.title or it.name, linha = {}, total = {} }
+      for nome, comRunas in pairs({ linha = false, total = true }) do
+        local ok, n = pcall(function() local i = new("Item"):Item(sem(raw, comRunas)) i:BuildModList() return calcular({ repSlotName = s, repItem = i }) end)
+        for _, k in ipairs(ATR) do x[nome][k] = ok and n and max(0, (base[k] or 0) - (n[k] or 0)) or 0 end
+        if not ok then log("atributos da peça", s, tostring(n)) end
+      end
+      r.itens[#r.itens + 1] = x
+    end
+  end
+  return r
+end
 -- Retrato do personagem: quem é, o que usa e quanto rende hoje.
 -- Linhas que o Path of Building não entende (em itens, joias e árvore): o cálculo ignora, então a pessoa precisa saber.
 local SEM_PESO = { "^Bonded:", "Destroys all Augment Sockets", "Experience gain", "additional Crafted Modifier", "^You discovered", "^You infiltrated", "Light Radius", "Rarity of Items" } -- não muda dano nem defesa
@@ -163,7 +194,7 @@ function M.personagem(arq, saida)
   table.sort(joias, function(a, b) return a.no < b.no end)
   local comum, asc = nos()
   local pts, ptsAsc = pontosComuns()
-  X.gravar(saida, { v = 7, naoMede = naoMede(), itens2 = itens2, joias = joias, classe = build.spec.curClassName, ascensao = build.spec.curAscendClassName, nivel = build.characterLevel, atual = resumo(build.calcsTab.mainOutput),
+  X.gravar(saida, { v = 9, atributos = atributosDasPecas(build.calcsTab.mainOutput), naoMede = naoMede(), itens2 = itens2, joias = joias, classe = build.spec.curClassName, ascensao = build.spec.curAscendClassName, nivel = build.characterLevel, atual = resumo(build.calcsTab.mainOutput),
     arma = armaDoItem(itemNoSlot("Weapon 1")), habilidades = habs, impale = impale, itens = itens, nos = comum, ascensaoNos = asc, pontos = pts, pontosAsc = ptsAsc })
 end
 
@@ -492,7 +523,7 @@ function M.mudar(arq, pedido, saida)
     for _, c in ipairs(cands) do
       if not ocupado[c.slot] and not usadosNome[c.item.title or c.item.name] then
         local ok, o = pcall(calcular, { repSlotName = c.slot, repItem = c.item })
-        if ok and o and X.faltaAtributos(o) <= falta0 + 3 and faltaRes(o) <= res0 and ((o.SpiritUnreserved or 0) >= 0 or (o.SpiritUnreserved or 0) >= esp0) then
+        if ok and o and X.faltaAtributos(o) <= falta0 + 0.01 and faltaRes(o) <= res0 and ((o.SpiritUnreserved or 0) >= 0 or (o.SpiritUnreserved or 0) >= esp0) then
           local v = nota(o) - n0
           local atual = itemNoSlot(c.slot)
           if not (mesmaGema and dps(o) < 0.99 * d0) and v > ((mesmaGema and atual and atual.rarity == "UNIQUE") and 0.1 or 0.03) then -- único do jogador pode ter efeito que o número não mostra
@@ -590,7 +621,7 @@ function M.mudar(arq, pedido, saida)
     local oAgora = calcular(nil)
     local oBase = oAgora
     local nB, dB, eB = nota(oBase), dps(oBase), ehp(oBase)
-    local resMax, faltaMax, espMin = max(faltaRes(oBase), faltaRes(oAgora)), max(X.faltaAtributos(oBase), X.faltaAtributos(oAgora)) + 3, min(0, oAgora.SpiritUnreserved or 0)
+    local resMax, faltaMax, espMin = max(faltaRes(oBase), faltaRes(oAgora)), max(X.faltaAtributos(oBase), X.faltaAtributos(oAgora)) + 0.01, min(0, oAgora.SpiritUnreserved or 0)
     local l = {}
     for _, c in ipairs(cands) do if c.slot == s then
       local ok, o = pcall(calcular, { repSlotName = s, repItem = c.item })

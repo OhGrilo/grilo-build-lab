@@ -93,6 +93,7 @@ Passe cada sugestão por estas perguntas antes de mostrá-la:
 - O bônus vale para as etiquetas da principal? Exemplo: "+N em habilidades corpo a corpo" não ajuda um ataque de projétil, mesmo numa adaga.
 - A base ou o implícito da arma faz parte do mecanismo? Então a busca tem de manter a mesma base.
 - Continuam cobertos atributos, resistências, Espírito, mana e velocidade?
+- Algum ponto da árvore muda a regra de equipar? Giant's Blood deixa usar arma de duas mãos em uma mão, mas triplica os atributos que ela pede: some quanto a build tem, quanto precisa e quanto cada peça dá. Perder um amuleto ou um "+N de Destreza" pode desligar a arma, e a calculadora pode continuar mostrando o mesmo dano.
 - Existe à venda por um preço realista, e a pessoa consegue usar no nível dela?
 
 Se a pessoa quer mudar de habilidade ou de ascensão, compare com só melhorar a atual e diga o que da corrente se perde. Se ficar como está for melhor, diga isso.
