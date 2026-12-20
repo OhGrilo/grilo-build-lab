@@ -61,8 +61,9 @@ O app compara como você está hoje, como ficaria mudando e quanto renderia só 
 
 1. Cole o link do poe.ninja ou o código do Path of Building (nele, fica em **Import/Export Build**) e clique em **Ler minha build**.
 2. Confira **Como esta build funciona**: o app diz qual habilidade mata, qual congela e o que liga tudo. Se a principal estiver errada, troque em **Habilidade principal**.
-3. Clique em **Analisar minha build e achar os melhores itens** e espere de 2 a 5 minutos.
+3. Clique em **Analisar minha build e achar os melhores itens** e espere de 3 a 7 minutos.
 4. Na aba **Itens e joias**, compare três colunas: como está hoje, custo-benefício e alto investimento.
+5. Logo abaixo, **Máximo poder** mostra o teto da build trocando o conjunto todo: o que sai, de onde voltam os atributos que saíram junto e a ordem de troca em que nada desliga.
 
 ### Comprar um item
 

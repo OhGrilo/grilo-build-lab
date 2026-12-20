@@ -259,7 +259,8 @@
     // Habilidades do personagem lido que o app não usa em builds do zero também podem ser escolhidas.
     const minhas = meu && meu.classe === estado.classe && p.arma === meu.arma ? meu.habilidades.filter(x => x.dps > 0 && ['Attack', 'Spell', 'Minion', 'Channelling', 'Totem', 'Trap', 'Warcry', 'Shapeshift'].includes(x.tipo) && !gemas.some(g => g.n === x.gema)).map(x => x.gema) : [];
     for (const n of new Set(minhas)) gemas.push({ n, nv: 1, minha: true });
-    if (p.gema !== '*' && !gemas.some(g => g.n === p.gema)) p.gema = '*';
+    const esperando = !meu && !!estado.personagem && estado.modo !== 'zero'; // logo depois de abrir, o personagem ainda está chegando: não apaga a escolha
+    if (p.gema !== '*' && !esperando && !gemas.some(g => g.n === p.gema)) p.gema = '*';
     const daAtual = meu && habPrincipal(meu), secundaria = querSecundaria();
     $('rotulo-gema').textContent = secundaria ? 'Habilidade da arma secundária' : 'Habilidade principal';
     const m = p.arma && melhorDe(p.arma);
@@ -1121,7 +1122,7 @@
     const titulo = igual ? (sec ? `${hp.gema}, com ${sec} no conjunto II` : `Melhorar a sua ${nomeGema}`) : `${hp.gema} (${meu.ascensao || 'sem ascensão'}) → ${nomeGema} (${m.asc})${sec ? `, com ${sec} no conjunto II` : ''}`;
     if (d.estado !== 'pronto') return [h('section', { class: 'painel destaque' }, h('h1', {}, titulo),
       d.estado === 'carregando' ? h('p', {}, 'Abrindo…')
-        : d.estado === 'fila' || d.estado === 'calculando' ? [h('h3', {}, d.estado === 'fila' ? 'Na fila para calcular…' : `Calculando há ${d.segundos} segundos…`), h('progress', { max: 240, value: Math.min(232, d.segundos || 0), 'aria-label': 'Progresso estimado' }), h('p', {}, 'Leva de 2 a 5 minutos. O app parte dos seus itens, joias e árvore de verdade e mede cada troca.')]
+        : d.estado === 'fila' || d.estado === 'calculando' ? [h('h3', {}, d.estado === 'fila' ? 'Na fila para calcular…' : `Calculando há ${d.segundos} segundos…`), h('progress', { max: 360, value: Math.min(350, d.segundos || 0), 'aria-label': 'Progresso estimado' }), h('p', {}, 'Leva de 3 a 7 minutos. O app parte dos seus itens, joias e árvore de verdade e mede cada troca.')]
         : [d.estado === 'erro' ? h('p', {}, etiqueta('erro', 'Não deu certo'), ' ', d.erro) : h('p', {}, melhorar ? 'O app lê itens, árvore, ascensão, gemas e as ligações entre eles. Depois traz, para cada espaço, uma peça de custo-benefício e uma de alto investimento, com o dano em primeiro lugar.' : igual ? `O app mede as habilidades de ${sec} na sua árvore e diz o que melhorar no resto da build.` : 'O app parte da sua build real, testa gemas, ascensão, árvore, itens e joias, e compara com só melhorar a atual.'),
           h('button', { class: 'principal', onclick: () => calcularMudanca(m, igual) }, d.estado === 'erro' ? 'Tentar de novo' : melhorar ? 'Analisar minha build e achar os melhores itens' : igual ? 'Calcular (2 a 5 minutos)' : 'Ver se vale a pena (2 a 5 minutos)')]), melhorar ? [blocoPeca(), avisoAtributos(), arvoreLida()] : null, comoFunciona()];
     if (!abas.some(([id]) => id === estado.abaLido)) estado.abaLido = 'resumo';
@@ -1326,7 +1327,7 @@
   }
   function lidoItens(r, igual) {
     const hp = habPrincipal(meu), melhorar = estado.modo === 'melhorar', eb = igual || melhorar ? null : estadoBase(), rb = eb && eb.estado === 'pronto' ? eb.mudanca : null;
-    if (melhorar && r.planos) return [blocoPeca(), avisoAtributos(), arvoreLida(), tabelaPlanos(r), blocoJoias(r)];
+    if (melhorar && r.planos) return [blocoPeca(), avisoAtributos(), arvoreLida(), tabelaPlanos(r), blocoApice(r), blocoJoias(r)];
     const ids = [...lista(r.arvore && r.arvore.depois).map(x => x.id), ...lista(r.ascensao && r.ascensao.depois)];
     return [ids.length ? arvoreLida(Mecanicas.acumula(nosDe(ids)), [], 'O que a árvore sugerida acumula') : null, tabelaItens(r, rb, igual || melhorar, r.ascensao.de === r.ascensao.para ? r.habilidade.para : `${r.habilidade.para} (${r.ascensao.para})`, igual ? hp.gema : r.habilidade.para, eb), blocoJoias(r),
       lista(r.depois).length ? opcao('Opções mais caras', null, false, () => h('ul', {}, r.depois.map(i => h('li', {}, h('b', {}, i.nome), ` (${ESPACO_PT[i.slot].toLowerCase()}) · ${div(i.preco)} `, efeito(i))))) : null];
@@ -1501,11 +1502,12 @@
       const x = lig[slot]; if (!x) return null;
       return h('div', { class: 'ligada' }, x.linhas.map(l => h('small', {}, h('b', {}, 'Ligada à árvore: '), `"${l.linha}" trabalha com ${juntar([...new Set(l.nos)])}.`)), x.usam.map(n => h('small', {}, h('b', {}, `${n.nome} usa esta peça: `), h('q', { lang: 'en' }, n.linhas.find(l => /Equipped|Helmet|Armour|Gloves|Boots|Ring|Amulet|Belt|Shield|Focus|Quiver/.test(l)) || n.linhas.join(' · ')))));
     };
+    const amarra = s => lista(pl.apice && pl.apice.amarras).find(a => a.slot === s && !/^Weapon/.test(s));
     const col = (id, i) => {
       const x = lista(pl[id].itens).find(k => k.slot === i.slot);
       if (!x) {
         const trava = travas.get(i.slot);
-        return h('td', { class: 'mantem' }, h('b', {}, 'Mantém a de hoje'), h('div', {}, h('small', {}, trava === 'arvore' ? 'A árvore depende desta peça única.' : trava === 'efeito' ? 'Esta peça única tem um efeito que a conta não mede.' : id === 'custo' ? 'Nenhum único de até 3 Div nem rara de atributos médios supera a sua com folga.' : 'Nem uma rara muito boa supera a sua.')), id === 'custo' ? trocarPeca(r, i.slot, i.antes) : null);
+        return h('td', { class: 'mantem' }, h('b', {}, 'Mantém a de hoje'), h('div', {}, h('small', {}, amarra(i.slot) ? `Segura ${textoFalta(amarra(i.slot).falta)} que a build precisa. Para trocar, tem que repor em outras peças: veja "Máximo poder", abaixo.` : trava === 'arvore' ? 'A árvore depende desta peça única.' : trava === 'efeito' ? 'Esta peça única tem um efeito que a conta não mede.' : id === 'custo' ? 'Nenhum único de até 3 Div nem rara de atributos médios supera a sua com folga.' : 'Nem uma rara muito boa supera a sua.')), id === 'custo' ? trocarPeca(r, i.slot, i.antes) : null);
       }
       const raro = x.tipo === 'raro', fica = raro ? lista(x.linhas).filter(k => k.fica) : [], outras = raro ? lista(x.linhas).filter(k => !k.fica) : [], chave = `${i.slot}-${id}`;
       return h('td', {}, h('b', { class: 'entra' }, raro ? x.base || x.exemplo ? `${x.base || x.exemplo} (rara)` : 'Peça rara' : `${x.item.nome} (${x.item.base})`), h('div', {}, h('small', {}, raro ? (id === 'custo' ? (x.facil ? 'atributos médios, preço varia' : 'poucos atributos, mas altos') : x.quase ? 'quase perfeita, preço alto' : 'atributos altos, preço alto') : `${div(x.preco)} no poe.ninja${x.nivel > meu.nivel ? ` · nível ${x.nivel}` : ''}`)), h('div', {}, efeito(x)),
@@ -1521,6 +1523,64 @@
         h('tbody', {}, h('tr', {}, h('th', {}, 'Total'), h('td', {}, h('b', {}, `${milhar(r.antes.dps)} de dano/s`), h('div', {}, h('small', {}, `${milhar(r.antes.ehp)} de vida efetiva`)), h('div', {}, h('small', {}, resistencias(r.antes)))), total(pl.custo, 'custo'), total(pl.alto, 'alto')),
           lista(r.itens).map(i => h('tr', {}, h('th', {}, ESPACO_PT[i.slot] || i.slot, qualArma(i.slot)), h('td', {}, i.antes ? [h('b', {}, i.antes.nome), h('div', {}, h('small', {}, i.antes.base)), linhas(i.antes.linhas), ligacao(i.slot)] : 'vazio'), col('custo', i), col('alto', i)))))),
       h('p', {}, h('small', {}, 'O ganho de cada peça conta as que vêm antes na ordem de compra. Únicos: preço do poe.ninja. Raras: o app diz o que pedir e o mercado oficial mostra as que estão à venda com o preço; ele não lê os anúncios sozinho.')));
+  }
+  // Máximo poder: o conjunto inteiro muda junto. Mostra cada jeito de fechar a conta de atributos e a ordem em que nada desliga.
+  const RUNA_PT = { 'Greater Robust Rune': '+12 de Força', 'Greater Adept Rune': '+12 de Destreza', 'Greater Resolve Rune': '+12 de Inteligência' };
+  const RE_ATR = /^\+\d+ to (Strength|Dexterity|Intelligence|all Attributes)|reduced Attribute Requirements/;
+  function tituloApice(o, ops) {
+    const arma = lista(o.itens).some(i => /^Weapon/.test(i.slot) && lista(i.item.linhas).some(l => RE_ATR.test(l)));
+    const am = lista(r0(ops).amarras).filter(a => !/^Weapon/.test(a.slot)), sai = am.filter(a => lista(o.itens).some(i => i.slot === a.slot)), fica = am.filter(a => !sai.includes(a));
+    return [sai.length ? `Sem ${juntar(sai.map(a => a.nome))}` : fica.length ? `Mantendo ${juntar(fica.map(a => a.nome))}` : null, am.length || arma ? (arma ? 'com atributo na arma' : 'arma de puro dano') : 'Conjunto completo'].filter(Boolean).join(', ');
+  }
+  const r0 = x => x || {};
+  // Pede ao mercado só o atributo que fecha a conta: a folga do conjunto é descontada de quem dá mais.
+  function exigirAtributos(o) {
+    const a = o.atributos, folga = Object.fromEntries(Object.keys(ATR_PT).map(k => [k, Math.max(0, Math.floor(a.tem[k] - a.exige[k]))]));
+    const linhas = lista(o.itens).flatMap(i => lista(i.linhas)).filter(x => RE_ATR.test(x.linha));
+    for (const x of linhas) {
+      const v = Number((x.linha.match(/\d+/) || [0])[0]), ks = Object.keys(ATR_PT).filter(k => daAtributo(x.linha, k) && a.exige[k] > 0);
+      if (/reduced/.test(x.linha)) { x.precisa = v; continue; }
+      delete x.precisa; if (!ks.length) continue;
+      const tira = Math.min(v, ...ks.map(k => folga[k])); for (const k of ks) folga[k] -= tira;
+      if (v - tira > 0) x.precisa = v - tira;
+    }
+    for (const x of lista(o.itens).flatMap(i => lista(i.linhas))) if (/to Level of all/.test(x.linha)) x.fica = true; // é o que faz a peça valer a troca
+    const m = a.multArma || 1;
+    for (const i of lista(o.itens)) { delete i.reqMax; if (m > 1 && /^Weapon/.test(i.slot) && i.tipo === 'raro') i.reqMax = Object.fromEntries(Object.keys(ATR_PT).map(k => [k, Math.ceil((Math.floor(a.tem[k]) + 1) / m - 1e-9) - 1])); }
+  }
+  function opcaoApice(r, o) {
+    exigirAtributos(o);
+    const a = o.atributos, nome = s => (ESPACO_PT[s] || s).toLowerCase(), hoje = s => (lista(r.itens).find(i => i.slot === s) || {}).antes, n0 = r0(o.nos && o.nos.antes), n1 = r0(o.nos && o.nos.depois);
+    const fica = lista(r.itens).filter(i => i.antes && !lista(o.itens).some(x => x.slot === i.slot)), precisa = Object.keys(ATR_PT).filter(k => a.exige[k] > 0);
+    const muda = Object.keys(ATR_PT).map(k => ({ k, d: (n1[k] || 0) - (n0[k] || 0) })), ganha = muda.filter(x => x.d > 0), perde = muda.filter(x => x.d < 0);
+    const pontos = ganha.length ? `${fmt(ganha.reduce((s, x) => s + x.d, 0))} pontos de atributo: ${perde.length ? `tire de ${juntar(perde.map(x => `${ATR_PT[x.k]} (${-x.d})`))} e ` : ''}ponha em ${juntar(ganha.map(x => `${ATR_PT[x.k]} (${x.d})`))}. Cada um vale 5 e só custa ouro.` : null;
+    const passo = s => s === 'arvore' ? 'pontos de atributo da árvore' : nome(s);
+    const daPeca = i => lista(i.item.linhas).filter(l => RE_ATR.test(l));
+    const peca = i => { const h0 = hoje(i.slot), raro = i.tipo === 'raro', ru = lista(o.runas).filter(x => x.slot === i.slot);
+      return h('tr', {}, h('th', {}, ESPACO_PT[i.slot] || i.slot), h('td', {}, h0 ? [h('b', {}, h0.nome), h('div', {}, h('small', {}, h0.base))] : 'vazio'),
+        h('td', {}, h('b', { class: 'entra' }, raro ? i.base || i.exemplo || /^Weapon/.test(i.slot) ? `${i.base || i.exemplo || i.item.base} (rara)` : 'Peça rara' : `${i.item.nome} (${i.item.base})`), h('div', {}, efeito(i), raro ? null : h('small', {}, ` ${div(i.preco)} no poe.ninja`)),
+          h('ul', { class: 'linhas' }, raro ? [...lista(i.total).map(k => h('li', {}, `${fmt(k.min)} ${TOTAL_PT[k.id]}`)), ...lista(i.linhas).map(k => h('li', RE_ATR.test(k.linha) ? { class: 'repoe' } : {}, k.linha))] : lista(i.item.linhas).map(l => h('li', {}, l)), ru.map(x => h('li', { class: 'repoe' }, `Runa: ${x.runa} (${RUNA_PT[x.runa] || ''})${x.sai ? ` no lugar de ${x.sai}` : ''}`))),
+          raro ? textoPedido(h0 || {}, i) : null,
+          buscarItem(i.slot, raro ? { ...h0, tipo: i.item.tipo, sub: i.item.sub, procura: { linhas: i.linhas, total: i.total, base: i.base, reqMax: i.reqMax }, valorInicial: 100 } : i.item, raro, i.preco, null, `${i.slot}-apice`))); };
+    return h('div', {}, h('p', {}, h('b', {}, `${milhar(o.depois.dps)} de dano/s`), ' ', efeito({ dano: pct1(o.depois.dps, r.antes.dps), defesa: pct1(o.depois.ehp, r.antes.ehp) }), h('small', {}, ` · ${resistencias(o.depois)}`)),
+      h('p', {}, `Troca ${lista(o.itens).length} peças.`, fica.length ? ` Continua com ${juntar(fica.map(i => `${i.antes.nome} (${nome(i.slot)})`))}.` : ' Nenhuma de hoje fica.'),
+      h('h3', {}, 'De onde vêm os atributos'),
+      h('ul', {}, precisa.map(k => h('li', {}, h('b', {}, `${ATR_PT[k]}: `), `precisa de ${fmt(a.exige[k])}, fica com ${fmt(a.tem[k])} (hoje ${fmt(meu.atributos ? meu.atributos.tem[k] : r.antes[{ Str: 'forca', Dex: 'destreza', Int: 'inteligencia' }[k]])}).`)),
+        lista(o.itens).filter(i => daPeca(i).length).map(i => h('li', { class: 'entra' }, `${ESPACO_PT[i.slot] || i.slot}: ${daPeca(i).join(' · ')}`)),
+        lista(o.runas).map(x => h('li', { class: 'entra' }, `Runa ${x.naDeHoje ? 'na peça de hoje' : 'na peça nova'} (${nome(x.slot)}): ${x.runa}, ${RUNA_PT[x.runa] || ''}${x.sai ? `, no lugar de ${x.sai}` : ''}`)), pontos ? h('li', { class: 'entra' }, pontos) : null),
+      lista(o.ordem).length ? [h('h3', {}, 'Ordem de troca'), h('ol', {}, o.ordem.map(x => h('li', {}, lista(x.trocas).length > 1 ? h('b', {}, 'Tudo de uma vez: ') : null, juntar(lista(x.trocas).map(passo)), h('small', {}, ` · ${milhar(x.dps)} de dano/s`)))), h('p', {}, h('small', {}, 'Nesta ordem nada desliga no caminho. Compre tudo antes de começar a trocar.'))] : null,
+      h('div', { class: 'rola' }, h('table', { class: 'tabela itens3 apice' }, h('thead', {}, h('tr', {}, ['', 'Sai', 'Entra'].map(x => h('th', {}, x)))), h('tbody', {}, lista(o.itens).map(peca)))));
+  }
+  let apiceAtual = null;
+  function blocoApice(r) {
+    const ap = r.planos && r.planos.apice, ops = lista(ap && ap.opcoes); if (!ops.length) return null;
+    const am = lista(ap.amarras).filter(a => !/^Weapon/.test(a.slot)), melhor = ops[0], soltas = am.filter(a => lista(melhor.itens).some(i => i.slot === a.slot)), tudo = lista(melhor.itens).length, usa = lista(r.itens).filter(i => i.antes).length;
+    if (!ops.includes(apiceAtual)) apiceAtual = melhor;
+    return h('section', { class: 'painel destaque' }, h('h2', {}, 'Máximo poder: trocando o conjunto todo'),
+      h('p', {}, `Para chegar no topo, esta build troca ${tudo} das ${usa} peças. O atributo que sai junto com uma peça volta por outra, e a conta já está feita.`),
+      am.length ? h('p', {}, am.map(a => `${a.nome} segura a build: sem reposição, faltam ${textoFalta(a.falta)}. `), soltas.length ? `No melhor conjunto ${soltas.length > 1 ? 'elas saem' : 'ela sai'}, com reposição.` : 'Mesmo assim, no melhor conjunto ela fica: repor custa mais dano do que a peça nova dá.') : null,
+      ops.length > 1 ? h('div', { class: 'opcoes-apice', role: 'group', 'aria-label': 'Jeitos de montar' }, ops.map((o, k) => h('button', { 'aria-pressed': String(o === apiceAtual), class: o === apiceAtual ? 'principal' : '', onclick: () => { apiceAtual = o; desenhar(); } }, h('b', {}, tituloApice(o, ap)), h('br'), h('small', {}, `${milhar(o.depois.dps)} de dano/s · ${milhar(o.depois.ehp)} de vida efetiva${k === 0 ? ' · melhor' : ''}`)))) : null,
+      opcaoApice(r, apiceAtual), h('p', {}, h('small', {}, 'São peças quase perfeitas, o teto da build: podem custar muito ou nem estar à venda. Se pegar uma peça com mais ou menos atributo que o pedido, cole ela em "Achou uma peça?" antes de trocar.')));
   }
   const pct1 = (x, y) => y > 0 ? Math.round(1000 * (x / y - 1)) / 10 : 0;
   const resistencias = x => { return [['fogo', x.fogo], ['frio', x.frio], ['raio', x.raio], ['caos', x.caos]].filter(k => typeof k[1] === 'number').map(([n, v]) => `${n} ${Math.round(v)}%`).join(' · '); };

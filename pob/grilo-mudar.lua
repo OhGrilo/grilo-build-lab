@@ -292,7 +292,7 @@ function M.mudar(arq, pedido, saida)
   local ascFica = mesmaAsc and (mesmaGema or soItens)
   if soItens then X.danoPrimeiro() end -- quem já joga a build quer dano primeiro; resistências e vida efetiva vêm depois
   res.mesmaGema, res.mesmaAsc = mesmaGema and true or false, mesmaAsc
-  if soItens and mesmaGema then X.procurar({ res = res, L = L, SLOTS = SLOTS, itemNoSlot = itemNoSlot, faltaRes = faltaRes }) end -- "quero trocar esta peça": medido na build como ela está
+  if soItens and mesmaGema and not pedido.soApice then X.procurar({ res = res, L = L, SLOTS = SLOTS, itemNoSlot = itemNoSlot, faltaRes = faltaRes }) end -- "quero trocar esta peça": medido na build como ela está
   -- Chaos Inoculation (vida 1): quem já usa mantém, com equipamento de escudo. Para quem não usa, o servidor pede um segundo
   -- cálculo com o pacote inteiro (querCI), porque o keystone sozinho nunca compensa.
   local tinhaCI = build.calcsTab.mainOutput.ChaosInoculation and true or false
@@ -510,7 +510,8 @@ function M.mudar(arq, pedido, saida)
   local ocupado, usadosNome, depois = {}, {}, {}
   if soItens and mesmaGema then -- dois planos: custo-benefício (fica na build) e alto investimento
     local unicos = {} for _, x in ipairs(cands) do if x.tipo == "unico" then unicos[#unicos + 1] = x end end
-    local feito = X.planos({ res = res, L = L, SLOTS = SLOTS, itemNoSlot = itemNoSlot, original = original, faltaRes = faltaRes, unicos = unicos, resumo = resumo, fichaItem = fichaItem, ligadas = pedido.ligadas })
+    local feito = X.planos({ soApice = pedido.soApice, res = res, L = L, SLOTS = SLOTS, itemNoSlot = itemNoSlot, original = original, faltaRes = faltaRes, unicos = unicos, resumo = resumo, fichaItem = fichaItem, ligadas = pedido.ligadas, atributos = atributosDasPecas })
+    if pedido.soApice then X.gravar(saida, { apice = feito or false }) return end
     for s, m in pairs(feito or {}) do
       if m.tipo == "unico" then gasto = gasto + m.preco end
       trocados[s] = { item = m.copia, tipo = m.tipo, preco = m.preco, nivel = m.nivel, dano = m.dano, defesa = m.defesa, ordem = m.ordem }

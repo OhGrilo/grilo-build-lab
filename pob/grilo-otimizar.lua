@@ -1475,7 +1475,8 @@ local function moduloMudar()
   local joias = assert(loadfile("grilo-joias.lua"))({ nota = nota, dps = dps, ehp = ehp, calcular = calcular, reconstruir = reconstruir, log = log, faltaAtributos = faltaAtributos })
   local XP = { nota = nota, dps = dps, ehp = ehp, calcular = calcular, reconstruir = reconstruir, log = log, faltaAtributos = faltaAtributos }
   local procurar = assert(loadfile("grilo-procurar.lua"))(XP)
-  local planos = assert(loadfile("grilo-planos.lua"))(XP, XP.F)
+  XP.acertar = acertarAtributos
+  local planos = assert(loadfile("grilo-planos.lua"))(XP, XP.F, assert(loadfile("grilo-apice.lua"))(XP, XP.F))
   return assert(loadfile("grilo-mudar.lua"))({ joias = joias, procurar = procurar, planos = planos, F = XP.F, traduzida = function(l) return not ligar.desligado and ligar.traduzida(l) end, danoPrimeiro = function() PESO_EHP, PESO_FALTA = 0.3, 0.5 end, ligacoes = function() return not ligar.desligado and ligar.relatorio(build.calcsTab:GetMiscCalculator(), dps, nota, calcular) or nil end, IMPALE = IMPALE, nota = nota, dps = dps, ehp = ehp, calcular = calcular, reconstruir = reconstruir, log = log, gravar = gravar,
     ler = function(c) return json.decode(ler(c)) end, faltaAtributos = faltaAtributos, linhasDoItem = linhasDoItem, arvoreGulosa = arvoreGulosa, acertar = acertarAtributos,
     itensArma = itensArma, itensArmadura = itensArmadura, vida1 = function(x) VIDA1 = x end, pegarKeystone = pegarKeystone, CI = CI, custaMana = custaMana, elementoTags = elementoTags, equipar = equipar, limparArmas = limparArmas, origem = origemHabilidades, nivelGema = nivelGema,

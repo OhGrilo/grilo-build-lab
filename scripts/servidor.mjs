@@ -99,6 +99,14 @@ function caminhoVida1(v, pedido) {
     }
   };
 }
+// Máximo poder: o conjunto inteiro de itens muda junto, com os atributos repostos. É demorado, então roda ao lado dos outros planos.
+function caminhoApice(v, pedido) {
+  const ped = pedido.replace(/\.pedido$/, '-ap.pedido'), tmp = pedido.replace(/\.pedido$/, '-ap.tmp');
+  return {
+    rodar: async () => { await writeFile(ped, JSON.stringify({ ...JSON.parse(await readFile(pedido, 'utf8')), soApice: true })); await rodarLua(['grilo-otimizar.lua', 'mudar', join(PERS, v.p.id + '.xml'), ped, tmp], LIMITE_MS); const r = await lerJson(tmp); await rm(tmp, { force: true }); await rm(ped, { force: true }); return r; },
+    unir: async (arq, b) => { const a = await lerJson(arq); if (!a || !a.planos || !b || !b.apice) return; a.planos.apice = b.apice; await writeFile(arq, JSON.stringify(a)); }
+  };
+}
 // Abre a busca no navegador padrão da pessoa. Só aceita buscas do mercado oficial e não passa por shell.
 const MERCADO = /^https:\/\/www\.pathofexile\.com\/trade2\/search\/poe2\/[A-Za-z0-9+%._-]{1,80}\/[A-Za-z0-9_=-]{20,900}$/;
 function abrirMercado(link) {
@@ -190,7 +198,7 @@ async function validarMudanca(q) {
     if (!c.length) return null;
     m.sec = { arma: q.sec, uso, gema: escolhida, candidatas: c };
   }
-  return { p, m, saida: join(PERS, `${id}-${resumoHash('v26' + JSON.stringify(m) + new Date().toISOString().slice(0, 10)).slice(0, 10)}.json`) };
+  return { p, m, saida: join(PERS, `${id}-${resumoHash('v27' + JSON.stringify(m) + new Date().toISOString().slice(0, 10)).slice(0, 10)}.json`) };
 }
 // Linhas de cada item que dependem de pontos da árvore ou da ascensão: o cálculo não pode tirar.
 const arvoreLida = (() => { let a; return () => { if (!a) { const t = readFileSync(join(RAIZ, 'dados', 'arvore.js'), 'utf8'); a = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)); } return a; }; })();
@@ -261,7 +269,7 @@ async function api(req, res, url) {
       let lista = {}; try { lista = (await precos(v.p.liga)).itens; } catch { /* sem preços: só sugere itens raros */ }
       const pedido = v.saida.replace(/\.json$/, '.pedido');
       await writeFile(pedido, JSON.stringify({ ...v.m, principal: (v.p.habilidades.find(h => h.principal) || {}).gema, precos: lista, ligadas: v.m.foco === 'itens' ? ligadasDe(v.p) : {} }));
-      if (!enfileirar(v.saida, tmp => ['grilo-otimizar.lua', 'mudar', join(PERS, v.p.id + '.xml'), pedido, tmp], v.m.foco === 'tudo' && (v.p.atual || {}).vida !== 1 ? caminhoVida1(v, pedido) : undefined)) return json(429, { estado: 'erro', erro: CHEIO });
+      if (!enfileirar(v.saida, tmp => ['grilo-otimizar.lua', 'mudar', join(PERS, v.p.id + '.xml'), pedido, tmp], v.m.foco === 'tudo' && (v.p.atual || {}).vida !== 1 ? caminhoVida1(v, pedido) : v.m.foco === 'itens' ? caminhoApice(v, pedido) : undefined)) return json(429, { estado: 'erro', erro: CHEIO });
     }
     return json(202, situacao(v.saida));
   }

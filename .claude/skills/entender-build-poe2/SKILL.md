@@ -94,6 +94,7 @@ Passe cada sugestão por estas perguntas antes de mostrá-la:
 - A base ou o implícito da arma faz parte do mecanismo? Então a busca tem de manter a mesma base.
 - Continuam cobertos atributos, resistências, Espírito, mana e velocidade?
 - Algum ponto da árvore muda a regra de equipar? Giant's Blood deixa usar arma de duas mãos em uma mão, mas triplica os atributos que ela pede: some quanto a build tem, quanto precisa e quanto cada peça dá. Perder um amuleto ou um "+N de Destreza" pode desligar a arma, e a calculadora pode continuar mostrando o mesmo dano.
+- Peça que segura atributo (ex.: Astramentis) não é intocável: numa build de endgame ela costuma ser o teto do dano. Trocando uma peça por vez ela nunca sai, então calcule o conjunto inteiro: monte o mais forte, veja quanto atributo falta e reponha onde custa menos (pontos de atributo da árvore, runas, anéis, luvas, peitoral, amuleto ou a própria arma). Compare os jeitos, como arma de puro dano com o atributo em outro canto. Se for preciso trocar quase tudo, diga isso com clareza e dê a ordem de troca em que nada desliga.
 - Existe à venda por um preço realista, e a pessoa consegue usar no nível dela?
 
 Se a pessoa quer mudar de habilidade ou de ascensão, compare com só melhorar a atual e diga o que da corrente se perde. Se ficar como está for melhor, diga isso.

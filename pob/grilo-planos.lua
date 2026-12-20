@@ -1,16 +1,17 @@
 -- Grilo Build Lab: os dois planos de "Melhorar a build atual". Para cada espaço, acha a melhor peça de custo-benefício e a melhor
 -- de alto investimento, medidas na build real. Dano primeiro; depois resistências e vida efetiva. O que liga a peça à árvore fica.
 -- Carregado pelo grilo-otimizar.lua; X traz as funções do otimizador e F as do grilo-procurar.lua.
-local X, F = ...
+local X, F, apice = ...
 local max, min, floor = math.max, math.min, math.floor
 local nota, dps, ehp, calcular, log = X.nota, X.dps, X.ehp, X.calcular, X.log
 local function r1(x) return floor(x * 10 + 0.5) / 10 end
 -- teto: Divines por único. Cada receita é { nível, atributos bons juntos }; nível 2 = terceiro melhor da lista, comum à venda; 0 = o melhor.
 -- Vale a primeira receita que supera a peça de hoje, da mais fácil de achar à mais difícil.
 local PLANOS = {
-  { id = "alto", receitas = { { 1, 5 }, { 0, 5 } }, peso = function(p) return 0.008 * math.log(1 + p) end },
+  { id = "alto", sobeNivel = true, receitas = { { 1, 5 }, { 0, 5 } }, peso = function(p) return 0.008 * math.log(1 + p) end },
   { id = "custo", teto = 3, receitas = { { 2, 4 }, { 2, 5 }, { 1, 4 } }, enxuga = true, peso = function(p) return 0.02 * p end },
 }
+local APICE = { sobeNivel = true, sobeTudo = true, receitas = { { 1, 5 } } } -- atributos altos, e o nível de habilidade no topo: é o teto da build
 return function(c)
   local L, res, itemNoSlot = c.L, c.res, c.itemNoSlot
   F.lerFamilia()
@@ -19,10 +20,11 @@ return function(c)
   if dps(oIni) <= 0 then return nil end
   local res0, atr0, esp0, e0 = c.faltaRes(oIni), X.faltaAtributos(oIni), min(0, oIni.SpiritUnreserved or 0), ehp(oIni)
   local ci = oIni.ChaosInoculation
+  local defeito -- o "máximo poder" troca o conjunto inteiro e pesa a falta de atributo do jeito dele
   -- resistência que falta vale menos que dano, mas nunca pode piorar em relação a hoje
   local function valor(o, dAgora)
     local v = nota(o) - 0.006 * c.faltaRes(o) + (ci and 0 or 0.0008 * max(-60, min(75, o.ChaosResist or 0)))
-    return v - 0.03 * max(0, c.faltaRes(o) - res0) - 0.03 * max(0, X.faltaAtributos(o) - atr0) - 0.05 * max(0, esp0 - (o.SpiritUnreserved or 0))
+    return v - 0.03 * max(0, c.faltaRes(o) - res0) - (defeito and defeito(o) or 0.03 * max(0, X.faltaAtributos(o) - atr0)) - 0.05 * max(0, esp0 - (o.SpiritUnreserved or 0))
       - 4 * max(0, 0.995 - dps(o) / max(dAgora, 1)) - 4 * max(0, 0.95 - ehp(o) / max(e0, 1))
   end
   local function respeita(o) return c.faltaRes(o) <= res0 and X.faltaAtributos(o) <= atr0 + 0.01 and (o.SpiritUnreserved or 0) >= esp0 end
@@ -58,12 +60,12 @@ return function(c)
 
   -- a melhor rara deste plano para o espaço, partindo da peça em branco
   local modelos = {}
-  local function rara(s, plano, dAgora)
+  local function rara(s, plano, dAgora, runas, veta)
     local it = c.original[s] if not it or not it.base then return nil end
     if not modelos[s] then modelos[s] = regra[s].base and it or F.modelo(it, s, L, function(o) return valor(o, dAgora) end) end
     it = modelos[s]
     local lista, porMolde = F.atributos(it, L) if #lista == 0 then return nil end
-    local montar = F.emBranco(it)
+    local montar = F.emBranco(it, runas)
     local function testar(l) local t = {} for _, x in ipairs(l) do t[#t + 1] = x.linha end local i = montar(t) if not i then return nil end return calcular({ repSlotName = s, repItem = i }), i end
     local melhor
     for _, rec in ipairs(plano.receitas) do
@@ -73,20 +75,22 @@ return function(c)
         local g = porMolde[F.molde(x.linha)]
         local linha, v = x.linha, F.valorDe(x.linha) or 0
         if v >= 5 then linha = linha:gsub("%d+%.?%d*", function(a) local y = tonumber(a) * 0.9 return tostring(a:find("%.") and r1(y) or floor(y)) end, 1) end
+        -- "+N em habilidades": no alto investimento pede o nível que se acha nas armas caras, não só o da peça de hoje
+        if plano.sobeNivel and g and linha:find("to Level of all") then local t = g.g.l[max(1, #g.g.l - (plano.sobeTudo and 0 or nivel))].linha if (F.valorDe(t) or 0) > v then linha = t end end
         local tipo = g and g.g.tipo or "Suffix"
         l[#l + 1] = { linha = linha, id = g and g.id or F.idPorTexto(linha, it.armourData or it.base.weapon), fica = true, arvore = x.arvore } n[tipo] = n[tipo] + 1
         if g then usados[g.g.k] = true end
       end
       local o = testar(l) if not o then break end
       local v0, cands = valor(o, dAgora), {}
-      for _, g in ipairs(lista) do if not usados[g.k] then
-        local x = g.l[max(1, #g.l - nivel)] l[#l + 1] = x
+      for _, g in ipairs(lista) do if not usados[g.k] and not (veta and veta(s, g.l[1].linha)) then
+        local x = g.l[max(1, #g.l - (plano.sobeTudo and g.l[1].linha:find("to Level of all") and 0 or nivel))] l[#l + 1] = x
         local oo = testar(l) l[#l] = nil
         local v = oo and valor(oo, dAgora) - v0 or 0
         if v > 0.003 then cands[#cands + 1] = { linha = x.linha, id = x.id, k = g.k, tipo = g.tipo, v = v } end
       end end
       table.sort(cands, function(a, b) if a.v ~= b.v then return a.v > b.v end return a.k < b.k end)
-      while #cands > 12 do table.remove(cands) end
+      while #cands > (plano.sobeTudo and 9 or 12) do table.remove(cands) end
       while #l < maximo do
         local mx, mv = nil, 0.006
         for _, x in ipairs(cands) do if not usados[x.k] and n[x.tipo] < 3 then
@@ -102,7 +106,7 @@ return function(c)
       end
       local of, item = testar(l)
       local v = of and valor(of, dAgora)
-      if v and (not melhor or v > melhor.v) then melhor = { v = v, o = of, item = item, l = l, tipo = "raro", quase = nivel == 0, facil = nivel == 2 } end
+      if v and (not melhor or v > melhor.v) then melhor = { v = v, o = of, item = item, l = l, tipo = "raro", modelo = it, quase = nivel == 0, facil = nivel == 2 } end
       if melhor and respeita(melhor.o) and melhor.v > c.vAgora + 0.03 then break end
     end
     return melhor
@@ -152,6 +156,27 @@ return function(c)
     return feito
   end
 
+  if c.soApice then -- o conjunto inteiro é um cálculo à parte: o servidor roda os dois ao mesmo tempo
+    local pecaArma = {} -- no conjunto inteiro a arma pode ter outra base do mesmo tipo
+    local ok, r = pcall(apice, { c = c, regra = regra, valor = valor, colocar = colocar, defeito = function(f) defeito = f end,
+      rara = function(s, d, runas, veta)
+        if not pecaArma[s] then pecaArma[s] = true if c.original[s].base.weapon and not regra[s].base then modelos[s] = F.modeloArma(c.original[s], s, L, function(o) return valor(o, d) - 0.002 * X.faltaAtributos(o) end) end end
+        return rara(s, APICE, d, runas, veta)
+      end,
+      unico = function(s, d, usados)
+        local m
+        for _, u in ipairs(c.unicos) do if u.slot == s and not meus[u.item.title or ""] and not usados[u.item.title or ""] and unicoServe(u.item, s) then
+          local certo, oo = pcall(calcular, { repSlotName = s, repItem = u.item })
+          if certo and oo then local v = valor(oo, d) - PLANOS[1].peso(u.preco) if not m or v > m.s then m = { s = v, item = u.item, preco = u.preco, nivel = u.nivel } end end
+        end end
+        return m
+      end })
+    defeito = nil
+    for s in pairs(pecaArma) do if c.original[s].base.weapon then modelos[s] = nil end end
+    if not ok then log("erro máximo poder", r) end
+    return ok and r or nil
+  end
+
   local planos, feitos = {}, {}
   for _, plano in ipairs(PLANOS) do
     local feito = fazer(plano)
@@ -169,7 +194,9 @@ return function(c)
       p.itens[#p.itens + 1] = f
     end end
     planos[plano.id] = p
-    if plano.id ~= "custo" then for s in pairs(feito) do colocar(s, c.original[s]) end end
+    if plano.id ~= "custo" then
+      for s in pairs(feito) do colocar(s, c.original[s]) end
+    end
   end
   planos.travadas = {}
   for _, s in ipairs(c.SLOTS) do if regra[s].travada then planos.travadas[#planos.travadas + 1] = { slot = s, motivo = regra[s].travada } end end

@@ -86,6 +86,29 @@ local function modelo(it, s, L, valor)
   return melhor or it
 end
 
+-- Arma de outra base do mesmo tipo: dano maior costuma pedir mais atributo, e a conta pesa os dois.
+local function modeloArma(it, s, L, valor)
+  for _, m in ipairs(it.implicitModLines or {}) do if m.extra or m.line:find("Grants Skill") or m.line:find("Impale") then return it end end
+  local l = {}
+  for chave, b in pairs(data.itemBases) do local nome = b.name or chave
+    if b.type == it.base.type and b.subType == it.base.subType and b.weapon and not b.hidden and nome ~= it.baseName and not nome:find("^Runeforged") and (b.req and b.req.level or 0) <= L and not (b.implicit and (b.implicit:find("Grants Skill") or b.implicit:find("Impale"))) then
+      l[#l + 1] = { nome = nome, b = b, d = ((b.weapon.PhysicalMin or 0) + (b.weapon.PhysicalMax or 0)) * (b.weapon.AttackRateBase or 1) }
+    end
+  end
+  table.sort(l, function(a, b) if a.d ~= b.d then return a.d > b.d end return a.nome < b.nome end)
+  local runas = {} for _, t in ipairs({ "runeModLines", "enchantModLines" }) do for _, m in ipairs(it[t] or {}) do runas[#runas + 1] = "{enchant}" .. m.line end end
+  local function montar(nome, implicito)
+    local f = {} for _, x in ipairs(runas) do f[#f + 1] = x end for _, x in ipairs(implicito) do f[#f + 1] = x end
+    local i = new("Item"):Item(table.concat({ "Rarity: RARE", "Grilo Busca", nome, "Item Level: 82", "Quality: " .. max(it.quality or 0, 0), "Implicits: " .. #f }, "\n") .. "\n" .. (#f > 0 and table.concat(f, "\n") .. "\n" or "") .. "120% increased Physical Damage")
+    if i.base then i:BuildModList() return i end
+  end
+  local daHoje = {} for _, m in ipairs(it.implicitModLines or {}) do daHoje[#daHoje + 1] = m.line end
+  local melhor, mv = it, nil
+  local function ve(i, devolve) local o = i and calcular({ repSlotName = s, repItem = i }) local v = o and valor(o) if v and (not mv or v > mv + 0.005) then melhor, mv = devolve, v end if v then X.log("base da arma", i.baseName, floor(dps(o)), v) end end
+  ve(montar(it.baseName, daHoje), it)
+  for k = 1, min(5, #l) do local im = {} for x in ((l[k].b.implicit or "") .. "\n"):gmatch("(.-)\n") do if #x > 0 then im[#im + 1] = piso(x) end end local i = montar(l[k].nome, im) ve(i, i) end
+  return melhor
+end
 local function atributos(it, L)
   -- atributos que podem aparecer nesta base, por grupo, do menor nível ao maior
   local grupos, porMolde = {}, {}
@@ -104,7 +127,7 @@ local function atributos(it, L)
   table.sort(lista, function(a, b) return a.k < b.k end)
   return lista, porMolde
 end
-local function emBranco(it)
+local function emBranco(it, runas) -- runas: linhas no lugar das que a peça tem
   local armadura, arma = it.armourData and it.base.armour, it.base.weapon
   -- peça em branco: mesma base e mesmas runas. O implícito comum não conta (a nova pode ter outro); o que faz parte do mecanismo prende a base.
   local implic, prende = {}, false
@@ -113,7 +136,7 @@ local function emBranco(it)
   end
   for _, m in ipairs(it.implicitModLines or {}) do if prende or armadura or arma then implic[#implic + 1] = m.line end end
   if not (armadura or arma) and not prende then implic = {} end
-  local fixas = {} for _, t in ipairs({ "runeModLines", "enchantModLines" }) do for _, m in ipairs(it[t] or {}) do fixas[#fixas + 1] = "{enchant}" .. m.line end end
+  local fixas = {} for _, l in ipairs(runas or {}) do fixas[#fixas + 1] = l end for _, t in ipairs(runas and {} or { "runeModLines", "enchantModLines" }) do for _, m in ipairs(it[t] or {}) do fixas[#fixas + 1] = "{enchant}" .. m.line end end
   for _, l in ipairs(implic) do fixas[#fixas + 1] = l end
   local q = max(it.quality or 0, 0)
   local function montar(linhas)
@@ -137,7 +160,7 @@ local function paraBusca(it, i, l)
   table.sort(total, function(a, b) return a.id < b.id end)
   return linhas, total
 end
-X.F = { lerFamilia = lerFamilia, modelo = modelo, baseFora = baseFora, foraDaArvore = foraDaArvore, molde = molde, valorDe = valorDe, sustenta = sustenta, idPorTexto = idPorTexto, atributos = atributos, emBranco = emBranco, prende = prende, paraBusca = paraBusca }
+X.F = { lerFamilia = lerFamilia, modelo = modelo, modeloArma = modeloArma, baseFora = baseFora, foraDaArvore = foraDaArvore, molde = molde, valorDe = valorDe, sustenta = sustenta, idPorTexto = idPorTexto, atributos = atributos, emBranco = emBranco, prende = prende, paraBusca = paraBusca }
 
 return function(c)
   local res, L = c.res, c.L
