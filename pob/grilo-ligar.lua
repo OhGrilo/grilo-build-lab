@@ -24,7 +24,7 @@ local function parte(tipo, minimo)
   end
 end
 local ESTADOS = {
-  { id = "choque", nome = "Shock", cfg = { conditionEnemyShocked = true, conditionShockedEnemyRecently = true }, saida = chance("ShockChance", 4), no = { "Targets you Electrocute are Shocked" },
+  { id = "choque", nome = "Shock", cfg = { conditionEnemyShocked = true, conditionShockedEnemyRecently = true }, saida = chance("ShockChance", 4),
     usa = { "Shocked Enem", "Magnitude of Shock", "Shocked an Enemy", "you've Shocked", "Elemental Ailment on Enemy", "affected by Elemental Ailments", "affected by Ailments", "Shocks at the same time" }, porque = "o alvo com Shock recebe mais dano de tudo" },
   { id = "queima", nome = "Ignite", cfg = { conditionEnemyIgnited = true, conditionIgnitedEnemyRecently = true, conditionEnemyBurning = true }, saida = chance("IgniteChance", 4),
     usa = { "Ignited Enem", "Burning Enem", "you've Ignited", "Ignited by you", "Elemental Ailment on Enemy", "affected by Elemental Ailments", "affected by Ailments" }, porque = "a build mantém o alvo queimando" },
@@ -32,24 +32,24 @@ local ESTADOS = {
     usa = { "Chilled Enem", "you've Chilled", "Elemental Ailment on Enemy", "affected by Elemental Ailments", "affected by Ailments" }, porque = "o dano de frio deixa o alvo lento" },
   { id = "sangra", nome = "Bleeding", cfg = { conditionEnemyBleeding = true }, saida = chance("BleedChance", 5), usa = { "Bleeding Enem", "affected by Ailments" }, porque = "o alvo fica sangrando" },
   { id = "veneno", nome = "Poison", cfg = { conditionEnemyPoisoned = true }, saida = chance("PoisonChance", 2), usa = { "Poisoned [Ee]nem", "affected by Ailments" }, porque = "o alvo fica envenenado" },
-  { id = "quebra", nome = "Armour Break", cfg = { conditionEnemyArmourBroken = true }, no = { "^Break Armour equal" }, sup = { "Armour Break II", "Armour Break III", "Uul-Netol's Embrace" }, hab = { "Breaks? Armour", "[Bb]reaking .-[Aa]rmour" },
+  { id = "quebra", nome = "Armour Break", cfg = { conditionEnemyArmourBroken = true }, sup = { "Armour Break II", "Armour Break III", "Uul-Netol's Embrace" }, hab = { "Breaks? Armour", "[Bb]reaking .-[Aa]rmour" },
     usa = { "Broken Armour" }, porque = "a armadura do alvo fica quebrada" },
   { id = "cega", nome = "Blind", cfg = { conditionEnemyBlinded = true }, hab = { "[Bb]lind" }, usa = { "Blinded Enem", "Blind Effect", "Blinded enemy" }, porque = "o alvo fica cego e erra mais" },
   { id = "atordoado", nome = "Daze", cfg = { conditionEnemyDazed = true }, sup = { "Daze", "Concussive Spells" }, hab = { "Daz" }, usa = { "Dazed Enem", "Magnitude of Daze" }, porque = "o alvo fica em Daze" },
-  { id = "maim", nome = "Maim", cfg = { conditionEnemyMaimed = true }, no = { "chance to Maim on Hit$", "Break are Maimed" }, sup = { "Maim" }, hab = { "Maim" }, usa = { "Maimed Enem" }, porque = "o alvo fica lento por Maim" },
-  { id = "hinder", nome = "Hinder", cfg = { conditionEnemyHindered = true }, no = { "chance to Hinder" }, hab = { "Hinder" }, usa = { "Hindered Enem" }, porque = "o alvo fica lento por Hinder" },
+  { id = "maim", nome = "Maim", cfg = { conditionEnemyMaimed = true }, sup = { "Maim" }, hab = { "Maim" }, usa = { "Maimed Enem" }, porque = "o alvo fica lento por Maim" },
+  { id = "hinder", nome = "Hinder", cfg = { conditionEnemyHindered = true }, hab = { "Hinder" }, usa = { "Hindered Enem" }, porque = "o alvo fica lento por Hinder" },
   { id = "wither", nome = "Wither", cfg = { multiplierWitheredStackCount = 5 }, sup = { "Withering Touch" }, hab = { "Wither" }, usa = { "Wither" }, porque = "cada Wither aumenta o dano de caos" },
   { id = "wither1", nome = "Wither (1 acúmulo)", cfg = { multiplierWitheredStackCount = 1 }, no = { "are Withered for" }, usa = { "Wither" }, porque = "quem chega perto já fica com Wither" },
   { id = "expFogo", nome = "Exposure de fogo", cfg = { conditionEnemyFireExposure = true }, sup = { "Fire Exposure" }, no = { "in your Presence have Exposure" }, usa = { "Exposure" }, porque = "a resistência do alvo cai" },
   { id = "expFrio", nome = "Exposure de frio", cfg = { conditionEnemyColdExposure = true }, sup = { "Cold Exposure" }, no = { "in your Presence have Exposure" }, usa = { "Exposure" }, porque = "a resistência do alvo cai" },
   { id = "expRaio", nome = "Exposure de raio", cfg = { conditionEnemyLightningExposure = true }, sup = { "Lightning Exposure" }, no = { "in your Presence have Exposure" }, usa = { "Exposure" }, porque = "a resistência do alvo cai" },
-  { id = "rage", nome = "Rage", cfg = { multiplierRage = 20 }, no = { "^Gain %d+ Rage on Melee Hit$", "^Regenerate .*maximum Rage per second" }, corpo = true, sup = { "Rage I", "Rage II", "Rage III" }, hab = { "[Gg]enerates? Rage", "[Gg]rants? Rage", "[Gg]ain Rage" },
+  { id = "rage", nome = "Rage", cfg = { multiplierRage = 20 }, corpo = true, sup = { "Rage I", "Rage II", "Rage III" }, hab = { "[Gg]enerates? Rage", "[Gg]rants? Rage", "[Gg]ain Rage" },
     usa = { "Rage also grants", "aximum Rage", "Rage loss", "loss of Rage" }, porque = "cada golpe junta Rage, e Rage aumenta o dano de ataque" },
-  { id = "poder", nome = "Power Charges", cfg = { usePowerCharges = true, conditionGainedPowerChargeRecently = true }, no = { "^Gain a Power Charge", "Gain Power Charges instead of Frenzy" }, hab = { "[Gg]ener.-Power Charge", "[Gg]rant.-Power Charge", "[Gg]ain.-Power Charge" },
+  { id = "poder", nome = "Power Charges", cfg = { usePowerCharges = true, conditionGainedPowerChargeRecently = true }, hab = { "[Gg]ener.-Power Charge", "[Gg]rant.-Power Charge", "[Gg]ain.-Power Charge" },
     usa = { "Power Charge" }, porque = "ganha e gasta cargas de poder" },
-  { id = "frenesi", nome = "Frenzy Charges", cfg = { useFrenzyCharges = true, conditionGainedFrenzyChargeRecently = true }, no = { "Gain Frenzy Charges instead of Endurance" }, hab = { "[Gg]ener.-Frenzy Charge", "[Gg]rant.-Frenzy Charge", "[Gg]ain.-Frenzy Charge" },
+  { id = "frenesi", nome = "Frenzy Charges", cfg = { useFrenzyCharges = true, conditionGainedFrenzyChargeRecently = true }, hab = { "[Gg]ener.-Frenzy Charge", "[Gg]rant.-Frenzy Charge", "[Gg]ain.-Frenzy Charge" },
     usa = { "Frenzy Charge" }, porque = "ganha e gasta cargas de frenesi" },
-  { id = "resist", nome = "Endurance Charges", cfg = { useEnduranceCharges = true }, no = { "^Gain an Endurance Charge", "Gain Endurance Charges instead" }, sup = { "Enduring Impact I", "Enduring Impact II" }, hab = { "[Gg]ener.-Endurance Charge", "[Gg]rant.-Endurance Charge", "[Gg]ain.-Endurance Charge" },
+  { id = "resist", nome = "Endurance Charges", cfg = { useEnduranceCharges = true }, sup = { "Enduring Impact I", "Enduring Impact II" }, hab = { "[Gg]ener.-Endurance Charge", "[Gg]rant.-Endurance Charge", "[Gg]ain.-Endurance Charge" },
     usa = { "Endurance Charge" }, porque = "ganha e gasta cargas de resistência" },
   { id = "critico", nome = "Crítico constante", cfg = { conditionCritRecently = true }, ligaEu = { "CritInPast8Sec" }, saida = function(o)
       local x = o.MainHand and o.MainHand.CritChance and o.MainHand or o
@@ -61,6 +61,8 @@ local ESTADOS = {
   { id = "alterna", nome = "Corpo a corpo + arremesso", cfg = {}, ligaEu = { "HitProjectileRecently", "HitMeleeRecently" }, outra = "um golpe de lança do outro tipo (corpo a corpo ou arremesso) antes do principal", serve = function(c) return c.lanca end,
     usa = { "Projectile Attack Hit in the past", "Melee Hit in the past" }, porque = "a lança alterna golpe e arremesso" },
   { id = "infusao", nome = "Elemental Infusion", cfg = { conditionInfusionConsumedRecently = true }, outra = "uma magia de outro elemento, para criar a Infusion", serve = function(c) return c.desc:find("Infus") ~= nil and c.magia end, usa = { "consumed an Elemental Infusion" }, porque = "a magia gasta Infusions" },
+  { id = "arcano", nome = "Arcane Surge", cfg = { buffArcaneSurge = true }, usa = { "have Arcane Surge", "Arcane Surge on you" }, porque = "Arcane Surge acelera as magias e a mana" },
+  { id = "onslaught", nome = "Onslaught", cfg = { buffOnslaught = true }, usa = { "have Onslaught" }, porque = "Onslaught acelera ataque, magia e movimento" },
   { id = "totem", nome = "Totem ativo", cfg = { conditionHaveTotem = true, conditionSummonedTotemRecently = true }, tag = "Totem", gemaTag = "Totem", usa = { "have a Totem", "summoned a Totem", "per Summoned Totem" }, porque = "sempre há um totem de pé" },
   -- rajadas
   { id = "congela", nome = "Freeze", rajada = true, cfg = { conditionEnemyFrozen = true }, saida = parte("Cold", 0.4), sup = { "Freeze" }, hab = { "Freez" }, usa = { "Frozen", "Immobilised" }, porque = "congela o alvo por instantes" },
@@ -85,18 +87,36 @@ local POR_ID = {} for _, e in ipairs(ESTADOS) do POR_ID[e.id] = e end
 
 local function acha(texto, lista) for _, p in ipairs(lista or {}) do if texto:find(p) then return true end end return false end
 local cachePapel = {}
+-- Quem cria cada efeito, com que chance e sob qual condição: vem do catálogo do jogo (scripts/gerar-ligacoes.mjs), não de lista feita à mão.
+local LIG do local f = assert(io.open("../dados/ligacoes.json", "rb")) LIG = require("dkjson").decode(f:read("*a")) f:close() end
+local cacheLinha = {}
+local function fontesDaLinha(l)
+  local r = cacheLinha[l]
+  if r == nil then
+    local t = l:gsub("^{[^}]*}", ""):gsub("%d+%.%d+", "#"):gsub("%d+", "#"):gsub("%s+", " "):gsub("^ ", ""):gsub(" $", "")
+    r = false
+    for _, x in ipairs(LIG.linhas[t] or {}) do if POR_ID[x.id] then r = r or {} r[#r + 1] = { x = x, n = tonumber(l:match("%d+%.?%d*")), linha = l } end end
+    local u = LIG.usa[t]
+    if u then r = r or {} r.usa = u end
+    cacheLinha[l] = r
+  end
+  return r or nil
+end
 -- papel(node): o que o ponto cria, usa, transforma (conv) e junta (feed)
 function M.papel(node)
   local chave = table.concat(node.sd or {}, "\n")
   local p = cachePapel[chave]
   if p then return p end
-  p = { cria = {}, usa = {}, conv = {}, feed = {} }
+  p = { cria = {}, usa = {}, conv = {}, feed = {}, fontes = {} }
   for _, l in ipairs(node.sd or {}) do
     for _, e in ipairs(ESTADOS) do
-      if acha(l, e.no) then p.cria[e.id] = true end
+      if acha(l, e.no) then p.cria[e.id] = true p.direto = p.direto or {} p.direto[e.id] = true end
       if acha(l, e.usa) then p.usa[e.id] = true p.rajada = p.rajada or e.rajada end
     end
     for _, e in ipairs(RECURSOS) do if acha(l, e.conv) then p.conv[e.id] = true elseif acha(l, e.feed) then p.feed[e.id] = true end end
+    local fs = fontesDaLinha(l)
+    for _, x in ipairs(fs or {}) do p.cria[x.x.id] = true p.fontes[#p.fontes + 1] = x end
+    for _, id in ipairs(fs and fs.usa or {}) do if POR_ID[id] then p.usa[id] = true p.rajada = p.rajada or POR_ID[id].rajada end end
   end
   cachePapel[chave] = p
   return p
@@ -200,44 +220,129 @@ M.desligado = os.getenv("GRILO_SEM_LIGACAO") and true or false
 -- estados que valem agora: fontes fixas, pontos alocados, pontos em teste e o que o resultado mostra
 local alocados = { t = {} }
 local function lerAlocados()
-  local t, usaRajada = {}, false
+  local t, usaRajada, fontes, quais = {}, false, {}, {}
   for _, n in pairs(build.spec and build.spec.allocNodes or {}) do
-    local p = M.papel(n)
-    for id in pairs(p.cria) do t[id] = n end
+    local p = M.papel(n) quais[n] = true
+    for id in pairs(p.direto or {}) do t[id] = n end
+    for _, x in ipairs(p.fontes) do fontes[#fontes + 1] = { n = n, f = x } end
     if p.rajada then usaRajada = true end
   end
-  alocados = { t = t, usaRajada = usaRajada }
+  alocados = { t = t, usaRajada = usaRajada, fontes = fontes, quais = quais }
+end
+M.lerAlocados = lerAlocados
+-- linhas de item que criam efeito (o item testado entra no lugar do que está no espaço dele)
+local function fontesDosItens(slot, novo)
+  local r = {}
+  local function ler(it, s)
+    for _, k in ipairs({ "implicitModLines", "enchantModLines", "runeModLines", "explicitModLines" }) do for _, m in ipairs(it[k] or {}) do
+      if m.line then for _, x in ipairs(fontesDaLinha(m.line) or {}) do r[#r + 1] = { slot = s, item = it, f = x } end end
+    end end
+  end
+  for s, sl in pairs(build.itemsTab and build.itemsTab.slots or {}) do
+    local it = s ~= slot and sl.selItemId and build.itemsTab.items[sl.selItemId]
+    if it and not s:find("Swap") and not (sl.nodeId and not (build.spec.allocNodes or {})[sl.nodeId]) then ler(it, s) end
+  end
+  if slot and novo then ler(novo, slot) end
+  return r
+end
+local GASTA = { poder = "Power", frenesi = "Frenzy", resist = "Endurance" }
+local function gastaCarga(c, nome) return c.desc:find("[Cc]onsum[^%.]-" .. nome .. " Charge") ~= nil end
+-- a linha serve para esta habilidade e acontece com frequência que dá para contar?
+local function valeFonte(q, c, o)
+  local x = q.x
+  if c.lacaio or c.anula[x.id] then return false end
+  for _, k in ipairs(x.com or {}) do
+    if k == "ataque" and not c.ataque or k == "magia" and not c.magia or k == "corpo" and not c.corpo or k == "projetil" and not c.tags:find("Projectile") or k == "emboscada" and not c.desc:find("Ambush") then return false end
+  end
+  if x.arma and not c.arma:find(x.arma) then return false end
+  if x.minimo and (q.n or 0) < x.minimo then return false end
+  if x.parte and not (o and parte(x.parte, 0.4)(o)) then return false end
+  if x.gasta and not gastaCarga(c, x.gasta) then return false end
+  if x.carga and gastaCarga(c, x.carga) then return false end -- quem gasta a carga não luta com ela cheia: isso é o ciclo (grilo-ciclo.lua) que conta
+  return true
+end
+-- golpes por segundo e chance de cada um criar o efeito
+local function ritmo(q, o)
+  if not o then return 0, 0 end
+  local h = o.MainHand and (o.MainHand.HitSpeed or o.MainHand.Speed) and o.MainHand or o
+  local v = (h.HitSpeed or h.Speed or o.Speed or 1)
+  local p = q.x.chance and min(1, (q.n or 0) / 100) or 1
+  if q.x.critico then p = p * min(100, h.CritChance or o.CritChance or 0) / 100 end
+  return v, p
+end
+-- acrescenta a firme/rajada o que as fontes criam, seguindo a corrente até o fim (envenena -> aleija -> ...). falha[id]: chance de NÃO ter o efeito nos últimos 4 s
+local function seguirCorrente(fontes, c, o, firme, rajada)
+  local de, trocas = {}, {}
+  repeat
+    local mudou, falha = false, {}
+    for _, q in ipairs(fontes) do
+      local x = q.f.x
+      if x.troca then trocas[x.id] = q
+      elseif not firme[x.id] and valeFonte(q.f, c, o) then
+        local ok, ins = true, false
+        for _, s in ipairs(x.se or {}) do if not firme[s] then if rajada[s] then ins = true else ok = false end end end
+        if x.seUm then local um, r = false, false for _, s in ipairs(x.seUm) do if firme[s] then um = true elseif rajada[s] then r = true end end if not um then if r then ins = true else ok = false end end end
+        if ok then
+          local certo = not x.chance and not x.critico
+          if ins then if certo and not rajada[x.id] then rajada[x.id] = true de[x.id] = q mudou = true end
+          elseif certo then firme[x.id] = true de[x.id] = q mudou = true
+          else
+            local v, p = ritmo(q.f, o)
+            local z = falha[x.id] or { f = 1, r = 0 } falha[x.id] = z
+            z.f, z.r = z.f * (1 - p) ^ max(1, v * 4), z.r + v * p
+            z.q = z.q or q
+          end
+        end
+      end
+    end
+    -- carga dura 15 s: com uma a cada 5 s a build fica no máximo; os outros efeitos duram uns 4 s
+    for id, z in pairs(falha) do if not firme[id] and (GASTA[id] and z.r >= 0.2 or not GASTA[id] and 1 - z.f >= 0.7) then firme[id] = true de[id] = z.q mudou = true end end
+  until not mudou
+  if next(trocas) then -- Resonance: uma carga vira outra, não soma
+    local antes, vira = {}, {}
+    for id in pairs(GASTA) do antes[id] = firme[id] end
+    for id, q in pairs(trocas) do vira[q.f.x.se[1]] = { id = id, q = q } end
+    for id in pairs(GASTA) do if vira[id] and antes[id] then firme[id] = nil end end
+    for id in pairs(GASTA) do if antes[id] then local y = vira[id] if y then firme[y.id] = true de[y.id] = y.q else firme[id] = true end end end
+  end
+  return de
 end
 local SUP_RAJADA = { ["Biting Frost I"] = true, ["Biting Frost II"] = true, ["Pin II"] = true, ["Sitting Duck"] = true }
-local function estadosDe(o, add, rem)
+local function estadosDe(o, override)
+  local add, rem = override and override.addNodes, override and override.removeNodes
   local f, c = fontesFixas()
   local firme, rajada, usaRajada = {}, {}, alocados.usaRajada
   for s in pairs(c.sup) do if SUP_RAJADA[s] then usaRajada = true end end
-  local cria = {}
+  local cria, fontes = {}, fontesDosItens(override and override.repSlotName, override and override.repItem)
+  for _, q in ipairs(alocados.fontes or {}) do if not (rem and rem[q.n]) then fontes[#fontes + 1] = q end end
+  for s in pairs(c.sup) do for _, x in ipairs(LIG.suportes[s] or {}) do fontes[#fontes + 1] = { sup = s, f = { x = x } } end end
   for id, n in pairs(alocados.t) do if not (rem and rem[n]) and (not POR_ID[id].noSe or POR_ID[id].noSe(c, n)) then cria[id] = true end end
-  for n in pairs(add or {}) do if type(n) == "table" then local p = M.papel(n) for id in pairs(p.cria) do if not POR_ID[id].noSe or POR_ID[id].noSe(c, n) then cria[id] = true end end if p.rajada then usaRajada = true end end end
+  for n in pairs(add or {}) do if type(n) == "table" then local p = M.papel(n) for id in pairs(p.direto or {}) do if not POR_ID[id].noSe or POR_ID[id].noSe(c, n) then cria[id] = true end end
+    if not alocados.quais or not alocados.quais[n] then for _, x in ipairs(p.fontes) do fontes[#fontes + 1] = { n = n, f = x } end end if p.rajada then usaRajada = true end end end
   for _, e in ipairs(ESTADOS) do
     local on = f[e.id] ~= nil or (cria[e.id] and not c.lacaio and not c.anula[e.id] and (not e.corpo or (c.ataque and c.corpo)))
     if not on and e.saida and o and not c.lacaio and not c.anula[e.id] and e.saida(o) then on = true end
     if on then if e.rajada then rajada[e.id] = true else firme[e.id] = true end end
   end
-  return firme, rajada, usaRajada and next(rajada) ~= nil
+  local de = seguirCorrente(fontes, c, o, firme, rajada)
+  for id in pairs(firme) do rajada[id] = nil end
+  return firme, rajada, usaRajada and next(rajada) ~= nil, de
 end
+M.estadosDe = estadosDe
 local function igual(a, b) for k in pairs(a) do if not b[k] then return false end end for k in pairs(b) do if not a[k] then return false end end return true end
 local atual = {}
 -- mede com os estados que a build (com os pontos em teste) consegue manter
 function M.calcular(f, override)
   if M.desligado then return f(override, false) end
-  local add, rem = override and override.addNodes, override and override.removeNodes
-  local firme, rajada, usa = estadosDe(build.calcsTab.mainOutput, add, rem)
+  local firme, rajada, usa = estadosDe(build.calcsTab.mainOutput, override)
   listaCom(firme)
   local o = f(override, false)
-  local f2, r2, u2 = estadosDe(o, add, rem)
+  local f2, r2, u2 = estadosDe(o, override)
   if not igual(f2, firme) then firme, rajada, usa = f2, r2, u2 listaCom(firme) o = f(override, false) else rajada, usa = r2, u2 end
   if usa then
     local tudo = {} for k in pairs(firme) do tudo[k] = true end for k in pairs(rajada) do tudo[k] = true end
     listaCom(tudo)
-    o.GriloRajada = G.dps(f(override, false))
+    o.GriloRajada = G.dps(f(override, false, nil, true)) -- true: aqui só o dano interessa, pula a conta de defesa
   end
   listaCom(atual)
   return o
@@ -386,10 +491,30 @@ function M.relatorio(f, dps, nota, calcular)
   end
   local o0 = calcular(nil)
   local cheio, b = dps(o0), nota(o0)
+  -- fontes que valem de verdade agora: a condição de cada uma está cumprida. "precisa" diz qual é, para o guia mostrar a corrente
+  local function cumprida(x)
+    local nomes = {}
+    for _, s in ipairs(x.se or {}) do if not firme[s] and not rajada[s] then return nil end nomes[#nomes + 1] = POR_ID[s].nome end
+    if x.seUm then for _, s in ipairs(x.seUm) do if firme[s] or rajada[s] then nomes[#nomes + 1] = POR_ID[s].nome end end if #nomes == 0 then return nil end end
+    return nomes
+  end
+  local function comPrecisa(t, nomes) if #nomes > 0 then t.precisa = nomes end return t end
   for _, e in ipairs(ESTADOS) do if firme[e.id] or rajada[e.id] then
     local cria, usa = {}, {}
     if fixas[e.id] then cria[1] = fixas[e.id] end
-    for _, n in ipairs(todos) do local p = M.papel(n) if p.cria[e.id] then cria[#cria + 1] = item(n) elseif p.usa[e.id] then usa[#usa + 1] = item(n) end end
+    for _, n in ipairs(todos) do 
+      local p, fez = M.papel(n), nil
+      if p.direto and p.direto[e.id] then fez = item(n) end
+      for _, q in ipairs(p.fontes) do if not fez and q.x.id == e.id and valeFonte(q, c, o0) then local s = cumprida(q.x) if s then fez = comPrecisa(item(n), s) end end end
+      if fez then cria[#cria + 1] = fez elseif p.usa[e.id] then usa[#usa + 1] = item(n) end
+    end
+    for _, q in ipairs(fontesDosItens()) do if q.f.x.id == e.id and valeFonte(q.f, c, o0) then
+      local s = cumprida(q.f.x) if s then cria[#cria + 1] = comPrecisa({ tipo = "item", nome = q.item.title or q.item.name or q.slot, slot = q.slot, linha = q.f.linha }, s) end
+    end end
+    for s in pairs(c.sup) do for _, x in ipairs(LIG.suportes[s] or {}) do if x.id == e.id and valeFonte({ x = x }, c, o0) then
+      local w = cumprida(x) local ja for _, y in ipairs(cria) do ja = ja or y.nome == s end
+      if w and not ja then cria[#cria + 1] = comPrecisa({ tipo = "suporte", nome = s }, w) end
+    end end end
     if #cria == 0 then cria[1] = { tipo = "habilidade", nome = c.gema } end
     local ganho = e.rajada and semGanho(e.id, true) / max(1, cheio) - 1 or cheio / max(1, semGanho(e.id)) - 1
     if ganho >= 0.02 or #usa > 0 and ganho > -0.005 then -- estado que piora o dano não é ligação

@@ -7,10 +7,11 @@
   const OPC = window.OPCOES || { armas: {}, melhores: {} };
   const $ = id => document.getElementById(id);
   const CHAVE = 'griloV2', VERSAO = 4, CHAVE_V1 = 'griloV1';
-  const CORES_FASE = ['#8fc3ea', '#6fdcc6', '#b3e07a', '#e8c27f', '#f29a6b', '#d68cf0', '#f6e2b9'];
-  const CORES_CONJ = { I: '#ffffff', II: '#ff6fae' };
+  // As mesmas cores do jogo: amarelo para a árvore principal; vermelho, verde e azul para os conjuntos de armas I, II e III.
+  const COR_ARVORE = '#f2c14e';
+  const CORES_CONJ = { I: '#ff5a4a', II: '#5fd36a', III: '#4f9dff' };
   const FOCOS = [['mapas', 'Mais mapas'], ['equilibrado', 'Equilibrado'], ['chefes', 'Mais chefes']];
-  const ABAS = [['agora', 'Agora'], ['passos', 'Passo a passo'], ['arvore', 'Árvore'], ['conjuntos', 'Alternativa de armas'], ['equip', 'Itens'], ['set2', 'Set secundário'], ['conflitos', 'Conflitos'], ['calculo', 'Como foi calculado']];
+  const ABAS = [['agora', 'Agora'], ['explica', 'Como funciona'], ['passos', 'Passo a passo'], ['arvore', 'Árvore'], ['conjuntos', 'Alternativa de armas'], ['equip', 'Itens'], ['set2', 'Set secundário'], ['conflitos', 'Conflitos'], ['calculo', 'Como foi calculado']];
 
   // Os três caminhos do app. "zero" monta uma build; os outros dois partem de um personagem lido.
   const MODOS = {
@@ -40,7 +41,19 @@
     const ok = /^https:\/\/(poe2db\.tw|poe\.ninja|pathofexile2\.com|www\.pathofexile\.com)\//.test(url);
     return ok ? h('a', { href: url, target: '_blank', rel: 'noopener noreferrer' }, texto || 'PoE2DB ↗') : h('span', { text: texto || '' });
   };
+  // imagem da gema (dados/icones.js); o nome escrito ao lado já diz o que é, por isso alt vazio
+  const ICONES = window.ICONES || {};
+  const icone = (nome, grande) => Object.hasOwn(ICONES, nome) ? h('img', { class: 'icone' + (grande ? ' grande-icone' : ''), src: 'app/icones/' + ICONES[nome], alt: '', loading: 'lazy' }) : null;
   const linkGema = nome => G[nome] ? linkExterno(G[nome].url, '↗') : null;
+  // Imagem da peça: o item único pelo nome, senão a base. O servidor baixa do PoE2DB na primeira vez; com o app aberto como arquivo, não aparece.
+  const imagemPeca = (x, pequena) => {
+    if (!x || location.protocol === 'file:') return null;
+    const b = x.base || x.exemplo || '', u = x.raro || /^(RARE|MAGIC|NORMAL)$/i.test(x.raridade || '') ? '' : x.nome || '';
+    if (!b && !u) return null;
+    return h('img', { class: pequena ? 'peca-img pequena' : 'peca-img', src: '/api/imagem?' + new URLSearchParams({ ...(u ? { u } : {}), ...(b ? { b } : {}) }), alt: '', loading: 'lazy', onerror: e => e.target.remove() });
+  };
+  // A peça nova de uma troca: rara pela base, única pelo item.
+  const imagemNova = i => i.tipo === 'raro' ? imagemPeca({ base: i.depois ? i.depois.base : i.base || i.exemplo || (i.item && i.item.base), raro: true }) : imagemPeca(i.depois || i.item);
 
   // ---------- estado salvo, validado ----------
   const numero = (v, min, max, padrao) => (typeof v === 'number' && Number.isFinite(v) && v >= min && v <= max) ? v : padrao;
@@ -265,7 +278,7 @@
     const daAtual = meu && habPrincipal(meu), secundaria = querSecundaria();
     $('rotulo-gema').textContent = secundaria ? 'Habilidade da arma secundária' : 'Habilidade principal';
     const m = p.arma && melhorDe(p.arma);
-    $('gema').replaceChildren(h('option', { value: '*' }, p.arma ? secundaria ? '★ O app escolhe' : '★ A melhor com esta arma' + (m ? ' (' + m.gema + ')' : '') : 'Escolha a arma primeiro'), ...gemas.map(g => h('option', { value: g.n }, g.n + (g.minha || daAtual && p.arma === meu.arma && g.n === daAtual.gema ? ' · a sua' : g.nv > 1 ? ' · nível ' + g.nv : ''))));
+    $('gema').replaceChildren(h('option', { value: '*' }, p.arma ? secundaria ? '★ O app escolhe' : '★ A melhor com esta arma' + (m ? ' (' + m.gema + ')' : '') : 'Escolha a arma primeiro'), ...gemas.map(g => h('option', { value: g.n }, g.n + (g.minha || daAtual && p.arma === meu.arma && g.n === daAtual.gema ? ' · a sua' : g.nv > 1 ? ' · nível ' + g.nv : '') + (g.cond ? ' · só com cargas ou condição' : ''))));
     $('gema').value = p.gema; $('gema').disabled = !p.arma;
     $('nivel').value = p.nivel;
     $('pontos').value = p.pontos === null ? '' : p.pontos;
@@ -312,12 +325,12 @@
     const inicio = Math.max((g.nivel && g.nivel.min) || 1, hab.a_partir || 1);
     const bloqueada = nivelJogador < inicio;
     return h('div', { class: 'gema' },
-      h('div', {}, h('b', {}, hab.gema), ' ', linkGema(hab.gema), ' ', etiqueta(bloqueada ? 'aviso' : 'ok', bloqueada ? 'a partir do nível ' + inicio : hab.papel)),
+      h('div', {}, icone(hab.gema, true), h('b', {}, hab.gema), ' ', linkGema(hab.gema), ' ', etiqueta(bloqueada ? 'aviso' : 'ok', bloqueada ? 'a partir do nível ' + inicio : hab.papel)),
       h('p', {}, hab.como),
       mostrarSuportes && (hab.suportes || []).length ? h('div', { class: 'sup' }, (hab.suportes || []).map((s, i) => {
         const sg = G[s] || {};
         const libera = sg.nivelItem || sg.nivelLiberado || 1, depois = libera > nivelJogador;
-        return h('span', { class: depois ? 'depois' : '', title: (sg.efeitos || []).join(' · ') || sg.suporta || '' }, (i + 1) + '. ' + s + (depois ? ' (cai em áreas de nível ' + libera + '+)' : ''));
+        return h('span', { class: depois ? 'depois' : '', title: (sg.efeitos || []).join(' · ') || sg.suporta || '' }, icone(s), (i + 1) + '. ' + s + (depois ? ' (cai em áreas de nível ' + libera + '+)' : ''));
       })) : null);
   }
 
@@ -496,9 +509,110 @@
       const amplo = mais && await linkMercado(buscaMercado(item, slot, raro, n, moeda.value, true, arma));
       if (eu === vez) { ir.setAttribute('href', link); if (mais) mais.setAttribute('href', amplo); }
     };
-    const mudou = () => { const n = Math.round(Number(valor.value)); if (n >= 1 && n <= 1e6) { estado.invest[guardar] = { v: n, m: moeda.value }; salvar(); } montar(); };
+    const mudou = () => { const n = Math.round(Number(valor.value)); if (n >= 1 && n <= 1e6) { estado.invest[guardar] = { v: n, m: moeda.value }; salvar(); } montar(); if (qual) qual.mostrar(); };
+    const qual = estado.modo === 'melhorar' && meu && location.protocol !== 'file:' ? qualComprar(slot, item, raro, guardar, () => ({ valor: Math.round(Number(valor.value)), moeda: moeda.value }), () => { const n = Math.round(Number(valor.value)); return { consulta: buscaMercado(item, slot, raro, n, moeda.value, false, arma), ampla: buscaMercado(item, slot, raro, n, moeda.value, true, arma) }; }) : null;
     valor.addEventListener('input', mudou); moeda.addEventListener('change', mudou); montar();
-    return h('div', { class: 'buscar' }, h('span', {}, 'Até'), valor, moeda, ir, mais ? h('small', {}, mais) : null, aviso);
+    return h('div', { class: 'buscar' }, h('span', {}, 'Até'), valor, moeda, ir, mais ? h('small', {}, mais) : null, aviso, qual ? qual.el : null);
+  }
+  // Qual anúncio comprar: a pessoa cola a página de resultados e o app mede todos na build dela. O resultado fica guardado enquanto a sugestão for a mesma.
+  const caixasQual = new Map();
+  // Blood Magic e parecidos: as habilidades gastam vida, então mana não serve.
+  // Tudo o que a build tem hoje, lido pela camada de mecânicas: itens, árvore, ascensão e habilidades.
+  // Paga com vida, vida em 1 e parecidos vêm de item e árvore: uma gema que gasta vida só muda a dela. Das gemas, só conta se há lacaios.
+  const mecanicasMinhas = () => {
+    const m = Mecanicas.mapa([...lista(meu.itens), ...nosMeus()]), g = Mecanicas.mapa(lista(meu.habilidades).flatMap(x => [x.gema, ...lista(x.suportes)]).filter(n => G[n]).map(n => ({ nome: n, linhas: [G[n].descricao || ''] })));
+    if (g.has('lacaio') && !m.has('lacaio')) m.set('lacaio', g.get('lacaio'));
+    return m;
+  };
+  let listaBases = null;
+  const carregarBases = () => listaBases ??= window.BASES ? Promise.resolve() : new Promise((ok, falha) => { const s = h('script', { src: 'dados/bases.js' }); s.onload = ok; s.onerror = () => { s.remove(); listaBases = null; falha(new Error('bases')); }; document.head.append(s); });
+  function qualComprar(slot, item, raro, guardar, limite, consulta) {
+    const chave = JSON.stringify([meu.id, slot, guardar, item.nome, item.base, item.procura || item.linhas]), velho = caixasQual.get(chave);
+    if (velho) { velho.limite = limite; velho.consulta = consulta; velho.mostrar(); return velho; }
+    const campo = h('textarea', { rows: 2, spellcheck: 'false', 'aria-label': 'Página de resultados do mercado', placeholder: 'Clique aqui e aperte Ctrl+V' }), saida = h('div', { 'aria-live': 'polite' }), eu = { limite, consulta, medidos: null, total: 0 }, id = meu.id;
+    const diz = (...x) => saida.replaceChildren(h('p', {}, ...x)), naoDeu = t => diz(etiqueta('erro', 'Não deu certo'), ' ', t);
+    const preco = x => x.preco ? `${fmt(x.preco.valor)} ${x.preco.moeda ? MOEDAS[x.preco.moeda] || x.preco.nome : MOEDAS[eu.limite().moeda]}` : 'preço não lido';
+    // Abre no mercado só os anúncios deste vendedor com esta base.
+    const abrirAnuncio = x => {
+      if (!x.vendedor) return null;
+      const aviso = h('small', {}), a = h('a', { class: 'botao', target: '_blank', rel: 'noopener noreferrer' }, 'Abrir este anúncio ↗');
+      a.addEventListener('click', e => abrirNoNavegador(e, aviso));
+      linkMercado({ status: { option: 'securable' }, ...(raro ? {} : { name: x.nome }), type: x.base, stats: [{ type: 'and', filters: [] }], filters: { trade_filters: { filters: { account: { input: x.vendedor } } } } }).then(l => a.setAttribute('href', l));
+      return h('p', {}, a, ' ', aviso);
+    };
+    // A mensagem que o próprio mercado monta para falar com o vendedor no jogo.
+    const mensagem = x => {
+      if (!x.mensagem) return null;
+      const b = h('button', { type: 'button' }, 'Copiar mensagem para o vendedor'), ok = h('small', {});
+      b.addEventListener('click', async () => { try { await navigator.clipboard.writeText(x.mensagem); ok.textContent = ' Copiada. No jogo, aperte Enter e Ctrl+V.'; } catch { ok.textContent = ' Não consegui copiar.'; } });
+      return h('p', {}, b, ok);
+    };
+    const ficha = (x, melhor) => h('div', { class: 'gema' }, melhor ? h('p', {}, etiqueta('ok', 'Compre esta')) : null, h('p', {}, imagemPeca({ nome: x.nome, base: x.base }), h('b', {}, x.nome), ` (${x.base})`),
+      h('p', {}, 'Vendedor: ', h('b', {}, x.vendedor || 'não apareceu no texto'), x.online ? h('small', {}, ' · online agora') : null, h('br'), 'Preço: ', h('b', {}, preco(x)), h('br'), eu.daApi ? null : `É o ${x.posicao}º anúncio da página.`), abrirAnuncio(x), mensagem(x),
+      h('p', {}, efeito(x.e.igualada || x.e), x.e.igualada ? h('small', {}, x.e.igualada.runas ? ' com as suas runas de hoje nela' : ' com a qualidade da sua peça de hoje') : null),
+      h('ul', { class: 'linhas' }, x.linhas.map(l => { const m = Mecanicas.semUso(l, mecanicasMinhas()); return m ? h('li', { class: 'sai' }, l, h('small', {}, ` · não serve: ${m}${/^Bonded:/.test(l) ? '. Vem da runa no encaixe: dá para trocar a runa' : ''}`)) : h('li', {}, l); })),
+      x.linhas.some(l => Mecanicas.semUso(l, mecanicasMinhas())) ? h('p', {}, h('small', {}, 'Ela ganhou mesmo com essa linha, porque o resto rende mais que as outras até o seu valor.')) : null, x.p.length ? h('ul', { class: 'linhas' }, x.p.map(t => h('li', { class: 'sai' }, t))) : null,
+      x.ignora.length ? h('p', {}, h('small', {}, `A conta não mede: ${x.ignora.join(' · ')}`)) : null);
+    eu.mostrar = () => {
+      if (!eu.medidos) return;
+      const lim = eu.limite(); if (!(lim.valor >= 1)) return;
+      const r = Anuncios.escolher(eu.medidos, lim, precos && precos.cambio), n = (l, um, varios) => l.length ? `${l.length} ${l.length === 1 ? um : varios}` : null;
+      const fora = [n(r.piores, 'não melhora a sua', 'não melhoram a sua'), n(r.graves, 'faz faltar algo na build', 'fazem faltar algo na build'), n(r.caros, 'passa do seu limite', 'passam do seu limite'), n(r.semPreco, 'sem preço que dê para comparar', 'sem preço que dê para comparar')].filter(Boolean);
+      saida.replaceChildren(...[h('p', {}, h('small', {}, eu.daApi ? `Medi ${eu.medidos.length} de ${eu.total} anúncios${eu.total > eu.medidos.length ? (eu.porAtributo ? ` (os mais baratos e os com mais "${eu.porAtributo}", o atributo que mais rende para a sua build, até o seu valor)` : ' (os mais baratos e os mais caros até o seu valor)') : ''}${eu.ampla ? ', na busca com menos exigência (a normal veio vazia)' : ''}. Seu limite: ${fmt(lim.valor)} ${MOEDAS[lim.moeda]}.` : `Medi ${eu.medidos.length} de ${eu.total} anúncios da página. Seu limite: ${fmt(lim.valor)} ${MOEDAS[lim.moeda]}.`)),
+        r.melhor ? [ficha(r.melhor, true), r.melhor !== r.topo ? h('p', {}, h('small', {}, `Existe uma um pouco mais forte, por ${preco(r.topo)}, mas esta entrega quase o mesmo por menos.`)) : null]
+          : h('p', {}, etiqueta('aviso', 'Não compre nenhuma destas'), ' Dentro do seu limite, nenhuma melhora a sua build. Aumente o valor, ou role a página do mercado para carregar mais anúncios e cole de novo.'),
+        r.outras.length ? h('details', {}, h('summary', {}, r.outras.length === 1 ? 'Outra opção dentro do seu limite' : `Outras ${Math.min(8, r.outras.length)} opções dentro do seu limite`), r.outras.slice(0, 8).map(x => ficha(x))) : null,
+        fora.length ? h('p', {}, h('small', {}, `Deixei de fora: ${juntar(fora)}.`)) : null, h('p', {}, h('small', {}, 'Medido na build como está hoje. Confira os atributos no anúncio antes de comprar.'))].flat(Infinity).filter(Boolean));
+    };
+    const juntarMedidas = (an, itens) => an.map((a, i) => {
+      const r = lista(itens)[i]; if (!r || r.erro || !lista(r.espacos).length) return null;
+      const e = lista(r.espacos).map(k => ({ k, v: pesoPeca(k.igualada || k) })).sort((x, y) => y.v - x.v)[0], p = problemasDaPeca(r, e.k);
+      return { ...a, e: e.k, v: e.v, p, graves: p.graves, ignora: lista(r.ignora) };
+    }).filter(Boolean);
+    let vez = 0;
+    // O app busca sozinho na API do mercado, sem login, e mede os anúncios mais baratos.
+    const procurar = async () => {
+      const lim = eu.limite(); if (!(lim.valor >= 1)) return naoDeu('Digite um valor a partir de 1.');
+      const v = ++vez; eu.medidos = null; botao.disabled = true;
+      diz('Buscando no mercado e medindo na sua build… leva uns 10 a 30 segundos.');
+      try {
+        const c = eu.consulta(), resp = await fetch('/api/mercado', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, slot, liga: (precos && precos.mercado) || 'Conquerors of Wraeclast', consulta: c.consulta, ampla: c.ampla, nome: raro ? null : item.nome, raro, base: raro && item.procura ? item.procura.base || item.procura.exemplo || null : null }) }), j = await resp.json();
+        if (v !== vez || !meu || meu.id !== id) return;
+        if (!resp.ok) return naoDeu(j.erro || 'Tente de novo.');
+        if (!lista(j.anuncios).length) return diz(etiqueta('aviso', 'Nada à venda'), ' Nenhum anúncio até este valor, nem na busca com menos exigência. Aumente o valor e tente de novo.');
+        eu.total = j.total; eu.daApi = true; eu.ampla = j.ampla; eu.porAtributo = j.porAtributo;
+        eu.medidos = juntarMedidas(j.anuncios, j.itens);
+        if (!eu.medidos.length) return naoDeu('Nenhum dos anúncios coube neste espaço da build.');
+        eu.mostrar();
+      } catch { if (v === vez) naoDeu('Não consegui falar com o programa de cálculo.'); }
+      finally { if (v === vez) botao.disabled = false; }
+    };
+    const botao = h('button', { type: 'button', class: 'principal' }, 'Achar a melhor para mim');
+    botao.addEventListener('click', procurar);
+    const analisar = async texto => {
+      const v = ++vez; eu.medidos = null;
+      if (/^\s*https?:\/\/\S+\s*$/.test(texto)) return naoDeu('O link leva só à busca, sem os anúncios dentro. Abra ele, aperte Ctrl+A e Ctrl+C na página e cole aqui.');
+      diz('Lendo os anúncios…');
+      try {
+        await Promise.all([carregarValor(), carregarBases()]);
+        const l = Anuncios.ler(texto, window.BASES, window.MERCADO_TUDO, Valor.achar, !raro), an = l.anuncios.filter(a => raro || a.nome === item.nome).slice(0, 100);
+        if (v !== vez) return;
+        if (!an.length) return naoDeu(l.anuncios.length ? `Não achei ${item.nome} nesta página. Confira se é a busca desta sugestão.` : 'Não achei anúncios neste texto. Espere os itens aparecerem na página do mercado, em inglês, clique num espaço vazio, aperte Ctrl+A, depois Ctrl+C, e cole aqui.');
+        diz(`Medindo ${an.length} ${an.length === 1 ? 'anúncio' : 'anúncios'} na sua build… leva uns ${5 + 5 * Math.ceil(an.length / 60)} segundos.`);
+        const resp = await fetch('/api/anuncios', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, slot, itens: an.map(a => ({ topo: a.topo, linhas: a.linhas, corrompido: a.corrompido })) }) }), j = await resp.json();
+        if (v !== vez || !meu || meu.id !== id) return;
+        if (!resp.ok) return naoDeu(j.erro || 'Tente de novo.');
+        eu.total = l.total; eu.daApi = false;
+        eu.medidos = juntarMedidas(an, j.itens);
+        if (!eu.medidos.length) return naoDeu('Nenhum destes itens cabe neste espaço da build. Confira se é a busca desta sugestão.');
+        eu.mostrar();
+      } catch { if (v === vez) naoDeu('Não consegui falar com o programa de cálculo.'); }
+    };
+    campo.addEventListener('paste', e => { const t = e.clipboardData && e.clipboardData.getData('text/plain'); if (!t) return; e.preventDefault(); campo.value = ''; analisar(t); });
+    eu.el = h('div', { class: 'qual' }, h('b', {}, 'Qual comprar?'), h('small', {}, 'O app busca os anúncios até o seu valor, mede cada um na sua build e diz a peça, o vendedor e o preço. Leva uns 10 a 30 segundos.'), botao,
+      h('details', {}, h('summary', {}, 'Ou cole a página do mercado'), h('small', {}, 'Na página que o Buscar abriu, aperte Ctrl+A e Ctrl+C e cole aqui.'), campo), saida);
+    caixasQual.set(chave, eu);
+    return eu;
   }
 
   // Build do zero: o único que mais ajuda em cada espaço, até 10 Div, e as opções mais caras.
@@ -691,9 +805,9 @@
       c.lineWidth = 1; c.strokeStyle = 'rgba(140,170,200,.13)'; c.beginPath();
       for (const id of ids) { const n = A.nos[id]; const [x, y] = tela(n); for (const o of n.l) if (o > id && !A.nos[o].a) { const [x2, y2] = tela(A.nos[o]); c.moveTo(x, y); c.lineTo(x2, y2); } }
       c.stroke();
-      for (const [id, fase] of faseDoNo) {
+      for (const id of faseDoNo.keys()) {
         const n = A.nos[id]; const [x, y] = tela(n);
-        for (const o of n.l) if (faseDoNo.has(o) && o > id) { const [x2, y2] = tela(A.nos[o]); c.strokeStyle = CORES_FASE[Math.max(fase, faseDoNo.get(o)) % 7]; c.globalAlpha = ordemNo.get(id) <= pts && ordemNo.get(o) <= pts ? 1 : .45; c.lineWidth = 3; c.beginPath(); c.moveTo(x, y); c.lineTo(x2, y2); c.stroke(); }
+        for (const o of n.l) if (faseDoNo.has(o) && o > id) { const [x2, y2] = tela(A.nos[o]); c.strokeStyle = COR_ARVORE; c.globalAlpha = ordemNo.get(id) <= pts && ordemNo.get(o) <= pts ? 1 : .45; c.lineWidth = 3; c.beginPath(); c.moveTo(x, y); c.lineTo(x2, y2); c.stroke(); }
       }
       c.globalAlpha = 1;
       c.setLineDash([5, 4]);
@@ -705,9 +819,9 @@
         const naRota = faseDoNo.has(id), notavel = n.f & 1, chave = n.f & 2;
         const r = (chave ? 6 : notavel ? 4.5 : 2.2) * Math.max(.6, Math.min(2.2, vista.esc * 18));
         c.beginPath(); c.arc(x, y, r, 0, 7);
-        c.fillStyle = naRota ? (ordemNo.get(id) <= pts ? CORES_FASE[faseDoNo.get(id) % 7] : '#0b131c') : (notavel ? '#4a5b6d' : '#33424f');
+        c.fillStyle = naRota ? (ordemNo.get(id) <= pts ? COR_ARVORE : '#0b131c') : (notavel ? '#4a5b6d' : '#33424f');
         c.fill();
-        if (naRota) { c.lineWidth = 2; c.strokeStyle = CORES_FASE[faseDoNo.get(id) % 7]; c.stroke(); }
+        if (naRota) { c.lineWidth = 2; c.strokeStyle = COR_ARVORE; c.stroke(); }
         else if (conjDoNo.has(id)) { c.lineWidth = 2.5; c.strokeStyle = CORES_CONJ[conjDoNo.get(id)] || '#fff'; c.stroke(); }
       }
       c.font = '600 12px system-ui'; c.textAlign = 'center';
@@ -719,7 +833,7 @@
         for (const [l, outros] of [[de, para], [para, de]]) for (const a of l) { const m = perto(a, outros); if (m) { c.moveTo(...tela(A.nos[a])); c.lineTo(...tela(A.nos[m.b])); } }
         c.stroke(); c.setLineDash([]);
         const escritos = [];
-        for (const [l, cor] of [[de, '#f2c14e'], [para, '#7fd6ff']]) for (const id of l) {
+        for (const [l, cor] of [[de, '#ffffff'], [para, '#7fd6ff']]) for (const id of l) {
           const [x, y] = tela(A.nos[id]), nome = Rota.noDaClasse(A, id, plano.classe).n;
           c.lineWidth = 3; c.strokeStyle = cor; c.beginPath(); c.arc(x, y, 12, 0, 7); c.stroke();
           const larg = c.measureText(nome).width / 2;
@@ -754,7 +868,7 @@
     }, { passive: false });
     requestAnimationFrame(() => { enquadrar(); pintar(); });
     const botaoVista = h('button', { onclick: () => { vista.inteira = !vista.inteira; botaoVista.textContent = vista.inteira ? 'Ver só a rota' : 'Ver árvore inteira'; enquadrar(); pintar(); } }, 'Ver árvore inteira');
-    const avisoLiga = h('p', { hidden: true }, h('b', { class: 'ouro' }, 'Amarelo'), ': de onde vem. Azul: onde rende. ', h('button', { onclick: () => { vista.liga = null; avisoLiga.hidden = true; enquadrar(); pintar(); } }, 'Voltar para a rota'));
+    const avisoLiga = h('p', { hidden: true }, h('b', {}, 'Branco'), ': de onde vem. Azul: onde rende. ', h('button', { onclick: () => { vista.liga = null; avisoLiga.hidden = true; enquadrar(); pintar(); } }, 'Voltar para a rota'));
     const verLiga = (de, para) => { vista.liga = { de, para }; avisoLiga.hidden = false; enquadrar(); pintar(); mapa.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
     const idxAtual = faseDoNivel(guia, p.nivel);
     const atrib = planoAtributosDaFase(guia, p, idxAtual);
@@ -762,7 +876,7 @@
       h('section', { class: 'painel' },
         h('div', { class: 'linha-item', style: null }, h('div', {}, h('h2', {}, 'Árvore passiva'), h('p', {}, `Rota calculada nos dados reais (patch ${A.patch}): ${plano.passos.filter(s => !s.opcional && !s.erro).reduce((t, s) => t + s.custo, 0)} pontos no plano principal${plano.passos.some(s => s.opcional) ? ', mais ' + plano.passos.filter(s => s.opcional && !s.erro).reduce((t, s) => t + s.custo, 0) + ' opcionais' : ''}. No nível ${p.nivel} você tem ${pts}. Arraste para mover, use a roda do mouse para aproximar e passe o mouse para ver cada ponto.`)), botaoVista),
         avisoLiga, mapa,
-        h('div', { class: 'legenda' }, guia.fases.map((f, i) => h('span', {}, h('i', { style: null, class: 'cor-fase-' + i }), `${i + 1}. ${f.nome}`)), ac && ac.alternativaVence && ac.vista ? ac.vista.conjuntos.map(cj => h('span', {}, h('i', { class: 'conj-' + cj.nome }), `Conjunto ${cj.nome} (tracejado) · ${ac.vista.nome}`)) : null, s2 ? h('span', {}, h('i', { class: 'conj-II' }), `Set secundário (tracejado) · ${s2.arma}`) : null, h('span', {}, 'Cheio = já coberto pelos seus pontos; vazado = falta pegar.'))),
+        h('div', { class: 'legenda' }, h('span', {}, h('i', { class: 'cor-arvore' }), 'Árvore principal'), ac && ac.alternativaVence && ac.vista ? ac.vista.conjuntos.map(cj => h('span', {}, h('i', { class: 'conj-' + cj.nome }), `Conjunto ${cj.nome} (tracejado) · ${ac.vista.nome}`)) : null, s2 ? h('span', {}, h('i', { class: 'conj-II' }), `Set secundário (tracejado) · ${s2.arma}`) : null, h('span', {}, 'Cheio = já coberto pelos seus pontos; vazado = falta pegar.'))),
       guia.calculo ? ligacoesDe(guia.calculo.ligacoes, verLiga) : null,
       h('section', { class: 'painel lista-alvos' }, h('h2', {}, 'Ordem dos pontos'),
         h('p', {}, `Nós "Atributo": ${atrib.plan.livres ? 'dos que você já tem, ' + textoDistribuicao(atrib.plan) + '.' : 'escolha o que a aba Agora indicar.'}`),
@@ -872,6 +986,24 @@
     ];
   }
 
+  // A build explicada para quem nunca jogou: como a luta acontece e o que cada peça faz, por que está ali e o que se perde sem ela.
+  function abaExplica(guia) {
+    const x = guia.explica;
+    const peca = (q, gema) => h('li', { class: 'peca' }, h('div', {}, gema ? icone(q.nome, true) : null, h('b', {}, q.nome), q.papel ? [' ', h('span', { class: 'etiqueta ' + (q.papel === 'Dano' ? 'e-aviso' : q.papel === 'Defesa' ? 'e-info' : 'e-ok') }, q.papel)] : null),
+      q.faz.length > 1 ? h('ul', {}, q.faz.map(t => h('li', {}, t))) : h('p', {}, q.faz[0]), q.porque ? h('p', {}, h('b', {}, 'Por que está aqui: '), q.porque) : null, q.sem ? h('p', { class: 'sem' }, q.sem) : null,
+      Array.isArray(q.outras) && q.outras.length ? h('details', {}, h('summary', {}, 'Por que não as outras'), h('ul', {}, q.outras.map(t => h('li', {}, t)))) : null);
+    return [
+      h('section', { class: 'painel destaque' }, h('h2', {}, 'A build em poucas palavras'), h('p', { class: 'grande' }, x.frase), h('p', {}, x.defesa)),
+      h('section', { class: 'painel' }, h('h2', {}, 'Como a luta acontece'), h('ol', { class: 'combo' }, x.passos.map(s => h('li', {}, h('b', {}, s.titulo + '. '), s.texto))),
+        x.avisos.length ? h('ul', {}, x.avisos.map(a => h('li', {}, a))) : null),
+      lista(x.correntes).length ? h('section', { class: 'painel explica' }, h('h2', {}, 'Como as peças se ajudam'), h('p', {}, 'Uma peça causa um efeito e outra aproveita. Se você tirar uma das pontas, a outra perde força.'),
+        h('ul', { class: 'pecas' }, x.correntes.map(c => h('li', { class: 'peca' }, h('b', {}, c.titulo), h('p', {}, c.faz), h('p', {}, h('b', {}, 'Vem de: '), c.quem, '.', c.usa ? [h('br'), h('b', {}, 'Quem aproveita: '), c.usa, '.'] : null),
+          c.cuida ? h('p', {}, etiqueta('aviso', 'Atenção'), ' ', c.cuida) : null, c.vale ? h('p', { class: 'sem' }, c.vale) : null)))) : null,
+      x.grupos.map((g, i) => h('details', { class: 'painel explica', open: i === 0 ? '' : null }, h('summary', {}, `${g.titulo} (${g.pecas.length})`), h('p', {}, g.intro), h('ul', { class: 'pecas' }, g.pecas.map(q => peca(q, /^(Habilidades|Suportes)$/.test(g.titulo)))))),
+      x.provado ? h('p', {}, h('small', {}, 'O app mediu "sem ela" tirando uma peça de cada vez da build pronta. As porcentagens não se somam, porque as peças dependem umas das outras.')) : null,
+      h('details', { class: 'painel explica' }, h('summary', {}, `Palavras do jogo (${x.palavras.length})`), h('dl', {}, x.palavras.map(w => [h('dt', {}, w.nome), h('dd', {}, w.quer)])))];
+  }
+
   // Como o otimizador chegou nesta build: o que foi comparado e por quê.
   function abaCalculo(guia) {
     const c = guia.calculo, fmt = n => Math.round(n || 0).toLocaleString('pt-BR');
@@ -913,10 +1045,10 @@
     const pedir = () => { const k = chavePedido(); pedidos.set(k, { estado: 'fila', segundos: 0 }); desenhar(); consultar(k, combinacao(), true); };
     if (d.estado === 'carregando') return [h('section', { class: 'painel destaque' }, h('h1', {}, titulo), h('p', {}, 'Abrindo a build…'))];
     if (d.estado === 'fila' || d.estado === 'calculando') return [h('section', { class: 'painel destaque' }, h('h1', {}, titulo), h('h3', {}, d.estado === 'fila' ? 'Na fila para calcular…' : `Calculando há ${d.segundos} segundos…`),
-      h('progress', { max: 180, value: Math.min(175, d.segundos || 0), 'aria-label': 'Progresso estimado' }), h('p', {}, 'Leva de 2 a 4 minutos. O app está testando ascensão, árvore, suportes, itens únicos, joias e set secundário. Pode mexer em outra build enquanto isso; esta fica guardada.'))];
+      h('progress', { max: 480, value: Math.min(470, d.segundos || 0), 'aria-label': 'Progresso estimado' }), h('p', {}, 'Leva de 5 a 8 minutos. O app está testando ascensão, árvore, suportes, itens únicos, joias e set secundário. Pode mexer em outra build enquanto isso; esta fica guardada.'))];
     return [h('section', { class: 'painel destaque' }, h('h1', {}, titulo),
       d.estado === 'erro' ? h('p', {}, etiqueta('erro', 'Não deu certo'), ' ', d.erro) : h('p', {}, 'Esta combinação ainda não foi calculada. O app monta tudo para ela: árvore do nível 1 ao 90, suportes, itens, únicos que combinam e set secundário.'),
-      h('button', { class: 'principal', onclick: pedir }, d.estado === 'erro' ? 'Tentar de novo' : 'Montar esta build (2 a 4 minutos)'))];
+      h('button', { class: 'principal', onclick: pedir }, d.estado === 'erro' ? 'Tentar de novo' : 'Montar esta build (5 a 8 minutos)'))];
   }
 
   function semGuia() {
@@ -1009,7 +1141,7 @@
   function devolutiva(estilo) {
     const p = perfil(), hp = habPrincipal(meu), nova = OPC.armas[p.arma].nome.toLowerCase(), atual = meu.itens.find(i => i.slot === 'Weapon 1'), out = [];
     const reNo = TIPO_NO[meu.arma], reGema = TIPO_GEMA[meu.arma], reNova = TIPO_GEMA[p.arma];
-    const presos = reNo ? meu.nos.filter(x => A.nos[x.id] && (A.nos[x.id].s || []).some(s => reNo.test(s))).length : 0;
+    const presos = reNo ? meu.nos.filter(x => A.nos[x.id] && (noDe(x.id).s || []).some(s => reNo.test(s))).length : 0;
     const set2 = lista(meu.itens2);
     if (estilo === 'troca') {
       const param = reGema ? [...new Set(meu.habilidades.filter(x => G[x.gema] && G[x.gema].arma && reGema.test(G[x.gema].arma) && !(reNova && reNova.test(G[x.gema].arma))).map(x => x.gema))] : [];
@@ -1124,7 +1256,7 @@
     const titulo = igual ? (sec ? `${hp.gema}, com ${sec} no conjunto II` : `Melhorar a sua ${nomeGema}`) : `${hp.gema} (${meu.ascensao || 'sem ascensão'}) → ${nomeGema} (${m.asc})${sec ? `, com ${sec} no conjunto II` : ''}`;
     if (d.estado !== 'pronto') return [h('section', { class: 'painel destaque' }, h('h1', {}, titulo),
       d.estado === 'carregando' ? h('p', {}, 'Abrindo…')
-        : d.estado === 'fila' || d.estado === 'calculando' ? [h('h3', {}, d.estado === 'fila' ? 'Na fila para calcular…' : `Calculando há ${d.segundos} segundos…`), h('progress', { max: 360, value: Math.min(350, d.segundos || 0), 'aria-label': 'Progresso estimado' }), h('p', {}, 'Leva de 3 a 7 minutos. O app parte dos seus itens, joias e árvore de verdade e mede cada troca.')]
+        : d.estado === 'fila' || d.estado === 'calculando' ? [h('h3', {}, d.estado === 'fila' ? 'Na fila para calcular…' : `Calculando há ${d.segundos} segundos…`), h('progress', { max: melhorar ? 150 : 360, value: Math.min(melhorar ? 145 : 350, d.segundos || 0), 'aria-label': 'Progresso estimado' }), h('p', {}, (melhorar ? 'Costuma levar uns 2 minutos; com pouca memória livre no computador, até 7.' : 'Leva de 3 a 7 minutos.') + ' O app parte dos seus itens, joias e árvore de verdade e mede cada troca.')]
         : [d.estado === 'erro' ? h('p', {}, etiqueta('erro', 'Não deu certo'), ' ', d.erro) : h('p', {}, melhorar ? 'O app lê itens, árvore, ascensão, gemas e as ligações entre eles. Depois traz, para cada espaço, uma peça de custo-benefício e uma de alto investimento, com o dano em primeiro lugar.' : igual ? `O app mede as habilidades de ${sec} na sua árvore e diz o que melhorar no resto da build.` : 'O app parte da sua build real, testa gemas, ascensão, árvore, itens e joias, e compara com só melhorar a atual.'),
           h('button', { class: 'principal', onclick: () => calcularMudanca(m, igual) }, d.estado === 'erro' ? 'Tentar de novo' : melhorar ? 'Analisar minha build e achar os melhores itens' : igual ? 'Calcular (2 a 5 minutos)' : 'Ver se vale a pena (2 a 5 minutos)')]), melhorar ? [blocoPeca(), avisoAtributos(), arvoreLida()] : null, comoFunciona()];
     if (!abas.some(([id]) => id === estado.abaLido)) estado.abaLido = 'resumo';
@@ -1133,6 +1265,15 @@
   }
   // Peça copiada do jogo ou do mercado: o programa de cálculo mede na build de hoje. O campo é um só, para não perder o texto quando a tela se redesenha.
   let campoPeca = null;
+  // Item copiado do jogo em português: traduz para o inglês, que é o que o cálculo e o mercado entendem. A lista (900 KB) só carrega quando precisa.
+  let listaPt = null;
+  async function emIngles(texto) {
+    if (!Traduzir.ehPortugues(texto)) return { texto, pt: false, faltou: [] };
+    listaPt ??= window.TRADUCAO_PT ? Promise.resolve() : new Promise((ok, falha) => { const s = h('script', { src: 'dados/traducao-pt.js' }); s.onload = ok; s.onerror = () => { s.remove(); listaPt = null; falha(new Error('traducao')); }; document.head.append(s); });
+    await listaPt;
+    return { ...Traduzir.paraIngles(texto, window.TRADUCAO_PT), pt: true };
+  }
+  const avisoPt = t => t.pt ? h('p', {}, h('small', {}, t.faltou.length ? `Item em português: traduzi para o inglês, menos ${t.faltou.length === 1 ? 'esta linha' : 'estas linhas'}, que fica${t.faltou.length === 1 ? '' : 'm'} de fora da conta: ${t.faltou.join(' · ')}.` : 'Item em português: traduzi para o inglês e medi.')) : null;
   function blocoPeca() {
     if (campoPeca && campoPeca.id === meu.id) return campoPeca.el;
     const texto = h('textarea', { rows: 5, maxlength: 6000, spellcheck: 'false', 'aria-label': 'Texto do item copiado', placeholder: 'Item Class: Rings\nRarity: Rare\n…' }), saida = h('div', { 'aria-live': 'polite' }), botao = h('button', { class: 'principal' }, 'Medir na minha build');
@@ -1141,13 +1282,14 @@
       if (!texto.value.trim()) { saida.replaceChildren(h('p', {}, 'Cole o texto do item primeiro.')); return; }
       botao.disabled = true; saida.replaceChildren(h('p', {}, 'Medindo… leva alguns segundos.'));
       try {
-        const r = await fetch('/api/peca', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: eu.id, texto: texto.value }) }), j = await r.json();
-        if (meu && meu.id === eu.id) saida.replaceChildren(...(r.ok ? resultadoPeca(j) : [h('p', {}, etiqueta('erro', 'Não deu certo'), ' ', j.erro || 'Tente de novo.')]).flat(Infinity).filter(Boolean));
+        const t = await emIngles(texto.value);
+        const r = await fetch('/api/peca', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: eu.id, texto: t.texto }) }), j = await r.json();
+        if (meu && meu.id === eu.id) saida.replaceChildren(...(r.ok ? [avisoPt(t), resultadoPeca(j)] : [h('p', {}, etiqueta('erro', 'Não deu certo'), ' ', j.erro || 'Tente de novo.')]).flat(Infinity).filter(Boolean));
       } catch { saida.replaceChildren(h('p', {}, etiqueta('erro', 'Não deu certo'), ' Não consegui falar com o programa de cálculo.')); }
       botao.disabled = false;
     });
     eu.el = h('section', { class: 'painel peca' }, h('h2', {}, 'Achou uma peça? Veja antes de comprar'),
-      h('p', {}, 'Copie o item e cole aqui. No jogo, em inglês: mouse em cima do item e Ctrl+C. No mercado oficial: botão de copiar do anúncio.'), texto, botao, saida);
+      h('p', {}, 'Copie o item e cole aqui. No jogo, em inglês ou português: mouse em cima do item e Ctrl+C. No mercado oficial: botão de copiar do anúncio.'), texto, botao, saida);
     campoPeca = eu;
     return eu.el;
   }
@@ -1214,17 +1356,23 @@
     if (e.faltaRes > 0.5) p.push(`Fogo, frio ou raio ficam abaixo de 75% (${resistencias(d)}).`);
     if (d.falta > j.falta + 0.5) p.push(`Passam a faltar ${Math.round(d.falta - j.falta)} pontos de atributo para usar tudo.`);
     if ((d.espiritoLivre || 0) < Math.min(0, j.espiritoLivre || 0) - 0.5) p.push(`Passam a faltar ${Math.round(Math.min(0, j.espiritoLivre || 0) - d.espiritoLivre)} de Espírito.`);
+    let graves = p.length; // o que desliga ou enfraquece a build; o resto é só aviso
     const novas = new Set(Mecanicas.ler(lista(r.item.linhas)).map(x => x.nome)), lig = ligadasMinhas()[e.slot];
     const arv = Mecanicas.acumula(nosMeus()), semUso = lista(r.item.linhas).filter(l => Mecanicas.foraDaArvore(l, arv));
     if (semUso.length) p.push(`A sua árvore não aproveita "${semUso.join('", "')}".`);
+    const mec = mecanicasMinhas();
+    for (const l of lista(r.item.linhas)) { const m = Mecanicas.semUso(l, mec); if (m) p.push(`"${l}" não serve: ${m}.`); }
     const perde = lig ? lig.linhas.filter(l => !novas.has(l.mecanica)) : [];
+    graves += perde.length;
     for (const l of perde) p.push(`Perde "${l.linha}", que trabalha com ${juntar([...new Set(l.nos)])} na árvore.`);
     const cega = lista(meu.naoMede).find(x => x.onde === 'item' && x.slot === e.slot);
     if (cega && lista(cega.linhas).length) p.push(`A peça de hoje tem efeito que a conta não mede: ${lista(cega.linhas).join(' · ')}`);
+    p.graves = graves;
     return p;
   }
+  const pesoPeca = e => Math.log(Math.max(0.001, 1 + e.dano / 100)) + 0.3 * Math.log(Math.max(0.001, 1 + e.defesa / 100));
   function resultadoPeca(r) {
-    const peso = e => Math.log(Math.max(0.001, 1 + e.dano / 100)) + 0.3 * Math.log(Math.max(0.001, 1 + e.defesa / 100));
+    const peso = pesoPeca;
     const l = lista(r.espacos).map(e => ({ ...e, v: peso(e.igualada || e), p: problemasDaPeca(r, e) })).sort((x, y) => (x.p.length > 0) - (y.p.length > 0) || y.v - x.v), ignora = lista(r.ignora);
     return [h('h3', {}, `${r.item.nome}${r.item.base && r.item.base !== r.item.nome ? ` (${r.item.base})` : ''}`), l.map(e => {
       const [tipo, t] = e.v > 0.005 ? (e.igualada && peso(e) <= 0.005 ? ['aviso', e.igualada.runas ? 'Só melhora com runas' : 'Só melhora com qualidade'] : e.p.length ? ['aviso', 'Melhora, mas confira'] : ['ok', 'Vale a pena']) : e.v < -0.005 ? ['erro', 'Piora'] : ['aviso', 'Dá quase na mesma'];
@@ -1286,7 +1434,7 @@
     const faz = x => juntar(nomesMec([(G[x.gema] || {}).descricao || '']));
     return h('section', { class: 'painel' }, h('h2', {}, auto ? `Ideia: ${nome.toLowerCase()} no conjunto II` : `Conjunto II: ${nome.toLowerCase()}`),
       h('p', {}, chefe ? `Comece a luta com uma destas e troque para ${r.habilidade.para}. Elas valem pelo efeito, não pelo dano:` : `${auto ? 'O seu conjunto II está vazio. ' : ''}Use para limpar mapas e troque para ${r.habilidade.para} nos chefes.${auto ? ` Se ${r.habilidade.para} já limpa bem, pode ignorar.` : ''}${auto && melhor.dps > 2 * s.principal ? ` O cálculo pode não medir tudo que ${r.habilidade.para} faz, então desconfie da diferença.` : ''}`),
-      h('ul', {}, l.map(x => h('li', {}, h('b', {}, x.gema), x.arma !== melhor.arma ? ` (${OPC.armas[x.arma].nome.toLowerCase()})` : '', chefe ? `: ${faz(x) || 'veja o texto no jogo'}. ` : `: cerca de ${milhar(x.dps)} de dano por segundo na sua árvore. `, lista(x.suportes).length ? `Suportes: ${juntar(x.suportes)}.` : '', G[x.gema] ? h('div', {}, h('small', {}, h('q', { lang: 'en' }, G[x.gema].descricao))) : null))),
+      h('ul', {}, l.map(x => h('li', {}, icone(x.gema), h('b', {}, x.gema), x.arma !== melhor.arma ? ` (${OPC.armas[x.arma].nome.toLowerCase()})` : '', chefe ? `: ${faz(x) || 'veja o texto no jogo'}. ` : `: cerca de ${milhar(x.dps)} de dano por segundo na sua árvore. `, lista(x.suportes).length ? `Suportes: ${juntar(x.suportes)}.` : '', G[x.gema] ? h('div', {}, h('small', {}, h('q', { lang: 'en' }, G[x.gema].descricao))) : null))),
       chefe ? null : h('p', {}, h('small', {}, `${r.habilidade.para} marca ${milhar(s.principal)}. O dano é contra um alvo só; em mapas, o que conta é a área.`)),
       !chefe && lista(s.ocupada).length && !melhor.sua ? h('p', {}, h('b', {}, 'Minha sugestão: '), melhor.dps < s.principal ? `só vale se limpar mapa for o que te incomoda hoje, porque ${r.habilidade.para} bate mais forte e você abre mão do que está no conjunto II.` : `vale testar: nesta conta ela bate mais que ${r.habilidade.para}, mas você abre mão do que está no conjunto II.`) : null,
       aviso.map(t => h('p', {}, etiqueta('aviso', 'Atenção'), ' ', t)),
@@ -1437,17 +1585,17 @@
     const trocas = trocasDe(r);
     const troca = (esq, dir) => h('div', { class: 'troca' }, h('div', {}, h('h3', { class: 'sai' }, 'Tirar'), esq), h('div', {}, h('h3', { class: 'entra' }, 'Colocar'), dir));
     const passos = [];
-    if (hab.de !== hab.para) passos.push([`Troque a habilidade: ${hab.de || '—'} → ${hab.para}`, h('p', {}, hab.jaTem ? 'Você já tem esta gema: passe os suportes abaixo para ela.' : `Consiga a gema ${hab.para}. O cálculo usa ela no nível ${hab.nivel}.`)]);
+    if (hab.de !== hab.para) passos.push([`Troque a habilidade: ${hab.de || '—'} → ${hab.para}`, h('p', {}, icone(hab.de, true), hab.de ? ' → ' : '', icone(hab.para, true)), h('p', {}, hab.jaTem ? 'Você já tem esta gema: passe os suportes abaixo para ela.' : `Consiga a gema ${hab.para}. O cálculo usa ela no nível ${hab.nivel}.`)]);
     const sSai = sAntes.filter(s => !sDepois.includes(s)), sEntra = sDepois.filter(s => !sAntes.includes(s));
-    if (sSai.length || sEntra.length) passos.push([`Suportes de ${hab.para}`, h('div', {}, troca(h('ul', {}, sSai.length ? sSai.map(s => h('li', {}, s)) : h('li', {}, 'nenhum')), h('ul', {}, sEntra.map(s => h('li', {}, h('b', {}, s), meus.has(s) ? ' (você já tem)' : '')))), h('p', {}, 'A lista final: ', h('b', {}, sDepois.join(', ')), '.'))]);
+    if (sSai.length || sEntra.length) passos.push([`Suportes de ${hab.para}`, h('div', {}, troca(h('ul', {}, sSai.length ? sSai.map(s => h('li', {}, icone(s), s)) : h('li', {}, 'nenhum')), h('ul', {}, sEntra.map(s => h('li', {}, icone(s), h('b', {}, s), meus.has(s) ? ' (você já tem)' : '')))), h('p', {}, 'A lista final: ', h('b', {}, sDepois.join(', ')), '.'))]);
     if (r.linhagem) passos.push([`Compre o suporte de linhagem ${r.linhagem.gema}`, h('p', {}, `Entra no lugar de ${r.linhagem.sai}: ${sinal(r.linhagem.dano)} de dano por ${div(r.linhagem.preco)}. Já está na lista de suportes acima.`)]);
     if (aTira.length || aPoe.length) passos.push([r.ascensao.de === r.ascensao.para ? 'Redistribua a ascensão' : `Mude a ascensão: ${r.ascensao.de || '—'} → ${r.ascensao.para}`, h('div', {}, r.ascensao.de === r.ascensao.para ? null : h('p', {}, 'O jogo permite trocar de ascensão dentro da mesma classe. Confira no jogo as condições e o custo antes de devolver os pontos.'), troca(aTira.length ? listaNos(aTira, cl) : h('p', {}, 'nada'), listaNos(aPoe, cl)))]);
     if (tira.length || poe.length) passos.push([r.arvoreModo === 'refazer' ? `Refaça a árvore: tire ${tira.length} pontos e pegue ${poe.length}` : `Ajuste a árvore: tire ${tira.length} pontos e pegue ${poe.length}`, h('div', {},
       r.arvoreModo === 'refazer' ? h('p', {}, 'Ajustar a árvore atual rendia bem menos, por isso ela muda quase toda. Os pontos próprios de cada conjunto de armas viram pontos comuns.') : null,
       mapaMudanca(antes, depois, meu.classe), troca(listaNos(tira, cl), listaNos(poe, cl)),
       r.atributos ? h('p', {}, `Nos nós "Atributo", a divisão final é: ${r.atributos.Str} em Força, ${r.atributos.Dex} em Destreza e ${r.atributos.Int} em Inteligência.`) : null)]);
-    if (comItens && trocas.length) passos.push([trocas.length === 1 ? 'Troque este item' : `Troque estes ${trocas.length} itens, nesta ordem`, h('div', {}, h('ol', {}, trocas.map(i => h('li', {}, h('b', {}, ESPACO_PT[i.slot] + ': '), h('span', { class: 'sai' }, i.antes ? i.antes.nome : 'vazio'), ' → ', h('span', { class: 'entra' }, nomeNovo(i)), ' · ', precoItem(i), ' ', efeito(i)))), h('p', {}, 'Os atributos e a busca de cada um estão em Itens e joias.'), gastoDe(r))]);
-    if (comItens && lista(r.joias).length) passos.push([`Troque ${r.joias.length === 1 ? 'uma joia' : r.joias.length + ' joias'}`, h('ul', {}, r.joias.map(j => h('li', {}, h('span', { class: 'sai' }, j.antes ? j.antes.nome : 'encaixe vazio'), ' → ', h('span', { class: 'entra' }, j.tipo === 'raro' ? `${j.depois.base} rara` : j.depois.nome), ' ', efeito(j))))]);
+    if (comItens && trocas.length) passos.push([trocas.length === 1 ? 'Troque este item' : `Troque estes ${trocas.length} itens, nesta ordem`, h('div', {}, h('ol', {}, trocas.map(i => h('li', {}, h('b', {}, ESPACO_PT[i.slot] + ': '), imagemPeca(i.antes, true), h('span', { class: 'sai' }, i.antes ? i.antes.nome : 'vazio'), ' → ', imagemPeca(i.tipo === 'raro' ? { base: i.depois.base, raro: true } : i.depois, true), h('span', { class: 'entra' }, nomeNovo(i)), ' · ', precoItem(i), ' ', efeito(i)))), h('p', {}, 'Os atributos e a busca de cada um estão em Itens e joias.'), gastoDe(r))]);
+    if (comItens && lista(r.joias).length) passos.push([`Troque ${r.joias.length === 1 ? 'uma joia' : r.joias.length + ' joias'}`, h('ul', {}, r.joias.map(j => h('li', {}, imagemPeca(j.antes, true), h('span', { class: 'sai' }, j.antes ? j.antes.nome : 'encaixe vazio'), ' → ', imagemPeca(j.tipo === 'raro' ? { base: j.depois.base, raro: true } : j.depois, true), h('span', { class: 'entra' }, j.tipo === 'raro' ? `${j.depois.base} rara` : j.depois.nome), ' ', efeito(j))))]);
     if (!passos.length) passos.push(['Não precisa mudar nada', h('p', {}, 'O app não achou troca que melhore a sua build sem perder defesa. ')]);
     return h('div', {}, passos.map(([t, c], i) => h('div', { class: 'passo' }, h('span', { class: 'num' }, i + 1), h('div', {}, h('h3', {}, t), c))));
   }
@@ -1512,9 +1660,9 @@
         return h('td', { class: 'mantem' }, h('b', {}, 'Mantém a de hoje'), h('div', {}, h('small', {}, amarra(i.slot) ? `Segura ${textoFalta(amarra(i.slot).falta)} que a build precisa. Para trocar, tem que repor em outras peças: veja "Máximo poder", abaixo.` : trava === 'arvore' ? 'A árvore depende desta peça única.' : trava === 'efeito' ? 'Esta peça única tem um efeito que a conta não mede.' : id === 'custo' ? 'Nenhum único de até 3 Div nem rara de atributos médios supera a sua com folga.' : 'Nem uma rara muito boa supera a sua.')), id === 'custo' ? trocarPeca(r, i.slot, i.antes) : null);
       }
       const raro = x.tipo === 'raro', fica = raro ? lista(x.linhas).filter(k => k.fica) : [], outras = raro ? lista(x.linhas).filter(k => !k.fica) : [], chave = `${i.slot}-${id}`;
-      return h('td', {}, h('b', { class: 'entra' }, raro ? x.base || x.exemplo ? `${x.base || x.exemplo} (rara)` : 'Peça rara' : `${x.item.nome} (${x.item.base})`), h('div', {}, h('small', {}, raro ? (id === 'custo' ? (x.facil ? 'atributos médios, preço varia' : 'poucos atributos, mas altos') : x.quase ? 'quase perfeita, preço alto' : 'atributos altos, preço alto') : `${div(x.preco)} no poe.ninja${x.nivel > meu.nivel ? ` · nível ${x.nivel}` : ''}`)), h('div', {}, efeito(x)),
+      return h('td', {}, imagemNova(x), h('b', { class: 'entra' }, raro ? x.base || x.exemplo ? `${x.base || x.exemplo} (rara)` : 'Peça rara' : `${x.item.nome} (${x.item.base})`), h('div', {}, h('small', {}, raro ? (id === 'custo' ? (x.facil ? 'atributos médios, preço varia' : 'poucos atributos, mas altos') : x.quase ? 'quase perfeita, preço alto' : 'atributos altos, preço alto') : `${div(x.preco)} no poe.ninja${x.nivel > meu.nivel ? ` · nível ${x.nivel}` : ''}`)), h('div', {}, efeito(x)),
         raro ? [fica.length ? [h('small', {}, 'Fica, porque a build usa'), linhas(fica.map(k => k.linha))] : null, h('small', {}, 'O ideal'), linhas([...lista(x.total).map(k => `${fmt(k.min)} ${TOTAL_PT[k.id]}`), ...outras.map(k => k.linha)]), textoPedido(i.antes, x)] : [linhas(x.item.linhas), x.varia ? h('p', { class: 'sai' }, h('small', {}, 'Parte das linhas deste item é sorteada. O ganho vale para um com as linhas acima: confira antes de comprar.')) : null, porqueDe({ antes: i.antes, depois: x.item })],
-        buscarItem(i.slot, raro ? { ...i.antes, tipo: x.item.tipo, sub: x.item.sub, procura: { linhas: x.linhas, total: x.total, base: x.base, reqMax: x.reqMax }, valorInicial: id === 'alto' ? 30 : x.facil ? 2 : 5 } : x.item, raro, x.preco, null, chave));
+        buscarItem(i.slot, raro ? { ...i.antes, tipo: x.item.tipo, sub: x.item.sub, procura: { linhas: x.linhas, total: x.total, base: x.base, exemplo: x.exemplo, reqMax: x.reqMax }, valorInicial: id === 'alto' ? 30 : x.facil ? 2 : 5 } : x.item, raro, x.preco, null, chave));
     };
     const total = (p, id) => h('td', {}, h('b', {}, `${milhar(p.depois.dps)} de dano/s`), h('div', {}, efeito({ dano: pct1(p.depois.dps, r.antes.dps), defesa: pct1(p.depois.ehp, r.antes.ehp) })), h('div', {}, h('small', {}, resistencias(p.depois))), h('div', {}, h('small', {}, `${p.gasto > 0 ? `${div(p.gasto)} em itens únicos` : 'Nenhum item único'}${p.raros ? ` · ${p.raros} ${p.raros === 1 ? 'rara à parte' : 'raras à parte'}` : ''}`)), Object.keys(runas[id]).length ? h('div', { class: 'sai' }, h('small', {}, `Reponha nas peças novas as runas de ${juntar(Object.keys(runas[id]).map(k => ATR_PT[k]))} que você usa hoje: com todas as trocas e sem elas, faltam ${textoFalta(runas[id])}.`)) : null);
     const ordem = id => lista(pl[id].itens).slice().sort((x, y) => x.ordem - y.ordem).map(x => ESPACO_PT[x.slot]);
@@ -1523,8 +1671,8 @@
       ['custo', 'alto'].map(id => ordem(id).length ? h('p', {}, h('b', {}, id === 'custo' ? 'Ordem de compra, custo-benefício: ' : 'Ordem de compra, alto investimento: '), ordem(id).join(' → ') + '.') : null),
       h('div', { class: 'rola' }, h('table', { class: 'tabela itens3' }, h('thead', {}, h('tr', {}, ['', 'Como está hoje', 'Custo-benefício', 'Alto investimento'].map(x => h('th', {}, x)))),
         h('tbody', {}, h('tr', {}, h('th', {}, 'Total'), h('td', {}, h('b', {}, `${milhar(r.antes.dps)} de dano/s`), h('div', {}, h('small', {}, `${milhar(r.antes.ehp)} de vida efetiva`)), h('div', {}, h('small', {}, resistencias(r.antes)))), total(pl.custo, 'custo'), total(pl.alto, 'alto')),
-          lista(r.itens).map(i => h('tr', {}, h('th', {}, ESPACO_PT[i.slot] || i.slot, qualArma(i.slot)), h('td', {}, i.antes ? [h('b', {}, i.antes.nome), h('div', {}, h('small', {}, i.antes.base)), linhas(i.antes.linhas), ligacao(i.slot)] : 'vazio'), col('custo', i), col('alto', i)))))),
-      h('p', {}, h('small', {}, 'O ganho de cada peça conta as que vêm antes na ordem de compra. Únicos: preço do poe.ninja. Raras: o app diz o que pedir e o mercado oficial mostra as que estão à venda com o preço; ele não lê os anúncios sozinho.')));
+          lista(r.itens).map(i => h('tr', {}, h('th', {}, ESPACO_PT[i.slot] || i.slot, qualArma(i.slot)), h('td', {}, i.antes ? [imagemPeca(i.antes), h('b', {}, i.antes.nome), h('div', {}, h('small', {}, i.antes.base)), linhas(i.antes.linhas), ligacao(i.slot)] : 'vazio'), col('custo', i), col('alto', i)))))),
+      h('p', {}, h('small', {}, 'O ganho de cada peça conta as que vêm antes na ordem de compra. Únicos: preço do poe.ninja. Raras: o app diz o que pedir, e "Achar a melhor para mim" mede os anúncios à venda na sua build.')));
   }
   // Máximo poder: o conjunto inteiro muda junto. Mostra cada jeito de fechar a conta de atributos e a ordem em que nada desliga.
   const RUNA_PT = { 'Greater Robust Rune': '+12 de Força', 'Greater Adept Rune': '+12 de Destreza', 'Greater Resolve Rune': '+12 de Inteligência' };
@@ -1559,8 +1707,8 @@
     const passo = s => s === 'arvore' ? 'pontos de atributo da árvore' : nome(s);
     const daPeca = i => lista(i.item.linhas).filter(l => RE_ATR.test(l));
     const peca = i => { const h0 = hoje(i.slot), raro = i.tipo === 'raro', ru = lista(o.runas).filter(x => x.slot === i.slot);
-      return h('tr', {}, h('th', {}, ESPACO_PT[i.slot] || i.slot), h('td', {}, h0 ? [h('b', {}, h0.nome), h('div', {}, h('small', {}, h0.base))] : 'vazio'),
-        h('td', {}, h('b', { class: 'entra' }, raro ? i.base || i.exemplo || /^Weapon/.test(i.slot) ? `${i.base || i.exemplo || i.item.base} (rara)` : 'Peça rara' : `${i.item.nome} (${i.item.base})`), h('div', {}, efeito(i), raro ? null : h('small', {}, ` ${div(i.preco)} no poe.ninja`)),
+      return h('tr', {}, h('th', {}, ESPACO_PT[i.slot] || i.slot), h('td', {}, h0 ? [imagemPeca(h0), h('b', {}, h0.nome), h('div', {}, h('small', {}, h0.base))] : 'vazio'),
+        h('td', {}, imagemNova(i), h('b', { class: 'entra' }, raro ? i.base || i.exemplo || /^Weapon/.test(i.slot) ? `${i.base || i.exemplo || i.item.base} (rara)` : 'Peça rara' : `${i.item.nome} (${i.item.base})`), h('div', {}, efeito(i), raro ? null : h('small', {}, ` ${div(i.preco)} no poe.ninja`)),
           h('ul', { class: 'linhas' }, raro ? [...lista(i.total).map(k => h('li', {}, `${fmt(k.min)} ${TOTAL_PT[k.id]}`)), ...lista(i.linhas).map(k => h('li', RE_ATR.test(k.linha) ? { class: 'repoe' } : {}, k.linha))] : lista(i.item.linhas).map(l => h('li', {}, l)), ru.map(x => h('li', { class: 'repoe' }, `Runa: ${x.runa} (${RUNA_PT[x.runa] || ''})${x.sai ? ` no lugar de ${x.sai}` : ''}`))),
           raro ? textoPedido(h0 || {}, i) : null,
           buscarItem(i.slot, raro ? { ...h0, tipo: i.item.tipo, sub: i.item.sub, procura: { linhas: i.linhas, total: i.total, base: i.base, reqMax: i.reqMax }, valorInicial: 100 } : i.item, raro, i.preco, null, `${i.slot}-apice`))); };
@@ -1596,8 +1744,8 @@
       if (arma && arma.topo) return h('td', { class: 'mantem' }, h('b', {}, 'Mantém a de hoje'), h('div', {}, h('small', {}, `A sua tem ${arma.hoje} de dano${arma.fisica ? ' físico' : ''} por segundo. Para esta habilidade, o app não achou nenhuma rara realista que a supere.`)), trocarPeca(x, slot, i && i.antes));
       if (arma && i && i.acao !== 'trocar') return h('td', { class: 'mantem' }, h('b', {}, 'Mantém a de hoje'), h('div', {}, h('small', {}, `A sua tem ${arma.hoje} de dano${arma.fisica ? ' físico' : ''} por segundo, e o app não achou troca melhor de até ${x.porItem} Div. Só compensa uma rara com ${textoArma(arma)}. Costuma custar mais.`)),
         buscarItem(slot, i.antes, true, 0, arma), trocarPeca(x, slot, i.antes, true));
-      if (!i || i.acao !== 'trocar') return h('td', { class: 'mantem' }, x ? 'Mantém o de hoje' : '—', uma ? h('div', {}, h('small', {}, 'Outra opção: '), h('b', {}, uma.item.nome), h('small', {}, ` · ${div(uma.preco)} `), efeito(uma), buscarItem(slot, uma.item, false, uma.preco)) : null, trocarPeca(x, slot, i && i.antes));
-      return h('td', {}, h('b', { class: 'entra' }, nomeNovo(i)), h('div', {}, h('small', {}, precoItem(i))), h('div', {}, efeito(i)), linhas(i.depois), porqueDe(i), i.tipo === 'seu' ? null : arma ? h('div', {}, h('small', {}, `A busca pede ${textoArma(arma)}.`)) : null, buscarItem(slot, i.depois, i.tipo === 'raro', i.preco, i.tipo === 'raro' ? arma : null), i.tipo === 'raro' ? null : trocarPeca(x, slot, i.antes, false, 'Prefiro outra peça'));
+      if (!i || i.acao !== 'trocar') return h('td', { class: 'mantem' }, x ? 'Mantém o de hoje' : '—', uma ? h('div', {}, imagemPeca(uma.item, true), h('small', {}, 'Outra opção: '), h('b', {}, uma.item.nome), h('small', {}, ` · ${div(uma.preco)} `), efeito(uma), buscarItem(slot, uma.item, false, uma.preco)) : null, trocarPeca(x, slot, i && i.antes));
+      return h('td', {}, imagemNova(i), h('b', { class: 'entra' }, nomeNovo(i)), h('div', {}, h('small', {}, precoItem(i))), h('div', {}, efeito(i)), linhas(i.depois), porqueDe(i), i.tipo === 'seu' ? null : arma ? h('div', {}, h('small', {}, `A busca pede ${textoArma(arma)}.`)) : null, buscarItem(slot, i.depois, i.tipo === 'raro', i.preco, i.tipo === 'raro' ? arma : null), i.tipo === 'raro' ? null : trocarPeca(x, slot, i.antes, false, 'Prefiro outra peça'));
     };
     const semBase = !igual && !rb, esperando = eb && ['fila', 'calculando', 'carregando'].includes(eb.estado);
     const total = x => h('td', {}, gastoDe(x));
@@ -1605,7 +1753,7 @@
       semBase ? h('p', {}, esperando ? `A coluna de só melhorar ${atual} ainda está calculando.` : `Para ver a coluna de só melhorar ${atual}, use o botão de comparar, na aba Resumo.`) : null,
       h('div', { class: 'rola' }, h('table', { class: 'tabela itens3' },
         h('thead', {}, h('tr', {}, ['', 'Como está hoje', igual ? `Melhorando ${atual}` : `Mudando para ${nova}`, ...(igual || semBase ? [] : [`Só melhorando ${atual}`])].map(t => h('th', {}, t)))),
-        h('tbody', {}, lista(r.itens).map(i => h('tr', {}, h('th', {}, ESPACO_PT[i.slot] || i.slot, qualArma(i.slot)), h('td', {}, i.antes ? [h('b', {}, i.antes.nome), h('div', {}, h('small', {}, i.antes.base)), linhas(i.antes)] : 'vazio'), col(r, i.slot), igual || semBase ? null : col(rb, i.slot))),
+        h('tbody', {}, lista(r.itens).map(i => h('tr', {}, h('th', {}, ESPACO_PT[i.slot] || i.slot, qualArma(i.slot)), h('td', {}, i.antes ? [imagemPeca(i.antes), h('b', {}, i.antes.nome), h('div', {}, h('small', {}, i.antes.base)), linhas(i.antes)] : 'vazio'), col(r, i.slot), igual || semBase ? null : col(rb, i.slot))),
           h('tr', {}, h('th', {}, 'Custo'), h('td', {}, '—'), total(r), igual || semBase ? null : total(rb))))),
       h('p', {}, h('small', {}, `O app testou ${r.itensTestados} opções, com únicos de até ${r.porItem} Div cada. "Mantém" quer dizer que nenhuma compensou naquele espaço. Para comprar, informe o valor e a moeda e clique em Buscar: o mercado oficial abre com tudo preenchido. Nos raros, a busca pede todos os atributos mostrados, com até 10% a menos.`)));
   }
@@ -1640,18 +1788,19 @@
       if (!window.MERCADO_TUDO || !precosTudo) saida.replaceChildren(h('p', {}, 'Buscando os preços…'));
       try { await carregarValor(); } catch { if (eu === vez) saida.replaceChildren(h('p', {}, etiqueta('erro', 'Não deu certo'), ' Não consegui abrir a lista de atributos. Tente de novo.')); return; }
       if (eu !== vez) return;
-      try { saida.replaceChildren(...[resultadoValor(Valor.ler(texto.value, window.MERCADO_TUDO))].flat(Infinity).filter(Boolean)); }
+      let t; try { t = await emIngles(texto.value); } catch { if (eu === vez) saida.replaceChildren(h('p', {}, etiqueta('erro', 'Não deu certo'), ' Não consegui abrir a tradução do português. Tente de novo.')); return; }
+      if (eu !== vez) return;
+      try { saida.replaceChildren(...[avisoPt(t), resultadoValor(Valor.ler(t.texto, window.MERCADO_TUDO))].flat(Infinity).filter(Boolean)); }
       catch (err) { console.error(err); saida.replaceChildren(h('p', {}, etiqueta('erro', 'Não deu certo'), ' Não consegui ler este item.')); }
     };
     texto.addEventListener('input', avaliar);
     texto.addEventListener('focus', () => texto.select()); // o próximo Ctrl+V troca o item anterior
     quadroValor = h('section', { class: 'painel peca valor' }, h('h2', {}, 'Quanto vale meu item'),
-      h('p', {}, 'No jogo, em inglês: mouse em cima do item e Ctrl+C. Depois volte aqui e cole.'), texto, saida);
+      h('p', {}, 'No jogo, em inglês ou português: mouse em cima do item e Ctrl+C. Depois volte aqui e cole.'), texto, saida);
     carregarValor().catch(() => { /* tenta de novo ao colar */ });
     return quadroValor;
   }
   function resultadoValor(it) {
-    if (it.erro === 'portugues') return h('p', {}, etiqueta('aviso', 'Item em português'), ' O mercado só entende o texto em inglês. Mude o idioma do jogo para inglês e copie de novo.');
     if (it.erro) return h('p', {}, etiqueta('aviso', 'Não parece um item'), ' No jogo, passe o mouse no item, aperte Ctrl+C e cole aqui.');
     const unico = it.raridade === 'Unique', titulo = h('h3', {}, it.nome, it.base !== it.nome ? h('small', {}, ' · ' + it.base) : null, it.corrompido ? h('small', {}, ' · corrompido') : null);
     if (it.fechado) return [titulo, h('p', {}, etiqueta('aviso', 'Não identificado'), ' Identifique o item no jogo e copie de novo: o valor depende dos atributos.')];
@@ -1684,14 +1833,14 @@
     garantirBuild();
     const guia = guiaAtual(), p = perfil();
     const acD = guia ? analiseConjuntos(guia, p) : null;
-    const abasVisiveis = ABAS.filter(([id]) => guia && (id !== 'conjuntos' || (acD && acD.alternativaVence)) && (id !== 'calculo' || (guia && guia.calculo)) && (id !== 'set2' || (guia && guia.conjunto2)));
+    const abasVisiveis = ABAS.filter(([id]) => guia && (id !== 'conjuntos' || (acD && acD.alternativaVence)) && (id !== 'calculo' || (guia && guia.calculo)) && (id !== 'explica' || guia.explica) && (id !== 'set2' || (guia && guia.conjunto2)));
     if (guia && !abasVisiveis.some(([id]) => id === estado.aba)) estado.aba = 'agora';
     let n = 0;
     if (guia) n = achadosDoGuia(guia, p).filter(a => a.faseIdx === faseDoNivel(guia, p.nivel) && (a.nivel === 'erro' || a.nivel === 'aviso')).length;
     $('abas').replaceChildren(...abasVisiveis.map(([id, nome]) => h('button', { role: 'tab', 'aria-selected': estado.aba === id ? 'true' : 'false', onclick: () => irPara(id) }, nome, id === 'conflitos' && n ? h('span', { class: 'conta' }, n) : null)));
     let corpo;
     try {
-      corpo = !guia ? (p.arma ? telaCalculo() : semGuia()) : { agora: abaAgora, passos: abaPassos, arvore: abaArvore, conjuntos: abaConjuntos, equip: abaEquip, set2: abaSet2, conflitos: abaConflitos, calculo: abaCalculo }[estado.aba](guia, p);
+      corpo = !guia ? (p.arma ? telaCalculo() : semGuia()) : { agora: abaAgora, explica: abaExplica, passos: abaPassos, arvore: abaArvore, conjuntos: abaConjuntos, equip: abaEquip, set2: abaSet2, conflitos: abaConflitos, calculo: abaCalculo }[estado.aba](guia, p);
     } catch (err) { corpo = telaErro(err); }
     $('conteudo').replaceChildren(...[corpo].flat(Infinity).filter(Boolean));
     rodape();

@@ -8,6 +8,7 @@ global.window = {};
 require(R('dados/arvore.js')); require(R('dados/gemas.js')); require(R('dados/missoes.js'));
 const Q = require(R('motor/missoes.js'));
 require(R('motor/mecanicas.js'));
+const EXPLICA = require(R('motor/explicar.js')), { noDaClasse } = require(R('motor/rota.js'));
 const MEC = (globalThis.window || globalThis).Mecanicas || globalThis.Mecanicas;
 const A = window.ARVORE, M = window.MISSOES, GEMAS = window.GEMAS.gemas;
 
@@ -123,7 +124,8 @@ function montarConjunto2(c2, v) {
   const nosI = new Set(), nosII = new Set();
   if (c2.pontos) { for (const p of v.ordem) if (tirados.has(String(p.alvo))) p.caminho.forEach(id => nosI.add(String(id))); for (const p of c2.ordem || []) p.caminho.forEach(id => nosII.add(String(id))); }
   const soI = [...nosI].filter(id => !nosII.has(id)), soII = [...nosII].filter(id => !nosI.has(id));
-  return { ...base, gema: m.gema, arma: ARMA_NOME[m.arma] || m.arma, suportes: m.suportes || [], como: comoUsar(m.gema, m.tags, 'area'),
+  const mae = (Array.isArray(c2.escolhas) ? c2.escolhas : []).find(x => x.tipo === 'maestria' && x.fica), dela = mae && mae.opcoes.find(o => o.id === mae.fica);
+  return { ...base, gema: m.gema, arma: ARMA_NOME[m.arma] || m.arma, suportes: m.suportes || [], como: comoUsar(m.gema, m.tags, 'area') + (dela && (dela.dano >= 0.5 || dela.defesa >= 0.5) ? ` No conjunto II, coloque a maestria ${dela.nome.replace('Weapon Mastery: ', '')}: é a que mais ajuda esta habilidade.` : ''),
     dps: Math.round(c2.dps || m.dps), ehp: Math.round(c2.ehp || m.ehp), pontos: soII.length,
     escolhaCaminho: caminhoDoPathSeeker(soII, v),
     soI, soII, comuns: [...nosII].filter(id => nosI.has(id)),
@@ -170,12 +172,18 @@ function montar(res, G) {
   const armaNome = ARMA_NOME[v.arma] || v.arma;
   const el = elemento(v.tags);
   // A árvore que o cálculo montou diz que defesa procurar; a da classe só vale se a árvore não investe em nenhuma.
-  const arvoreSoma = MEC.acumula([...v.principal, ...v.ascensao].filter(id => A.nos[id]).map(id => ({ nome: A.nos[id].n, linhas: A.nos[id].s || [] })));
+  // Vários pontos têm nome e efeito próprios em algumas classes: tudo o que se diz deles sai da versão da classe.
+  const daClasse = A.classes.find(c => c.nome === classe), nosClasse = { ...A.nos };
+  for (const id of Object.keys((daClasse && daClasse.trocas) || {})) if (A.nos[id]) nosClasse[id] = noDaClasse(A, id, daClasse);
+  const arvoreSoma = MEC.acumula([...v.principal, ...v.ascensao].filter(id => A.nos[id]).map(id => ({ nome: nosClasse[id].n, linhas: nosClasse[id].s || [] })));
   const classeUsa = (v.vida1 ? ESCUDO[classe] || 'Energy Shield' : DEFESA[classe] || 'Evasion').split('/').map(x => x.replace('Energy Shield', 'EnergyShield'));
   const soma = Object.fromEntries(arvoreSoma.defesa.map(d => [d.id, d])), serve = classeUsa.filter(k => arvoreSoma.serve[k]), tambem = arvoreSoma.investe ? arvoreSoma.defesa.filter(d => arvoreSoma.serve[d.id] && d.soma > 0 && !classeUsa.includes(d.id)) : [];
   const defesaTxt = (serve.length ? serve : classeUsa).map(k => soma[k].nome).join(' e ') + (tambem.length ? ` (a árvore também fortalece ${tambem.map(d => d.nome).join(' e ')})` : '');
   // Buffs: os que o cálculo mediu (ganho real) e, se não houver, a regra do elemento e da defesa (marcada como não calculada).
-  const buffs = (v.buffs || []).map(b => ({ gema: b.gema, espirito: b.espirito, nivel: b.nivel, calculado: true }));
+  // Habilidade que gasta um recurso: quem junta e quem fornece entram junto com ela.
+  const ciclo = v.ciclo && !v.ciclo.semFonte ? v.ciclo : null, fontes = ciclo ? (Array.isArray(ciclo.fontes) ? ciclo.fontes : []).filter(f => f.tipo === 'gema' && f.porSegundo > 0) : [];
+  const buffs = fontes.filter(f => f.espirito).map(f => ({ gema: f.nome, espirito: f.espirito, nivel: f.nivel || 1, calculado: true, fonte: true }))
+    .concat((v.buffs || []).filter(b => !fontes.some(f => f.nome === b.gema)).map(b => ({ gema: b.gema, espirito: b.espirito, nivel: b.nivel, calculado: true })));
   if (!buffs.length) {
     const sugeridos = [HERALD[el]];
     if (serve.includes('Evasion')) sugeridos.push('Wind Dancer');
@@ -228,7 +236,14 @@ function montar(res, G) {
     const area = !temTag(principal && principal.tags, 'AoE') && hs.find(h => h !== principal && temTag(h.tags, 'AoE'));
     if (area) habilidades.push({ gema: area.gema, papel: 'Limpar grupos', suportes: area.suportes, como: comoUsar(area.gema, area.tags, 'area'), dps: Math.round(area.dps) });
     else if (ultima && !mainArea && areaMesma) habilidades.push({ gema: areaMesma.gema, papel: 'Limpar grupos', suportes: areaMesma.suportes, como: comoUsar(areaMesma.gema, areaMesma.tags, 'area'), dps: Math.round(areaMesma.dps) });
-    const segunda = hs.find(h => h !== principal && h !== area && h.gema !== (habilidades[1] && habilidades[1].gema));
+    if (ciclo && principal && principal.gema === v.gema) {
+      const j = ciclo.enquanto, plural = ciclo.recurso !== 'glory' && ciclo.recurso !== 'combo';
+      habilidades[0].como = `É o golpe forte: precisa de ${plural ? ciclo.precisa + ' ' + ciclo.nome.toLowerCase() : ciclo.precisa + ' de ' + ciclo.nome} para render tudo. Junte com ${j.gema}, solte e junte de novo.`;
+      const ja = habilidades.findIndex(h => h.gema === j.gema); if (ja > 0) habilidades.splice(ja, 1);
+      if (abre(G[j.gema]) <= fz.niveis[1]) habilidades.splice(1, 0, { gema: j.gema, papel: 'Para juntar ' + (plural ? 'cargas' : ciclo.nome), suportes: (Array.isArray(j.suportes) ? j.suportes : []).filter(x => (abre(G[x]) > 1 ? abre(G[x]) : (G[x] && G[x].nivelItem) || 1) <= fz.niveis[1]), como: comoUsar(j.gema, j.tags, 'area').replace('Use para limpar grupos de monstros.', `Use enquanto junta ${plural ? 'as cargas' : ciclo.nome}: é com ela que você passa a maior parte da luta.`), dps: ultima ? Math.round(j.dps) : undefined });
+      for (const f of fontes) if (!f.espirito && (f.nivel || 1) <= fz.niveis[1]) habilidades.push({ gema: f.nome, papel: 'Dá cargas', suportes: [], como: `Dá carga ${f.quando}.` });
+    }
+    const segunda = !(ciclo && principal && principal.gema === v.gema) && hs.find(h => h !== principal && h !== area && h.gema !== (habilidades[1] && habilidades[1].gema));
     if (segunda && principal && segunda.dps >= 0.9 * principal.dps) habilidades.push({ gema: segunda.gema, papel: 'Alternativa', suportes: segunda.suportes, como: comoUsar(segunda.gema, segunda.tags, 'alternativa'), dps: Math.round(segunda.dps) });
     // A habilidade da build ainda não abriu no nível 1? Diz com qual começar.
     if (i === 0 && principal && habilidades.every(h => abre(G[h.gema]) > 1)) {
@@ -241,7 +256,7 @@ function montar(res, G) {
     const buffsFase = [];
     for (const b of buffs) if (b.nivel <= fz.niveis[1] && usado + b.espirito <= esp) { usado += b.espirito; buffsFase.push(b); }
     for (const b of buffsFase) habilidades.push({ gema: b.gema, papel: 'Buff de Espírito', suportes: [],
-      como: b.calculado ? 'O cálculo mostrou ganho com este buff ligado.' : `Sugerido pela regra (${b.gema.startsWith('Herald') ? 'combina com o dano de ' + PT_TAG[el] : 'combina com a defesa da build'}); o Path of Building não mede o ganho dele: confira no jogo.` });
+      como: b.fonte ? 'Deixe ligado: é daqui que vem parte das cargas que a habilidade principal gasta.' : b.calculado ? 'O cálculo mostrou ganho com este buff ligado.' : `Sugerido pela regra (${b.gema.startsWith('Herald') ? 'combina com o dano de ' + PT_TAG[el] : 'combina com a defesa da build'}); o Path of Building não mede o ganho dele: confira no jogo.` });
 
     const arma = (fz.itens || [])[0];
     const itens = [];
@@ -275,7 +290,8 @@ function montar(res, G) {
     const combo = [];
     const opcao = ascensaoFase.some(x => (window.ARVORE.nos[x.id] || {}).n === 'Path Seeker') && caminhoDoPathSeeker(v.principal.map(String).filter(id => window.ARVORE.nos[id]), v);
     if (opcao) dicas.unshift(`Em Path Seeker, escolha a opção "${opcao}". Parte desta árvore começa no início dessa classe.`);
-    if (principal) combo.push(`${principal.gema} no alvo principal`);
+    if (ciclo && principal && principal.gema === v.gema) combo.push(`${ciclo.enquanto.gema} até juntar ${ciclo.recurso === 'glory' || ciclo.recurso === 'combo' ? ciclo.nome : 'as cargas'}`, `${v.gema} para descarregar, e recomece`);
+    else if (principal) combo.push(`${principal.gema} no alvo principal`);
     if (habilidades[1] && habilidades[1].papel === 'Limpar grupos') combo.push(`${habilidades[1].gema} em grupos de monstros`);
     if (buffsFase.length) combo.push(`Mantenha ligado: ${buffsFase.map(b => b.gema).join(', ')}`);
     return {
@@ -297,6 +313,7 @@ function montar(res, G) {
     resumo: `${v.gema} com ${armaNome.toLowerCase()}. No nível 90 chega a ${fmt(v.dps)} de dano por segundo contra chefe e ${fmt(v.ehp)} de vida efetiva, com itens raros comuns.${v.vida1 ? ` Joga com 1 de vida (Chaos Inoculation): a defesa é o escudo de energia, ${fmt(v.es)}.` : ''}`,
     arma: armaNome, armaTipos,
     necessidades: {}, arvoreSoma,
+    explica: EXPLICA.build(v, nosClasse, { classe, ascensao, armaNome, buffs: (fases.at(-1) || { habilidades: [] }).habilidades.filter(h => h.papel === 'Buff de Espírito').map(h => h.gema), itens: [...((res.fases.at(-1) || {}).itens || []), ...((res.fases.at(-1) || {}).armadura || [])], opcao: id => { const o = opcaoDoNo(v, id), e = o && OPCOES_NO[id][v.variantes[id]]; return o ? { nome: o, linhas: e.n && o === e.n ? e.s : [] } : null; }, descricao: n => G[n] && G[n].descricao ? `Texto do jogo: ${G[n].descricao}` : null }),
     calculo: {
       dps: Math.round(v.dps), ehp: Math.round(v.ehp), vida: Math.round(v.vida || 0), escudo: Math.round(v.es || 0), vida1: v.vida1 ? explicarVida1(v, ascensao, res.outroCaminho) : null,
       semVida1: v.vida1 ? null : res.outroCaminho ? { gema: res.outroCaminho.gema, dps: Math.round(res.outroCaminho.dps), ehp: Math.round(res.outroCaminho.ehp), perto: !!res.outroCaminho.perto } : res.vida1Custa ? 'custo' : null, pontos: res.pontos, nivel: res.nivel,
@@ -332,7 +349,7 @@ function main() {
   // Opções de arma e habilidade que o jogador pode escolher.
   const armas = {};
   for (const id of Object.keys(ARMA_NOME)) armas[id] = { nome: ARMA_NOME[id], gemas: [] };
-  for (const e of lerJson(ETAPA_A).resultados) if (e.dps > 0 && armas[e.arma]) armas[e.arma].gemas.push({ n: e.gema, nv: (G[e.gema] && G[e.gema].nivelLiberado) || (G[e.gema] && G[e.gema].nivel && G[e.gema].nivel.min) || 1, ...(ORIGEM[e.gema] && ORIGEM[e.gema].origemAscensao ? { asc: ORIGEM[e.gema].origemAscensao } : {}) });
+  for (const e of lerJson(ETAPA_A).resultados) if (e.dps > 0 && armas[e.arma]) armas[e.arma].gemas.push({ n: e.gema, nv: (G[e.gema] && G[e.gema].nivelLiberado) || (G[e.gema] && G[e.gema].nivel && G[e.gema].nivel.min) || 1, ...(ORIGEM[e.gema] && ORIGEM[e.gema].origemAscensao ? { asc: ORIGEM[e.gema].origemAscensao } : {}), ...(/Conditional/.test(e.tags || '') ? { cond: true } : {}) });
   for (const a of Object.values(armas)) a.gemas.sort((x, y) => x.n.localeCompare(y.n));
   const cab = '// Gerado por otimizador/montar-guias.js a partir do Path of Building — não edite à mão.\n';
   fs.writeFileSync(R('guias/gerados.js'), cab + '(window.GUIAS = window.GUIAS || []).push(...' + JSON.stringify(guias, null, 1) + ');\n');

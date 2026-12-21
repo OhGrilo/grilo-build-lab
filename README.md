@@ -47,7 +47,7 @@ A tela inicial tem quatro caminhos:
 2. Diga em que nível você está, ou clique em **Vou começar agora**.
 3. Siga a aba **Agora**: ela mostra o próximo ponto, as gemas e os itens daquele momento.
 
-As outras abas mostram o passo a passo completo, a árvore desenhada, os itens e os conflitos. Se a combinação ainda não foi calculada, clique em **Montar esta build** e espere de 2 a 4 minutos. Depois ela fica guardada.
+As outras abas mostram o passo a passo completo, a árvore desenhada, os itens e os conflitos. Se a combinação ainda não foi calculada, clique em **Montar esta build** e espere de 5 a 8 minutos. Depois ela fica guardada.
 
 ### Mudar minha build
 
@@ -62,13 +62,13 @@ O app compara como você está hoje, como ficaria mudando e quanto renderia só 
 
 1. Cole o link do poe.ninja ou o código do Path of Building (nele, fica em **Import/Export Build**) e clique em **Ler minha build**.
 2. Confira **Como esta build funciona**: o app diz qual habilidade mata, qual congela e o que liga tudo. Se a principal estiver errada, troque em **Habilidade principal**.
-3. Clique em **Analisar minha build e achar os melhores itens** e espere de 3 a 7 minutos.
+3. Clique em **Analisar minha build e achar os melhores itens** e espere uns 2 minutos (até 7 se o computador estiver com pouca memória livre).
 4. Na aba **Itens e joias**, compare três colunas: como está hoje, custo-benefício e alto investimento.
 5. Logo abaixo, **Máximo poder** mostra o teto da build trocando o conjunto todo: o que sai, de onde voltam os atributos que saíram junto e a ordem de troca em que nada desliga.
 
 ### Quanto vale meu item
 
-1. No jogo, em inglês, passe o mouse no item e aperte **Ctrl+C**. Cole no app.
+1. No jogo, em inglês ou português, passe o mouse no item e aperte **Ctrl+C**. Cole no app. Em português, o app traduz o item para o inglês antes de medir.
 2. Moedas, runas, essências, gemas e únicos: o valor aparece na hora (preço do poe.ninja).
 3. Raros e mágicos: deixe marcados os atributos que importam e clique em **Ver itens parecidos**. O mercado oficial abre com os anúncios parecidos e o preço pedido em cada um.
 
@@ -76,9 +76,10 @@ O app compara como você está hoje, como ficaria mudando e quanto renderia só 
 
 1. No item sugerido, escolha quanto quer pagar e a moeda, e clique em **Buscar**. O mercado oficial abre com a busca preenchida. Entre na sua conta e passe pela verificação "sou humano", se aparecer.
 2. Se não vier nada, clique em **Veio vazio?**, que faz uma busca mais aberta.
-3. Achou um item? Copie e cole em **Achou uma peça? Veja antes de comprar**, depois clique em **Medir na minha build**. O app mostra quanto você ganha ou perde.
+3. Em **Melhorar a build atual**, para saber qual comprar: escolha o valor e clique em **Achar a melhor para mim**, logo abaixo do Buscar. Em 10 a 30 segundos, o app traz os anúncios do mercado, mede cada um na sua build e diz a peça, o vendedor e o preço. O botão **Copiar mensagem para o vendedor** prepara o recado para colar no chat do jogo. O mercado deixa umas 5 buscas a cada 5 minutos; passou disso, o app pede para esperar.
+4. Achou um item por conta própria? Copie e cole em **Achou uma peça? Veja antes de comprar**, depois clique em **Medir na minha build**. O app mostra quanto você ganha ou perde.
 
-O app não compra nada e não vê os anúncios: quem decide é você.
+O app não compra nada nem entra na sua conta: quem decide é você.
 
 ## Como o app decide
 

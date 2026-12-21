@@ -4,17 +4,22 @@
 --   luajit grilo-otimizar.lua ascensao <Classe> <Ascensão> <etapaA.json> <saida.json>
 --   luajit grilo-otimizar.lua gemas <saida.json>                  -> dados de todas as gemas para o app
 package.path = "./lua/?.lua;./lua/?/init.lua;" .. package.path
-local modo, a1, a2, a3, a4, a5, a6 = ...
+local modo, a1, a2, a3, a4, a5, a6, a7, a8 = ...
 local arqLog = io.open("../otimizador/log-" .. (modo or "x") .. "-" .. (tostring((modo == "mudar" or modo == "personagem") and a2:match("[%w_.-]+$") or a2 or a1 or "") .. (a5 or "") .. (a6 or "")):gsub("[^%w]", "") .. ".txt", "w")
 local function log(...)
   local t = {} for i = 1, select("#", ...) do t[#t + 1] = tostring(select(i, ...)) end
   arqLog:write(os.date("%H:%M:%S "), table.concat(t, " "), "\n") arqLog:flush()
 end
-dofile("HeadlessWrapper.lua")
+-- O Path of Building pede folga de memória ao abrir e nunca devolve. Num personagem real rodam várias partes ao mesmo tempo, então abre apertado.
+local PESSOAL = modo == "mudar" or modo == "personagem" or modo == "peca" or modo == "anuncios" or modo == "pesos"
+do local cg = collectgarbage
+  if PESSOAL then collectgarbage = function(a, b) return cg(a, a == "setpause" and 110 or b) end cg("setpause", 110) end
+  dofile("HeadlessWrapper.lua") collectgarbage = cg
+end
 local json = require("dkjson")
 local function ler(c) local f = assert(io.open(c, "rb")) local t = f:read("*a") f:close() return t end
 local function gravar(c, obj) local f = assert(io.open(c, "wb")) f:write(json.encode(obj, { indent = true })) f:close() end
-collectgarbage("setpause", 115) -- menos memória por processo, para rodar vários ao mesmo tempo
+collectgarbage("setpause", PESSOAL and 200 or 115) -- menos memória por processo, para rodar vários ao mesmo tempo
 local floor, max, min, logn = math.floor, math.max, math.min, math.log
 
 ---------------------------------------------------------------- pontos por nível (igual a motor/missoes.js)
@@ -343,8 +348,7 @@ local function ehDanoPrincipal(g)
   if g.name:find("DNT") or g.name:find("%[") then return false end
   local t = g.tagString or ""
   if t:find("Persistent") or t:find("Trigger") or t:find("Meta") then return false end
-  -- "Conditional": só pode ser usada depois de juntar Glory, Combo ou cargas; o PoB conta como se fosse sem parar
-  if t:find("Conditional") then return false end
+  -- "Conditional" (depois de juntar Glory, Combo ou cargas) entra no cálculo, mas o app só a usa se o jogador escolher: o PoB conta como se saísse sem parar
   -- habilidade de item único (sem gema, sem base de arma, sem ascensão): não entra
   if not permitidaSemGema(g) then return false end
   -- habilidade concedida por item único: não é uma gema que se pode escolher
@@ -425,12 +429,13 @@ local function suportesCompativeis(maxNivel)
   return lista
 end
 -- Suportes gulosos: a cada encaixe, testa todos os compatíveis e fica com o que mais sobe a nota.
-local function suportesGulosos(n, maxNivel, proibidos)
+local function suportesGulosos(n, maxNivel, proibidos, fixo) -- fixo: suporte que tem de ficar
   while #grupo.gemList > 1 + #JUNTO do table.remove(grupo.gemList) end
   reconstruir()
   local comp = suportesCompativeis(maxNivel)
   local escolhidos, familias = {}, {}
-  for _ = 1, n do
+  if fixo then grupo.gemList[#grupo.gemList + 1] = instancia(fixo, fixo.naturalMaxLevel or 1, 0) familias[fixo.gemFamily or fixo.name] = true escolhidos[1] = fixo end
+  for _ = 1 + #escolhidos, n do
     local base = nota(calcular(nil))
     local melhor, mv
     for _, s in ipairs(comp) do
@@ -482,6 +487,18 @@ end
 ---------------------------------------------------------------- árvore
 -- Os conjuntos de armas dividem os mesmos pontos: conta o comum mais o maior conjunto.
 local function pontosUsados() local p, a, _, _, w1, w2, w3 = build.spec:CountAllocNodes() return p - w1 - w2 - w3 + max(w1, w2, w3), a end
+-- Pontos em que só um vale por vez: as maestrias da Master at Arms (uma por conjunto de armas, e só conta a do conjunto na mão)
+-- e as opções de uma mesma tradição. O PoB deixa ligar todas juntas; o jogo não.
+local function irmaos(node)
+  local t = {}
+  if node.isFreeAllocate and (node.dn or ""):find("^Weapon Mastery") then
+    for _, n in pairs(build.spec.nodes) do if n.isFreeAllocate and n ~= node and n.ascendancyName == node.ascendancyName and (n.dn or ""):find("^Weapon Mastery") then t[#t + 1] = n end end
+  elseif node.isMultipleChoiceOption then
+    for _, p in ipairs(node.linked or {}) do if p.isMultipleChoice then for _, n in ipairs(p.linked) do if n.isMultipleChoiceOption and n ~= node then t[#t + 1] = n end end end end
+  end
+  table.sort(t, function(x, y) return x.id < y.id end)
+  return t
+end
 local function candidatoValido(node, asc)
   if node.alloc or not node.path or #node.path == 0 or (node.pathDist or 1000) >= 1000 then return false end
   if node.type == "ClassStart" or node.type == "AscendClassStart" or node.type == "Mastery" then return false end
@@ -491,8 +508,84 @@ local function candidatoValido(node, asc)
   if node.type == "Socket" then local s = build.itemsTab.sockets[node.id] if not (s and (s.selItemId or 0) > 0) then return false end end
   -- ponto comum não pode sair de um ponto de conjunto de armas
   if node.pathRoot and (node.pathRoot.allocMode or 0) ~= 0 then return false end
-  if asc then return node.ascendancyName == asc end
+  if asc then
+    if node.ascendancyName ~= asc then return false end
+    for _, n in ipairs(irmaos(node)) do if n.alloc then return false end end
+    return true
+  end
   return not node.ascendancyName
+end
+-- Opções que o Path of Building não mede: sem isto ficaria a primeira da lista, sirva ou não. A escolha sai da leitura do texto de cada uma.
+local LEITURA = {
+  [30726] = function(tags, o) -- Formative Years: lâminas pedem pancada no chão; a arena pede golpe físico; a areia pede derrubar o inimigo
+    if tags:find("Slam") then return 19496 end
+    local m, total = o.MainHand and o.MainHand.PhysicalHitAverage and o.MainHand or o, 0 -- ataque com arma guarda o golpe por mão
+    for _, t in ipairs({ "Physical", "Fire", "Cold", "Lightning", "Chaos" }) do total = total + (m[t .. "HitAverage"] or 0) end
+    if (m.PhysicalHitAverage or 0) > 0.3 * total then return 49529 end
+    return 52303 end,
+  [11312] = function(_, o) return (o.DeflectChance or 0) >= 50 and 176 or 7897 end, -- Into the Shadows: desviar sem ser visto só serve para quem já desvia muito
+}
+local function lerOpcoes()
+  local tags, o, mudou = grupo.gemList[1].gemData.tagString or "", build.calcsTab.mainOutput, false
+  for id, f in pairs(LEITURA) do
+    local n = build.spec.nodes[id]
+    if n and n.alloc and n.isMultipleChoiceVariant then
+      local op, ov = f(tags, o), (build.spec.hashOverrides or {})[id]
+      if not ov or ov.variantEffectId ~= op then
+        local antes, volta = nota(calcular(nil)), ov and ov.variantEffectId
+        build.spec:SwitchVariantNode(id, op) reconstruir()
+        if volta and nota(calcular(nil)) < antes - 1e-3 then build.spec:SwitchVariantNode(id, volta) reconstruir() else mudou = true log("opção lida", n.dn, op) end
+      end
+    end
+  end
+  return mudou
+end
+-- Só ataque que repete ganha com a Bombardment; os contínuos recomeçam em vez de somar.
+local function repete()
+  local s = build.calcsTab.mainEnv and build.calcsTab.mainEnv.player.mainSkill local t = s and s.skillTypes or {}
+  return t[SkillType.Barrageable] and not t[SkillType.Sustained] and true or false
+end
+-- Mede cada opção de cada grupo de irmãos ligado. Com "trocar", fica com a melhor.
+local function medirEscolhas(ordemAsc, trocar)
+  local feitos, saida, lista = {}, {}, {}
+  for _, n in pairs(build.spec.nodes) do if n.ascendancyName and (n.isFreeAllocate or n.isMultipleChoiceOption) and (n.alloc or (n.path and #n.path == 1)) then lista[#lista + 1] = n end end
+  table.sort(lista, function(x, y) if (x.alloc and 1 or 0) ~= (y.alloc and 1 or 0) then return x.alloc and true or false end return x.id < y.id end)
+  for _, n in ipairs(lista) do if not feitos[n.id] then
+    local g = irmaos(n)
+    if #g > 0 then
+      table.insert(g, 1, n) for _, x in ipairs(g) do feitos[x.id] = true end
+      local atual = n.alloc and n or nil
+      local tira = atual and { [atual] = true } or nil
+      local vazio = calcular({ removeNodes = tira })
+      local d0, e0, melhor, mv = max(1, dps(vazio)), max(1, ehp(vazio)), nil, nil
+      local r = { tipo = n.isFreeAllocate and "maestria" or "tradicao", opcoes = {} }
+      for _, x in ipairs(g) do
+        local o = x == atual and calcular(nil) or calcular({ removeNodes = tira, addNodes = { [x] = true } })
+        local v = nota(o)
+        local extra = (x.dn == "Weapon Mastery: Bombardment" and repete()) and 1.2 or 1
+        v = v + logn(extra)
+        r.opcoes[#r.opcoes + 1] = { estimado = extra > 1 or nil, id = x.id, nome = x.dn, dano = math.floor(1000 * (extra * dps(o) / d0 - 1) + 0.5) / 10, defesa = math.floor(1000 * (ehp(o) / e0 - 1) + 0.5) / 10 }
+        if not mv or v > mv + 1e-3 then melhor, mv = x, v end
+      end
+      if trocar and melhor ~= atual then
+        if atual then build.spec:DeallocSingleNode(atual) end
+        melhor.alloc = true melhor.allocMode = 0 build.spec.allocNodes[melhor.id] = melhor
+        build.spec:BuildAllDependsAndPaths() reconstruir()
+        local posto = false
+        for _, p in ipairs(ordemAsc or {}) do
+          for i, id in ipairs(p.caminho) do if atual and id == atual.id then p.caminho[i] = melhor.id posto = true end end
+          if atual and p.alvo == atual.id then p.alvo, p.nome = melhor.id, melhor.dn end
+        end
+        for _, p in ipairs(ordemAsc or {}) do for _, id in ipairs(p.caminho) do if id == melhor.id then posto = true end end end
+        if ordemAsc and not posto then ordemAsc[#ordemAsc + 1] = { alvo = melhor.id, nome = melhor.dn, tipo = melhor.type, caminho = { melhor.id }, ganho = 0 } end
+        log("escolha trocada", atual and atual.dn or "nenhuma", "por", melhor.dn)
+        atual = melhor
+      end
+      r.fica = atual and atual.id or nil
+      saida[#saida + 1] = r
+    end
+  end end
+  return saida
 end
 -- Pontos de ascensão com opções (Choice of Power, Veil of Night...): a opção muda o efeito, então é testada e guardada.
 local function variantesDe()
@@ -602,7 +695,7 @@ local function etapaA(saida, filtro)
   equipar(itensArmadura("Ranger", NIVEL_FIM))
   local res, n = {}, 0
   local gemas = {}
-  for _, g in pairs(data.gems) do if ehDanoPrincipal(g) and (not filtro or g.name:find(filtro)) then gemas[#gemas + 1] = g end end
+  for _, g in pairs(data.gems) do if ehDanoPrincipal(g) and (not filtro or (filtro == "Conditional" and (g.tagString or ""):find("Conditional")) or g.name:find(filtro)) then gemas[#gemas + 1] = g end end
   table.sort(gemas, function(a, b) if a.name ~= b.name then return a.name < b.name end return a.id < b.id end)
   do local unicas, visto = {}, {} for _, g in ipairs(gemas) do if not visto[g.name] then visto[g.name] = true unicas[#unicas + 1] = g end end gemas = unicas end
   log("habilidades candidatas", #gemas)
@@ -743,36 +836,123 @@ local function ligarOrdem(ordem)
   return nova
 end
 local function copiarOrdem(t) local c = {} for i, p in ipairs(t) do c[i] = {} for k, v in pairs(p) do c[i][k] = v end end return c end
+local ciclo -- grilo-ciclo.lua: habilidades que gastam um recurso
+local OBRIGA = {} -- pontos que a build não pode perder: são a fonte do recurso que a habilidade gasta
+local function pegarFonte(id, ordem) -- pega o ponto já com a opção que dá o recurso
+  if not pegarKeystone(id, ordem) then return false end
+  if type(OBRIGA[id]) == "number" then build.spec:SwitchVariantNode(id, OBRIGA[id]) reconstruir() end
+  return true
+end
+-- Volta a árvore para uma fotografia. O PoB passa a usar (e a mexer em) as opções escolhidas da própria fotografia:
+-- sem a cópia, a segunda volta para o mesmo ponto perde a opção de pontos como Defensive Styles.
+local function restaurar(e)
+  local c = {} for k, v in pairs(e) do c[k] = v end
+  c.hashOverrides = copyTable(e.hashOverrides, true)
+  build.spec:RestoreUndoState(c) build.spec:BuildAllDependsAndPaths() reconstruir()
+end
+-- Tira da árvore os pontos que menos rendem (até "maximo"), para gastar de novo. Devolve quantos soltou.
+local function soltarFracos(n0, maximo)
+  local perdas = {}
+  for _, n in pairs(build.spec.allocNodes) do if not n.ascendancyName and (n.type == "Normal" or n.type == "Notable") and n.depends and #n.depends > 0 and #n.depends <= 6 then
+    local t, ok = {}, true
+    for _, d in ipairs(n.depends) do t[d] = true if d.type == "Keystone" or d.type == "Socket" or d.ascendancyName or OBRIGA[d.id] then ok = false end end
+    if ok then perdas[#perdas + 1] = { n = n, t = t, k = #n.depends, v = (n0 - nota(calcular({ removeNodes = t }))) / #n.depends } end
+  end end
+  table.sort(perdas, function(a, b) if a.v ~= b.v then return a.v < b.v end return a.n.id < b.n.id end)
+  local meio = perdas[math.ceil(#perdas / 2)]
+  local livres, fora = 0, {}
+  for _, p in ipairs(perdas) do
+    if livres >= maximo or p.v > meio.v * 0.8 then break end
+    local livre = true for d in pairs(p.t) do if fora[d] then livre = false end end
+    if livre then for d in pairs(p.t) do fora[d] = true end livres = livres + p.k end
+  end
+  if livres > 0 then
+    for d in pairs(fora) do d.alloc = false build.spec.allocNodes[d.id] = nil end
+    build.spec:BuildAllDependsAndPaths() reconstruir()
+  end
+  return livres
+end
+-- Pares que só rendem juntos: um suporte cria um efeito (sangra, quebra armadura, cega...) e pontos da árvore aproveitam.
+-- Sozinho, cada lado parece fraco e a busca de uma peça por vez não pega nenhum. Aqui o par entra inteiro, a árvore é refeita em volta dele,
+-- e só fica se a build toda melhorar. Qual efeito cada suporte cria sai do próprio cálculo (grilo-ligar.lua), não de lista.
+local PARES = 3
+local function combinar(pontos, ordem, s, proibe)
+  local antes = {} do local f, r = ligar.ativos() for id in pairs(f) do antes[id] = true end for id in pairs(r) do antes[id] = true end end
+  local n0, relato = nota(calcular(nil)), {}
+  local cheios = #s >= 5
+  local tem = {} for _, x in ipairs(s) do tem[x.gemFamily or x.name] = true end
+  -- lugar que o suporte novo ocupa: o do suporte que menos faz falta
+  local vaga, pior
+  if cheios then for i = 2 + #JUNTO, #grupo.gemList do
+    local x = table.remove(grupo.gemList, i) local v = nota(calcular(nil)) table.insert(grupo.gemList, i, x)
+    if not pior or v > pior then pior, vaga = v, i end
+  end end
+  local usam = {} -- efeito -> notáveis perto da build que aproveitam
+  for _, n in pairs(build.spec.nodes) do if n.type == "Notable" and not n.alloc and not n.ascendancyName and n.path and #n.path > 0 and #n.path <= 12 then
+    for id in pairs(ligar.papel(n).usa) do if not antes[id] then usam[id] = usam[id] or {} table.insert(usam[id], n) end end
+  end end
+  for _, l in pairs(usam) do table.sort(l, function(a, b) if #a.path ~= #b.path then return #a.path < #b.path end return a.id < b.id end) end
+  local tenta = {}
+  for _, x in ipairs(suportesCompativeis(nil)) do if not tem[x.gemFamily or x.name] and not (proibe and proibe[x.name]) then
+    local sai = vaga and table.remove(grupo.gemList, vaga)
+    grupo.gemList[#grupo.gemList + 1] = instancia(x, x.naturalMaxLevel or 1, 0)
+    local o = calcular(nil)
+    local firme, rajada = ligar.estadosDe(o)
+    local novos, add, k = {}, {}, 0
+    for _, t in ipairs({ firme, rajada }) do for id in pairs(t) do if not antes[id] and usam[id] then novos[#novos + 1] = id end end end
+    table.sort(novos)
+    for _, id in ipairs(novos) do for i = 1, math.min(4, #usam[id]) do if not add[usam[id][i]] then add[usam[id][i]] = true k = k + 1 end end end
+    local v = k > 0 and nota(calcular({ addNodes = add }))
+    table.remove(grupo.gemList)
+    if sai then table.insert(grupo.gemList, vaga, sai) end
+    if v then
+      local sem = nota(calcular({ addNodes = add })) -- os mesmos pontos sem o efeito: a diferença é o que o par vale
+      tenta[#tenta + 1] = { s = x, novos = novos, vale = v - sem, efeito = table.concat(novos, "+") }
+    end
+  end end
+  table.sort(tenta, function(a, b) if a.vale ~= b.vale then return a.vale > b.vale end return a.s.name < b.s.name end)
+  local function guarda() local g = {} for i, x in ipairs(grupo.gemList) do g[i] = x end return { spec = build.spec:CreateUndoState(), gemas = g } end
+  local function volta(e)
+    for i = #grupo.gemList, 1, -1 do grupo.gemList[i] = nil end for i, x in ipairs(e.gemas) do grupo.gemList[i] = x end
+    restaurar(e.spec)
+  end
+  local e0, visto, feitos = guarda(), {}, 0
+  local mn, me, mo, ms = n0, e0, ordem, s
+  for _, t in ipairs(tenta) do
+    if feitos >= PARES or t.vale <= -0.5 then break end
+    if not visto[t.efeito] then -- um suporte por efeito: o melhor deles
+      visto[t.efeito] = true feitos = feitos + 1
+      volta(e0)
+      suportesGulosos(5, nil, proibe, t.s)
+      soltarFracos(nota(calcular(nil)), 24)
+      local nova = soAlocados(copiarOrdem(ordem))
+      arvoreGulosa(pontos, nil, nova)
+      local com = suportesGulosos(5, nil, proibe) -- agora livre: se o suporte do par não se paga, sai aqui
+      melhorParte()
+      local n1, fica = nota(calcular(nil)), false for _, x in ipairs(com) do fica = fica or x.name == t.s.name end
+      log("par", t.s.name, t.efeito, "vale", t.vale, "build", n0, n1, fica and "ficou" or "o suporte saiu")
+      relato[#relato + 1] = { suporte = t.s.name, efeitos = t.novos, antes = n0, depois = n1, ficou = fica }
+      if n1 > mn + 1e-3 and (not VIDA1 or build.spec.allocNodes[CI] and nova[1].alvo == CI) then mn, me, mo, ms = n1, guarda(), nova, com end
+    end
+  end
+  if feitos > 0 then volta(me) melhorParte() end
+  return mo, ms, relato
+end
 local function revisar(asc, pontos, ordemAsc, ordem)
   local function guarda() return build.spec:CreateUndoState() end
-  local function volta(e) build.spec:RestoreUndoState(e) build.spec:BuildAllDependsAndPaths() reconstruir() end
+  local volta = restaurar
   local n0, e0 = nota(calcular(nil)), guarda()
   do
-    for id, n in pairs(build.spec.allocNodes) do if n.ascendancyName and n.type ~= "AscendClassStart" and not n.isFreeAllocate then n.alloc = false build.spec.allocNodes[id] = nil end end
+    for id, n in pairs(build.spec.allocNodes) do if n.ascendancyName and n.type ~= "AscendClassStart" and (not n.isFreeAllocate or #irmaos(n) > 0) then n.alloc = false build.spec.allocNodes[id] = nil end end
     build.spec:BuildAllDependsAndPaths() reconstruir()
-    local nova = {} arvoreGulosa(8, asc, nova)
+    local nova = {} for id in pairs(OBRIGA) do if build.spec.nodes[id] and build.spec.nodes[id].ascendancyName then pegarFonte(id, nova) end end arvoreGulosa(8, asc, nova)
     local n1 = nota(calcular(nil))
     log("ascensão refeita", n0, n1)
     if n1 > n0 + 1e-3 then n0, e0, ordemAsc = n1, guarda(), nova else volta(e0) end
   end
   if not VIDA1 then
-    local perdas = {}
-    for _, n in pairs(build.spec.allocNodes) do if not n.ascendancyName and (n.type == "Normal" or n.type == "Notable") and n.depends and #n.depends > 0 and #n.depends <= 6 then
-      local t, ok = {}, true
-      for _, d in ipairs(n.depends) do t[d] = true if d.type == "Keystone" or d.type == "Socket" or d.ascendancyName then ok = false end end
-      if ok then perdas[#perdas + 1] = { n = n, t = t, k = #n.depends, v = (n0 - nota(calcular({ removeNodes = t }))) / #n.depends } end
-    end end
-    table.sort(perdas, function(a, b) if a.v ~= b.v then return a.v < b.v end return a.n.id < b.n.id end)
-    local meio = perdas[math.ceil(#perdas / 2)]
-    local livres, fora = 0, {}
-    for _, p in ipairs(perdas) do
-      if livres >= 16 or p.v > meio.v * 0.8 then break end
-      local livre = true for d in pairs(p.t) do if fora[d] then livre = false end end
-      if livre then for d in pairs(p.t) do fora[d] = true end livres = livres + p.k end
-    end
+    local livres = soltarFracos(n0, 16)
     if livres > 0 then
-      for d in pairs(fora) do d.alloc = false build.spec.allocNodes[d.id] = nil end
-      build.spec:BuildAllDependsAndPaths() reconstruir()
       local nova = soAlocados(copiarOrdem(ordem))
       arvoreGulosa(pontos, nil, nova)
       local n1 = nota(calcular(nil))
@@ -789,7 +969,7 @@ local DESLIGA = { "Elemental Focus" }
 local function doisJeitos(classe, asc, cand, pontos)
   local a = otimizarCandidato(classe, asc, cand, pontos)
   if ligar.desligado then return a end
-  local proibe, tem = {}, false
+  local proibe, tem = {}, false for n in pairs(cand.proibe or {}) do proibe[n] = true end
   for _, n in ipairs(DESLIGA) do proibe[n] = true for _, s in ipairs(a.suportes) do if s == n then tem = true end end end
   if not tem then return a end
   local c = {} for k, v in pairs(cand) do c[k] = v end c.proibe = proibe
@@ -818,22 +998,33 @@ otimizarCandidato = function(classe, asc, cand, pontos)
     -- Blood Mage: o roubo de vida do dano mágico é o que enche o escudo (Essentia Sanguis converte), então ele vem antes
     if asc == "Blood Mage" then pegarKeystone(23416, ordemAsc) end
   end
+  OBRIGA = {}
+  for _, id in ipairs(cand.obriga or {}) do
+    local n = build.spec.nodes[id]
+    OBRIGA[id] = (cand.obrigaOpcao or {})[id] or true
+    if not n or not pegarFonte(id, n.ascendancyName and ordemAsc or ordem) then error("fonte fora de alcance: " .. tostring(n and n.dn or id)) end
+  end
   arvoreGulosa(8, asc, ordemAsc)
   arvoreGulosa(pontos, nil, ordem)
   local s = suportesGulosos(5, nil, cand.proibe)
   melhorParte()
-  if not ligar.desligado then ordemAsc, ordem = revisar(asc, pontos, ordemAsc, ordem) s = suportesGulosos(5, nil, cand.proibe) melhorParte() end
+  local pares
+  if not ligar.desligado then
+    ordemAsc, ordem = revisar(asc, pontos, ordemAsc, ordem) s = suportesGulosos(5, nil, cand.proibe) melhorParte()
+    ordem, s, pares = combinar(pontos, ordem, s, cand.proibe)
+  end
   if VIDA1 then -- na campanha ainda se joga com vida: o caminho vem cedo, o keystone é o último ponto
     local c = ordem[1].caminho table.remove(c)
     if #c > 0 then ordem[1].alvo = c[#c] ordem[1].nome = build.spec.nodes[c[#c]].dn ordem[1].tipo = "Normal" else table.remove(ordem, 1) end
     ordem[#ordem + 1] = { alvo = CI, nome = "Chaos Inoculation", tipo = "Keystone", caminho = { CI }, ganho = 0 }
   end
+  medirEscolhas(ordemAsc, true) lerOpcoes()
   ordem = ligarOrdem(ordem)
   local atributos, faltaAtr = acertarAtributos()
   local o = calcular(nil)
   local nomes = {} for _, x in ipairs(s) do nomes[#nomes + 1] = x.name end
   log("pronta", g.name, floor(dps(o)), "parte", grupo.mainActiveSkill, "set", grupo.gemList[1].statSet and grupo.gemList[1].statSet.index, "crit", o.CritChance, "vel", o.Speed, "estados", ligar.nomes())
-  return { variantes = variantesDe(), atributos = { Str = atributos[1], Dex = atributos[2], Int = atributos[3] }, faltaAtributos = faltaAtr, gema = g.name, id = g.id, arma = cand.arma, suportes = nomes, tags = g.tagString, dps = dps(o), ehp = ehp(o), nota = nota(o),
+  return { pares = pares, variantes = variantesDe(), atributos = { Str = atributos[1], Dex = atributos[2], Int = atributos[3] }, faltaAtributos = faltaAtr, gema = g.name, id = g.id, arma = cand.arma, suportes = nomes, tags = g.tagString, dps = dps(o), ehp = ehp(o), nota = nota(o),
     vida1 = VIDA1, custoVida = o.LifeCost, vida = o.Life, es = o.EnergyShield, ordem = ordem, ordemAsc = ordemAsc, parte = grupo.mainActiveSkill,
     statSet = grupo.gemList[1].statSet and grupo.gemList[1].statSet.index,
     principal = nosAlocados(false), ascensao = nosAlocados(true), itens = itensA,
@@ -862,12 +1053,14 @@ end
 
 -- Buffs de Espírito: adiciona os que mais sobem a nota e cabem no Espírito.
 local function buffsGulosos(maximo)
+  local principal = grupo.gemList[1] and grupo.gemList[1].gemData -- quem vive de cargas não liga efeito que as consome
+  local gastaCarga = principal and (ciclo.exige(principal) or {}).en
   local escolhidos, extras = {}, {}
   local cands = {}
   for _, g in pairs(data.gems) do
     if not g.grantedEffect.support and (g.gemType == "Buff" or g.gemType == "Minion") then
       local lv = g.grantedEffect.levels[20] or g.grantedEffect.levels[#g.grantedEffect.levels]
-      if lv and lv.spiritReservationFlat and lv.spiritReservationFlat > 0 then cands[#cands + 1] = g end
+      if lv and lv.spiritReservationFlat and lv.spiritReservationFlat > 0 and not (gastaCarga and (g.grantedEffect.description or ""):find("Consumes Charges")) then cands[#cands + 1] = g end
     end
   end
   local principal = grupo
@@ -986,12 +1179,13 @@ local function fases(classe, asc, vencedor, A, escolhida)
   return saida
 end
 
-local function habilidadesPermitidas(arqA, asc)
+-- escolhida: o jogador escolheu a habilidade pelo nome; aí as que dependem de condição também valem.
+local function habilidadesPermitidas(arqA, asc, escolhida)
   local A = {}
   for _, e in ipairs(json.decode(ler(arqA)).resultados) do
     local t = e.tags or ""
     local dono = origemHabilidades().asc[e.gema]
-    if not (t:find("Persistent") or t:find("Trigger") or t:find("Meta") or t:find("Conditional")) and e.dps > 0 and (not dono or dono == asc) then A[#A + 1] = e end
+    if not (t:find("Persistent") or t:find("Trigger") or t:find("Meta") or (t:find("Conditional") and not escolhida)) and e.dps > 0 and (not dono or dono == asc) then A[#A + 1] = e end
   end
   return A
 end
@@ -1223,6 +1417,7 @@ local function segundoConjunto(classe, asc, v, A)
     local ordem2 = {}
     arvoreGulosa(total, nil, ordem2)
     local _, falta = acertarAtributos()
+    r2.escolhas = medirEscolhas({}, true) -- a segunda arma pode ter outra maestria
     local o = calcular(nil)
     if nota(o) > melhor.nota + 0.01 and falta <= 25 then
       r2.pontos = tirados r2.ordem = ordem2 r2.dps = dps(o) r2.ehp = ehp(o)
@@ -1253,10 +1448,96 @@ local function melhorLinhagem()
   return melhoria
 end
 
+ciclo = assert(loadfile("grilo-ciclo.lua"))({ ler = function(c) return (json.decode(ler(c))) end, log = log, calcular = calcular, dps = dps, montarComNos = montarComNos, montarGrupo = montarGrupo, melhorParte = melhorParte,
+  suportesGulosos = suportesGulosos, gemaPorNome = gemaPorNome, instancia = instancia, reconstruir = reconstruir, acertar = acertarAtributos, no = function(id) return build.spec.nodes[id] end, grupo = function() return grupo end, armasDaGema = armasDaGema,
+  permitidaSemGema = permitidaSemGema, nivelDoTier = nivelDoTier, itensDe = function(v) return itensArma(v.arma, NIVEL_FIM, elementoTags(v.tags), v.gema) end,
+  pesoDaArma = function(arma, k) return ({ sword1 = "sword", sword2 = "sword", mace1 = "mace", mace2 = "mace", quarterstaff = "warstaff" })[arma] == k or arma == k end })
+-- Prova peça por peça: tira uma de cada vez da build pronta e mede quanto se perde.
+local function provar(classe, asc, v)
+  montarVencedor(classe, asc, v)
+  if lerOpcoes() then v.variantes = variantesDe() end
+  local base = calcular(nil)
+  local d0, e0 = max(1, dps(base)), max(1, ehp(base))
+  local function perda(o) return { dano = r(1000 * (dps(o) / d0 - 1)) / 10, defesa = r(1000 * (ehp(o) / e0 - 1)) / 10 } end
+  local p = { pontos = {}, suportes = {}, itens = {}, escolhas = medirEscolhas(), repete = repete() or nil }
+  for _, l in ipairs({ v.ascensao, v.principal }) do for _, id in ipairs(l) do
+    local n = build.spec.nodes[id]
+    if n and (n.type == "Notable" or n.type == "Keystone" or n.ascendancyName and n.type ~= "AscendClassStart") then
+      local ok, o = pcall(calcular, { removeNodes = { [n] = true } })
+      if ok then
+        local x = perda(o) x.id = id x.nome = n.dn
+        if (x.dano == 0 and x.defesa == 0 or n.type == "Normal") and #(n.depends or {}) > 1 then -- sozinho não muda nada: mede junto com o que ele abre
+          local tira, abre = {}, {} for _, q in ipairs(n.depends) do tira[q] = true if q ~= n and (q.type == "Notable" or q.type == "Keystone" or q.ascendancyName) then abre[#abre + 1] = q.id end end
+          tira[n] = true
+          for _, q in ipairs(n.linked or {}) do if q.alloc and #irmaos(q) > 0 and not tira[q] then tira[q] = true abre[#abre + 1] = q.id end end
+          local ok2, o2 = pcall(calcular, { removeNodes = tira })
+          if ok2 and #abre > 0 then local y = perda(o2) x.abre = { pontos = abre, dano = y.dano, defesa = y.defesa } end
+        end
+        p.pontos[#p.pontos + 1] = x
+      end
+    end
+  end end
+  for i = #grupo.gemList, 2, -1 do
+    local x, g = nil, table.remove(grupo.gemList, i)
+    if g.gemData.grantedEffect.support then x = perda(calcular(nil)) x.nome = g.nameSpec table.insert(p.suportes, 1, x) end
+    table.insert(grupo.gemList, i, g)
+  end
+  for nome, sl in pairs(build.itemsTab.slots) do
+    local it = build.itemsTab.items[sl.selItemId]
+    if it and (sl.selItemId or 0) > 0 and not nome:find("Swap") then
+      local ok, o = pcall(calcular, { repSlotName = nome })
+      if ok then local x = perda(o) x.slot = nome x.base = it.baseName x.linhas = linhasDoItem(it) p.itens[#p.itens + 1] = x end
+    end
+  end
+  table.sort(p.itens, function(a, b) return a.slot < b.slot end)
+  return p
+end
+local function comCiclo(classe, asc, f, todas) -- troca o dano "sem parar" pelo dano da volta completa
+  if not ciclo.exige(data.gems[f.id]) then return f end
+  montarVencedor(classe, asc, f)
+  f.ciclo = ciclo.medir(classe, asc, f, todas)
+  VIDA1 = false
+  if f.ciclo.semFonte then f.nota = -1e9 return f end
+  f.nota = f.nota + logn(f.ciclo.dps + 1) - logn(f.dps + 1) f.dps = f.ciclo.dps
+  log("ciclo", f.gema, "sem parar", floor(f.ciclo.semParar), "de verdade", floor(f.dps), "volta", f.ciclo.segundos, "junta com", f.ciclo.enquanto.gema)
+  return f
+end
+
 -- O jogador escolhe a arma e a habilidade ("*" = a melhor com aquela arma).
-local function porEscolha(classe, asc, arqA, saida, arma, gema)
-  local todas = habilidadesPermitidas(arqA, asc)
-  local cands = {}
+-- Builds já calculadas entram na disputa, medidas de novo com as regras de hoje: assim recalcular nunca troca uma build por outra pior.
+local function jaCalculadas(classe, asc, arqs, arma, cands, todas)
+  local pode, melhores, feitas = {}, {}, {}
+  for _, e in ipairs(cands) do pode[e.gema] = true end
+  for arq in (arqs or ""):gmatch("[^|]+") do
+    local ok, r = pcall(function() return json.decode(ler(arq)) end)
+    local l = {} for _, f in ipairs(ok and r and r.finais or {}) do l[#l + 1] = f end
+    if ok and r then l[#l + 1] = r.vencedor end
+    for _, f in ipairs(l) do if f.arma == arma and pode[f.gema] and f.ordem and f.ordemAsc then -- sem a ordem dos pontos não dá para montar o passo a passo
+      local k = f.gema .. (f.vida1 and "|1" or "")
+      if f.pares then feitas[k] = true end
+      local certo, erro = pcall(function()
+        local naOrdem, limpos = {}, {} for _, p in ipairs(f.ordemAsc) do for _, id in ipairs(p.caminho) do naOrdem[id] = true end end
+        montarVencedor(classe, asc, f)
+        for _, id in ipairs(f.ascensao) do local n = build.spec.nodes[id] if naOrdem[id] or not n or #irmaos(n) == 0 then limpos[#limpos + 1] = id end end
+        if #limpos ~= #f.ascensao then f.ascensao = limpos montarVencedor(classe, asc, f) end
+        medirEscolhas(f.ordemAsc, true) f.ascensao = nosAlocados(true)
+        local o = calcular(nil)
+        f.ciclo, f.pares, f.prova, f.dps, f.ehp, f.nota = nil, f.pares or {}, nil, dps(o), ehp(o), nota(o)
+        if ciclo.exige(data.gems[f.id]) then comCiclo(classe, asc, f, todas) end
+      end)
+      if certo and f.nota > -1e8 then
+        log("já calculada", f.gema, f.vida1 and "vida 1" or "", floor(f.dps), floor(f.ehp), f.nota)
+        if not melhores[k] or f.nota > melhores[k].nota then melhores[k] = f end
+      else log("já calculada não serve", f.gema, erro) end
+    end end
+  end
+  VIDA1 = false
+  return melhores, feitas
+end
+local function porEscolha(classe, asc, arqA, saida, arma, gema, antes, completar)
+  local todas = habilidadesPermitidas(arqA, asc, true)
+  local cands, comum = {}, 0
+  for _, e in ipairs(todas) do if e.arma == arma and e.tipo ~= "Minion" and not ciclo.exige(data.gems[e.id]) then comum = max(comum, e.dps) end end
   for _, e in ipairs(todas) do if e.arma == arma and (gema == "*" or e.gema == gema) then cands[#cands + 1] = e end end
   if #cands == 0 then gravar(saida, { erro = "combinação sem cálculo possível" }) return end
   local pontos, triagem = pontosNoNivel(NIVEL_FIM), {}
@@ -1269,33 +1550,62 @@ local function porEscolha(classe, asc, arqA, saida, arma, gema)
         local sup = {} for _, n in ipairs(e.suportes) do sup[#sup + 1] = gemaPorNome(n) end
         montarGrupo(data.gems[e.id], 20, sup) melhorParte()
         local o = calcular({ addNodes = ascNos })
-        triagem[#triagem + 1] = { e = e, nota = nota(o), dps = dps(o) }
+        local k = ciclo.fator(data.gems[e.id], dps(o), comum) -- quem gasta recurso entra na comparação pelo dano da volta, não pelo "sem parar"
+        triagem[#triagem + 1] = { e = e, nota = nota(o) + logn(k), dps = dps(o) * k }
       end)
       if not ok then log("erro triagem", e.gema, erro) end
     end
     table.sort(triagem, function(x, y) return x.nota > y.nota end)
   else triagem[1] = { e = cands[1], dps = cands[1].dps, nota = 0 } end
   local finais = {}
-  for i = 1, min(2, #triagem) do
-    local ok, res = pcall(i == 1 and doisJeitos or otimizarCandidato, classe, asc, triagem[i].e, pontos)
-    if ok then finais[#finais + 1] = res log("final", res.gema, res.arma, floor(res.dps), floor(res.ehp)) else log("erro final", triagem[i].e.gema, res) end
+  local prontas, feitas = jaCalculadas(classe, asc, antes, arma, cands, todas)
+  -- As duas melhores que não gastam recurso sempre vão até o fim: na triagem, as que gastam entram por estimativa e tomavam a vaga delas.
+  local vao, comuns = {}, 0
+  for i, t in ipairs(triagem) do
+    local comumT = not ciclo.exige(data.gems[t.e.id])
+    if comumT then comuns = comuns + 1 end
+    if (i <= 2 or (comumT and comuns <= 2)) and not (completar and feitas[t.e.gema]) then vao[#vao + 1] = { t = t, primeira = i == 1 or (comumT and comuns == 1) } end
+  end
+  for _, x in ipairs(vao) do
+    local cand, gasta = x.t.e, ciclo.exige(data.gems[x.t.e.id])
+    if gasta then local c = {} for k, x in pairs(cand) do c[k] = x end c.proibe = { Hourglass = true } cand = c end
+    local ok, res = pcall(x.primeira and doisJeitos or otimizarCandidato, classe, asc, cand, pontos)
+    if gasta then -- cada ponto que dá o recurso vira uma build à parte: sozinho ele não mostra ganho, então a busca comum o descartaria
+      if ok then ok, res = pcall(comCiclo, classe, asc, res, todas) end
+      local vistos = 0
+      for _, p in ipairs(ciclo.pontos(data.gems[cand.id], asc)) do if vistos < 2 then
+        local c = {} for k, y in pairs(cand) do c[k] = y end c.obriga, c.obrigaOpcao = { p.id }, { [p.id] = p.opcao }
+        local ok2, r2 = pcall(function() return comCiclo(classe, asc, otimizarCandidato(classe, asc, c, pontos), todas) end)
+        if ok2 then vistos = vistos + 1 r2.comFonte = p.nome log("com a fonte", p.nome, floor(r2.dps), r2.nota) finais[#finais + 1] = r2 else log("fonte não serve", p.nome, r2) end
+      end end
+      OBRIGA = {}
+    end
+    if ok then finais[#finais + 1] = res log("final", res.gema, res.arma, floor(res.dps), floor(res.ehp)) else log("erro final", x.t.e.gema, res) end
   end
   VIDA1 = true
   local tentar, custa = {}, nil
   for _, t in ipairs(triagem) do
     if #tentar >= 2 then break end
-    if asc == "Blood Mage" and custaMana(data.gems[t.e.id]) then custa = true else tentar[#tentar + 1] = t.e end
+    if not ciclo.exige(data.gems[t.e.id]) then
+      if asc == "Blood Mage" and custaMana(data.gems[t.e.id]) then custa = true else tentar[#tentar + 1] = t.e end
+    end
   end
   if gema == "*" then for _, e in ipairs(cands) do if e.gema == "Reap" and asc == "Blood Mage" then tentar = { e } end end end -- a única magia sem custo: com 1 de vida, a Blood Mage só conjura ela
-  for _, e in ipairs(tentar) do
+  for _, e in ipairs(tentar) do if not (completar and feitas[e.gema .. "|1"]) then
     local ok, res = pcall(otimizarCandidato, classe, asc, e, pontos)
     if ok then finais[#finais + 1] = res log("final vida 1", res.gema, res.arma, floor(res.dps), floor(res.ehp))
     else log("vida 1 não serve", e.gema, res) if tostring(res):find("não sai") then custa = true end end
-  end
+  end end
   VIDA1 = false
+  for k, f in pairs(prontas) do -- da mesma habilidade fica só a melhor, entre a de agora e a que já existia
+    local melhor = true
+    for _, y in ipairs(finais) do if y.gema .. (y.vida1 and "|1" or "") == k and y.nota >= f.nota then melhor = false end end
+    if melhor then for i = #finais, 1, -1 do if finais[i].gema .. (finais[i].vida1 and "|1" or "") == k then table.remove(finais, i) end end finais[#finais + 1] = f log("fica a que já existia", k, f.nota) end
+  end
   table.sort(finais, function(x, y) return x.nota > y.nota end)
   local v = finais[1]
   if not v then gravar(saida, { erro = "nenhuma build calculada" }) return end
+  if v.ciclo and v.ciclo.semFonte then gravar(saida, { erro = v.gema .. " gasta " .. v.ciclo.nome .. ", e não achei nada nesta classe com esta arma que dê isso contra um chefe. Escolha outra arma ou outra habilidade." }) return end
   -- Vida 1 só vira recomendação se ganhar em dano e em defesa, com folga: o cálculo não mede que o escudo só recarrega longe
   -- dos golpes, nem que peças de escudo custam mais (no poe.ninja, 7,5% dos personagens jogam assim).
   local perto
@@ -1313,6 +1623,7 @@ local function porEscolha(classe, asc, arqA, saida, arma, gema)
     local o = calcular({ repSlotName = "Gloves", repItem = it }) v.roubo = { item = it.title, porSegundo = o.EnergyShieldLeechGainRate, dps = dps(o), ehp = ehp(o) } log("roubo para escudo", o.EnergyShieldLeechGainRate, dps(o), ehp(o))
   end end end
   do local o = calcular(nil) v.dps, v.ehp, v.nota = dps(o), ehp(o), nota(o) end
+  if v.ciclo then v.nota = v.nota + logn(v.ciclo.dps + 1) - logn(v.dps + 1) v.dps = v.ciclo.dps end
   if not ligar.desligado then v.ligacoes = ligar.relatorio(build.calcsTab:GetMiscCalculator(), dps, nota, calcular) end
   v.melhoriaLinhagem = melhorLinhagem()
   local prioridades = prioridadesDeItem()
@@ -1321,9 +1632,13 @@ local function porEscolha(classe, asc, arqA, saida, arma, gema)
   v.dpsComBuffs, v.ehpComBuffs, v.espiritoLivre = dps(oF), ehp(oF), oF.SpiritUnreserved
   local interacoes = interacoesDeItem()
   log("únicos", interacoes.unicos and #interacoes.unicos.porSlot, "ungidos", interacoes.ungidos and #interacoes.ungidos)
-  local conjunto2, alternativas = segundoConjunto(classe, asc, v, todas)
+  if v.ciclo then local k = v.ciclo.dps / max(1, v.ciclo.semParar) v.dpsComBuffs = v.dpsComBuffs * k end
+  local semGasto = {} for _, e in ipairs(todas) do if not ciclo.exige(data.gems[e.id]) then semGasto[#semGasto + 1] = e end end
+  local conjunto2, alternativas = segundoConjunto(classe, asc, v, semGasto)
   log("segundo conjunto", conjunto2.vale, conjunto2.melhor and conjunto2.melhor.gema)
-  local fz = fases(classe, asc, v, todas, true)
+  local fz = fases(classe, asc, v, semGasto, true)
+  if v.ciclo then local k = v.ciclo.dps / max(1, v.ciclo.semParar) for _, f in ipairs(fz) do for _, h in ipairs(f.habilidades) do if h.gema == v.gema then h.dps = h.dps * k end end end end
+  do local ok, p = pcall(provar, classe, asc, v) if ok then v.prova = p else log("erro prova", p) end VIDA1 = false end
   gravar(saida, { outroCaminho = outro, vida1Custa = custa, classe = classe, ascensao = asc, nivel = NIVEL_FIM, pontos = pontos, vencedor = v, finais = finais, escolha = { arma = arma, gema = gema },
     triagem = (function() local t = {} for i = 1, min(12, #triagem) do t[i] = { gema = triagem[i].e.gema, arma = triagem[i].e.arma, dps = triagem[i].dps } end return t end)(),
     alternativas = alternativas, conjunto2 = conjunto2, interacoes = interacoes, prioridades = prioridades, fases = fz, calculadoEm = os.date("%Y-%m-%d") })
@@ -1481,18 +1796,26 @@ local function moduloMudar()
     ler = function(c) return json.decode(ler(c)) end, faltaAtributos = faltaAtributos, linhasDoItem = linhasDoItem, arvoreGulosa = arvoreGulosa, acertar = acertarAtributos,
     itensArma = itensArma, itensArmadura = itensArmadura, vida1 = function(x) VIDA1 = x end, pegarKeystone = pegarKeystone, CI = CI, custaMana = custaMana, elementoTags = elementoTags, equipar = equipar, limparArmas = limparArmas, origem = origemHabilidades, nivelGema = nivelGema,
     montarGrupo = montarGrupo, melhorParte = melhorParte, suportesGulosos = suportesGulosos, gemaPorNome = gemaPorNome, instancia = instancia, LINHAGEM = LINHAGEM, SUPORTES = SUPORTES, ascNoNivel = ascNoNivel,
-    junto = function(l) JUNTO = l or {} end, grupo = function() return grupo end, nivelFim = function(L) NIVEL_FIM = L PESO_ATR = 0.01 end,
+    junto = function(l) JUNTO = l or {} end, grupo = function() return grupo end, usarGrupo = function(g) grupo = g end, nivelFim = function(L) NIVEL_FIM = L PESO_ATR = 0.01 end,
     somarSuportes = function(m) local tem = {} for _, s in ipairs(SUPORTES) do tem[s.name] = true end for n, s in pairs(m) do if not tem[n] then SUPORTES[#SUPORTES + 1] = s end end table.sort(SUPORTES, function(a, b) return a.name < b.name end) end })
 end
 if modo == "personagem" then moduloMudar().personagem(a1, a2)
+elseif modo == "pesos" then moduloMudar().pesos(a1, a2, a3)
+elseif modo == "anuncios" then moduloMudar().anuncios(a1, a2, a3)
 elseif modo == "peca" then moduloMudar().peca(a1, a2, a3)
 elseif modo == "mudar" then moduloMudar().mudar(a1, a2, a3)
 elseif modo == "etapaA" then etapaA(a1, a2)
 elseif modo == "ascensao" then porAscensao(a1, a2, a3, a4)
-elseif modo == "escolha" then porEscolha(a1, a2, a3, a4, a5, a6)
+elseif modo == "escolha" then porEscolha(a1, a2, a3, a4, a5, a6, a7, a8 == "completar")
+elseif modo == "provar" then -- classe, ascensão, resultado, saída: acrescenta a prova peça por peça a uma build já calculada
+  local res = json.decode(ler(a3)) res.vencedor.prova = provar(a1, a2, res.vencedor) gravar(a4, res)
+elseif modo == "ciclo" then -- o mesmo, medindo também a volta completa (para testar rápido)
+  local res = json.decode(ler(a3)) local v = res.vencedor
+  local A = {} for _, e in ipairs(habilidadesPermitidas(a5, a2, true)) do if not ciclo.exige(data.gems[e.id]) then A[#A + 1] = e end end
+  montarVencedor(a1, a2, v) v.dps = dps(calcular(nil)) comCiclo(a1, a2, v, A) v.prova = provar(a1, a2, v) gravar(a4, res)
 elseif modo == "vida1" then -- classe, ascensão, etapa A, saída, arma, habilidade: a mesma busca com e sem Chaos Inoculation
   local sai = {}
-  local lista = {} for _, e in ipairs(habilidadesPermitidas(a3, a2)) do if e.arma == a5 and e.gema == a6 then lista[1] = e end end
+  local lista = {} for _, e in ipairs(habilidadesPermitidas(a3, a2, true)) do if e.arma == a5 and e.gema == a6 then lista[1] = e end end
   if not lista[1] then local g = assert(gemaPorNome(a6), "habilidade desconhecida") lista[1] = { gema = a6, id = g.id, arma = a5, tags = g.tagString, suportes = {} } end
   for _, e in ipairs(lista) do if true then
     for _, x in ipairs({ false, true }) do VIDA1 = x
@@ -1506,7 +1829,7 @@ elseif modo == "vida1" then -- classe, ascensão, etapa A, saída, arma, habilid
   end end
   gravar(a4, sai)
 elseif modo == "piloto" then -- classe, ascensão, etapa A, saída, arma, habilidade: só a busca, sem guia (para conferir as ligações)
-  local e for _, x in ipairs(habilidadesPermitidas(a3, a2)) do if x.arma == a5 and x.gema == a6 then e = x end end
+  local e for _, x in ipairs(habilidadesPermitidas(a3, a2, true)) do if x.arma == a5 and x.gema == a6 then e = x end end
   local t0 = os.clock()
   local res = doisJeitos(a1, a2, assert(e, "combinação não existe"), pontosNoNivel(NIVEL_FIM))
   if not ligar.desligado then

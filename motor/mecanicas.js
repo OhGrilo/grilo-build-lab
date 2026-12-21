@@ -120,5 +120,15 @@
   }
   // linha de item que fala só de defesa que a árvore não aproveita (ou meia linha, como "Armour and Energy Shield")
   const foraDaArvore = (l, a) => { if (!a.investe || /Break|Broken/.test(l)) return false; const tem = Object.keys(DEFESA).filter(k => DEFESA[k][1].test(l)), serve = tem.filter(k => a.serve[k]).length; return tem.length > 0 && (tem.length > 2 ? serve === 0 : serve < tem.length); };
-  raiz.Mecanicas = { ler, mapa, comparar, ligadas, acumula, foraDaArvore };
+  // Linha que uma mecânica da build torna inútil. mec = mapa() de tudo o que a build tem hoje (itens, árvore, habilidades).
+  // Devolve o motivo em português, ou null. Só regras certas pela mecânica: o que o cálculo deixa de contar (roubo, regeneração) não entra aqui.
+  const SEM_USO = [
+    [m => m.has('fonte-vida') && !m.has('mana-antes') && !m.has('es-mana'), l => /\bMana\b/.test(l) && !/\bLife\b/.test(l), 'suas habilidades gastam vida, não mana'],
+    [m => m.has('so-um-de-vida'), l => /\bLife\b/.test(l) && !/Energy Shield|Mana/.test(l), 'sua vida fica em 1'],
+    [m => m.has('sem-dot'), l => /Damage over Time|(?:Poison|Bleeding|Ignite) (?:Damage|Magnitude)|Magnitude of (?:Poison|Bleeding|Ignite)/i.test(l), 'sua build não causa dano contínuo'],
+    [m => m.has('sem-critico'), l => /Critical (?:Hit|Damage|Strike)/i.test(l) && !/against you|on you/i.test(l), 'sua build nunca dá crítico'],
+    [m => !m.has('lacaio'), l => /^Minions? /.test(l), 'sua build não tem lacaios'],
+  ];
+  const semUso = (l, mec) => { const t = String(l).replace(/^Bonded: /, ''); for (const [tem, pega, motivo] of SEM_USO) if (tem(mec) && pega(t)) return motivo; return null; };
+  raiz.Mecanicas = { ler, mapa, comparar, ligadas, acumula, foraDaArvore, semUso };
 })(typeof window !== 'undefined' ? window : globalThis);

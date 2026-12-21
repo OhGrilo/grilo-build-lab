@@ -1,0 +1,20 @@
+// Converte anúncios no formato da API do mercado e confere o limite de pedidos. Não acessa a internet. Uso: node testes/testar-mercado.mjs
+import { _teste } from '../scripts/mercado.mjs';
+const { anuncio, texto, ler } = _teste;
+let ok = 0, falhas = 0; const teste = (n, c) => { if (c) ok++; else { falhas++; console.log('FALHA', n); } };
+const mod = d => ({ description: d, mods: [{ tier: 'P1' }] });
+const r = (item, price = { amount: 2, currency: 'divine' }) => ({ listing: { price, account: { name: 'Fulano#1234', online: { league: 'x' } }, whisper: '@Ful Hi, I would like to buy' }, item: { identified: true, rarity: 'Rare', name: 'Dread Shell', typeLine: 'Slipstrike Vest', baseType: 'Slipstrike Vest', ilvl: 82, properties: [{ name: '[Quality]', values: [['+20%', 1]] }], ...item } });
+const a = anuncio(r({ runeMods: ['+12% to [Fire|Fire] Resistance'], implicitMods: [mod('+10 to [Dexterity|Dexterity]')], explicitMods: [mod('+100 to maximum Life'), mod('30% reduced [Attributes|Attribute] Requirements')] }), 3);
+teste('tira a marcação do site', texto(mod('30% reduced [Attributes|Attribute] Requirements')) === '30% reduced Attribute Requirements' && texto('[Poison] Duration') === 'Poison Duration');
+teste('linhas e marcas para o cálculo', a.linhas.join('|') === '+12% to Fire Resistance|+10 to Dexterity|+100 to maximum Life|30% reduced Attribute Requirements' && a.marcadas[0].endsWith(' (rune)') && a.marcadas[1].endsWith(' (implicit)') && !/\(/.test(a.marcadas[2]));
+teste('cabeçalho', a.topo === 'Rarity: Rare\nDread Shell\nSlipstrike Vest\n--------\nQuality: +20%\n--------\nItem Level: 82');
+teste('vendedor, online, mensagem, posição', a.vendedor === 'Fulano#1234' && a.online && a.mensagem.startsWith('@Ful') && a.posicao === 3);
+teste('preço em Divine', a.preco.valor === 2 && a.preco.moeda === 'divine');
+teste('outra moeda fica separada', anuncio(r({ explicitMods: [mod('+1 to x')] }, { amount: 1, currency: 'aug' }), 1).preco.moeda === 'outra');
+teste('sem preço', anuncio(r({ explicitMods: [mod('+1 to x')] }, null), 1).preco === null);
+teste('não identificado e mágico ficam de fora', anuncio(r({ identified: false, explicitMods: [mod('+1')] }), 1) === null && anuncio(r({ rarity: 'Magic', explicitMods: [mod('+1')] }), 1) === null);
+const u = anuncio(r({ rarity: 'Unique', name: 'Astramentis', typeLine: 'Stellar Amulet', baseType: 'Stellar Amulet', explicitMods: [mod('+80 to all Attributes')], corrupted: true }), 1);
+teste('único', u.nome === 'Astramentis' && u.topo.startsWith('Rarity: Unique\nAstramentis\nStellar Amulet') && u.corrompido);
+teste('linha com quebra vira duas', anuncio(r({ explicitMods: [mod('A\nB')] }), 1).linhas.length === 2);
+teste('lê as regras de limite', JSON.stringify(ler('5:10:60,15:60:300')) === '[[5,10,60],[15,60,300]]' && ler('').length === 0);
+console.log(`${ok} ok, ${falhas} falhas`); process.exit(falhas ? 1 : 0);

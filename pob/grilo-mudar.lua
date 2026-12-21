@@ -214,10 +214,16 @@ local function sustenta(n)
   for _, l in ipairs(n.sd or {}) do for _, m in ipairs(MECANISMO) do if l:find(m, 1, true) and not l:find("Projectile Speed", 1, true) and not l:find("increased Projectile Damage", 1, true) and not l:find("increased Damage with Projectile", 1, true) then return true end end end
   return false
 end
-local function refinar(ordem, limite, proteger)
+-- so: tenta uma quantidade só e diz se ela melhora (é o que as partes paralelas fazem). ajuda(resta): devolve quem já sabe a resposta de cada quantidade.
+local function refinar(ordem, limite, proteger, so, ajuda, inicial)
   local gigante = precisaGigante()
   local vidaInicial, danoInicial = ehp(calcular(nil)), dps(calcular(nil))
-  for _, tanto in ipairs({ 14, 10, 6, 3 }) do
+  if inicial then vidaInicial, danoInicial = inicial[1], inicial[2] end
+  local TANTOS, sabe = so and { so } or { 14, 10, 6, 3 }, nil
+  for iTanto, tanto in ipairs(TANTOS) do
+    if ajuda and not sabe then local resta = {} for k = iTanto + 1, #TANTOS do resta[#resta + 1] = TANTOS[k] end sabe = #resta > 0 and ajuda(resta, { vidaInicial, danoInicial }) or nil end
+    if sabe and sabe(tanto) == false then log("refino", tanto, "não melhora (medido em paralelo)") goto seguinte end
+    do
     local base = nota(calcular(nil))
     local guarda = build.spec:CreateUndoState()
     local mudo = {}
@@ -256,12 +262,42 @@ local function refinar(ordem, limite, proteger)
     local v = nota(calcular(nil))
     log("refino", tanto, base, v, pontosComuns())
     if v <= base + (proteger and 0.015 or 0.004) or pontosComuns() > limite or (proteger and (ehp(calcular(nil)) < 0.95 * vidaInicial or dps(calcular(nil)) < 0.99 * danoInicial)) then build.spec:RestoreUndoState(guarda) build.spec:BuildAllDependsAndPaths() reconstruir()
-    else for _, p in ipairs(parte) do ordem[#ordem + 1] = p end end
+      if so then return false end
+    else for _, p in ipairs(parte) do ordem[#ordem + 1] = p end sabe = nil if so then return true end end -- a árvore mudou: o que foi medido em paralelo não vale mais
+    end
+    ::seguinte::
   end
 end
 
+---------------------------------------------------------------- partes que rodam ao mesmo tempo, cada uma num processo
+-- O servidor abre as partes e cada uma grava o que mediu em pedido.partes .. nome. Parte que falhou grava { falhou = true } e quem precisa dela faz a conta aqui mesmo.
+local dormir = (function() local ffi = require("ffi") if ffi.os == "Windows" then ffi.cdef("void Sleep(unsigned long ms);") return function() ffi.C.Sleep(100) end end
+  ffi.cdef("int usleep(unsigned int us);") return function() ffi.C.usleep(100000) end end)()
+local function esperar(arq)
+  for _ = 1, 3000 do -- no máximo 5 minutos
+    local f = io.open(arq, "rb")
+    if f then f:close() local ok, r = pcall(X.ler, arq) if ok and r and not r.falhou then return r end log("parte falhou, fazendo aqui", arq) return nil end
+    dormir()
+  end
+  log("parte não respondeu", arq)
+end
+local function entregar(arq, obj) X.gravar(arq .. ".tmp", obj) os.rename(arq .. ".tmp", arq) end
+
+-- Uma tentativa de trocar pontos da árvore, na build como o processo principal a deixou.
+function M.refino(pedido, saida)
+  local e = X.ler(pedido.refino)
+  loadBuildFromXML(e.xml, "personagem")
+  X.nivelFim(build.characterLevel) X.danoPrimeiro() if e.vida1 then X.vida1(true) end
+  build.mainSocketGroup = e.grupo
+  local cfg = build.configTab.input for k in pairs(cfg) do cfg[k] = nil end for k, v in pairs(e.cfg) do cfg[k] = v end
+  build.configTab:BuildModList() X.usarGrupo(build.skillsTab.socketGroupList[e.grupo]) reconstruir()
+  local v = nota(calcular(nil))
+  if math.abs(v - e.nota) > 1e-6 then log("a build não chegou igual", v, e.nota, dps(calcular(nil)), ehp(calcular(nil))) X.gravar(saida, { falhou = true }) return end
+  X.gravar(saida, { melhora = refinar({}, e.pontos, true, pedido.tanto, nil, e.inicial) })
+end
 function M.mudar(arq, pedido, saida)
   pedido = X.ler(pedido)
+  if pedido.refino then return M.refino(pedido, saida) end
   local precos, porItem = pedido.precos or {}, tonumber(pedido.porItem) or 10 -- teto em Divines de cada item sugerido
   abrir(arq)
   if pedido.principal then for i, gr in ipairs(build.skillsTab.socketGroupList) do local g = gemaAtiva(gr) if g and g.gemData and g.gemData.name == pedido.principal then build.mainSocketGroup = i reconstruir() break end end end
@@ -292,10 +328,11 @@ function M.mudar(arq, pedido, saida)
   local ascFica = mesmaAsc and (mesmaGema or soItens)
   if soItens then X.danoPrimeiro() end -- quem já joga a build quer dano primeiro; resistências e vida efetiva vêm depois
   res.mesmaGema, res.mesmaAsc = mesmaGema and true or false, mesmaAsc
-  if soItens and mesmaGema and not pedido.soApice then X.procurar({ res = res, L = L, SLOTS = SLOTS, itemNoSlot = itemNoSlot, faltaRes = faltaRes }) end -- "quero trocar esta peça": medido na build como ela está
+  if soItens and mesmaGema and not pedido.soApice and not pedido.partes and not pedido.soPlano then X.procurar({ res = res, L = L, SLOTS = pedido.espacos or SLOTS, itemNoSlot = itemNoSlot, faltaRes = faltaRes }) end -- "quero trocar esta peça": medido na build como ela está
   -- Chaos Inoculation (vida 1): quem já usa mantém, com equipamento de escudo. Para quem não usa, o servidor pede um segundo
   -- cálculo com o pacote inteiro (querCI), porque o keystone sozinho nunca compensa.
   local tinhaCI = build.calcsTab.mainOutput.ChaosInoculation and true or false
+  local partes = soItens and mesmaGema and pedido.partes or nil
   local querCI = pedido.vida1 and not tinhaCI
   if tinhaCI or querCI then X.vida1(true) end
   local trocados = {}                     -- slot -> ficha do que entra
@@ -456,7 +493,21 @@ function M.mudar(arq, pedido, saida)
   end
   local inicio = build.spec:CreateUndoState()
   local ordemA = {}
-  refinar(ordemA, pontos, mesmaGema)
+  local rodada = 0
+  refinar(ordemA, pontos, mesmaGema, nil, partes and function(resta, inicial)
+    rodada = rodada + 1
+    local nome = partes .. "-r" .. rodada
+    local simples = {} for k, v in pairs(cfg) do simples[k] = v end
+    local st = build.skillsTab local conjunto = st.skillSets[st.activeSkillSetId] local lista = conjunto.socketGroupList
+    conjunto.socketGroupList = st.socketGroupList -- o otimizador monta a lista por fora; sem isto o arquivo sairia com as gemas antigas
+    local certo, xml = pcall(function() return build:SaveDB("partes") end)
+    conjunto.socketGroupList = lista
+    if not certo or not xml then log("não consegui dividir a árvore", xml) return nil end
+    entregar(nome .. ".estado", { xml = xml, grupo = build.mainSocketGroup, cfg = simples, nota = nota(calcular(nil)), pontos = pontos, inicial = inicial, vida1 = tinhaCI, tantos = resta })
+    return function(tanto)
+      for _, t in ipairs(resta) do if t == tanto then local r = esperar(nome .. "-" .. tanto .. ".json") if r then return r.melhora end return nil end end
+    end
+  end or nil)
   local notaA, estadoA = nota(calcular(nil)), build.spec:CreateUndoState()
   local ordemB, notaB = {}, -1e9
   if not mesmaGema and not precisaGigante() then -- na mesma habilidade a árvore só recebe ajustes
@@ -510,8 +561,23 @@ function M.mudar(arq, pedido, saida)
   local ocupado, usadosNome, depois = {}, {}, {}
   if soItens and mesmaGema then -- dois planos: custo-benefício (fica na build) e alto investimento
     local unicos = {} for _, x in ipairs(cands) do if x.tipo == "unico" then unicos[#unicos + 1] = x end end
-    local feito = X.planos({ soApice = pedido.soApice, res = res, L = L, SLOTS = SLOTS, itemNoSlot = itemNoSlot, original = original, faltaRes = faltaRes, unicos = unicos, resumo = resumo, fichaItem = fichaItem, ligadas = pedido.ligadas, atributos = atributosDasPecas })
+    local function primeiros() -- o que as outras partes mediram: a busca de cada peça e quanto cada troca de custo-benefício rende sozinha
+      if not partes then return nil end
+      local g, porSlot = {}, {} res.procurar = {}
+      for k, espacos in ipairs(pedido.grupos) do
+        local r = esperar(partes .. "-s" .. k .. ".json")
+        if not r then local t = {} X.procurar({ res = t, L = L, SLOTS = espacos, itemNoSlot = itemNoSlot, faltaRes = faltaRes }) r = { procurar = t.procurar, defesas = t.defesas } end
+        for _, p in ipairs(r.procurar or {}) do porSlot[p.slot] = p end
+        res.defesas = res.defesas or r.defesas
+        if r.ganhos then for _, s in ipairs(espacos) do g[s] = r.ganhos[s] or false end end
+      end
+      for _, s in ipairs(SLOTS) do res.procurar[#res.procurar + 1] = porSlot[s] end
+      return g
+    end
+    local feito = X.planos({ soApice = pedido.soApice, apiceModo = pedido.apiceModo, soPlano = pedido.soPlano, emPartes = partes and true or nil, espacos = pedido.espacos, primeiros = primeiros, res = res, L = L, SLOTS = SLOTS, itemNoSlot = itemNoSlot, original = original, faltaRes = faltaRes, unicos = unicos, resumo = resumo, fichaItem = fichaItem, ligadas = pedido.ligadas, atributos = atributosDasPecas })
     if pedido.soApice then X.gravar(saida, { apice = feito or false }) return end
+    if pedido.soPlano then X.gravar(saida, { plano = feito or false }) return end
+    if pedido.espacos then X.gravar(saida, { procurar = res.procurar, defesas = res.defesas, ganhos = feito }) return end
     for s, m in pairs(feito or {}) do
       if m.tipo == "unico" then gasto = gasto + m.preco end
       trocados[s] = { item = m.copia, tipo = m.tipo, preco = m.preco, nivel = m.nivel, dano = m.dano, defesa = m.defesa, ordem = m.ordem }
@@ -671,25 +737,28 @@ function M.mudar(arq, pedido, saida)
 end
 
 -- Peça copiada do jogo ou do mercado: quanto ela muda na build como está hoje, em cada espaço onde cabe.
-function M.peca(arq, pedido, saida)
-  pedido = X.ler(pedido)
+local function prepararPeca(arq, pedido)
   abrir(arq)
   if pedido.principal then for i, gr in ipairs(build.skillsTab.socketGroupList) do local g = gemaAtiva(gr) if g and g.gemData and g.gemData.name == pedido.principal then build.mainSocketGroup = i break end end end
   local cfg = build.configTab.input cfg.conditionMoving = nil cfg.conditionBeenHitRecently = true -- a mesma régua da análise
   build.configTab:BuildModList() reconstruir()
-  local ok, it = pcall(function() return new("Item"):Item(pedido.texto) end)
-  if not ok or not it or not it.base then X.gravar(saida, { erro = "item" }) return end
+  return calcular(nil)
+end
+-- Mede uma peça nos espaços onde ela cabe. soSlot = só naquele espaço ("Joia" = qualquer encaixe da árvore).
+local function medirPeca(texto, o0, soSlot)
+  local ok, it = pcall(function() return new("Item"):Item(texto) end)
+  if not ok or not it or not it.base then return { erro = "item" } end
   it:BuildModList()
   local L = build.characterLevel
   local ignora = {} for _, t in ipairs({ "implicitModLines", "enchantModLines", "runeModLines", "explicitModLines" }) do for _, m in ipairs(it[t] or {}) do if m.extra and ignorada(m.line) then ignora[#ignora + 1] = m.line end end end
   local function ficha(i) return i and { nome = i.title or i.name, base = i.baseName, raridade = i.rarity, tipo = i.type, linhas = X.linhasDoItem(i) } or nil end
-  local o0 = calcular(nil)
   local res = { item = ficha(it), nivel = it.requirements and it.requirements.level or 0, meuNivel = L, ignora = ignora, hoje = resumo(o0), espacos = {} }
   local slots = {} for _, s in ipairs(SLOTS) do slots[#slots + 1] = s end
   for id, n in pairs(build.spec.allocNodes) do if n.type == "Socket" then slots[#slots + 1] = "Jewel " .. id end end
   for _, s in ipairs(slots) do
     local certo, cabe = pcall(function() return build.itemsTab.slots[s] and build.itemsTab:IsItemValidForSlot(it, s) end)
     local atual = itemNoSlot(s)
+    if soSlot and s ~= soSlot and not (soSlot == "Joia" and s:find("^Jewel")) then cabe = false end
     if certo and cabe and not (s == "Weapon 2" and not atual) then
       local certo2, o = pcall(calcular, { repSlotName = s, repItem = it })
       -- peça nova costuma vir sem runa nem qualidade: mede também com as da peça de hoje, para a comparação ser justa
@@ -697,7 +766,7 @@ function M.peca(arq, pedido, saida)
       if certo2 and o and atual and atual.type == it.type and (it.base.weapon or it.base.armour) and not it.corrupted then
         local runas, q = #(it.runeModLines or {}) == 0 and #(atual.runeModLines or {}) > 0, (atual.quality or 0) > (it.quality or 0)
         if runas or q then local certo3, falha = pcall(function()
-          local c = new("Item"):Item(pedido.texto)
+          local c = new("Item"):Item(texto)
           if q then c.quality = atual.quality end
           if runas then c.runeModLines = {} for k, m in ipairs(atual.runeModLines) do c.runeModLines[k] = m end end -- só a lista: as linhas apontam umas para as outras e não se copiam por dentro
           c:BuildModList()
@@ -709,7 +778,61 @@ function M.peca(arq, pedido, saida)
     end
   end
   if #res.espacos == 0 then res.erro = "espaco" end
-  X.gravar(saida, res)
+  return res
+end
+function M.peca(arq, pedido, saida)
+  pedido = X.ler(pedido)
+  X.gravar(saida, medirPeca(pedido.texto, prepararPeca(arq, pedido)))
+end
+-- Quanto cada atributo que pode sair nesta base vale nesta build, por ponto: vai como peso na busca do mercado, para ele trazer
+-- primeiro as peças que mais rendem. Mede na peça em branco da base pedida, então o que a build não usa (mana com Blood Magic,
+-- defesa que a árvore não aproveita) sai com peso zero. pedido = { slot, base }
+function M.pesos(arq, pedido, saida)
+  pedido = X.ler(pedido)
+  prepararPeca(arq, pedido)
+  local s, F = pedido.slot, X.F
+  local hoje = itemNoSlot(s)
+  local nome = type(pedido.base) == "string" and pedido.base ~= "" and pedido.base or hoje and hoje.baseName
+  local ok, it = pcall(function() return new("Item"):Item("Rarity: RARE\nGrilo Peso\n" .. tostring(nome)) end)
+  if not ok or not it or not it.base or not build.itemsTab.slots[s] or not build.itemsTab:IsItemValidForSlot(it, s) then X.gravar(saida, { pesos = {} }) return end
+  it:BuildModList()
+  F.lerFamilia()
+  local lista = F.atributos(it, build.characterLevel)
+  local montar = F.emBranco(it, {})
+  local branco = montar({}) if not branco then X.gravar(saida, { pesos = {} }) return end
+  local ob = calcular({ repSlotName = s, repItem = branco })
+  local d0, e0 = math.max(dps(ob), 1), math.max(ehp(ob), 1)
+  local function valor(o) return math.log(math.max(dps(o), 1) / d0) + 0.3 * math.log(math.max(ehp(o), 1) / e0) end
+  local pesos = {}
+  for _, g in ipairs(lista) do
+    local x = g.l[#g.l]
+    local v = F.valorDe(x.linha)
+    if v and v > 0 then
+      local i = montar({ x.linha })
+      local certo, o = pcall(calcular, { repSlotName = s, repItem = i })
+      if certo and o then pesos[#pesos + 1] = { id = x.id, linha = x.linha, w = valor(o) / v } end
+    end
+  end
+  table.sort(pesos, function(a, b) if a.w ~= b.w then return a.w > b.w end return a.id < b.id end)
+  X.gravar(saida, { base = it.baseName, pesos = pesos })
+end
+-- Vários anúncios de uma vez, copiados da página do mercado. O texto da página não diz o que é runa: as primeiras linhas,
+-- quando iguais ao efeito de uma runa (ou de várias iguais somadas), contam como runa, para não somar as da peça de hoje por cima.
+function M.anuncios(arq, pedido, saida)
+  pedido = X.ler(pedido)
+  local runa = {}
+  for _, r in pairs(data.itemMods.Runes) do for _, e in pairs(r) do if type(e) == "table" then for _, l in ipairs(e) do if type(l) == "string" then
+    for n = 1, 4 do runa[(l:gsub("%d+%.?%d*", function(v) return tostring(tonumber(v) * n) end))] = true end
+  end end end end end
+  local o0, out = prepararPeca(arq, pedido), {}
+  for i, a in ipairs(pedido.itens) do
+    local t, topo = {}, true
+    for _, l in ipairs(a.linhas) do topo = topo and not a.marcado and runa[l] ~= nil t[#t + 1] = topo and l .. " (rune)" or l end
+    local ok, r = pcall(medirPeca, a.topo .. "\n--------\n" .. table.concat(t, "\n") .. (a.corrompido and "\n--------\nCorrupted" or ""), o0, pedido.slot)
+    if not ok then io.stderr:write("anuncio " .. i .. ": " .. tostring(r) .. "\n") end
+    out[i] = ok and r or { erro = "item" }
+  end
+  X.gravar(saida, { itens = out })
 end
 
 -- Arma secundária (conjunto II): mede as habilidades da outra arma na árvore e com as armaduras desta build.

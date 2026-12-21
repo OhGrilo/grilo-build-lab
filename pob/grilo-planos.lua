@@ -60,10 +60,14 @@ return function(c)
 
   -- a melhor rara deste plano para o espaço, partindo da peça em branco
   local modelos = {}
+  local function modeloDe(s, dAgora)
+    local it = c.original[s]
+    if not modelos[s] then modelos[s] = regra[s].base and it or F.modelo(it, s, L, function(o) return valor(o, dAgora) end) end
+    return modelos[s]
+  end
   local function rara(s, plano, dAgora, runas, veta)
     local it = c.original[s] if not it or not it.base then return nil end
-    if not modelos[s] then modelos[s] = regra[s].base and it or F.modelo(it, s, L, function(o) return valor(o, dAgora) end) end
-    it = modelos[s]
+    it = modeloDe(s, dAgora)
     local lista, porMolde = F.atributos(it, L) if #lista == 0 then return nil end
     local montar = F.emBranco(it, runas)
     local function testar(l) local t = {} for _, x in ipairs(l) do t[#t + 1] = x.linha end local i = montar(t) if not i then return nil end return calcular({ repSlotName = s, repItem = i }), i end
@@ -112,14 +116,14 @@ return function(c)
     return melhor
   end
 
-  local function colocar(s, item)
+  local function colocar(s, item, semConta)
     if not item then build.itemsTab.slots[s]:SetSelItemId(0) else
       if not item.id or not build.itemsTab.items[item.id] then build.itemsTab:AddItem(item, true) end
       build.itemsTab.slots[s]:SetSelItemId(item.id) end
-    build.itemsTab:PopulateSlots() X.reconstruir()
+    build.itemsTab:PopulateSlots() if not semConta then X.reconstruir() end
   end
 
-  local function fazer(plano)
+  local function fazer(plano, primeiros, soMedir)
     local feito, nomes = {}, {}
     local function melhorDe(s)
       local o = calcular(nil) local d = dps(o) c.vAgora = valor(o, d)
@@ -141,7 +145,13 @@ return function(c)
     end
     -- primeira volta só para saber a ordem: quem rende mais entra primeiro, e os outros são medidos de novo em cima dele
     local ordem = {}
-    for i, s in ipairs(c.SLOTS) do local ok, m = pcall(melhorDe, s) if not ok then log("erro plano", plano.id, s, m) elseif m then ordem[#ordem + 1] = { s = s, g = m.ganho, i = i } end end
+    if soMedir then -- parte paralela: só quanto cada espaço rende sozinho
+      local g = {}
+      for _, s in ipairs(c.espacos) do local ok, m = pcall(melhorDe, s) if not ok then log("erro plano", plano.id, s, m) end g[s] = ok and m and m.ganho or false end
+      return g
+    end
+    for i, s in ipairs(c.SLOTS) do local ok, m
+      if primeiros and primeiros[s] ~= nil then ok, m = true, primeiros[s] and { ganho = primeiros[s] } or nil else ok, m = pcall(melhorDe, s) end if not ok then log("erro plano", plano.id, s, m) elseif m then ordem[#ordem + 1] = { s = s, g = m.ganho, i = i } end end
     table.sort(ordem, function(a, b) if a.g ~= b.g then return a.g > b.g end return a.i < b.i end)
     for k, x in ipairs(ordem) do
       local ok, m = pcall(melhorDe, x.s)
@@ -177,9 +187,14 @@ return function(c)
     return ok and r or nil
   end
 
+  if c.espacos then return fazer(PLANOS[2], nil, true) end
   local planos, feitos = {}, {}
-  for _, plano in ipairs(PLANOS) do
-    local feito = fazer(plano)
+  if c.emPartes then -- o alto investimento sai em outro processo; a base modelo de cada peça tem de ser escolhida na build de hoje, antes de qualquer troca
+    local d = dps(calcular(nil))
+    for _, s in ipairs(c.SLOTS) do if not regra[s].travada and c.original[s] and c.original[s].base then local ok, e = pcall(modeloDe, s, d) if not ok then log("erro base", s, e) end end end
+  end
+  for _, plano in ipairs(PLANOS) do if (not c.soPlano or c.soPlano == plano.id) and not (c.emPartes and plano.id ~= "custo") then
+    local feito = fazer(plano, plano.id == "custo" and c.primeiros() or nil)
     feitos[plano.id] = feito
     local p = { depois = c.resumo(nil), gasto = 0, raros = 0, itens = {} }
     for _, s in ipairs(c.SLOTS) do local m = feito[s] if m then
@@ -197,7 +212,8 @@ return function(c)
     if plano.id ~= "custo" then
       for s in pairs(feito) do colocar(s, c.original[s]) end
     end
-  end
+    if c.soPlano then return p end
+  end end
   planos.travadas = {}
   for _, s in ipairs(c.SLOTS) do if regra[s].travada then planos.travadas[#planos.travadas + 1] = { slot = s, motivo = regra[s].travada } end end
   res.planos = planos

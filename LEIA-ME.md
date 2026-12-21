@@ -12,7 +12,7 @@ Planejador de builds de Path of Exile 2. Escolha classe, ascensão, arma e habil
 - **Dados reais do PoE2DB** (patch 1.0.0C): árvore completa (5.179 nós, com conexões e trocas por classe) e 33 gemas da build.
 - **Rota calculada na árvore:** caminho mais curto até cada passiva, sem passar pelo início de outra classe.
 - **Verificador de conflitos:** confere cada suporte contra a habilidade (tipo, tags, elemento), categoria repetida, nível das gemas, Espírito, atributos e ascensão (máx. 8 pontos).
-- **Arma e habilidade à escolha:** 13 tipos de arma em cada ascensão. A melhor habilidade de cada arma já vem calculada; as outras são calculadas ao clicar em "Montar esta build" (2 a 4 minutos) e ficam guardadas.
+- **Arma e habilidade à escolha:** 13 tipos de arma em cada ascensão. A melhor habilidade de cada arma já vem calculada; as outras são calculadas ao clicar em "Montar esta build" (5 a 8 minutos) e ficam guardadas.
 - **Começo claro:** o app abre no nível 1 e mostra o próximo ponto, as gemas e os itens daquele momento. "Ver o endgame" mostra a build pronta.
 - **Interações testadas em cada build:**
   - Cerca de 300 itens únicos, um a um e depois combinados (até 4).

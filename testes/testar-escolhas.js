@@ -6,6 +6,7 @@ const Rota = require(R('motor/rota.js')), C = require(R('motor/conflitos.js')), 
 let ok = 0, falhas = 0;
 const teste = (n, c, x) => { if (c) ok++; else { falhas++; if (falhas <= 80) console.log('FALHOU:', n, x || ''); } };
 let builds = 0;
+require(R('dados/icones.js')); const ICONES = window.ICONES;
 for (const f of fs.readdirSync(L.DIR).filter(x => x.endsWith('.json'))) {
   const res = JSON.parse(fs.readFileSync(path.join(L.DIR, f), 'utf8'));
   teste(f + ': tem resultado', res.vencedor, res.erro); if (!res.vencedor) continue;
@@ -13,6 +14,11 @@ for (const f of fs.readdirSync(L.DIR).filter(x => x.endsWith('.json'))) {
   const g = montar(res, G), v = res.vencedor;
   teste(f + ': arma pedida', v.arma === res.escolha.arma);
   teste(f + ': habilidade pedida', res.escolha.gema === '*' || v.gema === res.escolha.gema);
+  if (res.escolha.gema === '*') { // a melhor é mesmo a melhor, e as que gastam recurso não tomam a vaga das comuns
+    const m = res.finais.filter(x => !x.vida1).sort((a, b) => b.nota - a.nota)[0], comuns = new Set(res.finais.filter(x => !x.ciclo && !x.vida1).map(x => x.gema));
+    teste(f + ': fica com a melhor nota', v.vida1 ? !m || v.nota >= m.nota : m && v.nota >= m.nota - 0.01, m && [v.nota, m.nota].join());
+    teste(f + ': duas habilidades comuns até o fim', comuns.size >= 2 || res.triagem.length < 3, [...comuns].join());
+  }
   teste(f + ': dano e vida efetiva positivos', v.dps > 0 && v.ehp > 1000, [v.dps, v.ehp].join());
   teste(f + ': pontos dentro do limite', v.principal.length <= 113 + 1, v.principal.length);
   const pl = Rota.planejar(A, g.classe, g.fases.flatMap((x, i) => x.passivas.map(p => ({ ...p, fase: i }))));
@@ -60,6 +66,24 @@ for (const f of fs.readdirSync(L.DIR).filter(x => x.endsWith('.json'))) {
   }
   teste(f + ': itens únicos testados', g.itensUnicos && g.itensUnicos.testados > 200, g.itensUnicos && g.itensUnicos.testados);
   teste(f + ': prioridade de itens', g.prioridades.length > 0);
+  const x = g.explica, pecas = x ? x.grupos.flatMap(y => y.pecas) : [];
+  teste(f + ': explicação completa e medida', x && x.provado && x.passos.length >= 3 && pecas.length > 20 && pecas.every(q => q.faz.length && q.faz.every(Boolean)));
+  teste(f + ': cada ligação diz quem cria', x && x.correntes.every(c => c.titulo && c.quem && (c.usa || c.vale)), x && JSON.stringify(x.correntes.find(c => !c.quem || !(c.usa || c.vale))));
+  for (const n of [v.gema, ...v.suportes, ...((v.ciclo && v.ciclo.enquanto && v.ciclo.enquanto.suportes) || [])]) teste(f + ': gema com imagem', Object.hasOwn(ICONES, n) && fs.existsSync(R('app/icones/' + ICONES[n])), n);
+  { // nenhum ponto fica sem motivo, e o app nunca manda a pessoa descobrir sozinha
+    const mudos = x ? x.grupos.filter(y => /^Ascensão|importantes/.test(y.titulo)).flatMap(y => y.pecas).filter(q => /não entra no número/.test(q.sem || '') && !q.porque) : [];
+    teste(f + ': todo ponto sem número tem motivo', x && !mudos.length, mudos.map(q => q.id + ' ' + q.nome).join());
+    const falso = x ? x.grupos.flatMap(y => y.pecas).filter(q => /serve de caminho/.test(q.porque || '') && !((v.prova.pontos || []).find(y => String(y.id) === String(q.id)) || {}).abre) : [];
+    teste(f + ': só chama de caminho o que abre outro ponto', !falso.length, falso.map(q => q.nome).join());
+    teste(f + ': não manda ler antes de decidir', x && !/Leia o que ela faz|não consegue medir/.test(JSON.stringify(x)));
+    const mae = v.ascensao.filter(id => /^Weapon Mastery/.test((A.nos[id] || {}).n || '')), cult = v.ascensao.filter(id => [37, 1718, 49874].includes(+id));
+    teste(f + ': uma maestria por conjunto de armas', mae.length === (v.ascensao.map(Number).includes(50042) ? 1 : 0), mae.join());
+    teste(f + ': uma cultura só', cult.length <= 1, cult.join());
+    for (const id of [...mae, ...cult]) teste(f + ': maestria e cultura no passo a passo', v.ordemAsc.some(p => p.caminho.map(Number).includes(+id)), id);
+    for (const g of (v.prova && v.prova.escolhas) || []) { const n = o => Math.log(1 + o.dano / 100) + Math.log(1 + o.defesa / 100), eu = g.opcoes.find(o => o.id === g.fica); teste(f + ': escolha comparada com as outras', eu && g.opcoes.every(o => !(o.dano > eu.dano + 0.1 && o.defesa > eu.defesa + 0.1)), JSON.stringify(g)); }
+  }
+  teste(f + ': explicação sem texto quebrado', x && !/undefined|NaN|\[object|Infinity/.test(JSON.stringify(x)));
+  teste(f + ': toda gema com explicação em português', !pecas.some(q => q.faz.some(l => /^Texto do jogo|^Muda como|^Efeito permanente que/.test(l))), pecas.filter(q => /^Texto do jogo|^Muda como|^Efeito permanente que/.test(q.faz[0])).map(q => q.nome).join());
 }
 console.log(`${builds} builds, ${ok} ok, ${falhas} falhas`);
 process.exit(falhas ? 1 : 0);

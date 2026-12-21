@@ -1,0 +1,1082 @@
+{
+ "geradoEm": "2026-12-20",
+ "patch": "1_0",
+ "estados": [
+  "choque",
+  "queima",
+  "frio",
+  "sangra",
+  "veneno",
+  "quebra",
+  "cega",
+  "atordoado",
+  "maim",
+  "hinder",
+  "wither",
+  "rage",
+  "poder",
+  "frenesi",
+  "resist",
+  "marca",
+  "maldicao",
+  "congela",
+  "eletrocuta",
+  "prende",
+  "derruba",
+  "infusao",
+  "onslaught",
+  "arcano"
+ ],
+ "linhas": {
+  "Break Armour equal to #% of Hit Damage dealt": [
+   {
+    "id": "quebra",
+    "minimo": 10
+   }
+  ],
+  "Regenerate #% of your maximum Rage per second": [
+   {
+    "id": "rage",
+    "com": [
+     "ataque"
+    ]
+   }
+  ],
+  "Targets you Electrocute are Shocked": [
+   {
+    "id": "choque",
+    "se": [
+     "eletrocuta"
+    ]
+   }
+  ],
+  "#% Global chance to Blind Enemies on Hit": [
+   {
+    "id": "cega",
+    "chance": true
+   }
+  ],
+  "#% chance to Blind Enemies on hit": [
+   {
+    "id": "cega",
+    "chance": true
+   }
+  ],
+  "#% chance to gain Onslaught for # seconds on Hit": [
+   {
+    "id": "onslaught",
+    "chance": true
+   }
+  ],
+  "#% chance to gain a Frenzy Charge on Hit": [
+   {
+    "id": "frenesi",
+    "carga": "Frenzy",
+    "chance": true
+   }
+  ],
+  "#% chance to gain a Power Charge on Critical Hit": [
+   {
+    "id": "poder",
+    "carga": "Power",
+    "chance": true,
+    "critico": true
+   }
+  ],
+  "#% chance to Blind Enemies on Hit with Attacks": [
+   {
+    "id": "cega",
+    "chance": true,
+    "com": [
+     "ataque"
+    ]
+   }
+  ],
+  "#% chance to Gain Arcane Surge when you deal a Critical Hit": [
+   {
+    "id": "arcano",
+    "chance": true,
+    "critico": true
+   }
+  ],
+  "#% chance to Maim on Hit": [
+   {
+    "id": "maim",
+    "chance": true
+   }
+  ],
+  "#% chance to Daze on Hit": [
+   {
+    "id": "atordoado",
+    "chance": true
+   }
+  ],
+  "#% chance to gain a Power Charge on Hit": [
+   {
+    "id": "poder",
+    "carga": "Power",
+    "chance": true
+   }
+  ],
+  "#% chance to Blind Enemies on Critical Hit": [
+   {
+    "id": "cega",
+    "chance": true,
+    "critico": true
+   }
+  ],
+  "#% chance to Hinder Enemies on Hit with Spells": [
+   {
+    "id": "hinder",
+    "chance": true,
+    "com": [
+     "magia"
+    ]
+   }
+  ],
+  "Always Poison on Hit against Cursed Enemies": [
+   {
+    "id": "veneno",
+    "se": [
+     "maldicao"
+    ]
+   }
+  ],
+  "Attacks have #% chance to Maim on Hit": [
+   {
+    "id": "maim",
+    "chance": true,
+    "com": [
+     "ataque"
+    ]
+   }
+  ],
+  "Attacks with this Weapon Maim on hit": [
+   {
+    "id": "maim",
+    "com": [
+     "ataque"
+    ]
+   }
+  ],
+  "Blind Chilled enemies on Hit": [
+   {
+    "id": "cega",
+    "se": [
+     "frio"
+    ]
+   }
+  ],
+  "Blind Targets when you Poison them": [
+   {
+    "id": "cega",
+    "se": [
+     "veneno"
+    ]
+   }
+  ],
+  "Break Armour equal to #% of Fire Damage dealt": [
+   {
+    "id": "quebra",
+    "minimo": 10,
+    "parte": "Fire"
+   }
+  ],
+  "Break Armour equal to #% of Physical Damage dealt": [
+   {
+    "id": "quebra",
+    "minimo": 10,
+    "parte": "Physical"
+   }
+  ],
+  "Dazes on Hit": [
+   {
+    "id": "atordoado"
+   }
+  ],
+  "Enemies in your Presence are Blinded": [
+   {
+    "id": "cega"
+   }
+  ],
+  "Enemies in your Presence are Hindered": [
+   {
+    "id": "hinder"
+   }
+  ],
+  "Enemies you Hinder are Dazed": [
+   {
+    "id": "atordoado",
+    "se": [
+     "hinder"
+    ]
+   }
+  ],
+  "Enemies you Shock are Blinded for # seconds": [
+   {
+    "id": "cega",
+    "se": [
+     "choque"
+    ]
+   }
+  ],
+  "Gain # Rage on Melee Hit": [
+   {
+    "id": "rage",
+    "com": [
+     "ataque",
+     "corpo"
+    ]
+   }
+  ],
+  "Gain # Rage on Hit": [
+   {
+    "id": "rage",
+    "com": [
+     "ataque"
+    ]
+   }
+  ],
+  "Gain Arcane Surge on Hit with Spells while at maximum Power Charges": [
+   {
+    "id": "arcano",
+    "se": [
+     "poder"
+    ],
+    "com": [
+     "magia"
+    ]
+   }
+  ],
+  "Gain Onslaught for # seconds on Hit while at maximum Frenzy Charges": [
+   {
+    "id": "onslaught",
+    "se": [
+     "frenesi"
+    ]
+   }
+  ],
+  "Gain a Frenzy Charge if an Attack Ignites an Enemy": [
+   {
+    "id": "frenesi",
+    "carga": "Frenzy",
+    "se": [
+     "queima"
+    ],
+    "com": [
+     "ataque"
+    ]
+   }
+  ],
+  "Gain a Frenzy Charge on Critical Hit": [
+   {
+    "id": "frenesi",
+    "carga": "Frenzy",
+    "critico": true
+   }
+  ],
+  "Grants # Rage on Hit": [
+   {
+    "id": "rage",
+    "com": [
+     "ataque"
+    ]
+   }
+  ],
+  "Maim on Critical Hit": [
+   {
+    "id": "maim",
+    "critico": true
+   }
+  ],
+  "Nearby Enemies are Blinded": [
+   {
+    "id": "cega"
+   }
+  ],
+  "Nearby Enemies are Hindered, with #% reduced Movement Speed": [
+   {
+    "id": "hinder"
+   }
+  ],
+  "Poison Cursed Enemies on hit": [
+   {
+    "id": "veneno",
+    "se": [
+     "maldicao"
+    ]
+   }
+  ],
+  "Regenerate # Rage per second": [
+   {
+    "id": "rage",
+    "com": [
+     "ataque"
+    ]
+   }
+  ],
+  "You gain Onslaught for # seconds on Critical Hit": [
+   {
+    "id": "onslaught",
+    "critico": true
+   }
+  ],
+  "You have Onslaught while at maximum Endurance Charges": [
+   {
+    "id": "onslaught",
+    "se": [
+     "resist"
+    ]
+   }
+  ],
+  "Gain # Rage on Melee Axe Hit": [
+   {
+    "id": "rage",
+    "com": [
+     "ataque",
+     "corpo"
+    ],
+    "arma": "Axe"
+   }
+  ],
+  "#% chance to Wither on Hit for # seconds with Ambushing Dagger Skills": [
+   {
+    "id": "wither",
+    "chance": true,
+    "com": [
+     "emboscada"
+    ],
+    "arma": "Dagger"
+   }
+  ],
+  "Gain an Endurance Charge when you Heavy Stun a Rare or Unique Enemy": [
+   {
+    "id": "resist",
+    "carga": "Endurance",
+    "se": [
+     "derruba"
+    ]
+   }
+  ],
+  "#% chance for Attacks to Maim on Hit against Poisoned Enemies": [
+   {
+    "id": "maim",
+    "chance": true,
+    "com": [
+     "ataque"
+    ],
+    "se": [
+     "veneno"
+    ]
+   }
+  ],
+  "Gain a Power Charge when you consume an Elemental Infusion": [
+   {
+    "id": "poder",
+    "carga": "Power",
+    "se": [
+     "infusao"
+    ]
+   }
+  ],
+  "#% chance for Attacks to Maim on Hit against Bleeding Enemies": [
+   {
+    "id": "maim",
+    "chance": true,
+    "com": [
+     "ataque"
+    ],
+    "se": [
+     "sangra"
+    ]
+   }
+  ],
+  "Enemies you Fully Armour Break are Maimed": [
+   {
+    "id": "maim",
+    "se": [
+     "quebra"
+    ]
+   }
+  ],
+  "Gain # Rage when your Hit Ignites a target": [
+   {
+    "id": "rage",
+    "se": [
+     "queima"
+    ]
+   }
+  ],
+  "Gain Power Charges instead of Frenzy Charges": [
+   {
+    "id": "poder",
+    "carga": "Power",
+    "se": [
+     "frenesi"
+    ],
+    "troca": true
+   }
+  ],
+  "Gain Frenzy Charges instead of Endurance Charges": [
+   {
+    "id": "frenesi",
+    "carga": "Frenzy",
+    "se": [
+     "resist"
+    ],
+    "troca": true
+   }
+  ],
+  "Gain Endurance Charges instead of Power Charges": [
+   {
+    "id": "resist",
+    "carga": "Endurance",
+    "se": [
+     "poder"
+    ],
+    "troca": true
+   }
+  ],
+  "Gain # Rage on Melee Hit if you've spent a Frenzy Charge Recently": [
+   {
+    "id": "rage",
+    "com": [
+     "ataque",
+     "corpo"
+    ],
+    "gasta": "Frenzy"
+   }
+  ],
+  "Enemies you Curse are Hindered, with #% reduced Movement Speed": [
+   {
+    "id": "hinder",
+    "se": [
+     "maldicao"
+    ]
+   }
+  ]
+ },
+ "suportes": {
+  "Bloodthirst": [
+   {
+    "id": "rage",
+    "se": [
+     "sangra"
+    ],
+    "com": [
+     "ataque",
+     "corpo"
+    ]
+   }
+  ],
+  "Breachlord's Rift": [
+   {
+    "id": "quebra",
+    "seUm": [
+     "congela",
+     "eletrocuta"
+    ]
+   }
+  ],
+  "Medved's Felling": [
+   {
+    "id": "rage",
+    "com": [
+     "ataque",
+     "corpo"
+    ]
+   }
+  ],
+  "Rage I": [
+   {
+    "id": "rage",
+    "com": [
+     "ataque",
+     "corpo"
+    ]
+   }
+  ],
+  "Rage II": [
+   {
+    "id": "rage",
+    "com": [
+     "ataque",
+     "corpo"
+    ]
+   }
+  ],
+  "Rage III": [
+   {
+    "id": "rage",
+    "com": [
+     "ataque",
+     "corpo"
+    ]
+   }
+  ]
+ },
+ "usa": {
+  "#% chance when you gain a Power Charge to gain an additional Power Charge": [
+   "poder"
+  ],
+  "#% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge": [
+   "frenesi"
+  ],
+  "Bleeding Concoction": [
+   "sangra"
+  ],
+  "Grants Skill: Bleeding Concoction": [
+   "sangra"
+  ],
+  "#% more Damage against Heavy Stunned Enemies": [
+   "derruba"
+  ],
+  "Prevent #% of Life Loss from Hits per Rage, up to a maximum of #%, then lose": [
+   "rage"
+  ],
+  "Every # Rage also grants #% more Spell damage": [
+   "rage"
+  ],
+  "#% increased Frenzy Charge Duration": [
+   "frenesi"
+  ],
+  "Skills have +# to Rage cost": [
+   "rage"
+  ],
+  "Targets can be affected by two of your Chills at the same time": [
+   "frio"
+  ],
+  "On Freezing Enemies create Chilled Ground": [
+   "frio"
+  ],
+  "#% chance on Shocking Enemies to created Shocked Ground": [
+   "choque"
+  ],
+  "Fully Broken Armour you inflict increases all Damage Taken from Hits instead": [
+   "quebra"
+  ],
+  "Pinned enemies cannot perform actions": [
+   "prende"
+  ],
+  "Cursed Enemies killed by you, or by Allies in your Presence, have a #% chance to explode, dealing a quarter of their maximum Life as Chaos damage": [
+   "maldicao"
+  ],
+  "Enemies Blinded by you have #% reduced Critical Hit Chance": [
+   "cega"
+  ],
+  "You have Stolen Sight while a Blinded enemy is in your Presence": [
+   "cega"
+  ],
+  "Targets can be affected by two of your Shocks at the same time": [
+   "choque"
+  ],
+  "Benefits from consuming Frenzy Charges for your Skills have #% chance to be doubled": [
+   "frenesi"
+  ],
+  "#% chance to Aggravate Bleeding on targets you Hit with Attacks": [
+   "sangra"
+  ],
+  "Targets can be affected by +# of your Poisons at the same time": [
+   "veneno"
+  ],
+  "Targets Cursed by you have #% reduced Life Regeneration Rate": [
+   "maldicao"
+  ],
+  "Targets Cursed by you have at least #% of Life Reserved": [
+   "maldicao"
+  ],
+  "Elemental Damage also Contributes to Bleeding Magnitude": [
+   "sangra"
+  ],
+  "Attack Hits Aggravate any Bleeding on targets which is older than # seconds": [
+   "sangra"
+  ],
+  "#% increased Mana Regeneration Rate if you have Shocked an Enemy Recently": [
+   "choque"
+  ],
+  "#% increased Damage against Enemies with Fully Broken Armour": [
+   "quebra"
+  ],
+  "#% increased effect of Fully Broken Armour": [
+   "quebra"
+  ],
+  "#% increased Armour while Bleeding": [
+   "sangra"
+  ],
+  "#% increased Attack Damage against Bleeding Enemies": [
+   "sangra"
+  ],
+  "#% increased Attack Damage against Maimed Enemies": [
+   "maim"
+  ],
+  "#% increased Attack Damage if you have been Heavy Stunned Recently": [
+   "derruba"
+  ],
+  "Bleeding you inflict deals damage #% faster": [
+   "sangra"
+  ],
+  "Every # Rage also grants #% increased Physical Damage": [
+   "rage"
+  ],
+  "Enemies Frozen by you take #% increased Cold Damage": [
+   "congela"
+  ],
+  "#% increased Rage effect per Buried Blade in your Presence": [
+   "rage"
+  ],
+  "#% increased Bleeding Duration": [
+   "sangra"
+  ],
+  "#% increased Magnitude of Bleeding you inflict": [
+   "sangra"
+  ],
+  "#% increased Skill Effect Duration per Enemy you've Frozen in the past # seconds, up to #%": [
+   "congela"
+  ],
+  "#% increased Physical Damage per Blinded Enemy in your Presence": [
+   "cega"
+  ],
+  "Enemies Frozen by you have -#% to Cold Resistance": [
+   "congela"
+  ],
+  "Gain #% of Physical Damage as Extra Lightning Damage against Chilled Enemies": [
+   "frio"
+  ],
+  "Gain #% of Physical Damage as Extra Cold Damage against Shocked Enemies": [
+   "choque"
+  ],
+  "Immune to Chaos Damage and Bleeding": [
+   "sangra"
+  ],
+  "#% increased Endurance, Frenzy and Power Charge Duration": [
+   "poder",
+   "frenesi",
+   "resist"
+  ],
+  "Gain #% of Cold Damage as Extra Fire Damage against Frozen targets": [
+   "congela"
+  ],
+  "Increases and reductions to Magnitude of Bleeding also apply to Blood Ground damage over time": [
+   "sangra"
+  ],
+  "Every five Rage also grants you #% increased Minion Attack Speed": [
+   "rage"
+  ],
+  "Every Rage also grants you #% increased Minion Damage": [
+   "rage"
+  ],
+  "Immune to Bleeding while Shapeshifted": [
+   "sangra"
+  ],
+  "Lightning Damage from Hits against enemies on Shocked Ground Contributes to Electrocution Buildup": [
+   "choque"
+  ],
+  "Gain an Endurance Charge when you Heavy Stun a Rare or Unique Enemy": [
+   "derruba"
+  ],
+  "Bleeding you inflict is Aggravated": [
+   "sangra"
+  ],
+  "Base Bleeding Duration is # second": [
+   "sangra"
+  ],
+  "#% more Magnitude of Bleeding you inflict": [
+   "sangra"
+  ],
+  "#% chance for Attacks to Maim on Hit against Poisoned Enemies": [
+   "veneno"
+  ],
+  "#% increased Magnitude of Bleeding you inflict with Critical Hits": [
+   "sangra"
+  ],
+  "#% increased Critical Damage Bonus against Bleeding Enemies": [
+   "sangra"
+  ],
+  "#% increased Damage with Hits against Blinded Enemies": [
+   "cega"
+  ],
+  "#% increased Damage with Hits against Enemies affected by Elemental Ailments": [
+   "congela",
+   "frio",
+   "choque",
+   "queima"
+  ],
+  "#% increased Damage with Hits against Burning Enemies": [
+   "queima"
+  ],
+  "#% increased Damage with Hits against Pinned Enemies": [
+   "prende"
+  ],
+  "#% increased Damage against Dazed Enemies": [
+   "atordoado"
+  ],
+  "Withered also causes enemies to deal #% reduced Damage": [
+   "wither"
+  ],
+  "#% increased duration of Ailments you inflict against Cursed enemies": [
+   "maldicao"
+  ],
+  "Enemies standing on Chilled Ground take #% increased Fire Damage": [
+   "frio"
+  ],
+  "Enemies standing on Ignited Ground take #% increased Cold Damage": [
+   "queima"
+  ],
+  "#% reduced effect of Withered on you": [
+   "wither"
+  ],
+  "#% increased Magnitude of Ignite against Poisoned enemies": [
+   "veneno"
+  ],
+  "Your Hits cannot be Evaded by Heavy Stunned Enemies": [
+   "derruba"
+  ],
+  "#% increased Elemental Damage if you've Ignited an Enemy Recently": [
+   "queima"
+  ],
+  "#% increased Elemental Damage if you've Chilled an Enemy Recently": [
+   "frio"
+  ],
+  "#% increased Elemental Damage if you've Shocked an Enemy Recently": [
+   "choque"
+  ],
+  "Gain #% of Physical Damage as Extra Lightning Damage against Dazed Enemies": [
+   "atordoado"
+  ],
+  "Gain #% of Physical Damage as Extra Lightning Damage against Electrocuted Enemies": [
+   "eletrocuta"
+  ],
+  "Immune to Bleeding while affected by an Archon Buff": [
+   "sangra"
+  ],
+  "Remove Bleeding on you when you use a Life Flask": [
+   "sangra"
+  ],
+  "#% increased Spell Damage if you have consumed an Elemental Infusion Recently": [
+   "infusao"
+  ],
+  "+# to Maximum Endurance Charges": [
+   "resist"
+  ],
+  "#% increased Endurance Charge Duration": [
+   "resist"
+  ],
+  "#% increased Area of Effect for Attacks per Enemy you've Ignited in the past # seconds, up to #%": [
+   "queima"
+  ],
+  "#% increased Poison Duration for each Poison you have inflicted Recently, up to a maximum of #%": [
+   "veneno"
+  ],
+  "Enemies Pinned by you deal #% reduced Damage": [
+   "prende"
+  ],
+  "Curses on Enemies Pinned by you do not expire": [
+   "prende"
+  ],
+  "Impales inflicted on targets Pinned by you have #% increased Magnitude": [
+   "prende"
+  ],
+  "Burning Enemies you kill have a #% chance to Explode, dealing a": [
+   "queima"
+  ],
+  "Hits Break #% increased Armour on targets with Ailments": [
+   "congela",
+   "frio",
+   "choque",
+   "eletrocuta",
+   "queima",
+   "veneno",
+   "sangra"
+  ],
+  "+# to Maximum Frenzy Charges": [
+   "frenesi"
+  ],
+  "Enemies Ignited by you have -#% to Fire Resistance": [
+   "queima"
+  ],
+  "Gain #% of Damage as Extra Fire Damage while on Ignited Ground": [
+   "queima"
+  ],
+  "#% increased Mana Regeneration Rate while Shocked": [
+   "choque"
+  ],
+  "+# to Armour while Frozen": [
+   "congela"
+  ],
+  "#% increased Life Regeneration rate while Ignited": [
+   "queima"
+  ],
+  "Recover #% of maximum Life when you Heavy Stun a Rare or Unique Enemy": [
+   "derruba"
+  ],
+  "#% increased Cast Speed while Chilled": [
+   "frio"
+  ],
+  "Gain #% of Damage as Extra Cold Damage while on Chilled Ground": [
+   "frio"
+  ],
+  "#% increased Damage with Hits against Ignited Enemies": [
+   "queima"
+  ],
+  "#% chance that if you would gain Endurance Charges, you instead gain up to maximum Endurance Charges": [
+   "resist"
+  ],
+  "#% chance that if you would gain Frenzy Charges, you instead gain up to your maximum number of Frenzy Charges": [
+   "frenesi"
+  ],
+  "#% chance that if you would gain Power Charges, you instead gain up to": [
+   "poder"
+  ],
+  "Every Rage also grants #% increased Evasion Rating": [
+   "rage"
+  ],
+  "#% chance when you gain an Endurance Charge to gain an additional Endurance Charge": [
+   "resist"
+  ],
+  "The next Attack you use within # seconds after Heavy Stunning a Rare or Unique Enemy is Ancestrally Boosted": [
+   "derruba"
+  ],
+  "Recover #% of maximum Life for each Endurance Charge consumed": [
+   "resist"
+  ],
+  "#% increased Power Charge Duration": [
+   "poder"
+  ],
+  "#% increased Damage for each type of Elemental Ailment on Enemy": [
+   "eletrocuta",
+   "congela",
+   "frio",
+   "queima",
+   "choque"
+  ],
+  "Hits ignore non-negative Elemental Resistances of Frozen Enemies": [
+   "congela"
+  ],
+  "#% increased Damage with Hits against Hindered Enemies": [
+   "hinder"
+  ],
+  "Every Rage also grants #% increased Fire Damage": [
+   "rage"
+  ],
+  "Every Rage also grants #% increased Stun Threshold": [
+   "rage"
+  ],
+  "Recover #% of maximum Mana on kill against enemies affected by Necrotic Poison": [
+   "veneno"
+  ],
+  "#% chance to Wither on Hit for # seconds per Necrotic Poison on targets": [
+   "veneno"
+  ],
+  "Consume all Rage when Shapeshifting to Human form to recover #% of maximum life per Rage Consumed": [
+   "rage"
+  ],
+  "Recover #% of maximum Life on Killing a Poisoned Enemy": [
+   "veneno"
+  ],
+  "#% chance for Attacks to Maim on Hit against Bleeding Enemies": [
+   "sangra"
+  ],
+  "Culling Strike against Enemies you Mark": [
+   "marca"
+  ],
+  "Enemies you Mark have #% reduced Accuracy Rating": [
+   "marca"
+  ],
+  "Enemies you Mark take #% increased Damage": [
+   "marca"
+  ],
+  "#% increased Melee Damage against Heavy Stunned enemies": [
+   "derruba"
+  ],
+  "Enemies Ignited by you permanently take #% increased Fire Damage for each second they have ever been Ignited by you, up to a maximum of #%": [
+   "queima"
+  ],
+  "Hits ignore Physical Damage Reduction of Pinned Enemy Monsters": [
+   "prende"
+  ],
+  "#% increased Armour while Ignited": [
+   "queima"
+  ],
+  "+#% to Maximum Fire Resistance while Ignited": [
+   "queima"
+  ],
+  "#% increased Fire Damage while Ignited": [
+   "queima"
+  ],
+  "Every Rage also grants #% increased Spell Damage": [
+   "rage"
+  ],
+  "#% increased Impale Magnitude per Necrotic Poison on target, up to a maximum of #%": [
+   "veneno"
+  ],
+  "Quarterstaff Skills that consume Power Charges count as consuming an additional Power Charge": [
+   "poder"
+  ],
+  "Gain #% of Damage as Extra Physical Damage against Pinned Enemies": [
+   "prende"
+  ],
+  "+# to Maximum Power Charges": [
+   "poder"
+  ],
+  "Gain #% of Physical Damage as Extra Fire Damage against Heavy Stunned Enemies": [
+   "derruba"
+  ],
+  "Projectiles Pierce enemies with Fully Broken Armour": [
+   "quebra"
+  ],
+  "Damage with Hits is Lucky against Heavy Stunned Enemies": [
+   "derruba"
+  ],
+  "#% chance for Bleeding to be Aggravated when Inflicted against Enemies on Jagged Ground": [
+   "sangra"
+  ],
+  "#% increased Movement Speed if you've Pinned an Enemy Recently": [
+   "prende"
+  ],
+  "Enemies Pinned by you cannot deal Critical Hits": [
+   "prende"
+  ],
+  "#% increased Damage if you've killed a Bleeding Enemy Recently": [
+   "sangra"
+  ],
+  "Regenerate # Rage per second per # Rage spent Recently": [
+   "rage"
+  ],
+  "No Rage effect": [
+   "rage"
+  ],
+  "When you create a Shade consume all your Power Charges to create an additional Shade per Power Charge consumed": [
+   "poder"
+  ],
+  "#% increased Cast Speed while Ignited": [
+   "queima"
+  ],
+  "Gain # Rage when your Hit Ignites a target": [
+   "queima"
+  ],
+  "Recover #% of maximum Mana when you consume a Power Charge": [
+   "poder"
+  ],
+  "Gain Power Charges instead of Frenzy Charges": [
+   "frenesi"
+  ],
+  "Gain Frenzy Charges instead of Endurance Charges": [
+   "resist"
+  ],
+  "Gain Endurance Charges instead of Power Charges": [
+   "poder"
+  ],
+  "#% Surpassing chance per monster Power for Freeze you inflict to be Consumable +# time before being removed": [
+   "congela"
+  ],
+  "Minions have #% chance to inflict Withered on Hit": [
+   "wither"
+  ],
+  "Gain #% of Physical Damage as Extra Cold Damage against Dazed Enemies": [
+   "atordoado"
+  ],
+  "#% increased Critical Damage Bonus for each Enemy you've Pinned in the past # seconds": [
+   "prende"
+  ],
+  "#% increased Damage with Hits against Chilled Enemies": [
+   "frio"
+  ],
+  "#% increased Damage with Hits against Shocked Enemies": [
+   "choque"
+  ],
+  "#% more Damage against Heavy Stunned Enemies with Maces": [
+   "derruba"
+  ],
+  "Skills used while Readied have #% increased Bleeding Magnitude": [
+   "sangra"
+  ],
+  "You are Unaffected by Chill while Dodge Rolling": [
+   "frio"
+  ],
+  "#% chance to Knock Back Bleeding Enemies with Hits": [
+   "sangra"
+  ],
+  "Regenerate #% of maximum Life per second while affected by any Damaging Ailment": [
+   "veneno",
+   "queima",
+   "sangra"
+  ],
+  "Fully Broken Armour you inflict also increases Cold and Lightning Damage Taken from Hits": [
+   "quebra"
+  ],
+  "Gain #% of Damage as Extra Lightning Damage while on Shocked Ground": [
+   "choque"
+  ],
+  "#% increased Magnitude of Bleeding for each time you have Hit an Enemy Recently, up to #%": [
+   "sangra"
+  ],
+  "#% increased Magnitude of Bleeding you inflict if you have consumed Bleeding Recently": [
+   "sangra"
+  ],
+  "#% chance that if you would gain Rage on Hit, you instead gain up to your maximum Rage": [
+   "rage"
+  ],
+  "#% increased Critical Damage Bonus against Enemies with Fully Broken Armour": [
+   "quebra"
+  ],
+  "Fully Broken Armour you inflict also increases Fire Damage Taken from Hits": [
+   "quebra"
+  ],
+  "#% increased Magnitude of Ailments you inflict against Marked Enemies": [
+   "marca"
+  ],
+  "#% increased Damage with Hits against Frozen Enemies": [
+   "congela"
+  ],
+  "Recover #% of maximum Life on Killing a Bleeding Enemy": [
+   "sangra"
+  ],
+  "Gain # Rage when you kill a Bleeding Enemy": [
+   "sangra"
+  ],
+  "#% increased Electrocute Buildup against Shocked Enemies": [
+   "choque"
+  ],
+  "#% increased Shock Chance against Electrocuted Enemies": [
+   "eletrocuta"
+  ],
+  "Immune to Bleeding if Equipped Helmet has higher Armour than Evasion Rating": [
+   "sangra"
+  ],
+  "Every Rage also grants #% increased Totem Damage": [
+   "rage"
+  ],
+  "Every Rage also grants #% increased Totem Stun Buildup": [
+   "rage"
+  ],
+  "Unaffected by Bleeding": [
+   "sangra"
+  ],
+  "Projectiles deal #% increased Damage against Heavy Stunned Enemies": [
+   "derruba"
+  ],
+  "Hits taken while Sprinting only cause #% Heavy Stun buildup": [
+   "derruba"
+  ],
+  "#% reduced Magnitude of Bleeding on You": [
+   "sangra"
+  ],
+  "Every Rage also grants #% increased Armour": [
+   "rage"
+  ],
+  "#% increased Damage with Hits against Enemies affected by Ailments": [
+   "congela",
+   "frio",
+   "choque",
+   "queima",
+   "veneno",
+   "sangra"
+  ],
+  "#% increased Withered Magnitude": [
+   "wither"
+  ],
+  "Withered you inflict also increases Chaos Hit Damage Taken": [
+   "wither"
+  ]
+ }
+}

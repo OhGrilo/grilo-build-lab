@@ -117,6 +117,6 @@
     return null;
   }
 
-  const api = { ler, busca, precoPronto, modelo };
+  const api = { ler, busca, achar, precoPronto, modelo };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else raiz.Valor = api;
 })(typeof window !== 'undefined' ? window : globalThis);

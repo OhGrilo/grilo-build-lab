@@ -43,6 +43,7 @@ ol.combo{margin:6px 0;padding-left:22px}ol.combo li{margin:6px 0}
 .gema b{font-size:17px}
 .sup{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .sup span{font-size:13px;padding:3px 8px;border-radius:6px;background:#1a2534;border:1px solid #2c3d52}
+.icone{width:26px;height:26px;border-radius:5px;vertical-align:middle;margin-right:6px}.grande-icone{width:44px;height:44px;margin-right:10px}
 .sup span.depois{opacity:.55;border-style:dashed}
 .caminho{font-size:14px;color:var(--suave)}
 .caminho .alvo{color:var(--ouro);font-weight:600}
@@ -94,7 +95,7 @@ footer button{min-height:36px;padding:6px 10px;font-size:13px}
 .barra{height:12px;background:#1b2836;border-radius:6px;overflow:hidden}
 .barra i{display:block;height:100%;background:#6fdcc6}
 .barra.chefes i{background:#f29a6b}
-.conj-I{background:#ffffff}.conj-II{background:#ff6fae}
+.cor-arvore{background:#f2c14e}.conj-I{background:#ff5a4a}.conj-II{background:#5fd36a}.conj-III{background:#4f9dff}
 .controles-linha{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
 .controles-linha label{display:flex;flex-direction:column;gap:4px;min-width:0}
 .tabela { width: 100%; border-collapse: collapse; font-size: .92em; }
@@ -138,3 +139,11 @@ footer button{min-height:36px;padding:6px 10px;font-size:13px}
 .repoe{color:var(--menta)}.opcoes-apice{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.opcoes-apice button{text-align:left;flex:1 1 220px}
 .ligada{margin-top:8px;padding-left:8px;border-left:2px solid var(--ouro)}.ligada small{display:block;margin-bottom:4px}
 .peca textarea{display:block;width:100%;box-sizing:border-box;margin:8px 0;padding:10px;font:inherit;font-size:.9em;color:inherit;background:rgba(0,0,0,.2);border:1px solid var(--borda);border-radius:8px;resize:vertical}.peca .gema p{margin:4px 0}
+/* Como funciona: a build explicada peça por peça */
+.explica>summary{cursor:pointer;font-weight:700;font-size:1.1rem}
+.pecas{list-style:none;padding:0;margin:0}.peca{padding:.7rem 0;border-top:1px solid rgba(140,170,200,.18)}.peca p{margin:.25rem 0}.peca ul{margin:.25rem 0}
+.peca .sem{opacity:.8}.grande{font-size:1.15rem}.explica dt{font-weight:700;margin-top:.6rem}.explica dd{margin:0}
+.qual{flex-basis:100%;display:flex;flex-direction:column;gap:6px;margin-top:6px;padding-top:8px;border-top:1px solid var(--borda)}.qual textarea{width:100%;box-sizing:border-box;padding:8px;font:inherit;font-size:.9em;color:inherit;background:rgba(0,0,0,.2);border:1px solid var(--borda);border-radius:8px;resize:none}.qual p{margin:4px 0}.qual .gema b{overflow-wrap:anywhere}
+
+/* imagem da peça que sai e da que entra */
+.peca-img{display:block;max-width:64px;max-height:64px;margin:0 0 6px;object-fit:contain}.peca-img.pequena{display:inline-block;max-width:26px;max-height:26px;margin:0 6px 0 0;vertical-align:middle}

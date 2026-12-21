@@ -28,5 +28,6 @@ const arquivo = (classe, asc, arma, gema) => {
   // O Windows não abre caminhos com mais de 260 letras: os longos viram um código curto.
   return nome.length <= 255 ? nome : path.join(DIR, require('crypto').createHash('sha256').update([classe, ascCalculo(asc), arma, gema].join('|')).digest('hex').slice(0, 16) + '.json');
 };
-const argumentos = (classe, asc, arma, gema, saida) => ['grilo-otimizar.lua', 'escolha', classe, ascCalculo(asc), ETAPA_A, saida, arma, gema];
+// antes: resultados já calculados que entram na disputa; completar: só procura as habilidades que eles ainda não têm
+const argumentos = (classe, asc, arma, gema, saida, antes = [], completar = false) => ['grilo-otimizar.lua', 'escolha', classe, ascCalculo(asc), ETAPA_A, saida, arma, gema, ...(antes.length ? [antes.join('|'), completar ? 'completar' : ''] : [])];
 module.exports = { ASCENSOES, ARMA_NOME, LUAJIT, POB, ETAPA_A, DIR, ascCalculo, arquivo, argumentos };

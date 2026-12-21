@@ -148,11 +148,12 @@ return function(q)
     if n0.Str ~= n1.Str or n0.Dex ~= n1.Dex or n0.Int ~= n1.Int then passos[#passos + 1] = "arvore" end
     for _, s in ipairs(SLOTS) do if est[s] and (est[s].tipo ~= "hoje" or next(est[s].runas)) then itens[s] = build.itemsTab.items[build.itemsTab.slots[s].selItemId] passos[#passos + 1] = s end end
     for s in pairs(itens) do q.colocar(s, c.original[s]) end
-    local function vai(p, ida) if p == "arvore" then voltarArvore(ida and uFim or uIni) else q.colocar(p, ida and itens[p] or c.original[p]) end end
+    local function vai(p, ida, semConta) if p == "arvore" then voltarArvore(ida and uFim or uIni) else q.colocar(p, ida and itens[p] or c.original[p], semConta) end end
     local function tenta(l)
-      for _, p in ipairs(l) do vai(p, true) end
+      for _, p in ipairs(l) do vai(p, true, true) end
+      X.reconstruir()
       local o = calcular(nil) local serve, v = X.faltaAtributos(o) <= atr0 + 0.01, semPeso(o)
-      for _, p in ipairs(l) do vai(p, false) end
+      for _, p in ipairs(l) do vai(p, false, true) end -- a conta só é refeita quando alguém vai ler o resultado
       return serve and v or nil
     end
     local ordem = {}
@@ -226,7 +227,9 @@ return function(q)
   local function atrNaArma() for s, e in pairs(est) do if ehArma(s) then for _, x in ipairs(e.l) do if daAtributo(x.linha) then return true end end end end return false end
   local function foraDaArma() for s, e in pairs(est) do if not ehArma(s) then for _, x in ipairs(e.l) do if daAtributo(x.linha) then return true end end end end return false end
   local pular = { solta = not temSolta or nil, soltaPuro = not temSolta or nil }
-  for _, modo in ipairs(MODOS) do if not pular[modo.id] and os.clock() - inicio < SEGUNDOS then
+  -- c.apiceModo: este processo faz uma opção só, e o servidor junta as cinco com as mesmas regras de pular e de repetida (scripts/partes.mjs)
+  local so, sinais = c.apiceModo, { temSolta = temSolta }
+  for _, modo in ipairs(MODOS) do if not pular[modo.id] and (so == modo.id or not so and os.clock() - inicio < SEGUNDOS) then
     local ok, erro = pcall(function()
       peso = 0.03
       voltarArvore(uIni)
@@ -235,7 +238,7 @@ return function(q)
         if modo.veta then for i = #e.l, 1, -1 do if modo.veta(s, e.l[i].linha) then table.remove(e.l, i) end end end
         por(s, e)
       end end
-      if modo.solta then peso = 0 for s in pairs(solta) do trocar(s, nil, 0, true) end peso = 0.03 end
+      if modo.solta then peso = 0 for _, s in ipairs(SLOTS) do if solta[s] then trocar(s, nil, 0, true) end end peso = 0.03 end
       local fechou = repor(modo.veta, modo.solta)
       if fechou then
         acertar()
@@ -245,6 +248,8 @@ return function(q)
       end
       local o = calcular(nil)
       log("opção", modo.id, fechou, floor(dps(o)), floor(ehp(o)), X.faltaAtributos(o), c.faltaRes(o))
+      sinais.naArma, sinais.fora, sinais.todas = atrNaArma(), foraDaArma(), true
+      for s in pairs(solta) do if est[s].tipo == "hoje" then sinais.todas = false end end
       if modo.id == "solta" and not atrNaArma() then pular.soltaPuro = true end
       if not fechou or X.faltaAtributos(o) > atr0 + 0.01 or c.faltaRes(o) > c.faltaRes(oIni) then
         res.naoFecha = res.naoFecha or {} res.naoFecha[#res.naoFecha + 1] = modo.id return
@@ -254,7 +259,7 @@ return function(q)
         if not foraDaArma() then pular.arma = true end
         local todas = true for s in pairs(solta) do if est[s].tipo == "hoje" then todas = false end end if todas then pular.solta = true if pular.puro then pular.soltaPuro = true end end
       end
-      local a = assina() for s in pairs(solta) do a = a .. est[s].tipo end if vistos[a] then return end vistos[a] = true
+      local a = assina() for s in pairs(solta) do a = a .. est[s].tipo end sinais.assina = a if vistos[a] then return end vistos[a] = true
       local p = ficha(modo.id)
       for s in pairs(solta) do if est[s].tipo ~= "hoje" then p.solta = true end end
       p.armaPura = not atrNaArma() or nil
@@ -266,6 +271,7 @@ return function(q)
   voltarArvore(uIni)
   for _, s in ipairs(SLOTS) do if c.original[s] then q.colocar(s, c.original[s]) end end
   table.sort(res.opcoes, function(a, b) if a.valor ~= b.valor then return a.valor > b.valor end return a.id < b.id end)
+  if so then res.sinais = sinais end
   log("apice pronto", #res.opcoes, floor(os.clock() - inicio), "s")
   return res
 end
