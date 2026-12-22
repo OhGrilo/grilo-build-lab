@@ -1,4 +1,4 @@
-// Servidor local do Grilo Build Lab: node scripts/servidor.mjs  →  http://127.0.0.1:5173
+// Servidor local do PQP: node scripts/servidor.mjs  →  http://127.0.0.1:5173
 // Só atende este computador, só arquivos da pasta do projeto, e calcula builds sob pedido com o Path of Building.
 import { createServer } from 'node:http';
 import { readFile, writeFile, rename, rm, mkdir, mkdtemp } from 'node:fs/promises';
@@ -351,7 +351,7 @@ async function gerarPdf(q) {
   if (fazendoPdf) return [429, 'Já estou gerando um PDF. Espere alguns segundos.'];
   fazendoPdf = true;
   const id = randomUUID(), pasta = await mkdtemp(join(tmpdir(), 'grilo-pdf-')), saida = join(pasta, 'guia.pdf');
-  docsPdf.set(id, `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>${escHtml(q.titulo || 'Grilo Build Lab')}</title><link rel="stylesheet" href="/app/estilo.css"></head><body class="imprimindo">${q.html}</body></html>`);
+  docsPdf.set(id, `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>${escHtml(q.titulo || 'PQP')}</title><link rel="stylesheet" href="/app/estilo.css"></head><body class="imprimindo">${q.html}</body></html>`);
   setTimeout(() => docsPdf.delete(id), 120e3);
   try {
     const p = spawn(nav, ['--headless', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--no-pdf-header-footer', `--user-data-dir=${join(pasta, 'perfil')}`, `--print-to-pdf=${saida}`, `http://127.0.0.1:${PORTA}/api/pdf/${id}`], { stdio: 'ignore', windowsHide: true });
@@ -379,7 +379,7 @@ async function api(req, res, url) {
     let q; try { q = await lerCorpo(req, 3e7); } catch { return json(413, { erro: 'Documento grande demais.' }); }
     const [cod, r] = await gerarPdf(q);
     if (cod !== 200) return json(cod, { erro: r });
-    const nome = String(q.titulo || 'Grilo Build Lab').replace(/[\\/:*?"<>|\x00-\x1f]/g, ' ').slice(0, 90).trim() + '.pdf';
+    const nome = String(q.titulo || 'PQP').replace(/[\\/:*?"<>|\x00-\x1f]/g, ' ').slice(0, 90).trim() + '.pdf';
     res.writeHead(200, { ...SEGURANCA, 'Content-Type': 'application/pdf', 'Content-Disposition': `attachment; filename="grilo.pdf"; filename*=UTF-8''${encodeURIComponent(nome)}` }).end(r); return;
   }
   if (url.pathname === '/api/imagem' && req.method === 'GET') {
@@ -451,9 +451,9 @@ createServer(async (req, res) => {
     const url = new URL(req.url, 'http://x');
     if (url.pathname.startsWith('/api/')) { await api(req, res, url); return; }
     const caminho = decodeURIComponent(url.pathname);
-    const arquivo = normalize(join(RAIZ, caminho === '/' ? 'GriloBuildLab.html' : caminho));
-    if (!arquivo.startsWith(RAIZ + sep) || !TIPOS[extname(arquivo)] || !/^[\\/](GriloBuildLab\.html|(app|dados|guias|motor)[\\/][\w.-]+|app[\\/]icones[\\/][\w-]+\.(png|webp))$/.test(arquivo.slice(RAIZ.length))) { res.writeHead(404).end(); return; }
+    const arquivo = normalize(join(RAIZ, caminho === '/' ? 'PQP.html' : caminho));
+    if (!arquivo.startsWith(RAIZ + sep) || !TIPOS[extname(arquivo)] || !/^[\\/](PQP\.html|(app|dados|guias|motor)[\\/][\w.-]+|app[\\/]icones[\\/][\w-]+\.(png|webp))$/.test(arquivo.slice(RAIZ.length))) { res.writeHead(404).end(); return; }
     const corpo = await readFile(arquivo);
     res.writeHead(200, { ...SEGURANCA, 'Content-Type': TIPOS[extname(arquivo)] }).end(corpo);
   } catch (e) { if (e.code !== 'ENOENT') console.error(req.method, e); if (!res.headersSent) res.writeHead(404); res.end(); }
-}).listen(PORTA, '127.0.0.1', () => console.log(`Grilo Build Lab em http://127.0.0.1:${PORTA}`));
+}).listen(PORTA, '127.0.0.1', () => console.log(`PQP em http://127.0.0.1:${PORTA}`));

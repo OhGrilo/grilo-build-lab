@@ -1,4 +1,4 @@
-# Grilo Build Lab
+# PQP: Poe que Pariu
 
 Planejador de builds de **Path of Exile 2**, em português, para quem acha o Path of Building complicado. Funciona com qualquer classe que já tenha ascensão no jogo.
 
@@ -6,11 +6,11 @@ Você escolhe ou cola a sua build. O app lê a árvore, os itens e as habilidade
 
 ## Instalar
 
-O passo a passo completo, com os avisos, está no **[Guia do Grilo Build Lab.pdf](Guia%20do%20Grilo%20Build%20Lab.pdf)**.
+O passo a passo completo, com os avisos, está no **[Guia do PQP.pdf](Guia%20do%20PQP.pdf)**.
 
-1. Em **[Releases](https://github.com/OhGrilo/grilo-build-lab/releases/latest)**, baixe `GriloBuildLab-<versão>.zip`. Ele já traz tudo o que o app precisa: não há nada para instalar.
-2. Clique com o botão direito no arquivo, **Extrair tudo**, e escolha uma pasta fácil, por exemplo `C:\Grilo` (evite o OneDrive).
-3. Dê dois cliques em **Abrir Grilo Build Lab**. O app abre no navegador, em http://127.0.0.1:5173. Deixe a janela preta aberta enquanto usa; para fechar o app, feche essa janela.
+1. Em **[Releases](https://github.com/OhGrilo/grilo-build-lab/releases/latest)**, baixe `PQP-<versão>.zip`. Ele já traz tudo o que o app precisa: não há nada para instalar.
+2. Clique com o botão direito no arquivo, **Extrair tudo**, e escolha uma pasta fácil, por exemplo `C:\PQP` (evite o OneDrive).
+3. Dê dois cliques em **Abrir PQP**. O app abre no navegador, em http://127.0.0.1:5173. Deixe a janela preta aberta enquanto usa; para fechar o app, feche essa janela.
 
 Se o Windows avisar "O Windows protegeu o computador", clique em **Mais informações** e **Executar assim mesmo**. Se a página não carregar de primeira, espere alguns segundos e aperte F5. Baixe o app só desta página: ele nunca pede senha.
 
@@ -31,10 +31,10 @@ winget install DEVCOM.LuaJIT
 Feche o Terminal, abra de novo e baixe o projeto:
 
 ```powershell
-git clone https://github.com/OhGrilo/grilo-build-lab C:\Grilo
+git clone https://github.com/OhGrilo/grilo-build-lab C:\PQP
 ```
 
-Para atualizar, rode `git pull` na pasta `C:\Grilo`.
+Para atualizar, rode `git pull` na pasta `C:\PQP`.
 
 ## Como usar
 
@@ -109,7 +109,7 @@ O app não compra nada nem entra na sua conta: quem decide é você.
 
 ## Mexer no projeto
 
-Abra a pasta `C:\Grilo` no Claude Code e peça em português o que quer mudar. As instruções do projeto já vão junto.
+Abra a pasta `C:\PQP` no Claude Code e peça em português o que quer mudar. As instruções do projeto já vão junto.
 
 - **Antes de mexer:** "traga a versão mais nova"
 - **Quando terminar:** "envie minhas mudanças"

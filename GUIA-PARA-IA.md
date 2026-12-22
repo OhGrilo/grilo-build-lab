@@ -1,10 +1,10 @@
-# Grilo Build Lab: guia para a IA que vai continuar este trabalho
+# PQP: guia para a IA que vai continuar este trabalho
 
 Leia este arquivo inteiro antes de responder ou mexer em qualquer coisa. Ele basta sozinho. Os outros arquivos do pacote são o app e os dados.
 
 ## O que é
 
-O Grilo Build Lab é um planejador de builds de Path of Exile 2, em português do Brasil. Funciona para qualquer classe e ascensão, com quatro caminhos:
+O PQP é um planejador de builds de Path of Exile 2, em português do Brasil. Funciona para qualquer classe e ascensão, com quatro caminhos:
 
 1. **Começar do zero:** classe, ascensão, arma e habilidade, do nível 1 ao 90.
 2. **Mudar minha build:** lê o personagem pelo link do poe.ninja ou código do Path of Building e diz se a mudança compensa.
@@ -33,8 +33,8 @@ As fontes são três: PoE2DB (dados do jogo), Path of Building PoE2 sem janela (
 
 1. Instale o Node.js (usado aqui: versão 24).
 2. Instale o LuaJIT: `winget install DEVCOM.LuaJIT`. Se ele ficar em outra pasta, aponte a variável `LUAJIT` para o `luajit.exe`.
-3. Baixe o projeto do GitHub numa pasta de caminho curto, como `C:\Grilo`. O Windows e o LuaJIT falham com caminhos acima de 259 letras.
-4. Abra `Abrir Grilo Build Lab.cmd`. O app fica em http://127.0.0.1:5173.
+3. Baixe o projeto do GitHub numa pasta de caminho curto, como `C:\PQP`. O Windows e o LuaJIT falham com caminhos acima de 259 letras.
+4. Abra `Abrir PQP.cmd`. O app fica em http://127.0.0.1:5173.
 
 Sem o LuaJIT, as builds prontas abrem, mas nada novo é calculado. Em Linux ou Mac não foi testado: a `lua-utf8.dll` é só de Windows, e seria preciso instalar o `lua-utf8` do sistema.
 
@@ -328,12 +328,12 @@ O pedido "Melhorar a build atual" roda em vários processos do LuaJIT (`scripts/
 
 ## Lançar uma versão nova
 
-O app é distribuído como pacote de dois cliques: o .zip traz o app, o Node.js (`runtime/node.exe`) e o LuaJIT (`runtime/luajit/`). `Abrir Grilo Build Lab.cmd` usa o Node de `runtime/` se existir; `otimizador/lista.js` procura o LuaJIT primeiro em `runtime/luajit/`.
+O app é distribuído como pacote de dois cliques: o .zip traz o app, o Node.js (`runtime/node.exe`) e o LuaJIT (`runtime/luajit/`). `Abrir PQP.cmd` usa o Node de `runtime/` se existir; `otimizador/lista.js` procura o LuaJIT primeiro em `runtime/luajit/`.
 
-1. Mude a versão em `dados/versao.js` (e o número no `<title>` e na marca de `GriloBuildLab.html`).
-2. Se o guia mudou, edite `docs/guia-de-uso.html` e rode `node scripts/gerar-guia-pdf.mjs` (gera `Guia do Grilo Build Lab.pdf` com o Chrome ou o Edge sem janela).
+1. Mude a versão em `dados/versao.js` (e o número no `<title>` e na marca de `PQP.html`).
+2. Se o guia mudou, edite `docs/guia-de-uso.html` e rode `node scripts/gerar-guia-pdf.mjs` (gera `Guia do PQP.pdf` com o Chrome ou o Edge sem janela).
 3. Rode todos os testes.
-4. `node scripts/montar-pacote.mjs` gera `GriloBuildLab-<versão>.zip` na raiz (fora do Git). Ele leva o que o Git guarda, nunca `otimizador/pers/`.
+4. `node scripts/montar-pacote.mjs` gera `PQP-<versão>.zip` na raiz (fora do Git). Ele leva o que o Git guarda, nunca `otimizador/pers/`.
 5. Envie ao GitHub e crie um Release com a etiqueta `v<versão>` e o .zip anexado. Só a pessoa faz isso, pelo site do GitHub: não use a credencial guardada do Git.
 
 O rodapé do app avisa versão nova: `/api/versao` (em `scripts/servidor.mjs`) compara `dados/versao.js` com o último Release do GitHub, uma vez a cada 6 horas. Com o repositório privado ou sem internet, não aparece nada.

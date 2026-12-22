@@ -1,4 +1,4 @@
-# Grilo Build Lab: análise de melhorias
+# PQP: análise de melhorias
 
 Data: 22 de dezembro de 2026. Versão analisada: 0.3 (patch 1.0 do jogo, Path of Building PoE2 0.26.0).
 

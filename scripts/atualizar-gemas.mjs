@@ -1,4 +1,4 @@
-// Grilo Build Lab — baixa do PoE2DB os dados das gemas usadas pelos guias e gera dados/gemas.js
+// PQP — baixa do PoE2DB os dados das gemas usadas pelos guias e gera dados/gemas.js
 // Uso: node scripts/atualizar-gemas.mjs
 // Lê a lista de gemas dos guias em guias/*.js. Uma requisição por gema, com pausa entre elas.
 import { readdir, readFile, writeFile } from 'node:fs/promises';

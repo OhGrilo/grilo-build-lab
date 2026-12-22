@@ -1,4 +1,4 @@
-// Grilo Build Lab — verificador de conflitos, requisitos e atributos.
+// PQP — verificador de conflitos, requisitos e atributos.
 // Usa só os dados do PoE2DB (dados/gemas.js) e a rota calculada (motor/rota.js).
 (function (raiz) {
   'use strict';

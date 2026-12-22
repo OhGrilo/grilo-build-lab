@@ -9,7 +9,7 @@ Um item bom é o que fecha a corrente da build, não o que tem o maior número s
 
 ## Como consultar
 
-Na raiz do projeto Grilo Build Lab:
+Na raiz do projeto PQP:
 
 ```
 node scripts/consultar-etiquetas.mjs --habilidade "<habilidade>" --ascensao "<ascensão>" --parte itens

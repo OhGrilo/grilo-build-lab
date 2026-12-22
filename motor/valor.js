@@ -1,4 +1,4 @@
-// Grilo Build Lab — valor de um item: lê o texto copiado do jogo (Ctrl+C, em inglês) e monta a busca de itens parecidos.
+// PQP — valor de um item: lê o texto copiado do jogo (Ctrl+C, em inglês) e monta a busca de itens parecidos.
 // Não consulta o mercado: devolve a busca, e quem abre é a pessoa.
 (function (raiz) {
   'use strict';

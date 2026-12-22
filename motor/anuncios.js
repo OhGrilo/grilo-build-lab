@@ -1,4 +1,4 @@
-// Grilo Build Lab — lê a página de resultados do mercado oficial que a pessoa copiou (Ctrl+A, Ctrl+C) e separa os anúncios.
+// PQP — lê a página de resultados do mercado oficial que a pessoa copiou (Ctrl+A, Ctrl+C) e separa os anúncios.
 // Não acessa o mercado: só lê o texto colado. Cada anúncio começa no nome da base, e tudo até a próxima base é dele,
 // então a ordem de preço, vendedor e botões dentro do anúncio não importa.
 (function (raiz) {

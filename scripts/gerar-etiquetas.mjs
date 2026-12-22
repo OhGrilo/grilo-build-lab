@@ -1,4 +1,4 @@
-// Grilo Build Lab: catálogo de etiquetas. Para cada linha de cada peça do jogo: o que ela PRECISA, o que ela DÁ e o que ela AUMENTA.
+// PQP: catálogo de etiquetas. Para cada linha de cada peça do jogo: o que ela PRECISA, o que ela DÁ e o que ela AUMENTA.
 // Uso: node scripts/gerar-etiquetas.mjs   (roda o pob/grilo-etiquetas.lua e grava dados/etiquetas.json)
 // Um vocabulário só para árvore, ascensão, gemas, suportes, únicos e atributos de item: "carga:frenesi" é a mesma coisa venha de onde vier.
 // Fontes, da mais confiável para a menos: condições que o Path of Building marca, regras internas das gemas, nomes de regra do PoB e, por último, o texto.

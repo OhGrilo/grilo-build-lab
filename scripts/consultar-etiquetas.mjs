@@ -1,4 +1,4 @@
-// Grilo Build Lab: cruza o catálogo de etiquetas para uma habilidade, classe, ascensão e arma.
+// PQP: cruza o catálogo de etiquetas para uma habilidade, classe, ascensão e arma.
 // Uso: node scripts/consultar-etiquetas.mjs --habilidade "Eviscerate" [--ascensao "Master at Arms"] [--parte arvore|itens|personagens|tudo] [--json]
 //      node scripts/consultar-etiquetas.mjs --etiqueta carga:frenesi        (quem dá e quem precisa de uma etiqueta)
 //      node scripts/consultar-etiquetas.mjs --peca "Giant's Blood"           (as linhas de uma peça, com as etiquetas)

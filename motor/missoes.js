@@ -1,4 +1,4 @@
-// Grilo Build Lab — recompensas das missões: pontos de passiva e Espírito.
+// PQP — recompensas das missões: pontos de passiva e Espírito.
 (function (raiz) {
   'use strict';
 

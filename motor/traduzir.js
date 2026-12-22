@@ -1,4 +1,4 @@
-// Grilo Build Lab — item copiado do jogo em português vira o texto em inglês que o resto do app (e o Path of Building) entende.
+// PQP — item copiado do jogo em português vira o texto em inglês que o resto do app (e o Path of Building) entende.
 // D = window.TRADUCAO_PT (dados/traducao-pt.js): mods [[português, [[inglês, marca], ...]]], bases {pt: en}, unicos {pt: [en, base]}, classe {base: classe}.
 (function (raiz) {
   const ehPortugues = t => /^(?:Raridade|Classe d[eo] Item)\s*:/mi.test(String(t || ''));

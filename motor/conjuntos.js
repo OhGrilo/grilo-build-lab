@@ -1,4 +1,4 @@
-// Grilo Build Lab — conjuntos de armas (Weapon Sets).
+// PQP — conjuntos de armas (Weapon Sets).
 // Cada conjunto tem a sua própria distribuição dos pontos de conjunto, presa à árvore principal.
 // O comparador mede, para cada variação do guia, quanto valor de passivas fica ativo nos mapas e nos chefes.
 // É uma comparação de passivas úteis (pesos do guia), não uma simulação de dano.

@@ -1,6 +1,6 @@
 ---
 name: entender-build-poe2
-description: Entende como uma build de Path of Exile 2 funciona de verdade (papel de cada habilidade, suporte, item, passiva e ascensão, e como tudo interage) antes de sugerir qualquer mudança. Use sempre que alguém pedir upgrade, melhoria, troca de item, gema, árvore, ascensão ou arma, "o que comprar", "vale a pena mudar", "como aumentar o dano", análise de personagem do poe.ninja ou do Path of Building, ou build nova de PoE 2, mesmo que a pessoa só cole um link ou pergunte por um item só. Use também ao programar ou ajustar regras que geram essas sugestões, como no Grilo Build Lab.
+description: Entende como uma build de Path of Exile 2 funciona de verdade (papel de cada habilidade, suporte, item, passiva e ascensão, e como tudo interage) antes de sugerir qualquer mudança. Use sempre que alguém pedir upgrade, melhoria, troca de item, gema, árvore, ascensão ou arma, "o que comprar", "vale a pena mudar", "como aumentar o dano", análise de personagem do poe.ninja ou do Path of Building, ou build nova de PoE 2, mesmo que a pessoa só cole um link ou pergunte por um item só. Use também ao programar ou ajustar regras que geram essas sugestões, como no PQP.
 ---
 
 # Entender a build antes de sugerir

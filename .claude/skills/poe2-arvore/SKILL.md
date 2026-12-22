@@ -15,7 +15,7 @@ Ligar o "precisa" de uma peça com o "dá" de outra é o que mostra a interaçã
 
 ## Como consultar
 
-Na raiz do projeto Grilo Build Lab:
+Na raiz do projeto PQP:
 
 ```
 node scripts/consultar-etiquetas.mjs --habilidade "<gema principal>" --ascensao "<ascensão>" --parte arvore

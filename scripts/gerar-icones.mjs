@@ -1,4 +1,4 @@
-// Grilo Build Lab — imagem de cada gema. Habilidades: saem da cópia do Path of Building. Suportes: baixados do PoE2DB (só os que faltam).
+// PQP — imagem de cada gema. Habilidades: saem da cópia do Path of Building. Suportes: baixados do PoE2DB (só os que faltam).
 // Uso: node scripts/gerar-icones.mjs     Gera app/icones/* e dados/icones.js
 import { mkdir, readFile, writeFile, readdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';

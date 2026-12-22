@@ -1,12 +1,14 @@
+O **PQP (Poe que Pariu)** é o novo nome do Grilo Build Lab.
+
 Planejador de builds de Path of Exile 2, em português. Gratuito, roda no seu computador e não pede senha nem a sua conta do jogo.
 
 ## Como instalar
 
-1. Baixe o **GriloBuildLab-….zip**, logo abaixo em **Assets**. Os arquivos "Source code" não servem para usar o app.
-2. Clique com o botão direito no arquivo, **Extrair tudo**, e escolha uma pasta fácil, por exemplo `C:\Grilo`.
-3. Dê dois cliques em **Abrir Grilo Build Lab** e deixe a janela preta aberta.
+1. Baixe o **PQP-….zip**, logo abaixo em **Assets**. Os arquivos "Source code" não servem para usar o app.
+2. Clique com o botão direito no arquivo, **Extrair tudo**, e escolha uma pasta fácil, por exemplo `C:\PQP`.
+3. Dê dois cliques em **Abrir PQP** e deixe a janela preta aberta.
 
-O **Guia do Grilo Build Lab.pdf**, também abaixo, tem o passo a passo, a parte de segurança e a solução dos problemas comuns.
+O **Guia do PQP.pdf**, também abaixo, tem o passo a passo, a parte de segurança e a solução dos problemas comuns.
 
 ## Leia antes de usar
 

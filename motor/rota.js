@@ -1,4 +1,4 @@
-// Grilo Build Lab — motor de rota na árvore passiva.
+// PQP — motor de rota na árvore passiva.
 // Funciona no navegador (window.Rota) e no Node (module.exports).
 (function (raiz) {
   'use strict';

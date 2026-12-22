@@ -1,4 +1,4 @@
-# Publica uma versão: quando chega uma etiqueta v<versão>, monta o GriloBuildLab-<versão>.zip e cria o Release com ele.
+# Publica uma versão: quando chega uma etiqueta v<versão>, monta o PQP-<versão>.zip e cria o Release com ele.
 name: Publicar versao
 on:
   push:
@@ -41,8 +41,8 @@ jobs:
       - name: Extrair e abrir o app como quem baixou
         run: |
           New-Item -ItemType Directory C:\Grilo | Out-Null
-          & "$env:SystemRoot\System32\tar.exe" -xf "GriloBuildLab-$env:VERSAO.zip" -C C:\Grilo
-          $d = "C:\Grilo\GriloBuildLab-$env:VERSAO"
+          & "$env:SystemRoot\System32\tar.exe" -xf "PQP-$env:VERSAO.zip" -C C:\Grilo
+          $d = "C:\Grilo\PQP"
           & "$d\runtime\luajit\luajit.exe" -v
           if ($LASTEXITCODE) { throw 'O LuaJIT do pacote nao roda' }
           $s = Start-Process "$d\runtime\node.exe" -ArgumentList 'scripts/servidor.mjs' -WorkingDirectory $d -PassThru
@@ -54,5 +54,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create $env:GITHUB_REF_NAME "GriloBuildLab-$env:VERSAO.zip" "Guia do Grilo Build Lab.pdf" --verify-tag --title "Grilo Build Lab $env:VERSAO" --notes-file docs/notas-da-versao.md
+          gh release create $env:GITHUB_REF_NAME "PQP-$env:VERSAO.zip" "Guia do PQP.pdf" --verify-tag --title "PQP $env:VERSAO" --notes-file docs/notas-da-versao.md
           if ($LASTEXITCODE) { throw 'O Release falhou' }

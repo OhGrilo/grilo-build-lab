@@ -1,4 +1,4 @@
-// Grilo Build Lab 0.3 — interface.
+// PQP 0.3 — interface.
 // Regras: nenhum dado entra no HTML como texto cru (só textContent); estado salvo é validado antes de usar.
 (function () {
   'use strict';
@@ -151,7 +151,7 @@
       if (calcular && j.estado === 'nao') return consultar(chave, c, false);
       guarda(j);
       if (j.estado === 'fila' || j.estado === 'calculando') setTimeout(() => consultar(chave, c, false), 2500);
-    } catch { guarda({ estado: 'erro', erro: 'Não consegui falar com o programa de cálculo. Abra o app pelo arquivo "Abrir Grilo Build Lab" e tente de novo.' }); }
+    } catch { guarda({ estado: 'erro', erro: 'Não consegui falar com o programa de cálculo. Abra o app pelo arquivo "Abrir PQP" e tente de novo.' }); }
   }
   const gemaDoApp = () => { const p = perfil(); return !p.arma || p.gema === '*' || OPC.armas[p.arma].gemas.some(g => g.n === p.gema); };
   function garantirBuild() {
@@ -640,7 +640,7 @@
     const slotDe = e => e === 'Anel' ? 'Ring 1' : Object.keys(ESPACO_PT).find(k => ESPACO_PT[k] === e) || e;
     const linha = i => h('li', {}, h('b', {}, i.nome), ` (${i.espaco.toLowerCase()}) · ${div(i.preco)} `, efeito(i), i.nivel > p.nivel ? ` · só a partir do nível ${i.nivel}` : '', buscarItem(slotDe(i.espaco), i, false, i.preco));
     return h('section', { class: 'painel destaque' }, h('h2', {}, 'O que comprar para esta build'),
-      !pl ? h('p', {}, location.protocol === 'file:' ? 'Os preços só aparecem abrindo pelo "Abrir Grilo Build Lab".' : 'Buscando os preços no poe.ninja…') : [
+      !pl ? h('p', {}, location.protocol === 'file:' ? 'Os preços só aparecem abrindo pelo "Abrir PQP".' : 'Buscando os preços no poe.ninja…') : [
         pl.pega.length ? h('ol', {}, pl.pega.map(linha)) : h('p', {}, 'Nenhum item único de até 10 Div ajuda esta build. Use peças raras: veja abaixo que atributos procurar.'),
         pl.depois.length ? [h('h3', {}, 'Opções mais caras'), h('ul', {}, pl.depois.map(linha))] : null,
         h('p', {}, h('small', {}, `Preços do poe.ninja, liga ${precos.liga}. Mudam a toda hora: confira antes de comprar. O ganho de cada peça foi medido sozinho.`))]);
@@ -1151,7 +1151,7 @@
     e.preventDefault();
     const link = $('link-ninja').value.trim(), botao = $('ler-ninja');
     if (!link) { avisoNinja(h('p', {}, estado.modo === 'melhorar' ? 'Cole o link ou o código primeiro. No Path of Building, ele fica em Import/Export Build. O link do seu personagem no poe.ninja também serve.' : 'Cole o link primeiro. Para achar: abra poe.ninja, menu Builds, procure o seu personagem e copie o endereço da página.')); return; }
-    if (location.protocol === 'file:') { avisoNinja(h('p', {}, 'Para ler builds, abra o app pelo arquivo "Abrir Grilo Build Lab".')); return; }
+    if (location.protocol === 'file:') { avisoNinja(h('p', {}, 'Para ler builds, abra o app pelo arquivo "Abrir PQP".')); return; }
     botao.disabled = true; avisoNinja(h('p', {}, 'Lendo a sua build… leva uns 10 segundos.'));
     try {
       const r = await fetch('/api/importar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ link }) }), j = await r.json();
@@ -1908,7 +1908,7 @@
       h('p', {}, avisoMigracao ? avisoMigracao + ' ' : '', salvamentoOk ? 'Seu progresso fica salvo neste navegador, separado por classe e ascensão.' : 'Atenção: este navegador não permite salvar. Seu progresso some ao fechar a página.'),
       h('p', {}, 'Árvore e gemas: ', linkExterno('https://poe2db.tw/us/', 'PoE2DB ↗'), ` (${A.licenca}) Atualize com os scripts da pasta "scripts" a cada patch.`),
       h('p', {}, 'Cálculo: ', linkExterno('https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2', 'Path of Building PoE2 ↗'), ' (MIT). Preços e personagens: ', linkExterno('https://poe.ninja/poe2', 'poe.ninja ↗'), '. Tradução do português: mercado oficial e ', linkExterno('https://github.com/Kvan7/Exiled-Exchange-2', 'Exiled Exchange 2 ↗'), ' (MIT). Lista completa em CREDITOS.md.'),
-      h('p', {}, h('small', {}, `Grilo Build Lab ${window.VERSAO || ''} é feito por fãs, gratuito e não tem ligação com a Grinding Gear Games. Path of Exile, os nomes e as imagens do jogo pertencem a ela.`)),
+      h('p', {}, h('small', {}, `PQP ${window.VERSAO || ''} é feito por fãs, gratuito e não tem ligação com a Grinding Gear Games. Path of Exile, os nomes e as imagens do jogo pertencem a ela.`)),
       novaVersao ? h('p', { class: 'nova-versao' }, etiqueta('ok', `Saiu a versão ${novaVersao.versao}`), ' ', linkExterno(novaVersao.pagina, 'Baixar ↗'), ' Descompacte por cima da pasta do app: seus personagens e contas continuam.') : '',
       h('button', { onclick: restaurar }, 'Restaurar padrão'), ' ', h('button', { onclick: () => window.print() }, 'Imprimir plano'));
   }
@@ -1926,7 +1926,7 @@
       let corpo; try { corpo = fazer(); } catch (err) { console.error(err); corpo = h('p', {}, 'Esta parte não pôde ser montada.'); }
       partes.push(h('section', { class: 'pdf-aba' }, h('h1', { class: 'pdf-titulo' }, nome), ...[corpo].flat(Infinity).filter(Boolean)));
     }
-    const caixa = h('div', { id: 'impressao' }, h('header', { class: 'pdf-capa' }, h('p', {}, 'Grilo Build Lab'), h('h1', {}, titulo), h('p', {}, h('small', {}, `Gerado em ${new Date().toLocaleDateString('pt-BR')} · patch ${A.patch}`))), ...partes);
+    const caixa = h('div', { id: 'impressao' }, h('header', { class: 'pdf-capa' }, h('p', {}, 'PQP'), h('h1', {}, titulo), h('p', {}, h('small', {}, `Gerado em ${new Date().toLocaleDateString('pt-BR')} · patch ${A.patch}`))), ...partes);
     document.body.append(caixa);
     caixa.querySelectorAll('details').forEach(d => { d.open = true; });
     await new Promise(r => setTimeout(r, 400)); // deixa a árvore se desenhar (o desenho espera a página estar na frente)
@@ -1935,7 +1935,7 @@
     // As imagens das peças carregam só quando aparecem na tela; no PDF, todas têm de estar prontas antes de imprimir.
     const imgs = [...caixa.querySelectorAll('img')]; imgs.forEach(i => { i.loading = 'eager'; });
     await Promise.race([Promise.all(imgs.map(i => i.complete ? null : new Promise(r => { i.addEventListener('load', r, { once: true }); i.addEventListener('error', r, { once: true }); }))), new Promise(r => setTimeout(r, 8000))]);
-    const nome = `Grilo Build Lab - ${titulo}`;
+    const nome = `PQP - ${titulo}`;
     if (location.protocol !== 'file:') {
       const html = caixa.outerHTML; caixa.remove();
       try {

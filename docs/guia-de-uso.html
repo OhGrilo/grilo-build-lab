@@ -2,8 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Guia do Grilo Build Lab</title>
-<!-- Fonte do PDF "Guia do Grilo Build Lab.pdf". Para gerar de novo: node scripts/gerar-guia-pdf.mjs -->
+<title>Guia do PQP</title>
+<!-- Fonte do PDF "Guia do PQP.pdf". Para gerar de novo: node scripts/gerar-guia-pdf.mjs -->
 <style>
   @page { size: A4; margin: 18mm 16mm; }
   body { font-family: "Segoe UI", Arial, sans-serif; color: #1b1b1b; font-size: 11pt; line-height: 1.5; }
@@ -26,13 +26,13 @@
 <body>
 
 <div class="capa">
-  <h1>Grilo Build Lab</h1>
-  <p><b>Guia de instalação e uso</b> · versão 0.3 · Path of Exile 2, patch 1.0.0C</p>
+  <h1>PQP: Poe que Pariu</h1>
+  <p><b>Guia de instalação e uso</b> · versão 0.3.1 · Path of Exile 2, patch 1.0.0C</p>
   <p>Planejador de builds em português, para quem acha o Path of Building complicado.</p>
 </div>
 
 <h2>1. O que é</h2>
-<p>O Grilo Build Lab monta e melhora builds de Path of Exile 2. Você escolhe a classe ou cola o seu personagem, e o app diz, passo a passo, o que pegar na árvore, que gemas usar, que itens procurar e quanto cada troca rende.</p>
+<p>O PQP monta e melhora builds de Path of Exile 2. Você escolhe a classe ou cola o seu personagem, e o app diz, passo a passo, o que pegar na árvore, que gemas usar, que itens procurar e quanto cada troca rende.</p>
 <p>Ele roda no seu computador, como um programa. A conta de dano e defesa é a do <b>Path of Building</b>, que vai junto dentro do app. Os dados do jogo vêm do <b>PoE2DB</b>, e os preços e personagens vêm do <b>poe.ninja</b>.</p>
 <div class="ok">O app é gratuito, feito por fãs, e não tem ligação com a Grinding Gear Games. Ele não compra nada, não entra na sua conta do jogo e não pede senha.</div>
 
@@ -46,9 +46,9 @@
 
 <h2>3. Baixar e instalar</h2>
 <ol>
-  <li>Abra a página do app no GitHub: <b>github.com/OhGrilo/grilo-build-lab</b>. Clique em <b>Releases</b>, à direita, e baixe o arquivo <code>GriloBuildLab-0.3.0.zip</code>.</li>
-  <li>Clique com o botão direito no arquivo baixado, escolha <b>Extrair tudo</b> e escolha uma pasta fácil, por exemplo <code>C:\Grilo</code>. Evite a área de trabalho dentro do OneDrive: ela deixa tudo mais lento.</li>
-  <li>Na pasta, dê dois cliques em <b>Abrir Grilo Build Lab</b>. Uma janela preta abre e, logo depois, o app aparece no navegador, no endereço <code>http://127.0.0.1:5173</code>.</li>
+  <li>Abra a página do app no GitHub: <b>github.com/OhGrilo/grilo-build-lab</b>. Clique em <b>Releases</b>, à direita, e baixe o arquivo <code>PQP-0.3.1.zip</code>.</li>
+  <li>Clique com o botão direito no arquivo baixado, escolha <b>Extrair tudo</b> e escolha uma pasta fácil, por exemplo <code>C:\PQP</code>. Evite a área de trabalho dentro do OneDrive: ela deixa tudo mais lento.</li>
+  <li>Na pasta, dê dois cliques em <b>Abrir PQP</b>. Uma janela preta abre e, logo depois, o app aparece no navegador, no endereço <code>http://127.0.0.1:5173</code>.</li>
 </ol>
 <div class="aviso"><b>O Windows pode avisar "O Windows protegeu o computador".</b> Isso aparece com todo programa baixado que não é de uma loja. Clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>. Se o antivírus perguntar, permita: o app só conversa com o próprio computador e com os sites citados na parte 9.</div>
 <p><b>Enquanto usa, deixe a janela preta aberta.</b> Para fechar o app, feche essa janela. Se a página não carregar de primeira, espere alguns segundos e aperte <span class="tecla">F5</span>.</p>
@@ -153,7 +153,7 @@
 <table>
   <tr><th>O que aconteceu</th><th>O que fazer</th></tr>
   <tr><td>A página não abre</td><td>Espere uns segundos e aperte F5. Confira se a janela preta está aberta.</td></tr>
-  <tr><td>A janela preta fecha sozinha</td><td>Extraia o .zip de novo numa pasta fora do OneDrive, por exemplo <code>C:\Grilo</code>.</td></tr>
+  <tr><td>A janela preta fecha sozinha</td><td>Extraia o .zip de novo numa pasta fora do OneDrive, por exemplo <code>C:\PQP</code>.</td></tr>
   <tr><td>O cálculo dá erro logo no começo, ou o Windows fala em <code>VCRUNTIME140.dll</code></td><td>Falta um componente da Microsoft. Baixe e instale por <code>https://aka.ms/vs/17/release/vc_redist.x64.exe</code> e abra o app de novo.</td></tr>
   <tr><td>"Achar a melhor para mim" pede para esperar</td><td>É o limite do mercado. Espere o tempo indicado ou use "Ou cole a página do mercado".</td></tr>
   <tr><td>O cálculo demora mais que o indicado</td><td>Feche programas pesados. Com pouca memória livre, Melhorar a build pode levar até 7 minutos.</td></tr>
@@ -171,7 +171,7 @@
 
 <h2>12. Créditos</h2>
 <p>Dados do jogo: <b>PoE2DB</b> (CC BY-NC-SA 3.0, uso não comercial). Cálculo: <b>Path of Building Community PoE2</b> (MIT). Tradução do português: mercado oficial e <b>Exiled Exchange 2</b> (MIT). Preços e personagens: <b>poe.ninja</b>. Programas que vão no pacote: <b>Node.js</b> e <b>LuaJIT</b> (MIT). A lista completa está no arquivo <code>CREDITOS.md</code>.</p>
-<p><small>Path of Exile, os nomes, os textos e as imagens do jogo pertencem à Grinding Gear Games. O Grilo Build Lab é um projeto de fãs, gratuito, sem ligação com ela.</small></p>
+<p><small>Path of Exile, os nomes, os textos e as imagens do jogo pertencem à Grinding Gear Games. O PQP é um projeto de fãs, gratuito, sem ligação com ela.</small></p>
 
 </body>
 </html>

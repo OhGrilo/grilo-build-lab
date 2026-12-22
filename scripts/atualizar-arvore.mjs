@@ -1,4 +1,4 @@
-// Grilo Build Lab — baixa a árvore passiva do PoE2DB e gera dados/arvore.js
+// PQP — baixa a árvore passiva do PoE2DB e gera dados/arvore.js
 // Uso: node scripts/atualizar-arvore.mjs
 // Rode uma vez por patch. Fonte: poe2db.tw (conteúdo CC BY-NC-SA 3.0; dados do jogo © Grinding Gear Games).
 import { writeFile, mkdir } from 'node:fs/promises';

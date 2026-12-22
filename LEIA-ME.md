@@ -1,11 +1,11 @@
-# Grilo Build Lab 0.3
+# PQP 0.3
 
 Planejador de builds de Path of Exile 2. Escolha classe, ascensão, arma e habilidade. O app entrega a build do nível 1 ao 90: árvore desenhada, gemas e suportes, ascensão, itens (inclusive únicos que combinam) e set secundário, se compensar.
 
 ## Como abrir
 
-- **Recomendado:** dois cliques em `Abrir Grilo Build Lab.cmd`. Ele abre `http://127.0.0.1:5173`, com as builds de todas as armas e o cálculo de qualquer habilidade na hora. O pacote .zip dos Releases traz o Node.js e o LuaJIT em `runtime/`; quem clonou pelo Git usa os instalados.
-- **Só consulta:** dois cliques em `GriloBuildLab.html`. Sem o servidor, só aparece a melhor build de cada ascensão.
+- **Recomendado:** dois cliques em `Abrir PQP.cmd`. Ele abre `http://127.0.0.1:5173`, com as builds de todas as armas e o cálculo de qualquer habilidade na hora. O pacote .zip dos Releases traz o Node.js e o LuaJIT em `runtime/`; quem clonou pelo Git usa os instalados.
+- **Só consulta:** dois cliques em `PQP.html`. Sem o servidor, só aparece a melhor build de cada ascensão.
 
 ## O que tem nesta versão
 

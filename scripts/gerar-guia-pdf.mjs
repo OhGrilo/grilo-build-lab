@@ -1,11 +1,11 @@
-// Gera "Guia do Grilo Build Lab.pdf" a partir de docs/guia-de-uso.html, com o Chrome (ou o Edge) sem janela.
+// Gera "Guia do PQP.pdf" a partir de docs/guia-de-uso.html, com o Chrome (ou o Edge) sem janela.
 // Uso: node scripts/gerar-guia-pdf.mjs
 import { existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..'), SAIDA = join(RAIZ, 'Guia do Grilo Build Lab.pdf');
+const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..'), SAIDA = join(RAIZ, 'Guia do PQP.pdf');
 const nav = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe'].find(existsSync);
 if (!nav) { console.error('Não achei o Edge nem o Chrome.'); process.exit(1); }
 const perfil = mkdtempSync(join(tmpdir(), 'grilo-pdf-'));

@@ -1,10 +1,10 @@
 # Créditos e licenças
 
-O Grilo Build Lab é feito por fãs e é gratuito. **Não tem ligação com a Grinding Gear Games** e não é endossado por ela. Path of Exile, os nomes, os textos e as imagens do jogo pertencem à Grinding Gear Games.
+O PQP é feito por fãs e é gratuito. **Não tem ligação com a Grinding Gear Games** e não é endossado por ela. Path of Exile, os nomes, os textos e as imagens do jogo pertencem à Grinding Gear Games.
 
 ## O código do app
 
-Licença MIT (arquivo `LICENSE`). Vale para o código escrito para o Grilo Build Lab: `app/`, `motor/`, `scripts/`, `otimizador/`, `testes/` e os arquivos `pob/grilo-*.lua`.
+Licença MIT (arquivo `LICENSE`). Vale para o código escrito para o PQP: `app/`, `motor/`, `scripts/`, `otimizador/`, `testes/` e os arquivos `pob/grilo-*.lua`.
 
 ## O que vem de outros projetos
 

@@ -1,4 +1,4 @@
-// Grilo Build Lab — baixa do PoE2DB em português a descrição oficial de cada habilidade e gera dados/gemas-pt.js
+// PQP — baixa do PoE2DB em português a descrição oficial de cada habilidade e gera dados/gemas-pt.js
 // Uso: node scripts/gerar-gemas-pt.mjs   (uns 12 minutos: uma página por habilidade, com pausa entre elas)
 // O texto em inglês (dados/gemas*.js) continua sendo o que o motor lê; este arquivo é só para mostrar à pessoa.
 import { readFile, writeFile } from 'node:fs/promises';
