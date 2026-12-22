@@ -1425,7 +1425,7 @@
     const tinha = new Set(lista(r.arvore.antes).map(x => String(x.id))), regras = lista(r.arvore.depois).filter(x => !tinha.has(String(x.id)) && A.nos[x.id] && A.nos[x.id].f & 2).map(x => noDe(x.id));
     const c = Mecanicas.comparar(pecasDe(r, false), pecasDe(r, true)), item = x => h('li', {}, h('b', {}, x.nome), ` (${deQuem(x)}): ${x.texto}.`), nova = G[r.habilidade.para];
     return h('section', { class: 'painel' }, h('h2', {}, 'O que muda no funcionamento'),
-      r.habilidade.de !== r.habilidade.para ? h('p', {}, h('b', {}, r.habilidade.para), ` passa a ser quem mata no lugar de ${r.habilidade.de}.`, nova ? [' No jogo: ', h('q', { lang: 'en' }, nova.descricao)] : null) : null,
+      r.habilidade.de !== r.habilidade.para ? h('p', {}, h('b', {}, r.habilidade.para), ` passa a ser quem mata no lugar de ${r.habilidade.de}.`, nova ? [' No jogo: ', descricaoGema(r.habilidade.para)] : null) : null,
       !c.novas.length && !c.perdidas.length ? h('p', {}, igual ? 'Nada: a build continua jogando do mesmo jeito. As trocas só reforçam o que já existe.' : 'Nenhuma mecânica entra ou sai com as outras trocas.') : null,
       regras.length ? h('p', {}, etiqueta('aviso', 'Atenção'), ` A árvore sugerida pega ${juntar(regras.map(x => x.n))}, que ${regras.length === 1 ? 'muda uma regra' : 'mudam regras'} da build. Leia antes de pegar: `, h('small', { lang: 'en' }, regras.map(x => (x.s || []).join(' · ')).join(' | '))) : null,
       c.fortes.length ? [h('h3', {}, 'Reforça'), h('ul', {}, c.fortes.map(item))] : null,
@@ -1506,6 +1506,11 @@
     if (!l.length) return null;
     return h('details', { class: 'pecas' }, h('summary', {}, l.length === 1 ? 'A peça que faz a ligação' : `As ${l.length} peças que fazem a ligação`), h('ul', {}, l.map(x => { const m = Mecanicas.ler(x.linhas); return h('li', {}, h('b', {}, x.nome), ` (${x.tipo})`, m.length ? ': ' + m.slice(0, 4).map(k => k.texto).join('; ') + '.' : '', h('div', {}, h('small', { lang: 'en' }, x.linhas.slice(0, 6).join(' · ')))); })));
   }
+  // Texto oficial da habilidade, em português (PoE2DB). O motor continua lendo o texto em inglês; sem a tradução, mostra o inglês.
+  function descricaoGema(nome) {
+    const pt = (window.GEMAS_PT || {})[nome];
+    return pt ? h('q', { lang: 'pt-BR' }, pt.descricao) : h('q', { lang: 'en' }, (G[nome] || {}).descricao || '');
+  }
   // O papel de cada habilidade, para a sugestão partir do porquê da build.
   function comoFunciona() {
     const hp = habPrincipal(meu), i = meu.impale; if (!hp || !hp.papel) return null;
@@ -1513,7 +1518,7 @@
     const item = (t, ...c) => h('li', {}, h('b', {}, t), ' ', ...c), congela = dos('congela'), extrai = dos('extrai'), move = dos('move'), esconde = dos('esconde'), outras = dos('persistente', 'reforco', 'apoio');
     const dono = (meu.habilidades.find(x => x.papel === 'congela') || {}).papelItem;
     return h('section', { class: 'painel' }, h('h2', {}, 'Como esta build funciona'), h('ul', {},
-      item(`${hp.gema} é quem mata.`, i ? `Cada golpe crava um Impale no alvo, que guarda cerca de ${milhar(i.guardado)} de dano. Ele só sai quando outro golpe seu o extrai, porque quem crava não extrai.` : G[hp.gema] ? h('q', { lang: 'en' }, G[hp.gema].descricao) : 'É nela que as sugestões se concentram.'),
+      item(`${hp.gema} é quem mata.`, i ? `Cada golpe crava um Impale no alvo, que guarda cerca de ${milhar(i.guardado)} de dano. Ele só sai quando outro golpe seu o extrai, porque quem crava não extrai.` : G[hp.gema] ? descricaoGema(hp.gema) : 'É nela que as sugestões se concentram.'),
       i && i.eletrico ? item(`${i.eletrico} transforma em raio.`, 'Com esta arma, o Impale extraído vira dano de raio e explode com 40% do que guardou.') : null,
       i && i.espectral ? item("Maligaro's Workshop transforma em caos.", `O Impale também é Spectral: explode com 60% do que guardou, em dano de caos.${i.caos ? ' A Withering Disintegration aumenta esse dano em alvos com Wither.' : ''}`) : null,
       extrai.length ? item(`${extrai.join(' e ')}:`, 'extraem os Impales, com a Excision tirando um a mais por golpe.') : null,

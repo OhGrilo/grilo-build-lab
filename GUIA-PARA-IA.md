@@ -343,3 +343,5 @@ O rodapé do app avisa versão nova: `/api/versao` (em `scripts/servidor.mjs`) c
 **Aviso do mercado:** "Achar a melhor para mim" só busca depois de a pessoa aceitar o aviso na primeira vez (`griloMercadoOk` no localStorage). Não tire esse aviso: ele é a forma de cada pessoa decidir o risco de usar a parte do site que a GGG não libera para programas de fora.
 
 **Licenças:** `LICENSE` (MIT, código do app) e `CREDITOS.md` (o que vem de fora e a licença de cada um). Os dados do PoE2DB são CC BY-NC-SA 3.0: o app não pode ser vendido.
+
+**Descrição das habilidades em português:** `dados/gemas-pt.js` (`window.GEMAS_PT`, gerado por `node scripts/gerar-gemas-pt.mjs`, uns 12 minutos) traz o texto oficial de cada habilidade do PoE2DB em português. `descricaoGema(nome)` em `app/app.js` mostra esse texto; o motor (`Mecanicas`, `conflitos.js`) continua lendo o inglês de `dados/gemas*.js`. As que o jogo ainda não traduziu ficam de fora e o app mostra o inglês. Rode de novo a cada patch.

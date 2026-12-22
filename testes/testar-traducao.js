@@ -27,5 +27,10 @@ const unico = en(['Classe do Item: Amuletos', 'Raridade: Único', 'Astramentis',
 teste('único pelo nome e pela base', unico.texto.split('\n')[2] === 'Astramentis' && unico.texto.split('\n')[3] === 'Stellar Amulet' && unico.texto.split('\n')[0] === 'Item Class: Amulets');
 teste('linha desconhecida fica de fora e é avisada', en('Raridade: Raro\nX\nAnel de Ouro\n--------\nIsto não existe 12').faltou.includes('Isto não existe 12'));
 teste('inglês não é traduzido', !T.ehPortugues('Item Class: Rings\nRarity: Rare') && T.ehPortugues('Classe do Item: Anéis\nRaridade: Raro'));
+// Descrição das habilidades em português (dados/gemas-pt.js), mostrada em "Como esta build funciona".
+{ const w = {}; new Function('window', require('fs').readFileSync(require('path').join(__dirname, '..', 'dados', 'gemas-pt.js'), 'utf8'))(w); const P = w.GEMAS_PT || {};
+  teste('habilidade com descrição em português', /cargas de frenesi/.test((P.Eviscerate || {}).descricao || ''));
+  teste('nenhuma descrição guardada em inglês', !Object.values(P).some(x => /\[DNT\]|\b(the|your) \w+ (and|of|to)\b/.test(x.descricao)));
+  teste('quase todas as habilidades traduzidas', Object.keys(P).length > 500); }
 console.log(`${ok} ok, ${falhas} falhas`);
 if (falhas) process.exitCode = 1;
