@@ -1883,9 +1883,10 @@
   // Aviso de versão nova: o servidor olha no GitHub uma vez a cada 6 horas. Sem internet ou com o app aberto como arquivo, não aparece nada.
   let novaVersao = null;
   if (location.protocol !== 'file:') fetch('/api/versao').then(r => r.ok ? r.json() : null).then(j => { if (j && j.nova) { novaVersao = j.nova; rodape(); } }).catch(() => { /* sem aviso */ });
-  // PDF: todas as abas da tela, uma depois da outra, num documento para imprimir ou "Salvar como PDF". Dá para abrir no celular ou no tablet
-  // e ir acompanhando sem trocar de janela. Os desenhos da árvore viram imagem, para sair no PDF.
-  const botaoPdf = conteudo => h('button', { type: 'button', class: 'pdf', title: 'Junta todas as abas num documento. Na janela que abrir, escolha "Salvar como PDF" e abra no celular ou tablet.', onclick: () => gerarPdf(conteudo()) }, 'Gerar PDF');
+  // PDF: todas as abas da tela, uma depois da outra, num arquivo que já baixa pronto. Dá para abrir no celular ou no tablet e ir acompanhando
+  // sem trocar de janela. Os desenhos da árvore viram imagem. Quem faz o arquivo é o servidor, com o Edge ou o Chrome sem janela.
+  const botaoPdf = conteudo => { const b = h('button', { type: 'button', class: 'pdf', title: 'Junta todas as abas num arquivo PDF, que vai para a pasta Downloads. Depois é só mandar para o celular ou tablet.' }, 'Gerar PDF');
+    b.addEventListener('click', async () => { b.disabled = true; b.textContent = 'Gerando o PDF… uns 5 segundos'; try { await gerarPdf(conteudo()); } finally { b.disabled = false; b.textContent = 'Gerar PDF'; } }); return b; };
   async function gerarPdf({ titulo, abas }) {
     document.getElementById('impressao')?.remove();
     const partes = [];
@@ -1902,6 +1903,18 @@
     // As imagens das peças carregam só quando aparecem na tela; no PDF, todas têm de estar prontas antes de imprimir.
     const imgs = [...caixa.querySelectorAll('img')]; imgs.forEach(i => { i.loading = 'eager'; });
     await Promise.race([Promise.all(imgs.map(i => i.complete ? null : new Promise(r => { i.addEventListener('load', r, { once: true }); i.addEventListener('error', r, { once: true }); }))), new Promise(r => setTimeout(r, 8000))]);
+    const nome = `Grilo Build Lab - ${titulo}`;
+    if (location.protocol !== 'file:') {
+      const html = caixa.outerHTML; caixa.remove();
+      try {
+        const r = await fetch('/api/pdf', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ titulo: nome, html }) });
+        if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error(j.erro || 'Não deu certo.'); }
+        const url = URL.createObjectURL(await r.blob()), a = h('a', { href: url, download: nome.replace(/[\\/:*?"<>|]/g, ' ') + '.pdf' });
+        document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60e3);
+      } catch (err) { window.alert(`Não consegui gerar o PDF: ${err.message} Feche e abra o app de novo e tente outra vez.`); }
+      return;
+    }
+    // Aberto como arquivo, sem o servidor: só resta a impressão do navegador ("Salvar como PDF").
     document.body.classList.add('imprimindo');
     const fim = () => { document.body.classList.remove('imprimindo'); caixa.remove(); window.removeEventListener('afterprint', fim); };
     window.addEventListener('afterprint', fim);

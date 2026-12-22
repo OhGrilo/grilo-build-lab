@@ -1,8 +1,9 @@
 // Servidor local do Grilo Build Lab: node scripts/servidor.mjs  →  http://127.0.0.1:5173
 // Só atende este computador, só arquivos da pasta do projeto, e calcula builds sob pedido com o Path of Building.
 import { createServer } from 'node:http';
-import { readFile, writeFile, rename, rm, mkdir } from 'node:fs/promises';
-import { createHash } from 'node:crypto';
+import { readFile, writeFile, rename, rm, mkdir, mkdtemp } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { createHash, randomUUID } from 'node:crypto';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { spawn } from 'node:child_process';
 import { join, normalize, extname, dirname, sep } from 'node:path';
@@ -336,9 +337,51 @@ async function versao() {
   versaoGuardada = { em: Date.now(), r: { atual, nova } };
   return versaoGuardada.r;
 }
+// PDF da tela: o app manda o documento montado; o Edge (ou o Chrome) do computador, sem janela, abre a página e salva em PDF.
+// A pessoa recebe o arquivo pronto, sem a janela de impressão. Um PDF de cada vez; a página do documento some depois de 2 minutos.
+const docsPdf = new Map(); let fazendoPdf = false;
+const NAVEGADORES = [[process.env['ProgramFiles(x86)'], 'Microsoft/Edge/Application/msedge.exe'], [process.env.ProgramFiles, 'Microsoft/Edge/Application/msedge.exe'],
+  [process.env.ProgramFiles, 'Google/Chrome/Application/chrome.exe'], [process.env['ProgramFiles(x86)'], 'Google/Chrome/Application/chrome.exe'], [process.env.LOCALAPPDATA, 'Google/Chrome/Application/chrome.exe'],
+  [process.env.ProgramFiles, 'BraveSoftware/Brave-Browser/Application/brave.exe'], [process.env.LOCALAPPDATA, 'BraveSoftware/Brave-Browser/Application/brave.exe']].filter(([a]) => a).map(([a, b]) => join(a, b));
+const esperar = ms => new Promise(r => setTimeout(r, ms));
+const escHtml = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+async function gerarPdf(q) {
+  if (typeof q.html !== 'string' || !q.html.startsWith('<div id="impressao"')) return [400, 'Documento inválido.'];
+  const nav = NAVEGADORES.find(existsSync); if (!nav) return [503, 'Não achei o Edge nem o Chrome neste computador.'];
+  if (fazendoPdf) return [429, 'Já estou gerando um PDF. Espere alguns segundos.'];
+  fazendoPdf = true;
+  const id = randomUUID(), pasta = await mkdtemp(join(tmpdir(), 'grilo-pdf-')), saida = join(pasta, 'guia.pdf');
+  docsPdf.set(id, `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>${escHtml(q.titulo || 'Grilo Build Lab')}</title><link rel="stylesheet" href="/app/estilo.css"></head><body class="imprimindo">${q.html}</body></html>`);
+  setTimeout(() => docsPdf.delete(id), 120e3);
+  try {
+    const p = spawn(nav, ['--headless', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--no-pdf-header-footer', `--user-data-dir=${join(pasta, 'perfil')}`, `--print-to-pdf=${saida}`, `http://127.0.0.1:${PORTA}/api/pdf/${id}`], { stdio: 'ignore', windowsHide: true });
+    p.on('error', () => {});
+    // O Edge às vezes passa o trabalho para outro processo e sai na hora: o certo é esperar o arquivo aparecer e parar de crescer.
+    let tam = -1;
+    for (let i = 0; i < 120; i++) { await esperar(500); if (existsSync(saida)) { const t = statSync(saida).size; if (t > 0 && t === tam) break; tam = t; } }
+    if (!existsSync(saida) || !statSync(saida).size) return [500, 'O navegador não gerou o PDF. Tente de novo.'];
+    const pdf = await readFile(saida); if (process.env.GRILO_PDF_COPIA) await writeFile(process.env.GRILO_PDF_COPIA, pdf); // só para testes
+    return [200, pdf];
+  } finally {
+    fazendoPdf = false; docsPdf.delete(id);
+    setTimeout(() => rm(pasta, { recursive: true, force: true, maxRetries: 5, retryDelay: 1000 }).catch(() => {}), 5000);
+  }
+}
 async function api(req, res, url) {
   const json = (cod, obj) => res.writeHead(cod, { ...SEGURANCA, 'Content-Type': 'application/json' }).end(JSON.stringify(obj));
   if (url.pathname === '/api/versao' && req.method === 'GET') return json(200, await versao());
+  if (url.pathname.startsWith('/api/pdf/') && req.method === 'GET') {
+    const d = docsPdf.get(url.pathname.slice(9)); if (!d) { res.writeHead(404, SEGURANCA).end(); return; }
+    res.writeHead(200, { ...SEGURANCA, 'Content-Type': 'text/html; charset=utf-8' }).end(d); return;
+  }
+  if (url.pathname === '/api/pdf' && req.method === 'POST') {
+    if (!ORIGENS.has(req.headers.origin) || !/^application\/json\b/.test(req.headers['content-type'] || '')) return json(403, { erro: 'Pedido recusado.' });
+    let q; try { q = await lerCorpo(req, 3e7); } catch { return json(413, { erro: 'Documento grande demais.' }); }
+    const [cod, r] = await gerarPdf(q);
+    if (cod !== 200) return json(cod, { erro: r });
+    const nome = String(q.titulo || 'Grilo Build Lab').replace(/[\\/:*?"<>|\x00-\x1f]/g, ' ').slice(0, 90).trim() + '.pdf';
+    res.writeHead(200, { ...SEGURANCA, 'Content-Type': 'application/pdf', 'Content-Disposition': `attachment; filename="grilo.pdf"; filename*=UTF-8''${encodeURIComponent(nome)}` }).end(r); return;
+  }
   if (url.pathname === '/api/imagem' && req.method === 'GET') {
     const img = await imagemDe(url.searchParams.get('u'), url.searchParams.get('b'));
     if (!img) { res.writeHead(404, SEGURANCA).end(); return; }

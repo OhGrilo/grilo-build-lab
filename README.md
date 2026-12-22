@@ -80,7 +80,7 @@ O app compara como você está hoje, como ficaria mudando e quanto renderia só 
 
 ### Levar para o celular ou tablet
 
-Em Começar do zero, Mudar minha build e Melhorar a build atual, o botão **Gerar PDF**, ao lado das abas, junta todas as abas num documento, com a árvore desenhada. Na janela que abrir, escolha **Salvar como PDF** e mande o arquivo para o celular ou tablet.
+Em Começar do zero, Mudar minha build e Melhorar a build atual, o botão **Gerar PDF**, ao lado das abas, junta todas as abas num documento, com a árvore desenhada. Em uns 5 segundos o arquivo pronto vai para a pasta Downloads, sem pedir impressora. Depois é só mandar para o celular ou tablet.
 
 ### Comprar um item
 

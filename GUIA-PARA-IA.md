@@ -338,7 +338,7 @@ O app é distribuído como pacote de dois cliques: o .zip traz o app, o Node.js 
 
 O rodapé do app avisa versão nova: `/api/versao` (em `scripts/servidor.mjs`) compara `dados/versao.js` com o último Release do GitHub, uma vez a cada 6 horas. Com o repositório privado ou sem internet, não aparece nada.
 
-**PDF da tela:** o botão "Gerar PDF" ao lado das abas (`botaoPdf` e `gerarPdf` em `app/app.js`) monta todas as abas em `#impressao`, troca os desenhos da árvore por imagem, espera as imagens das peças e chama a impressão do navegador ("Salvar como PDF"). O CSS de impressão em `app/estilo.css` esconde o resto da página.
+**PDF da tela:** o botão "Gerar PDF" ao lado das abas (`botaoPdf` e `gerarPdf` em `app/app.js`) monta todas as abas em `#impressao`, troca os desenhos da árvore por imagem, espera as imagens das peças e manda o documento para `POST /api/pdf`. O servidor (`gerarPdf` em `scripts/servidor.mjs`) serve o documento numa página temporária (`/api/pdf/<id>`, some em 2 minutos), abre o Edge (ou Chrome, ou Brave) sem janela com `--print-to-pdf` e devolve o arquivo, que baixa pronto. Não use a janela de impressão: a pessoa não quer escolher impressora. O Edge às vezes sai na hora e termina o arquivo em outro processo, por isso o servidor espera o arquivo parar de crescer. Só com o app aberto como arquivo (sem servidor) o botão cai na impressão do navegador. O CSS de impressão em `app/estilo.css` esconde o resto da página.
 
 **Aviso do mercado:** "Achar a melhor para mim" só busca depois de a pessoa aceitar o aviso na primeira vez (`griloMercadoOk` no localStorage). Não tire esse aviso: ele é a forma de cada pessoa decidir o risco de usar a parte do site que a GGG não libera para programas de fora.
 
