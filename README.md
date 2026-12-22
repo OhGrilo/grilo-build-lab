@@ -12,7 +12,7 @@ O passo a passo completo, com os avisos, está no **[Guia do Grilo Build Lab.pdf
 2. Clique com o botão direito no arquivo, **Extrair tudo**, e escolha uma pasta fácil, por exemplo `C:\Grilo` (evite o OneDrive).
 3. Dê dois cliques em **Abrir Grilo Build Lab**. O app abre no navegador, em http://127.0.0.1:5173. Deixe a janela preta aberta enquanto usa; para fechar o app, feche essa janela.
 
-Se o Windows avisar "O Windows protegeu o computador", clique em **Mais informações** e **Executar assim mesmo**. Se a página não carregar de primeira, espere alguns segundos e aperte F5.
+Se o Windows avisar "O Windows protegeu o computador", clique em **Mais informações** e **Executar assim mesmo**. Se a página não carregar de primeira, espere alguns segundos e aperte F5. Baixe o app só desta página: ele nunca pede senha.
 
 Saiu versão nova? O rodapé do app avisa. Baixe o .zip novo e extraia por cima da mesma pasta: seus personagens e contas continuam.
 
@@ -103,7 +103,8 @@ O app não compra nada nem entra na sua conta: quem decide é você.
 - **Os números são estimativas** contra chefe. Use para comparar opções, não como o dano exato do jogo.
 - **As builds prontas não foram testadas dentro do jogo.**
 - **Impale é uma estimativa própria**, porque o Path of Building não calcula. Outros efeitos que ele não entende aparecem na lista "coisas que o cálculo não mede".
-- **O dano de lacaios** conta um lacaio só, e as builds de arco com Rain of Arrows aparecem com dano otimista.
+- **Algumas habilidades de área aparecem com dano acima do real**, como Rain of Arrows, Firestorm e Oil Barrage. A correção vem na próxima versão.
+- **O dano de lacaios** conta um lacaio só.
 - **Os dados são do patch 1.0.0C**, de dezembro de 2026. Depois de um patch, precisam ser atualizados.
 
 ## Mexer no projeto

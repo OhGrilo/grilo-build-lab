@@ -1,0 +1,58 @@
+# Publica uma versão: quando chega uma etiqueta v<versão>, monta o GriloBuildLab-<versão>.zip e cria o Release com ele.
+name: Publicar versao
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.14.0
+      - name: Conferir a versao
+        run: |
+          $v = [regex]::Match((Get-Content dados/versao.js -Raw), "VERSAO = '([\d.]+)'").Groups[1].Value
+          if ("v$v" -ne $env:GITHUB_REF_NAME) { throw "A etiqueta $env:GITHUB_REF_NAME nao bate com a versao $v" }
+          "VERSAO=$v" >> $env:GITHUB_ENV
+      - name: LuaJIT oficial, com o arquivo conferido
+        run: |
+          $msi = "$env:RUNNER_TEMP\luajit.msi"
+          Invoke-WebRequest https://github.com/DevelopersCommunity/cmake-luajit/releases/download/v2.1.19907/LuaJIT-2.1.19907-win64.msi -OutFile $msi
+          if ((Get-FileHash $msi).Hash -ne 'd083a5ed83d7597a2fb900769b42bd1a2ecade3a84258471c3c3f7e12c3a7024') { throw 'O instalador do LuaJIT mudou' }
+          $x = "$env:RUNNER_TEMP\luajit"
+          $p = Start-Process msiexec -ArgumentList "/a `"$msi`" /qn TARGETDIR=`"$x`"" -Wait -PassThru
+          if ($p.ExitCode) { throw "msiexec saiu com $($p.ExitCode)" }
+          $exe = Get-ChildItem $x -Recurse -Filter luajit.exe | Select-Object -First 1
+          if ((Get-FileHash $exe.FullName).Hash -ne '90a56f1091137dc7229fb0d10522cab407e516a23b893cc8bdcd6187328e38aa') { throw 'luajit.exe diferente do testado' }
+          New-Item -ItemType Directory -Force "$env:LOCALAPPDATA\Programs" | Out-Null
+          Copy-Item (Split-Path (Split-Path $exe.FullName)) "$env:LOCALAPPDATA\Programs\LuaJIT" -Recurse
+      - name: Montar o zip
+        run: |
+          node scripts/montar-pacote.mjs
+          if ($LASTEXITCODE) { throw 'O pacote falhou' }
+      - name: Extrair e abrir o app como quem baixou
+        run: |
+          New-Item -ItemType Directory C:\Grilo | Out-Null
+          & "$env:SystemRoot\System32\tar.exe" -xf "GriloBuildLab-$env:VERSAO.zip" -C C:\Grilo
+          $d = "C:\Grilo\GriloBuildLab-$env:VERSAO"
+          & "$d\runtime\luajit\luajit.exe" -v
+          if ($LASTEXITCODE) { throw 'O LuaJIT do pacote nao roda' }
+          $s = Start-Process "$d\runtime\node.exe" -ArgumentList 'scripts/servidor.mjs' -WorkingDirectory $d -PassThru
+          Start-Sleep 5
+          $r = Invoke-WebRequest http://127.0.0.1:5173 -UseBasicParsing
+          Stop-Process $s
+          if ($r.StatusCode -ne 200) { throw 'O app nao abriu' }
+      - name: Criar o Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create $env:GITHUB_REF_NAME "GriloBuildLab-$env:VERSAO.zip" "Guia do Grilo Build Lab.pdf" --verify-tag --title "Grilo Build Lab $env:VERSAO" --notes-file docs/notas-da-versao.md
+          if ($LASTEXITCODE) { throw 'O Release falhou' }

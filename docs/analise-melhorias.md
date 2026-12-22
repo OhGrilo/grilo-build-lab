@@ -28,8 +28,6 @@ Base: recálculo completo de 22 de dezembro, com 338 combinações de ascensão 
 
 Na lista de campanha, arco com Rain of Arrows é a primeira opção até para Knight e Blood Mage. No endgame, Firestorm ganha em 10 das 26 ascensões. Isso não é retrato do jogo. Para Rain of Arrows já se sabe a causa: o cálculo supõe o máximo de acertos no mesmo alvo. Firestorm, também de área com vários impactos, é o próximo suspeito, ainda não conferido. Enquanto isso não for corrigido, a comparação dentro da mesma habilidade é confiável, e a comparação entre habilidades diferentes é só um indício.
 
-**Comparação com um personagem real.** No Duelist Master at Arms, a DaCyclussy do poe.ninja aparece com 247 mil de dano por segundo. A Eviscerate do app, com Giant's Blood e itens de topo, dá 244 mil batendo sem parar, que é como o poe.ninja mostra. Contando o tempo de juntar as cargas que ela gasta, dá 72 mil. O app usa o segundo número para escolher.
-
 **O salto do endgame.** Na mediana das 26 ascensões, a build de endgame tem 4,2 vezes o dano e 3 vezes a vida efetiva da build de campanha. Em 23 delas o app sugere trocar de arma ou habilidade. São itens raros com os melhores atributos no máximo, peças quase impossíveis de achar: é o teto, não o que a pessoa terá na primeira semana.
 
 Os outros pontos:
@@ -54,7 +52,6 @@ Os outros pontos:
 
 0. **Corrigir a contagem de acertos das habilidades de área.** Medir quantos projéteis ou impactos acertam de fato um chefe parado, habilidade por habilidade, começando por Rain of Arrows, Firestorm, Plasma Blast, Sunder e Oil Barrage. Depois, refazer a triagem. É o que mais muda a qualidade das sugestões, e vem antes de qualquer função nova.
 1. **Únicos na escada do endgame.** Para cada peça, testar também os únicos que a base aceita (o Path of Building já tem a lista), e deixar o único entrar quando a nota sobe. Mostrar o preço do poe.ninja ao lado, sem deixar o preço decidir.
-2. **Conferência contra o poe.ninja.** Um teste que pega os 20 personagens mais fortes de cada ascensão, mede todos no Path of Building do app e compara com a build do endgame do app. Toda versão nova roda isso e mostra em quantas ascensões o app ganha, empata ou perde, e por quê. É a única forma honesta de saber se a ferramenta melhora.
 3. **Tradução das linhas de item.** O dicionário PoE2DB já existe no sentido português → inglês (para colar itens). Virar ao contrário e mostrar as duas línguas na sugestão.
 4. **Cálculo novo mais rápido.** Mostrar primeiro um resultado parcial, sem os pacotes de keystone, e completar depois.
 
@@ -75,5 +72,5 @@ Os outros pontos:
 
 - **Licença.** Os dados do PoE2DB são CC BY-NC-SA: o app não pode ser vendido nem ter anúncio. Qualquer plano de ganhar dinheiro exige trocar a fonte de dados.
 - **Site de troca.** A busca comum só abre o site oficial no navegador da pessoa. Nada compra sozinho. O botão que acha a melhor peça consulta o site direto, só no clique e dentro do limite. A Grinding Gear Games não autoriza esse uso, então ele pode ser bloqueado; por isso o app avisa antes.
-- **Versão do Path of Building.** O cálculo depende de uma cópia fixa do Path of Building PoE2 (MIT). Cada versão nova pode mudar números; o teste de conferência do item 2 mostra isso antes de a pessoa ver.
+- **Versão do Path of Building.** O cálculo depende de uma cópia fixa do Path of Building PoE2 (MIT). Cada versão nova pode mudar números; os testes do projeto mostram isso antes de a pessoa ver.
 - **Expectativa.** Um número de dano por segundo passa confiança. O guia precisa continuar dizendo onde o cálculo é estimativa e o que ele não mede.
