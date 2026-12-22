@@ -1,4 +1,4 @@
-// Grilo Build Lab 0.2 — interface.
+// Grilo Build Lab 0.3 — interface.
 // Regras: nenhum dado entra no HTML como texto cru (só textContent); estado salvo é validado antes de usar.
 (function () {
   'use strict';
@@ -588,7 +588,16 @@
       finally { if (v === vez) botao.disabled = false; }
     };
     const botao = h('button', { type: 'button', class: 'principal' }, 'Achar a melhor para mim');
-    botao.addEventListener('click', procurar);
+    // Na primeira vez, o app explica o que a busca faz e o risco, e só busca se a pessoa aceitar. A resposta fica guardada neste navegador.
+    const aceitou = () => { try { return localStorage.getItem('griloMercadoOk') === '1'; } catch { return false; } };
+    botao.addEventListener('click', () => {
+      if (aceitou()) return procurar();
+      saida.replaceChildren(h('div', { class: 'aviso-mercado' },
+        h('p', {}, h('b', {}, 'Antes de buscar: '), 'este botão consulta o mercado oficial (pathofexile.com) direto do seu computador, sem login, como o site faz quando você busca. A Grinding Gear Games diz que programas de fora não devem usar essa parte do site. O app respeita o limite de buscas do site (umas 5 a cada 5 minutos) e para se o site pedir verificação, mas o risco de a sua internet ficar bloqueada no mercado por um tempo é seu.'),
+        h('p', {}, 'O app não compra nada, não entra na sua conta e não manda dados seus para ninguém. Se preferir não arriscar, use "Ou cole a página do mercado", logo abaixo: faz a mesma conta.'),
+        h('button', { type: 'button', class: 'principal', onclick: () => { try { localStorage.setItem('griloMercadoOk', '1'); } catch { /* sem armazenamento */ } procurar(); } }, 'Entendi, pode buscar'), ' ',
+        h('button', { type: 'button', onclick: () => saida.replaceChildren() }, 'Agora não')));
+    });
     const analisar = async texto => {
       const v = ++vez; eu.medidos = null;
       if (/^\s*https?:\/\/\S+\s*$/.test(texto)) return naoDeu('O link leva só à busca, sem os anúncios dentro. Abra ele, aperte Ctrl+A e Ctrl+C na página e cole aqui.');
@@ -1260,7 +1269,9 @@
         : [d.estado === 'erro' ? h('p', {}, etiqueta('erro', 'Não deu certo'), ' ', d.erro) : h('p', {}, melhorar ? 'O app lê itens, árvore, ascensão, gemas e as ligações entre eles. Depois traz, para cada espaço, uma peça de custo-benefício e uma de alto investimento, com o dano em primeiro lugar.' : igual ? `O app mede as habilidades de ${sec} na sua árvore e diz o que melhorar no resto da build.` : 'O app parte da sua build real, testa gemas, ascensão, árvore, itens e joias, e compara com só melhorar a atual.'),
           h('button', { class: 'principal', onclick: () => calcularMudanca(m, igual) }, d.estado === 'erro' ? 'Tentar de novo' : melhorar ? 'Analisar minha build e achar os melhores itens' : igual ? 'Calcular (2 a 5 minutos)' : 'Ver se vale a pena (2 a 5 minutos)')]), melhorar ? [blocoPeca(), avisoAtributos(), arvoreLida()] : null, comoFunciona()];
     if (!abas.some(([id]) => id === estado.abaLido)) estado.abaLido = 'resumo';
-    $('abas').replaceChildren(...abas.map(([id, nome]) => h('button', { role: 'tab', 'aria-selected': estado.abaLido === id ? 'true' : 'false', onclick: () => { estado.abaLido = id; desenhar(); } }, nome)));
+    const FN = { resumo: lidoResumo, fazer: lidoFazer, itens: lidoItens, numeros: lidoNumeros };
+    $('abas').replaceChildren(...abas.map(([id, nome]) => h('button', { role: 'tab', 'aria-selected': estado.abaLido === id ? 'true' : 'false', onclick: () => { estado.abaLido = id; desenhar(); } }, nome)),
+      botaoPdf(() => ({ titulo: `${meu.nome} · ${titulo}`, abas: abas.map(([id, nome]) => [nome, () => FN[id](d.mudanca, igual, titulo)]) })));
     return { resumo: lidoResumo, fazer: lidoFazer, itens: lidoItens, numeros: lidoNumeros }[estado.abaLido](d.mudanca, igual, titulo);
   }
   // Peça copiada do jogo ou do mercado: o programa de cálculo mede na build de hoje. O campo é um só, para não perder o texto quando a tela se redesenha.
@@ -1837,7 +1848,9 @@
     if (guia && !abasVisiveis.some(([id]) => id === estado.aba)) estado.aba = 'agora';
     let n = 0;
     if (guia) n = achadosDoGuia(guia, p).filter(a => a.faseIdx === faseDoNivel(guia, p.nivel) && (a.nivel === 'erro' || a.nivel === 'aviso')).length;
-    $('abas').replaceChildren(...abasVisiveis.map(([id, nome]) => h('button', { role: 'tab', 'aria-selected': estado.aba === id ? 'true' : 'false', onclick: () => irPara(id) }, nome, id === 'conflitos' && n ? h('span', { class: 'conta' }, n) : null)));
+    $('abas').replaceChildren(...abasVisiveis.map(([id, nome]) => h('button', { role: 'tab', 'aria-selected': estado.aba === id ? 'true' : 'false', onclick: () => irPara(id) }, nome, id === 'conflitos' && n ? h('span', { class: 'conta' }, n) : null)),
+      guia ? botaoPdf(() => ({ titulo: [`${guia.classe} ${guia.ascensao}`, guia.gema, (OPC.armas[p.arma || guia.armaId] || {}).nome].filter(Boolean).join(' · '),
+        abas: abasVisiveis.map(([id, nome]) => [nome, () => ({ agora: abaAgora, explica: abaExplica, passos: abaPassos, arvore: abaArvore, conjuntos: abaConjuntos, equip: abaEquip, set2: abaSet2, conflitos: abaConflitos, calculo: abaCalculo }[id](guia, p))]) })) : null);
     let corpo;
     try {
       corpo = !guia ? (p.arma ? telaCalculo() : semGuia()) : { agora: abaAgora, explica: abaExplica, passos: abaPassos, arvore: abaArvore, conjuntos: abaConjuntos, equip: abaEquip, set2: abaSet2, conflitos: abaConflitos, calculo: abaCalculo }[estado.aba](guia, p);
@@ -1862,7 +1875,37 @@
     $('rodape').replaceChildren(
       h('p', {}, avisoMigracao ? avisoMigracao + ' ' : '', salvamentoOk ? 'Seu progresso fica salvo neste navegador, separado por classe e ascensão.' : 'Atenção: este navegador não permite salvar. Seu progresso some ao fechar a página.'),
       h('p', {}, 'Árvore e gemas: ', linkExterno('https://poe2db.tw/us/', 'PoE2DB ↗'), ` (${A.licenca}) Atualize com os scripts da pasta "scripts" a cada patch.`),
+      h('p', {}, 'Cálculo: ', linkExterno('https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2', 'Path of Building PoE2 ↗'), ' (MIT). Preços e personagens: ', linkExterno('https://poe.ninja/poe2', 'poe.ninja ↗'), '. Tradução do português: mercado oficial e ', linkExterno('https://github.com/Kvan7/Exiled-Exchange-2', 'Exiled Exchange 2 ↗'), ' (MIT). Lista completa em CREDITOS.md.'),
+      h('p', {}, h('small', {}, `Grilo Build Lab ${window.VERSAO || ''} é feito por fãs, gratuito e não tem ligação com a Grinding Gear Games. Path of Exile, os nomes e as imagens do jogo pertencem a ela.`)),
+      novaVersao ? h('p', { class: 'nova-versao' }, etiqueta('ok', `Saiu a versão ${novaVersao.versao}`), ' ', linkExterno(novaVersao.pagina, 'Baixar ↗'), ' Descompacte por cima da pasta do app: seus personagens e contas continuam.') : '',
       h('button', { onclick: restaurar }, 'Restaurar padrão'), ' ', h('button', { onclick: () => window.print() }, 'Imprimir plano'));
+  }
+  // Aviso de versão nova: o servidor olha no GitHub uma vez a cada 6 horas. Sem internet ou com o app aberto como arquivo, não aparece nada.
+  let novaVersao = null;
+  if (location.protocol !== 'file:') fetch('/api/versao').then(r => r.ok ? r.json() : null).then(j => { if (j && j.nova) { novaVersao = j.nova; rodape(); } }).catch(() => { /* sem aviso */ });
+  // PDF: todas as abas da tela, uma depois da outra, num documento para imprimir ou "Salvar como PDF". Dá para abrir no celular ou no tablet
+  // e ir acompanhando sem trocar de janela. Os desenhos da árvore viram imagem, para sair no PDF.
+  const botaoPdf = conteudo => h('button', { type: 'button', class: 'pdf', title: 'Junta todas as abas num documento. Na janela que abrir, escolha "Salvar como PDF" e abra no celular ou tablet.', onclick: () => gerarPdf(conteudo()) }, 'Gerar PDF');
+  async function gerarPdf({ titulo, abas }) {
+    document.getElementById('impressao')?.remove();
+    const partes = [];
+    for (const [nome, fazer] of abas) {
+      let corpo; try { corpo = fazer(); } catch (err) { console.error(err); corpo = h('p', {}, 'Esta parte não pôde ser montada.'); }
+      partes.push(h('section', { class: 'pdf-aba' }, h('h1', { class: 'pdf-titulo' }, nome), ...[corpo].flat(Infinity).filter(Boolean)));
+    }
+    const caixa = h('div', { id: 'impressao' }, h('header', { class: 'pdf-capa' }, h('p', {}, 'Grilo Build Lab'), h('h1', {}, titulo), h('p', {}, h('small', {}, `Gerado em ${new Date().toLocaleDateString('pt-BR')} · patch ${A.patch}`))), ...partes);
+    document.body.append(caixa);
+    caixa.querySelectorAll('details').forEach(d => { d.open = true; });
+    await new Promise(r => setTimeout(r, 400)); // deixa a árvore se desenhar (o desenho espera a página estar na frente)
+    caixa.querySelectorAll('canvas').forEach(c => { try { if (c.width && c.height) c.replaceWith(h('img', { class: 'pdf-desenho', src: c.toDataURL('image/png'), alt: c.getAttribute('aria-label') || '' })); } catch { /* sem desenho */ } });
+    caixa.querySelectorAll('section.peca, button, input, select, textarea, .dica-no').forEach(e => e.remove()); // o que é para clicar não serve no papel
+    // As imagens das peças carregam só quando aparecem na tela; no PDF, todas têm de estar prontas antes de imprimir.
+    const imgs = [...caixa.querySelectorAll('img')]; imgs.forEach(i => { i.loading = 'eager'; });
+    await Promise.race([Promise.all(imgs.map(i => i.complete ? null : new Promise(r => { i.addEventListener('load', r, { once: true }); i.addEventListener('error', r, { once: true }); }))), new Promise(r => setTimeout(r, 8000))]);
+    document.body.classList.add('imprimindo');
+    const fim = () => { document.body.classList.remove('imprimindo'); caixa.remove(); window.removeEventListener('afterprint', fim); };
+    window.addEventListener('afterprint', fim);
+    window.print();
   }
   function restaurar() {
     if (!window.confirm('Apagar o progresso salvo de todas as classes e voltar ao padrão?')) return;

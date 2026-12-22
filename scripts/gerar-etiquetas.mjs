@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 const RAIZ = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const POB = path.join(RAIZ, 'pob');
-const LUAJIT = process.env.LUAJIT || [path.join(process.env.LOCALAPPDATA || '', 'Programs/LuaJIT/bin/luajit.exe')].find(p => fs.existsSync(p)) || 'luajit';
+const LUAJIT = process.env.LUAJIT || [path.join(POB, '..', 'runtime', 'luajit', 'luajit.exe'), path.join(process.env.LOCALAPPDATA || '', 'Programs/LuaJIT/bin/luajit.exe')].find(p => fs.existsSync(p)) || 'luajit';
 
 // ---------------------------------------------------------------- vocabulário
 // Cada conceito: como o Path of Building marca quando uma linha PRECISA dele (marca), nomes de regra que DÃO,

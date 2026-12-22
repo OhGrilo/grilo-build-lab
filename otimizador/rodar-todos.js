@@ -3,7 +3,8 @@
 'use strict';
 const { spawn } = require('child_process');
 const fs = require('fs'), path = require('path');
-const LUAJIT = process.env.LUAJIT || [path.join(process.env.LOCALAPPDATA || '', 'Programs/LuaJIT/bin/luajit.exe')].find(p => require('fs').existsSync(p)) || 'luajit';
+// O pacote de dois cliques traz o LuaJIT em runtime/; quem instalou pelo winget usa o da pasta de programas.
+const LUAJIT = process.env.LUAJIT || [path.join(__dirname, '..', 'runtime', 'luajit', 'luajit.exe'), path.join(process.env.LOCALAPPDATA || '', 'Programs/LuaJIT/bin/luajit.exe')].find(p => require('fs').existsSync(p)) || 'luajit';
 const POB = path.join(__dirname, '..', 'pob');
 const DIR = path.join(__dirname, 'resultados');
 const ETAPA_A = path.join(__dirname, 'etapaA.json');

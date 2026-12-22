@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Guia do Grilo Build Lab</title>
+<!-- Fonte do PDF "Guia do Grilo Build Lab.pdf". Para gerar de novo: node scripts/gerar-guia-pdf.mjs -->
+<style>
+  @page { size: A4; margin: 18mm 16mm; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #1b1b1b; font-size: 11pt; line-height: 1.5; }
+  h1 { font-size: 24pt; margin: 0 0 4px; color: #6b4a0e; }
+  h2 { font-size: 15pt; color: #6b4a0e; border-bottom: 2px solid #d9c08a; padding-bottom: 3px; margin-top: 22px; break-after: avoid; }
+  h3 { font-size: 12pt; margin: 14px 0 4px; break-after: avoid; }
+  .capa { border-bottom: 3px solid #6b4a0e; padding-bottom: 10px; margin-bottom: 14px; }
+  .capa p { margin: 2px 0; color: #444; }
+  .aviso { border: 1.5px solid #c47a00; background: #fff6e5; border-radius: 6px; padding: 8px 12px; margin: 10px 0; break-inside: avoid; }
+  .ok { border: 1.5px solid #2f8a6c; background: #ecf8f3; border-radius: 6px; padding: 8px 12px; margin: 10px 0; break-inside: avoid; }
+  code, .tecla { font-family: Consolas, monospace; background: #f1ede4; border-radius: 3px; padding: 0 4px; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0; break-inside: avoid; }
+  th, td { border: 1px solid #ccc; padding: 5px 8px; text-align: left; vertical-align: top; }
+  th { background: #f4ecd9; }
+  li { margin: 2px 0; }
+  .quebra { break-before: page; }
+  small { color: #555; }
+</style>
+</head>
+<body>
+
+<div class="capa">
+  <h1>Grilo Build Lab</h1>
+  <p><b>Guia de instalação e uso</b> · versão 0.3 · Path of Exile 2, patch 1.0.0C</p>
+  <p>Planejador de builds em português, para quem acha o Path of Building complicado.</p>
+</div>
+
+<h2>1. O que é</h2>
+<p>O Grilo Build Lab monta e melhora builds de Path of Exile 2. Você escolhe a classe ou cola o seu personagem, e o app diz, passo a passo, o que pegar na árvore, que gemas usar, que itens procurar e quanto cada troca rende.</p>
+<p>Ele roda no seu computador, como um programa. A conta de dano e defesa é a do <b>Path of Building</b>, que vai junto dentro do app. Os dados do jogo vêm do <b>PoE2DB</b>, e os preços e personagens vêm do <b>poe.ninja</b>.</p>
+<div class="ok">O app é gratuito, feito por fãs, e não tem ligação com a Grinding Gear Games. Ele não compra nada, não entra na sua conta do jogo e não pede senha.</div>
+
+<h2>2. O que precisa</h2>
+<ul>
+  <li>Windows 10 ou 11.</li>
+  <li>Uns 500 MB livres no disco.</li>
+  <li>Internet, para os preços, o seu personagem e as imagens. As builds e as contas funcionam sem ela.</li>
+  <li>Um navegador comum (Chrome, Edge, Firefox ou Brave).</li>
+</ul>
+
+<h2>3. Baixar e instalar</h2>
+<ol>
+  <li>Abra a página do app no GitHub: <b>github.com/OhGrilo/grilo-build-lab</b>. Clique em <b>Releases</b>, à direita, e baixe o arquivo <code>GriloBuildLab-0.3.0.zip</code>.</li>
+  <li>Clique com o botão direito no arquivo baixado, escolha <b>Extrair tudo</b> e escolha uma pasta fácil, por exemplo <code>C:\Grilo</code>. Evite a área de trabalho dentro do OneDrive: ela deixa tudo mais lento.</li>
+  <li>Na pasta, dê dois cliques em <b>Abrir Grilo Build Lab</b>. Uma janela preta abre e, logo depois, o app aparece no navegador, no endereço <code>http://127.0.0.1:5173</code>.</li>
+</ol>
+<div class="aviso"><b>O Windows pode avisar "O Windows protegeu o computador".</b> Isso aparece com todo programa baixado que não é de uma loja. Clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>. Se o antivírus perguntar, permita: o app só conversa com o próprio computador e com os sites citados na parte 9.</div>
+<p><b>Enquanto usa, deixe a janela preta aberta.</b> Para fechar o app, feche essa janela. Se a página não carregar de primeira, espere alguns segundos e aperte <span class="tecla">F5</span>.</p>
+<p><small>Quem já tem Git, Node.js e LuaJIT pode usar o caminho do README, no GitHub. O resultado é o mesmo.</small></p>
+
+<h2>4. Os quatro caminhos</h2>
+<table>
+  <tr><th>Quero…</th><th>Escolha</th></tr>
+  <tr><td>Criar um personagem novo</td><td><b>Começar do zero</b></td></tr>
+  <tr><td>Trocar de ascensão, arma ou habilidade</td><td><b>Mudar minha build</b></td></tr>
+  <tr><td>Continuar com a minha build e deixar ela mais forte</td><td><b>Melhorar a build atual</b></td></tr>
+  <tr><td>Saber o valor de um item que caiu</td><td><b>Quanto vale meu item</b></td></tr>
+</table>
+
+<h3>Começar do zero</h3>
+<ol>
+  <li>Escolha classe, ascensão, arma e habilidade principal. Na dúvida, deixe "A melhor": o app escolhe pela conta.</li>
+  <li>Diga em que nível você está, ou clique em <b>Vou começar agora</b>.</li>
+  <li>Siga a aba <b>Agora</b>: o próximo ponto da árvore, as gemas e os itens daquele momento.</li>
+  <li>As outras abas trazem o passo a passo completo, a árvore desenhada, os itens, os conflitos e como cada parte funciona.</li>
+</ol>
+<p>Se a combinação ainda não foi calculada, clique em <b>Montar esta build</b> e espere de 5 a 8 minutos. Depois ela fica guardada.</p>
+
+<h3>Mudar minha build</h3>
+<ol>
+  <li>No <b>poe.ninja</b>, menu <b>Builds</b>, procure o seu personagem e copie o endereço da página. Também serve o código do Path of Building.</li>
+  <li>Cole no app e clique em <b>Ler minha build</b>.</li>
+  <li>Escolha a nova ascensão, arma ou habilidade e clique em <b>Ver se vale a pena</b>. Leva de 2 a 5 minutos.</li>
+</ol>
+<p>O app compara como você está hoje, como ficaria mudando e quanto renderia só melhorar a build atual.</p>
+
+<h3>Melhorar a build atual</h3>
+<ol>
+  <li>Cole o link do poe.ninja ou o código do Path of Building e clique em <b>Ler minha build</b>.</li>
+  <li>Confira <b>Como esta build funciona</b>: qual habilidade mata, qual prepara e o que liga tudo. Se a principal estiver errada, troque em <b>Habilidade principal</b>.</li>
+  <li>Clique em <b>Analisar minha build e achar os melhores itens</b> e espere uns 2 minutos (até 7 com pouca memória livre).</li>
+  <li>Na aba <b>Itens e joias</b>, compare três colunas: como está hoje, custo-benefício e alto investimento. Cada troca mostra a imagem da peça que sai e da que entra, para você não trocar a errada, por exemplo a arma do outro conjunto.</li>
+  <li><b>Máximo poder</b> mostra o teto da build trocando o conjunto todo, de onde voltam os atributos e em que ordem trocar sem nada desligar.</li>
+</ol>
+
+<h3>Quanto vale meu item</h3>
+<p>No jogo, passe o mouse no item, aperte <span class="tecla">Ctrl</span>+<span class="tecla">C</span> e cole no app. Moedas, gemas e únicos mostram o preço do poe.ninja na hora. Raros e mágicos abrem o mercado com os anúncios parecidos.</p>
+
+<h2>5. Levar o guia para o celular ou tablet (PDF)</h2>
+<p>Em Começar do zero, Mudar minha build e Melhorar a build atual, o botão <b>Gerar PDF</b>, ao lado das abas, junta todas as abas num documento só, com a árvore desenhada e a ordem dos pontos.</p>
+<ol>
+  <li>Clique em <b>Gerar PDF</b>.</li>
+  <li>Na janela que abrir, em <b>Destino</b> (ou <b>Impressora</b>), escolha <b>Salvar como PDF</b> e clique em <b>Salvar</b>.</li>
+  <li>Mande o arquivo para o celular ou tablet (WhatsApp, e-mail, Google Drive) e deixe aberto ao lado enquanto joga.</li>
+</ol>
+<p><small>O PDF mostra a build como estava na hora em que foi gerado. Mudou de nível ou de escolha? Gere outro.</small></p>
+
+<h2>6. Jogando em português</h2>
+<p>Pode copiar o item do jogo em português. O app traduz para o inglês antes de medir, porque o cálculo e o mercado só entendem inglês. Se alguma linha não for reconhecida, o app avisa qual e deixa essa linha fora da conta.</p>
+
+<h2 class="quebra">7. Comprar um item: o mercado</h2>
+<h3>Buscar</h3>
+<p>No item sugerido, escolha quanto quer pagar e a moeda e clique em <b>Buscar</b>. O mercado oficial abre no navegador com a busca preenchida. Para falar com o vendedor, entre na sua conta lá, no site oficial, nunca no app. Se não vier nada, clique em <b>Veio vazio?</b> para uma busca mais aberta.</p>
+
+<h3>Achar a melhor para mim</h3>
+<p>Em <b>Melhorar a build atual</b>, logo abaixo do Buscar. Em 10 a 30 segundos, o app pega os anúncios do mercado até o valor que você escolheu, mede cada um na sua build e diz qual comprar, de quem e por quanto. Ele também mostra outras opções e explica as linhas que não servem para a sua build, por exemplo mana para quem paga as habilidades com vida. O botão <b>Copiar mensagem para o vendedor</b> prepara o recado para colar no chat do jogo.</p>
+
+<div class="aviso">
+<p><b>Leia antes de usar o "Achar a melhor para mim".</b></p>
+<ul>
+  <li>Para buscar sozinho, o app consulta o mercado oficial direto do seu computador, sem login, do mesmo jeito que o site faz quando você busca.</li>
+  <li><b>A Grinding Gear Games diz que programas de fora não devem usar essa parte do site.</b> Por isso, na primeira vez, o app mostra este aviso e só busca se você clicar em "Entendi, pode buscar".</li>
+  <li>O app respeita o limite do site: umas 5 buscas a cada 5 minutos. Passou disso, ele pede para esperar. Se o site pedir verificação "sou humano", o app para e não tenta passar por ela.</li>
+  <li>Mesmo assim, o risco de a sua internet ficar bloqueada no mercado por um tempo é seu.</li>
+  <li><b>Prefere não arriscar?</b> Use <b>Ou cole a página do mercado</b>: clique em Buscar, espere os anúncios aparecerem, aperte <span class="tecla">Ctrl</span>+<span class="tecla">A</span> e <span class="tecla">Ctrl</span>+<span class="tecla">C</span> na página e cole no app. A conta é a mesma, e o app não toca no mercado.</li>
+</ul>
+</div>
+
+<h3>Achou um item por conta própria?</h3>
+<p>Copie o item (do jogo ou do botão de copiar do anúncio) e cole em <b>Achou uma peça? Veja antes de comprar</b>. Depois clique em <b>Medir na minha build</b>. O app mostra quanto você ganha ou perde antes de gastar.</p>
+<div class="ok">O app nunca compra, nunca negocia e nunca manda mensagem sozinho. Quem decide e quem fala com o vendedor é você.</div>
+
+<h2>8. Atualizações</h2>
+<p>Quando sair uma versão nova, aparece no rodapé do app: <b>Saiu a versão X · Baixar</b>. Baixe o .zip novo e extraia por cima da mesma pasta, aceitando substituir os arquivos. Seus personagens lidos e as contas já feitas continuam.</p>
+<p>Depois de um patch grande do jogo, os dados precisam ser atualizados. Até sair a versão nova, os números podem ficar um pouco diferentes do jogo.</p>
+
+<h2>9. Privacidade e segurança</h2>
+<ul>
+  <li>Tudo roda no seu computador. O endereço <code>127.0.0.1</code> quer dizer "este computador": ninguém de fora acessa o app.</li>
+  <li>Os personagens que você lê e as contas ficam na pasta <code>otimizador\pers</code>, só no seu computador.</li>
+  <li>O app só fala com estes sites, e só quando precisa:
+    <ul>
+      <li><b>poe.ninja</b>: o seu personagem (quando você cola o link) e os preços;</li>
+      <li><b>PoE2DB</b>: as imagens das peças, uma vez, e depois ficam guardadas;</li>
+      <li><b>pathofexile.com</b>: o mercado, só quando você clica em "Achar a melhor para mim";</li>
+      <li><b>GitHub</b>: ver se saiu versão nova, a cada 6 horas.</li>
+    </ul>
+  </li>
+  <li>Nenhum dado seu (nome, e-mail, conta) é mandado para esses sites.</li>
+</ul>
+
+<h2>10. Problemas comuns</h2>
+<table>
+  <tr><th>O que aconteceu</th><th>O que fazer</th></tr>
+  <tr><td>A página não abre</td><td>Espere uns segundos e aperte F5. Confira se a janela preta está aberta.</td></tr>
+  <tr><td>A janela preta fecha sozinha</td><td>Extraia o .zip de novo numa pasta fora do OneDrive, por exemplo <code>C:\Grilo</code>.</td></tr>
+  <tr><td>"Achar a melhor para mim" pede para esperar</td><td>É o limite do mercado. Espere o tempo indicado ou use "Ou cole a página do mercado".</td></tr>
+  <tr><td>O cálculo demora mais que o indicado</td><td>Feche programas pesados. Com pouca memória livre, Melhorar a build pode levar até 7 minutos.</td></tr>
+  <tr><td>Quero começar de novo</td><td>No rodapé, <b>Restaurar padrão</b> apaga o progresso salvo no navegador.</td></tr>
+</table>
+
+<h2>11. O que o app ainda não faz</h2>
+<ul>
+  <li>Os números são estimativas contra chefe: servem para comparar opções, não são o dano exato do jogo.</li>
+  <li>As builds prontas não foram testadas dentro do jogo.</li>
+  <li>Impale é uma estimativa própria, porque o Path of Building não calcula. Efeitos que a conta não entende aparecem avisados.</li>
+  <li>O dano de lacaios conta um lacaio só.</li>
+</ul>
+
+<h2>12. Créditos</h2>
+<p>Dados do jogo: <b>PoE2DB</b> (CC BY-NC-SA 3.0, uso não comercial). Cálculo: <b>Path of Building Community PoE2</b> (MIT). Tradução do português: mercado oficial e <b>Exiled Exchange 2</b> (MIT). Preços e personagens: <b>poe.ninja</b>. Programas que vão no pacote: <b>Node.js</b> e <b>LuaJIT</b> (MIT). A lista completa está no arquivo <code>CREDITOS.md</code>.</p>
+<p><small>Path of Exile, os nomes, os textos e as imagens do jogo pertencem à Grinding Gear Games. O Grilo Build Lab é um projeto de fãs, gratuito, sem ligação com ela.</small></p>
+
+</body>
+</html>

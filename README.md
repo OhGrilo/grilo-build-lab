@@ -4,9 +4,19 @@ Planejador de builds de **Path of Exile 2**, em português, para quem acha o Pat
 
 Você escolhe ou cola a sua build. O app lê a árvore, os itens e as habilidades, faz as contas e diz o que procurar.
 
-## Instalar (só na primeira vez)
+## Instalar
 
-Precisa de Windows. Abra o Terminal e rode um comando de cada vez:
+O passo a passo completo, com os avisos, está no **[Guia do Grilo Build Lab.pdf](Guia%20do%20Grilo%20Build%20Lab.pdf)**.
+
+1. Em **[Releases](https://github.com/OhGrilo/grilo-build-lab/releases/latest)**, baixe `GriloBuildLab-<versão>.zip`. Ele já traz tudo o que o app precisa: não há nada para instalar.
+2. Clique com o botão direito no arquivo, **Extrair tudo**, e escolha uma pasta fácil, por exemplo `C:\Grilo` (evite o OneDrive).
+3. Dê dois cliques em **Abrir Grilo Build Lab**. O app abre no navegador, em http://127.0.0.1:5173. Deixe a janela preta aberta enquanto usa; para fechar o app, feche essa janela.
+
+Se o Windows avisar "O Windows protegeu o computador", clique em **Mais informações** e **Executar assim mesmo**. Se a página não carregar de primeira, espere alguns segundos e aperte F5.
+
+Saiu versão nova? O rodapé do app avisa. Baixe o .zip novo e extraia por cima da mesma pasta: seus personagens e contas continuam.
+
+### Pelo Git (para quem vai mexer no código)
 
 ```powershell
 winget install Git.Git
@@ -18,17 +28,13 @@ winget install OpenJS.NodeJS.LTS
 winget install DEVCOM.LuaJIT
 ```
 
-Feche o Terminal, abra de novo e baixe o projeto. O GitHub vai pedir o seu login:
+Feche o Terminal, abra de novo e baixe o projeto:
 
 ```powershell
 git clone https://github.com/OhGrilo/grilo-build-lab C:\Grilo
 ```
 
-## Abrir
-
-Na pasta `C:\Grilo`, dê dois cliques em **Abrir Grilo Build Lab.cmd**. O app abre no navegador, em http://127.0.0.1:5173. Deixe a janela preta aberta enquanto usa; para fechar o app, feche essa janela.
-
-Se a página não carregar de primeira, espere alguns segundos e aperte F5.
+Para atualizar, rode `git pull` na pasta `C:\Grilo`.
 
 ## Como usar
 
@@ -72,11 +78,15 @@ O app compara como você está hoje, como ficaria mudando e quanto renderia só 
 2. Moedas, runas, essências, gemas e únicos: o valor aparece na hora (preço do poe.ninja).
 3. Raros e mágicos: deixe marcados os atributos que importam e clique em **Ver itens parecidos**. O mercado oficial abre com os anúncios parecidos e o preço pedido em cada um.
 
+### Levar para o celular ou tablet
+
+Em Começar do zero, Mudar minha build e Melhorar a build atual, o botão **Gerar PDF**, ao lado das abas, junta todas as abas num documento, com a árvore desenhada. Na janela que abrir, escolha **Salvar como PDF** e mande o arquivo para o celular ou tablet.
+
 ### Comprar um item
 
 1. No item sugerido, escolha quanto quer pagar e a moeda, e clique em **Buscar**. O mercado oficial abre com a busca preenchida. Entre na sua conta e passe pela verificação "sou humano", se aparecer.
 2. Se não vier nada, clique em **Veio vazio?**, que faz uma busca mais aberta.
-3. Em **Melhorar a build atual**, para saber qual comprar: escolha o valor e clique em **Achar a melhor para mim**, logo abaixo do Buscar. Em 10 a 30 segundos, o app traz os anúncios do mercado, mede cada um na sua build e diz a peça, o vendedor e o preço. O botão **Copiar mensagem para o vendedor** prepara o recado para colar no chat do jogo. O mercado deixa umas 5 buscas a cada 5 minutos; passou disso, o app pede para esperar.
+3. Em **Melhorar a build atual**, para saber qual comprar: escolha o valor e clique em **Achar a melhor para mim**, logo abaixo do Buscar. Na primeira vez, o app explica o risco: a Grinding Gear Games diz que programas de fora não devem usar essa parte do site, e o app só busca se você aceitar. Quem preferir não arriscar usa **Ou cole a página do mercado**, que faz a mesma conta. Em 10 a 30 segundos, o app traz os anúncios do mercado, mede cada um na sua build e diz a peça, o vendedor e o preço. O botão **Copiar mensagem para o vendedor** prepara o recado para colar no chat do jogo. O mercado deixa umas 5 buscas a cada 5 minutos; passou disso, o app pede para esperar.
 4. Achou um item por conta própria? Copie e cole em **Achou uma peça? Veja antes de comprar**, depois clique em **Medir na minha build**. O app mostra quanto você ganha ou perde.
 
 O app não compra nada nem entra na sua conta: quem decide é você.
@@ -109,4 +119,4 @@ Detalhes técnicos: [LEIA-ME.md](LEIA-ME.md). Guia para a IA: [GUIA-PARA-IA.md](
 
 ## Fontes e licenças
 
-Dados do jogo: [PoE2DB](https://poe2db.tw/us/) (CC BY-NC-SA 3.0, sem uso comercial). Cálculo: Path of Building PoE2 ([licença MIT](pob/LICENSE.md)). Personagens e preços: [poe.ninja](https://poe.ninja). Path of Exile 2 é da Grinding Gear Games; este projeto não tem ligação com ela.
+Dados do jogo: [PoE2DB](https://poe2db.tw/us/) (CC BY-NC-SA 3.0, sem uso comercial). Cálculo: Path of Building PoE2 ([licença MIT](pob/LICENSE.md)). Personagens e preços: [poe.ninja](https://poe.ninja). Tradução do português: mercado oficial e [Exiled Exchange 2](https://github.com/Kvan7/Exiled-Exchange-2) (MIT). Path of Exile 2 é da Grinding Gear Games; este projeto é de fãs, gratuito, e não tem ligação com ela. Lista completa: [CREDITOS.md](CREDITOS.md). Código: [licença MIT](LICENSE).

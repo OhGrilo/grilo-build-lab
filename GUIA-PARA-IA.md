@@ -325,3 +325,21 @@ O pedido "Melhorar a build atual" roda em vários processos do LuaJIT (`scripts/
 - Parte que falha grava `falhou`, e o principal faz a conta dela. Com pouca memória livre (menos de 6 processos), roda no modo antigo, em sequência.
 - Os processos rodam em prioridade baixa, para não travar o jogo.
 - Mexeu em algo daqui? Compare o JSON de um personagem nos dois modos. Só a ordem da lista `meus` pode mudar.
+
+## Lançar uma versão nova
+
+O app é distribuído como pacote de dois cliques: o .zip traz o app, o Node.js (`runtime/node.exe`) e o LuaJIT (`runtime/luajit/`). `Abrir Grilo Build Lab.cmd` usa o Node de `runtime/` se existir; `otimizador/lista.js` procura o LuaJIT primeiro em `runtime/luajit/`.
+
+1. Mude a versão em `dados/versao.js` (e o número no `<title>` e na marca de `GriloBuildLab.html`).
+2. Se o guia mudou, edite `docs/guia-de-uso.html` e rode `node scripts/gerar-guia-pdf.mjs` (gera `Guia do Grilo Build Lab.pdf` com o Chrome ou o Edge sem janela).
+3. Rode todos os testes.
+4. `node scripts/montar-pacote.mjs` gera `GriloBuildLab-<versão>.zip` na raiz (fora do Git). Ele leva o que o Git guarda, nunca `otimizador/pers/`.
+5. Envie ao GitHub e crie um Release com a etiqueta `v<versão>` e o .zip anexado. Só a pessoa faz isso, pelo site do GitHub: não use a credencial guardada do Git.
+
+O rodapé do app avisa versão nova: `/api/versao` (em `scripts/servidor.mjs`) compara `dados/versao.js` com o último Release do GitHub, uma vez a cada 6 horas. Com o repositório privado ou sem internet, não aparece nada.
+
+**PDF da tela:** o botão "Gerar PDF" ao lado das abas (`botaoPdf` e `gerarPdf` em `app/app.js`) monta todas as abas em `#impressao`, troca os desenhos da árvore por imagem, espera as imagens das peças e chama a impressão do navegador ("Salvar como PDF"). O CSS de impressão em `app/estilo.css` esconde o resto da página.
+
+**Aviso do mercado:** "Achar a melhor para mim" só busca depois de a pessoa aceitar o aviso na primeira vez (`griloMercadoOk` no localStorage). Não tire esse aviso: ele é a forma de cada pessoa decidir o risco de usar a parte do site que a GGG não libera para programas de fora.
+
+**Licenças:** `LICENSE` (MIT, código do app) e `CREDITOS.md` (o que vem de fora e a licença de cada um). Os dados do PoE2DB são CC BY-NC-SA 3.0: o app não pode ser vendido.

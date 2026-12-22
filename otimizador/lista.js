@@ -15,7 +15,8 @@ const ARMA_NOME = {
   sword1: 'Espada de uma mão e escudo', sword2: 'Espada de duas mãos', mace1: 'Maça de uma mão e escudo', mace2: 'Maça de duas mãos',
   talisman: 'Talismã', staff: 'Cajado', wand: 'Varinha e foco', sceptre: 'Cetro e foco'
 };
-const LUAJIT = process.env.LUAJIT || [path.join(process.env.LOCALAPPDATA || '', 'Programs/LuaJIT/bin/luajit.exe')].find(p => require('fs').existsSync(p)) || 'luajit';
+// O pacote de dois cliques traz o LuaJIT em runtime/; quem instalou pelo winget usa o da pasta de programas.
+const LUAJIT = process.env.LUAJIT || [path.join(__dirname, '..', 'runtime', 'luajit', 'luajit.exe'), path.join(process.env.LOCALAPPDATA || '', 'Programs/LuaJIT/bin/luajit.exe')].find(p => require('fs').existsSync(p)) || 'luajit';
 const POB = path.join(__dirname, '..', 'pob');
 const ETAPA_A = path.join(__dirname, 'etapaA.json');
 const DIR = path.join(__dirname, 'escolhas');

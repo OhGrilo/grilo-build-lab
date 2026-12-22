@@ -320,8 +320,25 @@ async function imagemDe(unico, base) { // item único pelo nome; se não for ún
   })());
   return baixando.get(arq);
 }
+// Versão nova: compara a etiqueta do último Release no GitHub (v0.3.0) com dados/versao.js. Guarda a resposta por 6 horas.
+const REPO = 'OhGrilo/grilo-build-lab';
+let versaoGuardada = null;
+const partesVersao = v => String(v || '').replace(/^v/, '').split('.').map(n => parseInt(n, 10) || 0);
+const maisNova = (a, b) => { const x = partesVersao(a), y = partesVersao(b); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); return false; };
+async function versao() {
+  if (versaoGuardada && Date.now() - versaoGuardada.em < 6 * 3600e3) return versaoGuardada.r;
+  const atual = (readFileSync(join(RAIZ, 'dados/versao.js'), 'utf8').match(/VERSAO = '([\d.]+)'/) || [])[1] || '0';
+  let nova = null;
+  try {
+    const r = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { redirect: 'error', signal: AbortSignal.timeout(8000), headers: { 'User-Agent': 'GriloBuildLab', Accept: 'application/vnd.github+json' } });
+    if (r.ok) { const j = await r.json(); if (typeof j.tag_name === 'string' && maisNova(j.tag_name, atual)) nova = { versao: j.tag_name.replace(/^v/, ''), pagina: `https://github.com/${REPO}/releases/latest` }; }
+  } catch { /* sem internet: sem aviso */ }
+  versaoGuardada = { em: Date.now(), r: { atual, nova } };
+  return versaoGuardada.r;
+}
 async function api(req, res, url) {
   const json = (cod, obj) => res.writeHead(cod, { ...SEGURANCA, 'Content-Type': 'application/json' }).end(JSON.stringify(obj));
+  if (url.pathname === '/api/versao' && req.method === 'GET') return json(200, await versao());
   if (url.pathname === '/api/imagem' && req.method === 'GET') {
     const img = await imagemDe(url.searchParams.get('u'), url.searchParams.get('b'));
     if (!img) { res.writeHead(404, SEGURANCA).end(); return; }
