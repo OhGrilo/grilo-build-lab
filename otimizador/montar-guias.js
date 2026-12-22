@@ -131,7 +131,7 @@ function montarConjunto2(c2, v) {
     soI, soII, comuns: [...nosII].filter(id => nosI.has(id)),
     itens: (c2.itens || []).map((it, i) => ({ slot: i ? 'Mão secundária' : 'Arma', o_que: `${it.base}. Procure: ${textoMods(it.raw)}.` })) };
 }
-const SLOT_PT = { Helmet: 'Capacete', 'Body Armour': 'Peitoral', Gloves: 'Luvas', Boots: 'Botas', Amulet: 'Amuleto', 'Ring 1': 'Anel', Belt: 'Cinto', 'Weapon 1': 'Arma', 'Weapon 2': 'Mão secundária' };
+const SLOT_PT = { Helmet: 'Capacete', 'Body Armour': 'Peitoral', Gloves: 'Luvas', Boots: 'Botas', Amulet: 'Amuleto', 'Ring 1': 'Anel', 'Ring 2': 'Segundo anel', Belt: 'Cinto', 'Weapon 1': 'Arma', 'Weapon 2': 'Mão secundária' };
 function montarInteracoes(x) {
   if (!x) return null;
   const lista = v => Array.isArray(v) ? v : [];
@@ -169,7 +169,19 @@ function montar(res, G) {
   const ascInfo = cls && cls.ascensoes.find(a => a.nome === ascensao);
   if (!ascInfo) return null;
   const v = ordenarPathSeeker(res.vencedor, res.classe);
-  const armaNome = ARMA_NOME[v.arma] || v.arma;
+  // Pacote de regra (keystone que muda o que dá para equipar): o nome da arma e a explicação dizem a conta inteira do ponto.
+  const PACOTE = {
+    gigante: {
+      arma: n => `${n} em cada mão (Giant's Blood)`,
+      dicas: [
+        "Giant's Blood, linha 1: você segura uma arma de duas mãos em cada mão. Os bônus das duas valem juntos: dano, velocidade e os \"+N níveis\" de habilidade de cada uma. É daqui que vem o dano.",
+        "Giant's Blood, linha 2: os atributos que as armas pedem triplicam. A build junta Força nos itens e nos pontos de atributo para não desligar as armas: confira antes de trocar qualquer peça.",
+        "Giant's Blood, linha 3: a Força dá metade da vida que daria. Por isso a vida vem dos itens e da árvore, não da Força.",
+        'Pegue o Giant\'s Blood só quando já tiver Força para segurar as duas armas. Antes disso, jogue com uma arma de duas mãos.'
+      ]
+    }
+  }[v.pacote];
+  const armaNome = PACOTE ? PACOTE.arma(ARMA_NOME[v.arma] || v.arma) : ARMA_NOME[v.arma] || v.arma;
   const el = elemento(v.tags);
   // A árvore que o cálculo montou diz que defesa procurar; a da classe só vale se a árvore não investe em nenhuma.
   // Vários pontos têm nome e efeito próprios em algumas classes: tudo o que se diz deles sai da versão da classe.
@@ -262,16 +274,19 @@ function montar(res, G) {
     const itens = [];
     const armaFase = ARMA_NOME[(principal || {}).arma] || armaNome;
     if (arma) itens.push({ slot: 'Arma', o_que: `${armaFase}. Até o fim desta fase, chegue em ${arma.base}${arma.nivel > 1 ? ` (pede nível ${arma.nivel})` : ''}; antes disso, use a melhor que encontrar. Procure: ${textoMods(arma.raw)}.` });
-    if ((fz.itens || [])[1]) itens.push({ slot: 'Mão secundária', o_que: `${fz.itens[1].base}${fz.itens[1].nivel > 1 ? ` (pede nível ${fz.itens[1].nivel})` : ''}. Procure: ${textoMods(fz.itens[1].raw)}.` });
+    if ((fz.itens || [])[1]) itens.push({ slot: PACOTE && ultima ? "Segunda arma (Giant's Blood)" : 'Mão secundária', o_que: `${fz.itens[1].base}${fz.itens[1].nivel > 1 ? ` (pede nível ${fz.itens[1].nivel})` : ''}. Procure: ${textoMods(fz.itens[1].raw)}.` });
     itens.push({ slot: 'Armaduras e joias', o_que: ultima && v.vida1 ? `Defesa: ${defesaTxt}. Nenhuma peça precisa de vida: procure escudo de energia em todas, aumento de escudo no amuleto, e feche as resistências a fogo, frio e raio. Chaos Resistance não serve para nada com Chaos Inoculation.` : `Defesa: ${defesaTxt}. Some cerca de ${vidaDoConjunto(fz.armadura)} de vida nas peças e feche as resistências a fogo, frio e raio.` });
 
     const dicas = [];
     if (ganhouAsc) dicas.push(`Faça a próxima Provação de Ascensão (Sekhemas ou Caos) para chegar a ${fz.pontosAsc} pontos de ascensão.`);
     if (principal && principal.nivelGema) dicas.push(`Gema principal no nível ${principal.nivelGema} (o máximo liberado neste nível do personagem).`);
     if (ultima && v.vida1) dicas.push(...explicarVida1(v, ascensao, res.outroCaminho));
+    if (ultima && PACOTE) dicas.push(...PACOTE.dicas);
     if (ultima) {
       const at = v.atributos, PT_ATR = { Str: 'Força', Dex: 'Destreza', Int: 'Inteligência' };
       if (at) dicas.push(`Nós "Atributo" do caminho: ${['Str', 'Dex', 'Int'].filter(k => at[k]).map(k => `${at[k]} em ${PT_ATR[k]}`).join(', ')}. Cada um dá +5.${v.faltaAtributos > 0 ? ` Ainda faltam ${Math.ceil(v.faltaAtributos)} pontos de atributo: procure nos itens.` : ' Assim os requisitos das gemas e dos itens fecham.'}`);
+      if ((v.atributosItens || []).length) { const PT_A = { Strength: 'Força', Dexterity: 'Destreza', Intelligence: 'Inteligência' };
+        dicas.push(`Os pontos de atributo da árvore não bastam para as armas: o resto vem dos itens. Procure ${v.atributosItens.map(x => `${x.linha.replace(/^\+(\d+) to (\w+)$/, (_, n, a) => `+${n} de ${PT_A[a] || a}`)} em ${(SLOT_PT[x.slot] || x.slot).toLowerCase()}`).join(', ')}. Sem isso a arma fica desligada.`); }
       if (v.melhoriaLinhagem) dicas.push(`Melhoria cara: troque ${v.melhoriaLinhagem.substitui} por ${v.melhoriaLinhagem.gema} (suporte de linhagem, raro): +${v.melhoriaLinhagem.ganho}% de dano no cálculo.`);
       if (conjunto2) dicas.push(conjunto2.vale ? `Set secundário: ${conjunto2.arma} com ${conjunto2.gema} para limpar mapas. Veja a aba Set secundário.` : 'Set secundário: o app testou as outras armas e nenhuma rendeu 10% a mais. Use uma arma só.');
       else if (conjunto) dicas.push(`Alternativa calculada: um segundo conjunto de armas com ${conjunto.arma} e ${conjunto.gema} para limpar mapas dá ${fmt(conjunto.dps)} de dano${conjunto.ganho ? ` (+${conjunto.ganho}% sobre a opção de área com a arma principal)` : ''}. Ligue a habilidade a esse conjunto para a troca ser automática.`);
@@ -310,14 +325,14 @@ function montar(res, G) {
     classe, ascensao, ascensaoId: ascInfo.id,
     nome: `${v.gema} · ${armaNome}`,
     status: 'calculado', gerado: true, patch: '1.0 (Path of Building 0.26.0)', revisadoEm: res.calculadoEm,
-    resumo: `${v.gema} com ${armaNome.toLowerCase()}. No nível 90 chega a ${fmt(v.dps)} de dano por segundo contra chefe e ${fmt(v.ehp)} de vida efetiva, com itens raros comuns.${v.vida1 ? ` Joga com 1 de vida (Chaos Inoculation): a defesa é o escudo de energia, ${fmt(v.es)}.` : ''}`,
+    resumo: `${v.gema} com ${armaNome[0].toLowerCase() + armaNome.slice(1)}. No nível 90 chega a ${fmt(v.dps)} de dano por segundo contra chefe e ${fmt(v.ehp)} de vida efetiva, com itens raros comuns.${v.vida1 ? ` Joga com 1 de vida (Chaos Inoculation): a defesa é o escudo de energia, ${fmt(v.es)}.` : ''}`,
     arma: armaNome, armaTipos,
     necessidades: {}, arvoreSoma,
     explica: EXPLICA.build(v, nosClasse, { classe, ascensao, armaNome, buffs: (fases.at(-1) || { habilidades: [] }).habilidades.filter(h => h.papel === 'Buff de Espírito').map(h => h.gema), itens: [...((res.fases.at(-1) || {}).itens || []), ...((res.fases.at(-1) || {}).armadura || [])], opcao: id => { const o = opcaoDoNo(v, id), e = o && OPCOES_NO[id][v.variantes[id]]; return o ? { nome: o, linhas: e.n && o === e.n ? e.s : [] } : null; }, descricao: n => G[n] && G[n].descricao ? `Texto do jogo: ${G[n].descricao}` : null }),
     calculo: {
       dps: Math.round(v.dps), ehp: Math.round(v.ehp), vida: Math.round(v.vida || 0), escudo: Math.round(v.es || 0), vida1: v.vida1 ? explicarVida1(v, ascensao, res.outroCaminho) : null,
       semVida1: v.vida1 ? null : res.outroCaminho ? { gema: res.outroCaminho.gema, dps: Math.round(res.outroCaminho.dps), ehp: Math.round(res.outroCaminho.ehp), perto: !!res.outroCaminho.perto } : res.vida1Custa ? 'custo' : null, pontos: res.pontos, nivel: res.nivel,
-      finais: res.finais.map(f => ({ gema: f.gema, vida1: !!f.vida1, arma: ARMA_NOME[f.arma] || f.arma, dps: Math.round(f.dps), ehp: Math.round(f.ehp) })),
+      finais: res.finais.map(f => ({ gema: f.gema, vida1: !!f.vida1, pacote: f.pacote || null, arma: (ARMA_NOME[f.arma] || f.arma) + (f.pacote === 'gigante' ? " em cada mão (Giant's Blood)" : ''), dps: Math.round(f.dps), ehp: Math.round(f.ehp) })),
       triagem: res.triagem.map(f => ({ gema: f.gema, arma: ARMA_NOME[f.arma] || f.arma, dps: Math.round(f.dps) })),
       alternativas: alts.map(a => ({ gema: a.gema, arma: ARMA_NOME[a.arma] || a.arma, dps: Math.round(a.dps), mesmaArma: a.mesmaArma })),
       ligacoes: v.ligacoes ? { ...v.ligacoes, estados: (Array.isArray(v.ligacoes.estados) ? v.ligacoes.estados : []).filter(e => e.recurso || e.ganho >= 0) } : null,

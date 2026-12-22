@@ -105,7 +105,24 @@ end
 local NIVEL_DONA = {} -- habilidade que vem da arma -> menor nível das bases que a concedem
 local TODAS = {} -- habilidade -> todas as bases que a concedem
 local DONA = {} -- habilidade -> base de arma que a concede (ex.: Reap, da Reaping Staff); preenchido em origemHabilidades
+-- Pacotes de regra: keystones que mudam o que dá para equipar. Medidos sozinhos, nunca mostram ganho (o Giant's Blood só
+-- triplica os atributos), porque o ganho vem da peça que eles liberam. A busca monta a build com o pacote inteiro (keystone,
+-- a peça liberada e os atributos que ela pede) e compara com a build sem ele. O Path of Building deixa equipar a peça mesmo
+-- sem o keystone, então quem cobra a regra é o pacote: a peça só entra junto com o ponto.
+local PACOTES = {
+  gigante = { chave = "gigante", no = 32349, nome = "Giant's Blood", armas = { sword2 = true, mace2 = true },
+    explica = "Giant's Blood deixa usar arma de duas mãos em uma mão: uma em cada mão, e os bônus das duas valem juntos.",
+    mao2 = function(itens) local a = itens[1] return { slot = "Weapon 2", raw = (a.raw:gsub("Grilo Arma", "Grilo Arma 2", 1)), base = a.base, nivel = a.nivel } end },
+}
+local PACOTE = nil -- o pacote da build que está sendo montada agora
+local function pacotesDa(arma) local l = {} for _, k in ipairs({ "gigante" }) do if PACOTES[k].armas[arma] then l[#l + 1] = PACOTES[k] end end return l end
+local itensArmaSo
 local function itensArma(chave, L, el, gema)
+  local itens = itensArmaSo(chave, L, el, gema)
+  if PACOTE and PACOTE.armas[chave] and PACOTE.mao2 and itens[1] and L >= NIVEL_FIM then itens[#itens + 1] = PACOTE.mao2(itens) end
+  return itens
+end
+function itensArmaSo(chave, L, el, gema)
   local w, f = ARMAS[chave], min(1, L / NIVEL_REF)
   el = el or "Physical"
   local itens = {}
@@ -194,8 +211,10 @@ end
 local cacheItem = {}
 local zerarLigacoes = function() end
 local function novoBuild() newBuild() cacheItem = {} zerarLigacoes() end
+local EQUIPADO = {} -- o texto do item modelo em cada espaço, para acrescentar uma linha depois
 local function equipar(lista)
   for _, it in ipairs(lista) do
+    EQUIPADO[it.slot] = it.raw
     local item = cacheItem[it.raw]
     if not item then
       item = new("Item"):Item(it.raw)
@@ -482,6 +501,28 @@ local function acertarAtributos()
   aplicar(n, melhor)
   n[melhor] = n[melhor] + sobra
   return n, faltaAtributos(calcular(nil))
+end
+
+-- Atributo que os pontos da árvore não cobrem vai para os itens, como um jogador faz: cada raro de armadura ou acessório
+-- ainda tem uma vaga para uma linha de atributo (até +33 no nível 90). Sem isso a arma fica desligada no jogo, e o
+-- Path of Building calcula o dano mesmo assim. Devolve as linhas postas, para remontar a build e para o guia dizer onde procurar.
+local NOME_ATR = { Str = "Strength", Dex = "Dexterity", Int = "Intelligence" }
+local ESPACOS_ATR = { "Ring 1", "Ring 2", "Amulet", "Belt", "Boots", "Gloves", "Helmet", "Body Armour" }
+local function somarLinha(slot, linha)
+  if not EQUIPADO[slot] then return false end
+  equipar({ { slot = slot, raw = EQUIPADO[slot] .. "\n" .. linha } }) reconstruir()
+  return true
+end
+local function atributosNosItens(L)
+  local postas = {}
+  for _, slot in ipairs(ESPACOS_ATR) do
+    local o, k, f = calcular(nil), nil, 0
+    for _, a in ipairs(ATRS) do local x = (o["Req" .. a] or 0) - (o[a] or 0) if x > f then k, f = a, x end end
+    if not k then break end
+    local linha = ("+%d to %s"):format(min(r(33 * min(1, (L or NIVEL_FIM) / NIVEL_REF)), math.ceil(f)), NOME_ATR[k])
+    if somarLinha(slot, linha) then postas[#postas + 1] = { slot = slot, linha = linha } end
+  end
+  return postas
 end
 
 ---------------------------------------------------------------- árvore
@@ -998,6 +1039,11 @@ otimizarCandidato = function(classe, asc, cand, pontos)
     -- Blood Mage: o roubo de vida do dano mágico é o que enche o escudo (Essentia Sanguis converte), então ele vem antes
     if asc == "Blood Mage" then pegarKeystone(23416, ordemAsc) end
   end
+  if PACOTE then
+    if not PACOTE.armas[cand.arma] then error(PACOTE.nome .. " não serve para esta arma") end
+    if not pegarKeystone(PACOTE.no, ordem) then error("sem caminho até " .. PACOTE.nome) end
+    log("pacote", PACOTE.nome, "caminho", #ordem[#ordem].caminho, "armas", #itensA)
+  end
   OBRIGA = {}
   for _, id in ipairs(cand.obriga or {}) do
     local n = build.spec.nodes[id]
@@ -1018,14 +1064,24 @@ otimizarCandidato = function(classe, asc, cand, pontos)
     if #c > 0 then ordem[1].alvo = c[#c] ordem[1].nome = build.spec.nodes[c[#c]].dn ordem[1].tipo = "Normal" else table.remove(ordem, 1) end
     ordem[#ordem + 1] = { alvo = CI, nome = "Chaos Inoculation", tipo = "Keystone", caminho = { CI }, ganho = 0 }
   end
+  if PACOTE then -- o keystone do pacote é o último ponto: antes dele, a build joga com uma arma e ainda junta os atributos
+    for i, x in ipairs(ordem) do if x.alvo == PACOTE.no then
+      local c = x.caminho table.remove(ordem, i)
+      if #c > 1 then table.remove(c) table.insert(ordem, i, { alvo = c[#c], nome = build.spec.nodes[c[#c]].dn, tipo = "Normal", caminho = c, ganho = 0 }) end
+      ordem[#ordem + 1] = { alvo = PACOTE.no, nome = PACOTE.nome, tipo = "Keystone", caminho = { PACOTE.no }, ganho = 0, pacote = PACOTE.chave }
+      break
+    end end
+  end
   medirEscolhas(ordemAsc, true) lerOpcoes()
   ordem = ligarOrdem(ordem)
   local atributos, faltaAtr = acertarAtributos()
+  local atrItens = faltaAtr > 0 and atributosNosItens(NIVEL_FIM) or nil
+  if atrItens then faltaAtr = faltaAtributos(calcular(nil)) log("atributo nos itens", #atrItens, "ainda falta", faltaAtr) end
   local o = calcular(nil)
   local nomes = {} for _, x in ipairs(s) do nomes[#nomes + 1] = x.name end
   log("pronta", g.name, floor(dps(o)), "parte", grupo.mainActiveSkill, "set", grupo.gemList[1].statSet and grupo.gemList[1].statSet.index, "crit", o.CritChance, "vel", o.Speed, "estados", ligar.nomes())
-  return { pares = pares, variantes = variantesDe(), atributos = { Str = atributos[1], Dex = atributos[2], Int = atributos[3] }, faltaAtributos = faltaAtr, gema = g.name, id = g.id, arma = cand.arma, suportes = nomes, tags = g.tagString, dps = dps(o), ehp = ehp(o), nota = nota(o),
-    vida1 = VIDA1, custoVida = o.LifeCost, vida = o.Life, es = o.EnergyShield, ordem = ordem, ordemAsc = ordemAsc, parte = grupo.mainActiveSkill,
+  return { pares = pares, variantes = variantesDe(), atributos = { Str = atributos[1], Dex = atributos[2], Int = atributos[3] }, faltaAtributos = faltaAtr, atributosItens = atrItens, gema = g.name, id = g.id, arma = cand.arma, suportes = nomes, tags = g.tagString, dps = dps(o), ehp = ehp(o), nota = nota(o),
+    vida1 = VIDA1, pacote = PACOTE and PACOTE.chave, custoVida = o.LifeCost, vida = o.Life, es = o.EnergyShield, ordem = ordem, ordemAsc = ordemAsc, parte = grupo.mainActiveSkill,
     statSet = grupo.gemList[1].statSet and grupo.gemList[1].statSet.index,
     principal = nosAlocados(false), ascensao = nosAlocados(true), itens = itensA,
     req = { Str = o.ReqStr, Dex = o.ReqDex, Int = o.ReqInt }, atr = { Str = o.Str, Dex = o.Dex, Int = o.Int } }
@@ -1034,6 +1090,7 @@ end
 -- Remonta uma build já calculada (nós, itens, suportes) sem refazer a busca.
 local function montarVencedor(classe, asc, v)
   VIDA1 = v.vida1 and true or false
+  PACOTE = v.pacote and PACOTES[v.pacote] or nil
   local hashes = {}
   for _, id in ipairs(v.principal) do hashes[#hashes + 1] = id end
   for _, id in ipairs(v.ascensao) do hashes[#hashes + 1] = id end
@@ -1049,6 +1106,7 @@ local function montarVencedor(classe, asc, v)
   if v.statSet then grupo.gemList[1].statSet = { index = v.statSet } grupo.gemList[1].statSetCalcs = { index = v.statSet } end
   reconstruir()
   acertarAtributos()
+  for _, x in ipairs(v.atributosItens or {}) do somarLinha(x.slot, x.linha) end
 end
 
 -- Buffs de Espírito: adiciona os que mais sobem a nota e cabem no Espírito.
@@ -1463,9 +1521,11 @@ local function provar(classe, asc, v)
   for _, l in ipairs({ v.ascensao, v.principal }) do for _, id in ipairs(l) do
     local n = build.spec.nodes[id]
     if n and (n.type == "Notable" or n.type == "Keystone" or n.ascendancyName and n.type ~= "AscendClassStart") then
-      local ok, o = pcall(calcular, { removeNodes = { [n] = true } })
+      -- O keystone do pacote sai junto com a peça que ele libera: o Path of Building não tira a segunda arma sozinho.
+      local pk = v.pacote and PACOTES[v.pacote]
+      local ok, o = pcall(calcular, pk and pk.no == id and pk.mao2 and { removeNodes = { [n] = true }, repSlotName = "Weapon 2" } or { removeNodes = { [n] = true } })
       if ok then
-        local x = perda(o) x.id = id x.nome = n.dn
+        local x = perda(o) x.id = id x.nome = n.dn if pk and pk.no == id then x.pacote = pk.chave end
         if (x.dano == 0 and x.defesa == 0 or n.type == "Normal") and #(n.depends or {}) > 1 then -- sozinho não muda nada: mede junto com o que ele abre
           local tira, abre = {}, {} for _, q in ipairs(n.depends) do tira[q] = true if q ~= n and (q.type == "Notable" or q.type == "Keystone" or q.ascendancyName) then abre[#abre + 1] = q.id end end
           tira[n] = true
@@ -1496,7 +1556,7 @@ local function comCiclo(classe, asc, f, todas) -- troca o dano "sem parar" pelo 
   if not ciclo.exige(data.gems[f.id]) then return f end
   montarVencedor(classe, asc, f)
   f.ciclo = ciclo.medir(classe, asc, f, todas)
-  VIDA1 = false
+  VIDA1 = false PACOTE = nil
   if f.ciclo.semFonte then f.nota = -1e9 return f end
   f.nota = f.nota + logn(f.ciclo.dps + 1) - logn(f.dps + 1) f.dps = f.ciclo.dps
   log("ciclo", f.gema, "sem parar", floor(f.ciclo.semParar), "de verdade", floor(f.dps), "volta", f.ciclo.segundos, "junta com", f.ciclo.enquanto.gema)
@@ -1505,6 +1565,7 @@ end
 
 -- O jogador escolhe a arma e a habilidade ("*" = a melhor com aquela arma).
 -- Builds já calculadas entram na disputa, medidas de novo com as regras de hoje: assim recalcular nunca troca uma build por outra pior.
+local function chaveDe(f) return f.gema .. (f.vida1 and "|1" or "") .. (f.pacote and ("|" .. f.pacote) or "") end
 local function jaCalculadas(classe, asc, arqs, arma, cands, todas)
   local pode, melhores, feitas = {}, {}, {}
   for _, e in ipairs(cands) do pode[e.gema] = true end
@@ -1513,7 +1574,7 @@ local function jaCalculadas(classe, asc, arqs, arma, cands, todas)
     local l = {} for _, f in ipairs(ok and r and r.finais or {}) do l[#l + 1] = f end
     if ok and r then l[#l + 1] = r.vencedor end
     for _, f in ipairs(l) do if f.arma == arma and pode[f.gema] and f.ordem and f.ordemAsc then -- sem a ordem dos pontos não dá para montar o passo a passo
-      local k = f.gema .. (f.vida1 and "|1" or "")
+      local k = chaveDe(f)
       if f.pares then feitas[k] = true end
       local certo, erro = pcall(function()
         local naOrdem, limpos = {}, {} for _, p in ipairs(f.ordemAsc) do for _, id in ipairs(p.caminho) do naOrdem[id] = true end end
@@ -1526,12 +1587,12 @@ local function jaCalculadas(classe, asc, arqs, arma, cands, todas)
         if ciclo.exige(data.gems[f.id]) then comCiclo(classe, asc, f, todas) end
       end)
       if certo and f.nota > -1e8 then
-        log("já calculada", f.gema, f.vida1 and "vida 1" or "", floor(f.dps), floor(f.ehp), f.nota)
+        log("já calculada", f.gema, f.vida1 and "vida 1" or "", f.pacote or "", floor(f.dps), floor(f.ehp), f.nota)
         if not melhores[k] or f.nota > melhores[k].nota then melhores[k] = f end
       else log("já calculada não serve", f.gema, erro) end
     end end
   end
-  VIDA1 = false
+  VIDA1 = false PACOTE = nil
   return melhores, feitas
 end
 local function porEscolha(classe, asc, arqA, saida, arma, gema, antes, completar)
@@ -1564,24 +1625,28 @@ local function porEscolha(classe, asc, arqA, saida, arma, gema, antes, completar
   for i, t in ipairs(triagem) do
     local comumT = not ciclo.exige(data.gems[t.e.id])
     if comumT then comuns = comuns + 1 end
-    if (i <= 2 or (comumT and comuns <= 2)) and not (completar and feitas[t.e.gema]) then vao[#vao + 1] = { t = t, primeira = i == 1 or (comumT and comuns == 1) } end
+    if i <= 2 or (comumT and comuns <= 2) then vao[#vao + 1] = { t = t, primeira = i == 1 or (comumT and comuns == 1) } end
   end
-  for _, x in ipairs(vao) do
+  local function rodar(pk) for _, x in ipairs(vao) do if not (completar and feitas[x.t.e.gema .. (pk and ("|" .. pk.chave) or "")]) then
     local cand, gasta = x.t.e, ciclo.exige(data.gems[x.t.e.id])
     if gasta then local c = {} for k, x in pairs(cand) do c[k] = x end c.proibe = { Hourglass = true } cand = c end
-    local ok, res = pcall(x.primeira and doisJeitos or otimizarCandidato, classe, asc, cand, pontos)
+    PACOTE = pk
+    local ok, res = pcall(x.primeira and not pk and doisJeitos or otimizarCandidato, classe, asc, cand, pontos)
     if gasta then -- cada ponto que dá o recurso vira uma build à parte: sozinho ele não mostra ganho, então a busca comum o descartaria
       if ok then ok, res = pcall(comCiclo, classe, asc, res, todas) end
       local vistos = 0
       for _, p in ipairs(ciclo.pontos(data.gems[cand.id], asc)) do if vistos < 2 then
         local c = {} for k, y in pairs(cand) do c[k] = y end c.obriga, c.obrigaOpcao = { p.id }, { [p.id] = p.opcao }
+        PACOTE = pk
         local ok2, r2 = pcall(function() return comCiclo(classe, asc, otimizarCandidato(classe, asc, c, pontos), todas) end)
         if ok2 then vistos = vistos + 1 r2.comFonte = p.nome log("com a fonte", p.nome, floor(r2.dps), r2.nota) finais[#finais + 1] = r2 else log("fonte não serve", p.nome, r2) end
       end end
       OBRIGA = {}
     end
-    if ok then finais[#finais + 1] = res log("final", res.gema, res.arma, floor(res.dps), floor(res.ehp)) else log("erro final", x.t.e.gema, res) end
-  end
+    if ok then finais[#finais + 1] = res log("final", res.gema, res.arma, res.pacote or "", floor(res.dps), floor(res.ehp)) else log("erro final", x.t.e.gema, pk and pk.nome or "", res) end
+  end end PACOTE = nil end
+  rodar(nil)
+  for _, pk in ipairs(pacotesDa(arma)) do rodar(pk) end
   VIDA1 = true
   local tentar, custa = {}, nil
   for _, t in ipairs(triagem) do
@@ -1596,11 +1661,11 @@ local function porEscolha(classe, asc, arqA, saida, arma, gema, antes, completar
     if ok then finais[#finais + 1] = res log("final vida 1", res.gema, res.arma, floor(res.dps), floor(res.ehp))
     else log("vida 1 não serve", e.gema, res) if tostring(res):find("não sai") then custa = true end end
   end end
-  VIDA1 = false
+  VIDA1 = false PACOTE = nil
   for k, f in pairs(prontas) do -- da mesma habilidade fica só a melhor, entre a de agora e a que já existia
     local melhor = true
-    for _, y in ipairs(finais) do if y.gema .. (y.vida1 and "|1" or "") == k and y.nota >= f.nota then melhor = false end end
-    if melhor then for i = #finais, 1, -1 do if finais[i].gema .. (finais[i].vida1 and "|1" or "") == k then table.remove(finais, i) end end finais[#finais + 1] = f log("fica a que já existia", k, f.nota) end
+    for _, y in ipairs(finais) do if chaveDe(y) == k and y.nota >= f.nota then melhor = false end end
+    if melhor then for i = #finais, 1, -1 do if chaveDe(finais[i]) == k then table.remove(finais, i) end end finais[#finais + 1] = f log("fica a que já existia", k, f.nota) end
   end
   table.sort(finais, function(x, y) return x.nota > y.nota end)
   local v = finais[1]
@@ -1638,7 +1703,7 @@ local function porEscolha(classe, asc, arqA, saida, arma, gema, antes, completar
   log("segundo conjunto", conjunto2.vale, conjunto2.melhor and conjunto2.melhor.gema)
   local fz = fases(classe, asc, v, semGasto, true)
   if v.ciclo then local k = v.ciclo.dps / max(1, v.ciclo.semParar) for _, f in ipairs(fz) do for _, h in ipairs(f.habilidades) do if h.gema == v.gema then h.dps = h.dps * k end end end end
-  do local ok, p = pcall(provar, classe, asc, v) if ok then v.prova = p else log("erro prova", p) end VIDA1 = false end
+  do local ok, p = pcall(provar, classe, asc, v) if ok then v.prova = p else log("erro prova", p) end VIDA1 = false PACOTE = nil end
   gravar(saida, { outroCaminho = outro, vida1Custa = custa, classe = classe, ascensao = asc, nivel = NIVEL_FIM, pontos = pontos, vencedor = v, finais = finais, escolha = { arma = arma, gema = gema },
     triagem = (function() local t = {} for i = 1, min(12, #triagem) do t[i] = { gema = triagem[i].e.gema, arma = triagem[i].e.arma, dps = triagem[i].dps } end return t end)(),
     alternativas = alternativas, conjunto2 = conjunto2, interacoes = interacoes, prioridades = prioridades, fases = fz, calculadoEm = os.date("%Y-%m-%d") })

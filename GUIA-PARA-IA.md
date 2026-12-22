@@ -345,3 +345,14 @@ O rodapé do app avisa versão nova: `/api/versao` (em `scripts/servidor.mjs`) c
 **Licenças:** `LICENSE` (MIT, código do app) e `CREDITOS.md` (o que vem de fora e a licença de cada um). Os dados do PoE2DB são CC BY-NC-SA 3.0: o app não pode ser vendido.
 
 **Descrição das habilidades em português:** `dados/gemas-pt.js` (`window.GEMAS_PT`, gerado por `node scripts/gerar-gemas-pt.mjs`, uns 12 minutos) traz o texto oficial de cada habilidade do PoE2DB em português. `descricaoGema(nome)` em `app/app.js` mostra esse texto; o motor (`Mecanicas`, `conflitos.js`) continua lendo o inglês de `dados/gemas*.js`. As que o jogo ainda não traduziu ficam de fora e o app mostra o inglês. Rode de novo a cada patch.
+
+## Keystones que mudam regra: pacotes
+
+Leia **todas as linhas** de cada keystone. Uma linha como "You can wield Two-Handed Axes, Maces and Swords in one hand" (Giant's Blood) não é bônus: muda o que a build pode ser. Medido sozinho, um ponto assim só mostra o custo (Giant's Blood triplica os atributos e corta a vida da Força); o ganho vem da peça que ele libera. Por isso o otimizador tem **pacotes** (`PACOTES` em `pob/grilo-otimizar.lua`): para as armas em que o pacote serve, a busca monta a build inteira com ele (keystone, peça liberada, atributos) e compara com a sem ele. Ficou a melhor.
+
+- **Giant's Blood** (`gigante`): espada ou maça de duas mãos em cada mão. Os bônus das duas armas somam, inclusive os "+N níveis". O keystone é o último ponto do passo a passo e a segunda arma só entra no fim (antes disso falta Força).
+- **O Path of Building não cobra a regra:** ele calcula duas armas de duas mãos mesmo sem o keystone. Quem cobra é o pacote. Na prova peça por peça, tirar o keystone tira a segunda arma junto.
+- **Atributo nos itens:** quando os pontos de atributo da árvore não bastam, `atributosNosItens` põe a linha que falta (até +33) nos anéis, amuleto, cinto, botas, luvas, capacete e peitoral, e o guia diz onde procurar. Sem isso a arma fica desligada no jogo e o cálculo nem percebe.
+- **`testes/testar-regras.js`** lê todos os keystones e falha se algum que muda regra não tiver pacote nem estiver na lista do que falta (Arcane Archery, Lord of the Wilds, Trarthan Ingenuity, Hollow Palm Technique, Trusted Kinship, Whispers of Doom). Para tirar um da lista, ponha o pacote.
+
+Exemplo medido (Master at Arms, Eviscerate, itens modelo do nível 90): uma espada 26.522 de dano/s e 38.020 de vida efetiva; Giant's Blood com duas espadas 38.085 e 27.356.

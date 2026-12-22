@@ -899,6 +899,7 @@
     {
      "gema": "Rain of Arrows",
      "vida1": true,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 149092,
      "ehp": 31520
@@ -906,6 +907,7 @@
     {
      "gema": "Rain of Arrows",
      "vida1": false,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 98179,
      "ehp": 26324
@@ -913,6 +915,7 @@
     {
      "gema": "Poisonburst Arrow",
      "vida1": false,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 18767,
      "ehp": 26422
@@ -920,6 +923,7 @@
     {
      "gema": "Poisonburst Arrow",
      "vida1": true,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 19287,
      "ehp": 25176
@@ -2861,6 +2865,7 @@
     {
      "gema": "Rain of Arrows",
      "vida1": false,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 103537,
      "ehp": 26144
@@ -2868,6 +2873,7 @@
     {
      "gema": "Poisonburst Arrow",
      "vida1": false,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 15647,
      "ehp": 24313
@@ -2875,6 +2881,7 @@
     {
      "gema": "Detonating Arrow",
      "vida1": true,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 0,
      "ehp": 50324
@@ -2882,6 +2889,7 @@
     {
      "gema": "Snipe",
      "vida1": true,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 0,
      "ehp": 50324
@@ -4943,6 +4951,7 @@
     {
      "gema": "Oil Barrage",
      "vida1": true,
+     "pacote": null,
      "arma": "Talismã",
      "dps": 125511,
      "ehp": 30154
@@ -4950,6 +4959,7 @@
     {
      "gema": "Oil Barrage",
      "vida1": false,
+     "pacote": null,
      "arma": "Talismã",
      "dps": 107628,
      "ehp": 25532
@@ -4957,6 +4967,7 @@
     {
      "gema": "Wing Blast",
      "vida1": true,
+     "pacote": null,
      "arma": "Talismã",
      "dps": 30426,
      "ehp": 26137
@@ -4964,6 +4975,7 @@
     {
      "gema": "Wing Blast",
      "vida1": false,
+     "pacote": null,
      "arma": "Talismã",
      "dps": 30572,
      "ehp": 20400
@@ -6977,6 +6989,7 @@
     {
      "gema": "Oil Barrage",
      "vida1": true,
+     "pacote": null,
      "arma": "Talismã",
      "dps": 125511,
      "ehp": 30154
@@ -6984,6 +6997,7 @@
     {
      "gema": "Oil Barrage",
      "vida1": false,
+     "pacote": null,
      "arma": "Talismã",
      "dps": 107628,
      "ehp": 25532
@@ -6991,6 +7005,7 @@
     {
      "gema": "Wing Blast",
      "vida1": true,
+     "pacote": null,
      "arma": "Talismã",
      "dps": 30426,
      "ehp": 26137
@@ -6998,6 +7013,7 @@
     {
      "gema": "Wing Blast",
      "vida1": false,
+     "pacote": null,
      "arma": "Talismã",
      "dps": 30572,
      "ehp": 20400
@@ -8915,6 +8931,7 @@
     {
      "gema": "Rain of Arrows",
      "vida1": false,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 157095,
      "ehp": 26488
@@ -8922,6 +8939,7 @@
     {
      "gema": "Rain of Arrows",
      "vida1": true,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 141887,
      "ehp": 32387
@@ -8929,6 +8947,7 @@
     {
      "gema": "Poisonburst Arrow",
      "vida1": false,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 29838,
      "ehp": 26795
@@ -8936,6 +8955,7 @@
     {
      "gema": "Poisonburst Arrow",
      "vida1": true,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 26293,
      "ehp": 30632
@@ -11166,6 +11186,7 @@
     {
      "gema": "Rain of Arrows",
      "vida1": false,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 146404,
      "ehp": 29790
@@ -11173,6 +11194,7 @@
     {
      "gema": "Rain of Arrows",
      "vida1": true,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 123971,
      "ehp": 50983
@@ -11180,6 +11202,7 @@
     {
      "gema": "Poisonburst Arrow",
      "vida1": true,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 24144,
      "ehp": 45780
@@ -11187,6 +11210,7 @@
     {
      "gema": "Poisonburst Arrow",
      "vida1": false,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 23602,
      "ehp": 32907
@@ -13169,6 +13193,7 @@
     {
      "gema": "Rain of Arrows",
      "vida1": false,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 116557,
      "ehp": 47524
@@ -13176,6 +13201,7 @@
     {
      "gema": "Rain of Arrows",
      "vida1": true,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 140048,
      "ehp": 40705
@@ -13183,6 +13209,7 @@
     {
      "gema": "Poisonburst Arrow",
      "vida1": false,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 22996,
      "ehp": 33994
@@ -13190,6 +13217,7 @@
     {
      "gema": "Poisonburst Arrow",
      "vida1": true,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 21837,
      "ehp": 30029
@@ -15234,6 +15262,7 @@
     {
      "gema": "Rain of Arrows",
      "vida1": false,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 96362,
      "ehp": 36755
@@ -15241,6 +15270,7 @@
     {
      "gema": "Rain of Arrows",
      "vida1": true,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 136446,
      "ehp": 34549
@@ -15248,6 +15278,7 @@
     {
      "gema": "Poisonburst Arrow",
      "vida1": false,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 18648,
      "ehp": 28470
@@ -15255,6 +15286,7 @@
     {
      "gema": "Poisonburst Arrow",
      "vida1": true,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 17221,
      "ehp": 29530
@@ -17454,6 +17486,7 @@
     {
      "gema": "High Velocity Rounds",
      "vida1": false,
+     "pacote": null,
      "arma": "Besta",
      "dps": 60200,
      "ehp": 254609
@@ -17461,6 +17494,7 @@
     {
      "gema": "High Velocity Rounds",
      "vida1": true,
+     "pacote": null,
      "arma": "Besta",
      "dps": 32284,
      "ehp": 372915
@@ -17468,6 +17502,7 @@
     {
      "gema": "Plasma Blast",
      "vida1": false,
+     "pacote": null,
      "arma": "Besta",
      "dps": 119496,
      "ehp": 26136
@@ -17475,6 +17510,7 @@
     {
      "gema": "Plasma Blast",
      "vida1": true,
+     "pacote": null,
      "arma": "Besta",
      "dps": 101247,
      "ehp": 31161
@@ -19623,6 +19659,7 @@
     {
      "gema": "Rain of Arrows",
      "vida1": false,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 121810,
      "ehp": 26146
@@ -19630,6 +19667,7 @@
     {
      "gema": "Rain of Arrows",
      "vida1": true,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 125760,
      "ehp": 30851
@@ -19637,6 +19675,7 @@
     {
      "gema": "Poisonburst Arrow",
      "vida1": true,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 22254,
      "ehp": 27152
@@ -19644,6 +19683,7 @@
     {
      "gema": "Poisonburst Arrow",
      "vida1": false,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 18393,
      "ehp": 26576
@@ -21773,6 +21813,7 @@
     {
      "gema": "Sunder",
      "vida1": false,
+     "pacote": null,
      "arma": "Maça de uma mão e escudo",
      "dps": 132464,
      "ehp": 38233
@@ -21780,6 +21821,7 @@
     {
      "gema": "Leap Slam",
      "vida1": false,
+     "pacote": null,
      "arma": "Maça de uma mão e escudo",
      "dps": 109404,
      "ehp": 30701
@@ -21787,6 +21829,7 @@
     {
      "gema": "Sunder",
      "vida1": true,
+     "pacote": null,
      "arma": "Maça de uma mão e escudo",
      "dps": 84526,
      "ehp": 32954
@@ -21794,6 +21837,7 @@
     {
      "gema": "Leap Slam",
      "vida1": true,
+     "pacote": null,
      "arma": "Maça de uma mão e escudo",
      "dps": 57898,
      "ehp": 32954
@@ -21801,6 +21845,7 @@
     {
      "gema": "Hammer of the Gods",
      "vida1": false,
+     "pacote": null,
      "arma": "Maça de uma mão e escudo",
      "dps": 47140,
      "ehp": 34278
@@ -24030,6 +24075,7 @@
     {
      "gema": "Rain of Arrows",
      "vida1": true,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 129914,
      "ehp": 27608
@@ -24037,6 +24083,7 @@
     {
      "gema": "Rain of Arrows",
      "vida1": false,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 114106,
      "ehp": 20532
@@ -24044,6 +24091,7 @@
     {
      "gema": "Poisonburst Arrow",
      "vida1": true,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 19196,
      "ehp": 27634
@@ -24051,6 +24099,7 @@
     {
      "gema": "Poisonburst Arrow",
      "vida1": false,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 19503,
      "ehp": 18888
@@ -26125,6 +26174,7 @@
     {
      "gema": "Rain of Arrows",
      "vida1": true,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 108343,
      "ehp": 26980
@@ -26132,6 +26182,7 @@
     {
      "gema": "Rain of Arrows",
      "vida1": false,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 83059,
      "ehp": 20257
@@ -26139,6 +26190,7 @@
     {
      "gema": "Poisonburst Arrow",
      "vida1": true,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 15490,
      "ehp": 26027
@@ -26146,6 +26198,7 @@
     {
      "gema": "Poisonburst Arrow",
      "vida1": false,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 12918,
      "ehp": 16473
@@ -28169,6 +28222,7 @@
     {
      "gema": "Rain of Arrows",
      "vida1": true,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 153599,
      "ehp": 26484
@@ -28176,6 +28230,7 @@
     {
      "gema": "Rain of Arrows",
      "vida1": false,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 133921,
      "ehp": 20927
@@ -28183,6 +28238,7 @@
     {
      "gema": "Poisonburst Arrow",
      "vida1": true,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 15228,
      "ehp": 27439
@@ -28190,6 +28246,7 @@
     {
      "gema": "Poisonburst Arrow",
      "vida1": false,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 11639,
      "ehp": 24788
@@ -30052,6 +30109,7 @@
     {
      "gema": "Rain of Arrows",
      "vida1": true,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 140769,
      "ehp": 37696
@@ -30059,6 +30117,7 @@
     {
      "gema": "Rain of Arrows",
      "vida1": false,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 127353,
      "ehp": 28011
@@ -30066,6 +30125,7 @@
     {
      "gema": "Poisonburst Arrow",
      "vida1": true,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 23877,
      "ehp": 29989
@@ -30073,6 +30133,7 @@
     {
      "gema": "Poisonburst Arrow",
      "vida1": false,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 19632,
      "ehp": 27078
@@ -32100,6 +32161,7 @@
     {
      "gema": "Supercharged Slam",
      "vida1": true,
+     "pacote": null,
      "arma": "Maça de duas mãos",
      "dps": 94213,
      "ehp": 41662
@@ -32107,6 +32169,7 @@
     {
      "gema": "Sunder",
      "vida1": true,
+     "pacote": null,
      "arma": "Maça de duas mãos",
      "dps": 88081,
      "ehp": 28164
@@ -32114,6 +32177,7 @@
     {
      "gema": "Supercharged Slam",
      "vida1": false,
+     "pacote": null,
      "arma": "Maça de duas mãos",
      "dps": 82353,
      "ehp": 29627
@@ -32121,6 +32185,7 @@
     {
      "gema": "Sunder",
      "vida1": false,
+     "pacote": null,
      "arma": "Maça de duas mãos",
      "dps": 76968,
      "ehp": 29627
@@ -32128,6 +32193,7 @@
     {
      "gema": "Hammer of the Gods",
      "vida1": false,
+     "pacote": null,
      "arma": "Maça de duas mãos",
      "dps": 56725,
      "ehp": 26356
@@ -34150,6 +34216,7 @@
     {
      "gema": "Oil Barrage",
      "vida1": false,
+     "pacote": null,
      "arma": "Talismã",
      "dps": 130547,
      "ehp": 29704
@@ -34157,6 +34224,7 @@
     {
      "gema": "Oil Barrage",
      "vida1": true,
+     "pacote": null,
      "arma": "Talismã",
      "dps": 115269,
      "ehp": 42630
@@ -34164,6 +34232,7 @@
     {
      "gema": "Rampage",
      "vida1": true,
+     "pacote": null,
      "arma": "Talismã",
      "dps": 34260,
      "ehp": 51218
@@ -34171,6 +34240,7 @@
     {
      "gema": "Rampage",
      "vida1": false,
+     "pacote": null,
      "arma": "Talismã",
      "dps": 36126,
      "ehp": 39398
@@ -36282,6 +36352,7 @@
     {
      "gema": "Plasma Blast",
      "vida1": true,
+     "pacote": null,
      "arma": "Besta",
      "dps": 140953,
      "ehp": 27688
@@ -36289,6 +36360,7 @@
     {
      "gema": "Plasma Blast",
      "vida1": false,
+     "pacote": null,
      "arma": "Besta",
      "dps": 107047,
      "ehp": 26723
@@ -36296,6 +36368,7 @@
     {
      "gema": "High Velocity Rounds",
      "vida1": true,
+     "pacote": null,
      "arma": "Besta",
      "dps": 80544,
      "ehp": 33529
@@ -36303,6 +36376,7 @@
     {
      "gema": "High Velocity Rounds",
      "vida1": false,
+     "pacote": null,
      "arma": "Besta",
      "dps": 65458,
      "ehp": 27235
@@ -38258,6 +38332,7 @@
     {
      "gema": "Rain of Arrows",
      "vida1": true,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 132609,
      "ehp": 41423
@@ -38265,6 +38340,7 @@
     {
      "gema": "Rain of Arrows",
      "vida1": false,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 131104,
      "ehp": 27774
@@ -38272,6 +38348,7 @@
     {
      "gema": "Poisonburst Arrow",
      "vida1": true,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 19943,
      "ehp": 31598
@@ -38279,6 +38356,7 @@
     {
      "gema": "Poisonburst Arrow",
      "vida1": false,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 21123,
      "ehp": 26600
@@ -40360,6 +40438,7 @@
     {
      "gema": "Rain of Arrows",
      "vida1": false,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 141402,
      "ehp": 28294
@@ -40367,6 +40446,7 @@
     {
      "gema": "Rain of Arrows",
      "vida1": true,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 104598,
      "ehp": 33642
@@ -40374,6 +40454,7 @@
     {
      "gema": "Poisonburst Arrow",
      "vida1": false,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 19066,
      "ehp": 26237
@@ -40381,6 +40462,7 @@
     {
      "gema": "Poisonburst Arrow",
      "vida1": true,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 17221,
      "ehp": 29530
@@ -42510,6 +42592,7 @@
     {
      "gema": "Rain of Arrows",
      "vida1": true,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 145397,
      "ehp": 34000
@@ -42517,6 +42600,7 @@
     {
      "gema": "Rain of Arrows",
      "vida1": false,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 128493,
      "ehp": 27021
@@ -42524,6 +42608,7 @@
     {
      "gema": "Poisonburst Arrow",
      "vida1": true,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 17914,
      "ehp": 27918
@@ -42531,6 +42616,7 @@
     {
      "gema": "Poisonburst Arrow",
      "vida1": false,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 18024,
      "ehp": 26898
@@ -44579,6 +44665,7 @@
     {
      "gema": "Rain of Arrows",
      "vida1": false,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 157893,
      "ehp": 41325
@@ -44586,6 +44673,7 @@
     {
      "gema": "Rain of Arrows",
      "vida1": true,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 175425,
      "ehp": 32691
@@ -44593,6 +44681,7 @@
     {
      "gema": "Electrocuting Arrow",
      "vida1": true,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 40645,
      "ehp": 30089
@@ -44600,6 +44689,7 @@
     {
      "gema": "Electrocuting Arrow",
      "vida1": false,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 33379,
      "ehp": 31321
@@ -46788,6 +46878,7 @@
     {
      "gema": "Rain of Arrows",
      "vida1": true,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 141058,
      "ehp": 28692
@@ -46795,6 +46886,7 @@
     {
      "gema": "Rain of Arrows",
      "vida1": false,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 113176,
      "ehp": 25482
@@ -46802,6 +46894,7 @@
     {
      "gema": "Poisonburst Arrow",
      "vida1": true,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 25431,
      "ehp": 29930
@@ -46809,6 +46902,7 @@
     {
      "gema": "Poisonburst Arrow",
      "vida1": false,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 15766,
      "ehp": 26772
@@ -48916,6 +49010,7 @@
     {
      "gema": "Oil Barrage",
      "vida1": true,
+     "pacote": null,
      "arma": "Talismã",
      "dps": 123615,
      "ehp": 30300
@@ -48923,6 +49018,7 @@
     {
      "gema": "Oil Barrage",
      "vida1": false,
+     "pacote": null,
      "arma": "Talismã",
      "dps": 81290,
      "ehp": 25918
@@ -48930,6 +49026,7 @@
     {
      "gema": "Rampage",
      "vida1": true,
+     "pacote": null,
      "arma": "Talismã",
      "dps": 39825,
      "ehp": 41754
@@ -48937,6 +49034,7 @@
     {
      "gema": "Rampage",
      "vida1": false,
+     "pacote": null,
      "arma": "Talismã",
      "dps": 36062,
      "ehp": 25788
@@ -50974,6 +51072,7 @@
     {
      "gema": "Oil Barrage",
      "vida1": false,
+     "pacote": null,
      "arma": "Talismã",
      "dps": 227374,
      "ehp": 29939
@@ -50981,6 +51080,7 @@
     {
      "gema": "Oil Barrage",
      "vida1": true,
+     "pacote": null,
      "arma": "Talismã",
      "dps": 196265,
      "ehp": 35114
@@ -50988,6 +51088,7 @@
     {
      "gema": "Furious Slam",
      "vida1": false,
+     "pacote": null,
      "arma": "Talismã",
      "dps": 57151,
      "ehp": 26432
@@ -50995,6 +51096,7 @@
     {
      "gema": "Furious Slam",
      "vida1": true,
+     "pacote": null,
      "arma": "Talismã",
      "dps": 37136,
      "ehp": 38668
@@ -52946,6 +53048,7 @@
     {
      "gema": "Rain of Arrows",
      "vida1": false,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 106166,
      "ehp": 26211
@@ -52953,6 +53056,7 @@
     {
      "gema": "Rain of Arrows",
      "vida1": true,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 121891,
      "ehp": 26230
@@ -52960,6 +53064,7 @@
     {
      "gema": "Electrocuting Arrow",
      "vida1": true,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 26039,
      "ehp": 26458
@@ -52967,6 +53072,7 @@
     {
      "gema": "Electrocuting Arrow",
      "vida1": false,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 25241,
      "ehp": 25315
@@ -55027,6 +55133,7 @@
     {
      "gema": "Rain of Arrows",
      "vida1": false,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 111637,
      "ehp": 26108
@@ -55034,6 +55141,7 @@
     {
      "gema": "Rain of Arrows",
      "vida1": true,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 114214,
      "ehp": 33215
@@ -55041,6 +55149,7 @@
     {
      "gema": "Electrocuting Arrow",
      "vida1": true,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 20180,
      "ehp": 37934
@@ -55048,6 +55157,7 @@
     {
      "gema": "Electrocuting Arrow",
      "vida1": false,
+     "pacote": null,
      "arma": "Arco e aljava",
      "dps": 22881,
      "ehp": 25907
