@@ -34,6 +34,288 @@
     }
    ]
   },
+  "endgame": {
+   "mesma": false,
+   "gema": "Ember Fusillade",
+   "arma": "Varinha e foco",
+   "suportes": [
+    "Fire Attunement",
+    "Deliberation",
+    "Controlled Destruction",
+    "Extraction",
+    "Considered Casting"
+   ],
+   "dps": 876095,
+   "ehp": 49092,
+   "esta": {
+    "dps": 506580,
+    "ehp": 49203
+   },
+   "tirar": [
+    "Honed Blade",
+    "Mindful Awareness",
+    "Concussive Attack",
+    "Killer Instinct",
+    "Staggering Palm",
+    "Blinding Strike",
+    "Tempered Mind",
+    "Flow Like Water",
+    "Subterfuge Mask",
+    "Endured Suffering",
+    "Ossification",
+    "Patient Barrier",
+    "First Principle of the Hollow",
+    "Chaos Inoculation"
+   ],
+   "por": [
+    "Exploit the Elements",
+    "Spiral into Depression",
+    "Heavy Buffer",
+    "Illuminated Crown",
+    "Hastening Barrier",
+    "Sacrificial Blood",
+    "Intense Flames",
+    "Raw Destruction",
+    "Mind Over Matter",
+    "Stormcharged",
+    "Pyromancer",
+    "Spiral into Mania",
+    "All Natural",
+    "Potent Incantation",
+    "Insightfulness",
+    "Practiced Signs",
+    "Overzealous",
+    "Cremation"
+   ],
+   "pontosMudam": 86,
+   "ascTirar": [
+    "Cooldown Recovery Rate",
+    "Beidat's Hand",
+    "Mana",
+    "Pyromantic Pact"
+   ],
+   "ascPor": [
+    "Spell Damage",
+    "Spell Damage",
+    "Demonic Possession",
+    "Life"
+   ],
+   "escada": [
+    {
+     "slot": "Arma",
+     "slotEn": "Weapon 1",
+     "base": "Dueling Wand",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+4 to Level of all Fire Spell Skills",
+      "57% more Spell Damage",
+      "+3 to Level of all Spell Skills",
+      "30% increased Cast Speed",
+      "+33 to Intelligence",
+      "50% chance when you gain a Power Charge to gain an additional Power Charge"
+     ],
+     "dano": 170.5,
+     "defesa": 0.8
+    },
+    {
+     "slot": "Amuleto",
+     "slotEn": "Amulet",
+     "base": "Absent Amulet",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+3 to Level of all Projectile Skills",
+      "+3 to Level of all Spell Skills",
+      "24% increased Cast Speed",
+      "45% increased Spell Damage",
+      "50% increased maximum Energy Shield",
+      "+89 to maximum Energy Shield"
+     ],
+     "dano": 593.4,
+     "defesa": -3.8
+    },
+    {
+     "slot": "Mão secundária",
+     "slotEn": "Weapon 2",
+     "base": "Tasalian Focus",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "21% more Spell Damage",
+      "+1 to Level of all Spell Skills",
+      "27% increased Cast Speed",
+      "100% increased Energy Shield",
+      "+45% to Cold Resistance",
+      "+45% to Lightning Resistance"
+     ],
+     "dano": 852.6,
+     "defesa": 16.3
+    },
+    {
+     "slot": "Segundo anel",
+     "slotEn": "Ring 2",
+     "base": "Biostatic Ring",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+1 to Level of all Spell Skills",
+      "+45% to Cold Resistance",
+      "20% increased Cast Speed",
+      "39% increased Spell Damage",
+      "40% increased Fire Damage",
+      "+233 to Evasion Rating"
+     ],
+     "dano": 1204.9,
+     "defesa": 12.3
+    },
+    {
+     "slot": "Anel",
+     "slotEn": "Ring 1",
+     "base": "Biostatic Ring",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+1 to Level of all Spell Skills",
+      "+45% to Fire Resistance",
+      "39% increased Spell Damage",
+      "20% increased Cast Speed",
+      "40% increased Fire Damage",
+      "+233 to Evasion Rating"
+     ],
+     "dano": 1659.8,
+     "defesa": 5.8
+    },
+    {
+     "slot": "Peitoral",
+     "slotEn": "Body Armour",
+     "base": "Vile Robe",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "110% increased Energy Shield",
+      "+96 to maximum Energy Shield",
+      "+30 to maximum Energy Shield",
+      "42% increased Energy Shield",
+      "+33 to Intelligence",
+      "+27% to Chaos Resistance",
+      "+45% to Cold Resistance"
+     ],
+     "dano": 1659.8,
+     "defesa": 36.1
+    },
+    {
+     "slot": "Luvas",
+     "slotEn": "Gloves",
+     "base": "Sirenscale Gloves",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Lightning Resistance",
+      "+60 to maximum Energy Shield",
+      "100% increased Energy Shield",
+      "42% increased Energy Shield",
+      "+49 to maximum Life",
+      "+27% to Chaos Resistance",
+      "+33 to Intelligence"
+     ],
+     "dano": 1659.8,
+     "defesa": 51.1
+    },
+    {
+     "slot": "Capacete",
+     "slotEn": "Helmet",
+     "base": "Ancestral Tiara",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Cold Resistance",
+      "+45% to Fire Resistance",
+      "100% increased Energy Shield",
+      "+73 to maximum Energy Shield",
+      "42% increased Energy Shield",
+      "+49 to maximum Life",
+      "+36 to Intelligence"
+     ],
+     "dano": 1659.8,
+     "defesa": 66.3
+    },
+    {
+     "slot": "Cinto",
+     "slotEn": "Belt",
+     "base": "Fine Belt",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+27% to Chaos Resistance",
+      "+89 to maximum Energy Shield",
+      "+351 to Armour",
+      "+179 to maximum Life",
+      "40% increased Charm Charges gained",
+      "40% increased Flask Charges gained"
+     ],
+     "dano": 1659.8,
+     "defesa": 78.1
+    },
+    {
+     "slot": "Botas",
+     "slotEn": "Boots",
+     "base": "Sekhema Sandals",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Lightning Resistance",
+      "+45% to Fire Resistance",
+      "100% increased Energy Shield",
+      "+60 to maximum Energy Shield",
+      "+27% to Chaos Resistance",
+      "42% increased Energy Shield",
+      "+136 to Stun Threshold"
+     ],
+     "dano": 1659.8,
+     "defesa": 88.6
+    }
+   ],
+   "ranking": [
+    {
+     "gema": "Ember Fusillade",
+     "arma": "Varinha e foco",
+     "dps": 876095,
+     "ehp": 49092
+    },
+    {
+     "gema": "Bone Cage",
+     "arma": "Cajado",
+     "dps": 741842,
+     "ehp": 53422
+    },
+    {
+     "gema": "Firestorm",
+     "arma": "Varinha e foco",
+     "dps": 677798,
+     "ehp": 48588
+    },
+    {
+     "gema": "Firestorm",
+     "arma": "Cajado",
+     "dps": 617466,
+     "ehp": 51313
+    },
+    {
+     "gema": "Plasma Blast",
+     "arma": "Besta com 1 de vida (Chaos Inoculation)",
+     "dps": 670874,
+     "ehp": 38804
+    },
+    {
+     "gema": "Bone Cage",
+     "arma": "Cajado com 1 de vida (Chaos Inoculation)",
+     "dps": 577063,
+     "ehp": 42121
+    }
+   ],
+   "calculadoEm": "2026-12-21"
+  },
   "atributos": {
    "Dex": 26,
    "Int": 12,
@@ -1967,6 +2249,254 @@
      "atributosOk": true
     }
    ]
+  },
+  "endgame": {
+   "mesma": false,
+   "gema": "Firestorm",
+   "arma": "Cajado",
+   "suportes": [
+    "Considered Casting",
+    "Concentrated Area",
+    "Extraction",
+    "Hourglass",
+    "Deliberation"
+   ],
+   "dps": 900723,
+   "ehp": 50859,
+   "esta": {
+    "dps": 349388,
+    "ehp": 50191
+   },
+   "tirar": [
+    "Jagged Shards",
+    "Constricting",
+    "Ossification",
+    "Patient Barrier",
+    "Bringer of Order",
+    "Insightfulness",
+    "Dangerous Blossom"
+   ],
+   "por": [
+    "Cruel Fate",
+    "Spiral into Depression",
+    "Lasting Incantations",
+    "Breath of Fire",
+    "Total Incineration",
+    "Wildsurge Incantation",
+    "Molten Being",
+    "Sacrificial Blood",
+    "Barbaric Strength",
+    "Intense Flames",
+    "Potent Incantation",
+    "Iron Slippers"
+   ],
+   "pontosMudam": 59,
+   "ascTirar": [
+    "Blood Barbs",
+    "Physical Damage"
+   ],
+   "ascPor": [
+    "Sunder the Flesh",
+    "Spell Critical Chance"
+   ],
+   "escada": [
+    {
+     "slot": "Arma",
+     "slotEn": "Weapon 1",
+     "base": "Ravenous Staff",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "99% more Spell Damage",
+      "+5 to Level of all Fire Spell Skills",
+      "+4 to Level of all Spell Skills",
+      "109% increased Critical Hit Chance for Spells",
+      "59% increased Critical Spell Damage Bonus",
+      "+33 to Intelligence"
+     ],
+     "dano": 330.4,
+     "defesa": 0.9
+    },
+    {
+     "slot": "Amuleto",
+     "slotEn": "Amulet",
+     "base": "Absent Amulet",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+3 to Level of all Spell Skills",
+      "+45% to Lightning Resistance",
+      "45% increased Spell Damage",
+      "40% increased Critical Hit Chance",
+      "50% increased maximum Energy Shield",
+      "+89 to maximum Energy Shield"
+     ],
+     "dano": 680.7,
+     "defesa": 9.2
+    },
+    {
+     "slot": "Segundo anel",
+     "slotEn": "Ring 2",
+     "base": "Biostatic Ring",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+1 to Level of all Spell Skills",
+      "+45% to Cold Resistance",
+      "39% increased Spell Damage",
+      "+27% to Chaos Resistance",
+      "40% increased Fire Damage",
+      "40% increased Chaos Damage"
+     ],
+     "dano": 948.5,
+     "defesa": 14.2
+    },
+    {
+     "slot": "Anel",
+     "slotEn": "Ring 1",
+     "base": "Biostatic Ring",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Fire Resistance",
+      "+1 to Level of all Spell Skills",
+      "39% increased Spell Damage",
+      "40% increased Fire Damage",
+      "+27% to Chaos Resistance",
+      "+233 to Evasion Rating"
+     ],
+     "dano": 1256.3,
+     "defesa": 18.6
+    },
+    {
+     "slot": "Capacete",
+     "slotEn": "Helmet",
+     "base": "Ancestral Tiara",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Cold Resistance",
+      "+45% to Fire Resistance",
+      "34% increased Critical Hit Chance",
+      "100% increased Energy Shield",
+      "+73 to maximum Energy Shield",
+      "42% increased Energy Shield",
+      "+49 to maximum Life"
+     ],
+     "dano": 1351.5,
+     "defesa": 33.3
+    },
+    {
+     "slot": "Peitoral",
+     "slotEn": "Body Armour",
+     "base": "Vile Robe",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "110% increased Energy Shield",
+      "+96 to maximum Energy Shield",
+      "+30 to maximum Energy Shield",
+      "42% increased Energy Shield",
+      "+33 to Intelligence",
+      "+27% to Chaos Resistance",
+      "+45% to Cold Resistance"
+     ],
+     "dano": 1351.5,
+     "defesa": 56.4
+    },
+    {
+     "slot": "Luvas",
+     "slotEn": "Gloves",
+     "base": "Sirenscale Gloves",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Cold Resistance",
+      "+45% to Lightning Resistance",
+      "34% increased Critical Hit Chance",
+      "+60 to maximum Energy Shield",
+      "100% increased Energy Shield",
+      "42% increased Energy Shield",
+      "+49 to maximum Life"
+     ],
+     "dano": 1446.8,
+     "defesa": 64.9
+    },
+    {
+     "slot": "Botas",
+     "slotEn": "Boots",
+     "base": "Sekhema Sandals",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Fire Resistance",
+      "+45% to Lightning Resistance",
+      "100% increased Energy Shield",
+      "+60 to maximum Energy Shield",
+      "42% increased Energy Shield",
+      "+136 to Stun Threshold",
+      "+33 to Intelligence"
+     ],
+     "dano": 1446.8,
+     "defesa": 80.5
+    },
+    {
+     "slot": "Cinto",
+     "slotEn": "Belt",
+     "base": "Fine Belt",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+27% to Chaos Resistance",
+      "+89 to maximum Energy Shield",
+      "+351 to Armour",
+      "+179 to maximum Life",
+      "+36 to Strength",
+      "40% increased Charm Charges gained"
+     ],
+     "dano": 1446.8,
+     "defesa": 93.6
+    }
+   ],
+   "ranking": [
+    {
+     "gema": "Firestorm",
+     "arma": "Cajado",
+     "dps": 900723,
+     "ehp": 50859
+    },
+    {
+     "gema": "Firestorm",
+     "arma": "Varinha e foco",
+     "dps": 963255,
+     "ehp": 45805
+    },
+    {
+     "gema": "Bone Cage",
+     "arma": "Varinha e foco",
+     "dps": 570939,
+     "ehp": 46257
+    },
+    {
+     "gema": "Bone Cage",
+     "arma": "Cajado",
+     "dps": 431906,
+     "ehp": 53163
+    },
+    {
+     "gema": "Reap",
+     "arma": "Cajado com 1 de vida (Chaos Inoculation)",
+     "dps": 425512,
+     "ehp": 43535
+    },
+    {
+     "gema": "Rain of Arrows",
+     "arma": "Arco e aljava",
+     "dps": 349388,
+     "ehp": 50191
+    }
+   ],
+   "calculadoEm": "2026-12-21"
   },
   "atributos": {
    "Dex": 27,
@@ -3927,6 +4457,280 @@
      "atributosOk": true
     }
    ]
+  },
+  "endgame": {
+   "mesma": false,
+   "gema": "Firestorm",
+   "arma": "Varinha e foco",
+   "suportes": [
+    "Considered Casting",
+    "Concentrated Area",
+    "Extraction",
+    "Deliberation",
+    "Hourglass"
+   ],
+   "dps": 840007,
+   "ehp": 58245,
+   "esta": {
+    "dps": 379719,
+    "ehp": 49635
+   },
+   "tirar": [
+    "Flow State",
+    "Tenfold Attacks",
+    "Tempered Mind",
+    "Chaos Inoculation",
+    "Mindful Awareness",
+    "Concussive Attack",
+    "Honed Blade",
+    "Killer Instinct",
+    "Material Solidification",
+    "Falcon Technique",
+    "Flow Like Water",
+    "Endured Suffering",
+    "Subterfuge Mask",
+    "Ossification",
+    "First Principle of the Hollow",
+    "Kite Runner",
+    "Proficiency"
+   ],
+   "por": [
+    "Illuminated Crown",
+    "Heavy Buffer",
+    "Turn the Clock Back",
+    "Sacrificial Blood",
+    "Pure Chaos",
+    "Wildsurge Incantation",
+    "Turn the Clock Forward",
+    "Direct Approach",
+    "All Natural",
+    "Volcanic Skin",
+    "Dampening Shield",
+    "Potent Incantation",
+    "Spiral into Insanity",
+    "Insightfulness",
+    "Mind Over Matter",
+    "Void",
+    "Blackflame Covenant"
+   ],
+   "pontosMudam": 82,
+   "ascTirar": [],
+   "ascPor": [],
+   "escada": [
+    {
+     "slot": "Arma",
+     "slotEn": "Weapon 1",
+     "base": "Dueling Wand",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+4 to Level of all Fire Spell Skills",
+      "57% more Spell Damage",
+      "+3 to Level of all Spell Skills",
+      "73% increased Critical Hit Chance for Spells",
+      "39% increased Critical Spell Damage Bonus",
+      "+33 to Intelligence"
+     ],
+     "dano": 192.6,
+     "defesa": 0.7
+    },
+    {
+     "slot": "Amuleto",
+     "slotEn": "Amulet",
+     "base": "Absent Amulet",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+3 to Level of all Spell Skills",
+      "+45% to Lightning Resistance",
+      "45% increased Spell Damage",
+      "40% increased Critical Hit Chance",
+      "50% increased maximum Energy Shield",
+      "+89 to maximum Energy Shield"
+     ],
+     "dano": 392.4,
+     "defesa": 12.2
+    },
+    {
+     "slot": "Mão secundária",
+     "slotEn": "Weapon 2",
+     "base": "Tasalian Focus",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "21% more Spell Damage",
+      "+1 to Level of all Spell Skills",
+      "59% increased Critical Hit Chance for Spells",
+      "100% increased Energy Shield",
+      "+27% to Chaos Resistance",
+      "34% increased Critical Spell Damage Bonus"
+     ],
+     "dano": 592.1,
+     "defesa": 20.3
+    },
+    {
+     "slot": "Segundo anel",
+     "slotEn": "Ring 2",
+     "base": "Biostatic Ring",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+1 to Level of all Spell Skills",
+      "+45% to Cold Resistance",
+      "+27% to Chaos Resistance",
+      "40% increased Chaos Damage",
+      "39% increased Spell Damage",
+      "+233 to Evasion Rating"
+     ],
+     "dano": 797.7,
+     "defesa": 26.4
+    },
+    {
+     "slot": "Anel",
+     "slotEn": "Ring 1",
+     "base": "Biostatic Ring",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+1 to Level of all Spell Skills",
+      "+45% to Fire Resistance",
+      "40% increased Chaos Damage",
+      "39% increased Spell Damage",
+      "29% increased Critical Spell Damage Bonus",
+      "+233 to Evasion Rating"
+     ],
+     "dano": 1092.6,
+     "defesa": 29.7
+    },
+    {
+     "slot": "Capacete",
+     "slotEn": "Helmet",
+     "base": "Ancestral Tiara",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Cold Resistance",
+      "100% increased Energy Shield",
+      "+73 to maximum Energy Shield",
+      "+45% to Fire Resistance",
+      "34% increased Critical Hit Chance",
+      "42% increased Energy Shield",
+      "+49 to maximum Life"
+     ],
+     "dano": 1143.5,
+     "defesa": 46.6
+    },
+    {
+     "slot": "Peitoral",
+     "slotEn": "Body Armour",
+     "base": "Vile Robe",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "110% increased Energy Shield",
+      "+96 to maximum Energy Shield",
+      "+30 to maximum Energy Shield",
+      "42% increased Energy Shield",
+      "+33 to Intelligence",
+      "+27% to Chaos Resistance",
+      "+45% to Cold Resistance"
+     ],
+     "dano": 1143.5,
+     "defesa": 68.7
+    },
+    {
+     "slot": "Luvas",
+     "slotEn": "Gloves",
+     "base": "Sirenscale Gloves",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Cold Resistance",
+      "+45% to Lightning Resistance",
+      "34% increased Critical Hit Chance",
+      "+60 to maximum Energy Shield",
+      "100% increased Energy Shield",
+      "42% increased Energy Shield",
+      "+49 to maximum Life"
+     ],
+     "dano": 1194.3,
+     "defesa": 78.7
+    },
+    {
+     "slot": "Botas",
+     "slotEn": "Boots",
+     "base": "Sekhema Sandals",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Lightning Resistance",
+      "+45% to Fire Resistance",
+      "100% increased Energy Shield",
+      "+60 to maximum Energy Shield",
+      "42% increased Energy Shield",
+      "+136 to Stun Threshold",
+      "+33 to Intelligence"
+     ],
+     "dano": 1194.3,
+     "defesa": 91.1
+    },
+    {
+     "slot": "Cinto",
+     "slotEn": "Belt",
+     "base": "Fine Belt",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+27% to Chaos Resistance",
+      "+89 to maximum Energy Shield",
+      "+351 to Armour",
+      "+179 to maximum Life",
+      "+36 to Strength",
+      "40% increased Charm Charges gained"
+     ],
+     "dano": 1194.3,
+     "defesa": 102.4
+    }
+   ],
+   "ranking": [
+    {
+     "gema": "Firestorm",
+     "arma": "Varinha e foco",
+     "dps": 840007,
+     "ehp": 58245
+    },
+    {
+     "gema": "Bone Cage",
+     "arma": "Cajado",
+     "dps": 770354,
+     "ehp": 54084
+    },
+    {
+     "gema": "Ember Fusillade",
+     "arma": "Varinha e foco",
+     "dps": 649525,
+     "ehp": 50847
+    },
+    {
+     "gema": "Firestorm",
+     "arma": "Cajado",
+     "dps": 606074,
+     "ehp": 54469
+    },
+    {
+     "gema": "Bone Cage",
+     "arma": "Cajado com 1 de vida (Chaos Inoculation)",
+     "dps": 645285,
+     "ehp": 47023
+    },
+    {
+     "gema": "Ember Fusillade",
+     "arma": "Varinha e foco com 1 de vida (Chaos Inoculation)",
+     "dps": 594886,
+     "ehp": 50304
+    }
+   ],
+   "calculadoEm": "2026-12-21"
   },
   "atributos": {
    "Dex": 17,
@@ -5966,6 +6770,280 @@
     }
    ]
   },
+  "endgame": {
+   "mesma": false,
+   "gema": "Firestorm",
+   "arma": "Varinha e foco",
+   "suportes": [
+    "Considered Casting",
+    "Concentrated Area",
+    "Extraction",
+    "Deliberation",
+    "Hourglass"
+   ],
+   "dps": 840007,
+   "ehp": 58245,
+   "esta": {
+    "dps": 379719,
+    "ehp": 49635
+   },
+   "tirar": [
+    "Flow State",
+    "Tenfold Attacks",
+    "Tempered Mind",
+    "Chaos Inoculation",
+    "Mindful Awareness",
+    "Concussive Attack",
+    "Honed Blade",
+    "Killer Instinct",
+    "Material Solidification",
+    "Falcon Technique",
+    "Flow Like Water",
+    "Endured Suffering",
+    "Subterfuge Mask",
+    "Ossification",
+    "First Principle of the Hollow",
+    "Kite Runner",
+    "Proficiency"
+   ],
+   "por": [
+    "Illuminated Crown",
+    "Heavy Buffer",
+    "Turn the Clock Back",
+    "Sacrificial Blood",
+    "Pure Chaos",
+    "Wildsurge Incantation",
+    "Turn the Clock Forward",
+    "Direct Approach",
+    "All Natural",
+    "Volcanic Skin",
+    "Dampening Shield",
+    "Potent Incantation",
+    "Spiral into Insanity",
+    "Insightfulness",
+    "Mind Over Matter",
+    "Void",
+    "Blackflame Covenant"
+   ],
+   "pontosMudam": 82,
+   "ascTirar": [],
+   "ascPor": [],
+   "escada": [
+    {
+     "slot": "Arma",
+     "slotEn": "Weapon 1",
+     "base": "Dueling Wand",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+4 to Level of all Fire Spell Skills",
+      "57% more Spell Damage",
+      "+3 to Level of all Spell Skills",
+      "73% increased Critical Hit Chance for Spells",
+      "39% increased Critical Spell Damage Bonus",
+      "+33 to Intelligence"
+     ],
+     "dano": 192.6,
+     "defesa": 0.7
+    },
+    {
+     "slot": "Amuleto",
+     "slotEn": "Amulet",
+     "base": "Absent Amulet",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+3 to Level of all Spell Skills",
+      "+45% to Lightning Resistance",
+      "45% increased Spell Damage",
+      "40% increased Critical Hit Chance",
+      "50% increased maximum Energy Shield",
+      "+89 to maximum Energy Shield"
+     ],
+     "dano": 392.4,
+     "defesa": 12.2
+    },
+    {
+     "slot": "Mão secundária",
+     "slotEn": "Weapon 2",
+     "base": "Tasalian Focus",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "21% more Spell Damage",
+      "+1 to Level of all Spell Skills",
+      "59% increased Critical Hit Chance for Spells",
+      "100% increased Energy Shield",
+      "+27% to Chaos Resistance",
+      "34% increased Critical Spell Damage Bonus"
+     ],
+     "dano": 592.1,
+     "defesa": 20.3
+    },
+    {
+     "slot": "Segundo anel",
+     "slotEn": "Ring 2",
+     "base": "Biostatic Ring",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+1 to Level of all Spell Skills",
+      "+45% to Cold Resistance",
+      "+27% to Chaos Resistance",
+      "40% increased Chaos Damage",
+      "39% increased Spell Damage",
+      "+233 to Evasion Rating"
+     ],
+     "dano": 797.7,
+     "defesa": 26.4
+    },
+    {
+     "slot": "Anel",
+     "slotEn": "Ring 1",
+     "base": "Biostatic Ring",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+1 to Level of all Spell Skills",
+      "+45% to Fire Resistance",
+      "40% increased Chaos Damage",
+      "39% increased Spell Damage",
+      "29% increased Critical Spell Damage Bonus",
+      "+233 to Evasion Rating"
+     ],
+     "dano": 1092.6,
+     "defesa": 29.7
+    },
+    {
+     "slot": "Capacete",
+     "slotEn": "Helmet",
+     "base": "Ancestral Tiara",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Cold Resistance",
+      "100% increased Energy Shield",
+      "+73 to maximum Energy Shield",
+      "+45% to Fire Resistance",
+      "34% increased Critical Hit Chance",
+      "42% increased Energy Shield",
+      "+49 to maximum Life"
+     ],
+     "dano": 1143.5,
+     "defesa": 46.6
+    },
+    {
+     "slot": "Peitoral",
+     "slotEn": "Body Armour",
+     "base": "Vile Robe",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "110% increased Energy Shield",
+      "+96 to maximum Energy Shield",
+      "+30 to maximum Energy Shield",
+      "42% increased Energy Shield",
+      "+33 to Intelligence",
+      "+27% to Chaos Resistance",
+      "+45% to Cold Resistance"
+     ],
+     "dano": 1143.5,
+     "defesa": 68.7
+    },
+    {
+     "slot": "Luvas",
+     "slotEn": "Gloves",
+     "base": "Sirenscale Gloves",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Cold Resistance",
+      "+45% to Lightning Resistance",
+      "34% increased Critical Hit Chance",
+      "+60 to maximum Energy Shield",
+      "100% increased Energy Shield",
+      "42% increased Energy Shield",
+      "+49 to maximum Life"
+     ],
+     "dano": 1194.3,
+     "defesa": 78.7
+    },
+    {
+     "slot": "Botas",
+     "slotEn": "Boots",
+     "base": "Sekhema Sandals",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Lightning Resistance",
+      "+45% to Fire Resistance",
+      "100% increased Energy Shield",
+      "+60 to maximum Energy Shield",
+      "42% increased Energy Shield",
+      "+136 to Stun Threshold",
+      "+33 to Intelligence"
+     ],
+     "dano": 1194.3,
+     "defesa": 91.1
+    },
+    {
+     "slot": "Cinto",
+     "slotEn": "Belt",
+     "base": "Fine Belt",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+27% to Chaos Resistance",
+      "+89 to maximum Energy Shield",
+      "+351 to Armour",
+      "+179 to maximum Life",
+      "+36 to Strength",
+      "40% increased Charm Charges gained"
+     ],
+     "dano": 1194.3,
+     "defesa": 102.4
+    }
+   ],
+   "ranking": [
+    {
+     "gema": "Firestorm",
+     "arma": "Varinha e foco",
+     "dps": 840007,
+     "ehp": 58245
+    },
+    {
+     "gema": "Bone Cage",
+     "arma": "Cajado",
+     "dps": 770354,
+     "ehp": 54084
+    },
+    {
+     "gema": "Ember Fusillade",
+     "arma": "Varinha e foco",
+     "dps": 649525,
+     "ehp": 50847
+    },
+    {
+     "gema": "Firestorm",
+     "arma": "Cajado",
+     "dps": 606074,
+     "ehp": 54469
+    },
+    {
+     "gema": "Bone Cage",
+     "arma": "Cajado com 1 de vida (Chaos Inoculation)",
+     "dps": 645285,
+     "ehp": 47023
+    },
+    {
+     "gema": "Ember Fusillade",
+     "arma": "Varinha e foco com 1 de vida (Chaos Inoculation)",
+     "dps": 594886,
+     "ehp": 50304
+    }
+   ],
+   "calculadoEm": "2026-12-21"
+  },
   "atributos": {
    "Dex": 17,
    "Int": 12,
@@ -8004,6 +9082,270 @@
      "atributosOk": true
     }
    ]
+  },
+  "endgame": {
+   "mesma": false,
+   "gema": "Plasma Blast",
+   "arma": "Besta com 1 de vida (Chaos Inoculation)",
+   "suportes": [
+    "Elemental Penetration",
+    "Elemental Armament II",
+    "Lightning Attunement",
+    "Deliberation",
+    "Close Combat II"
+   ],
+   "dps": 672043,
+   "ehp": 69489,
+   "esta": {
+    "dps": 505170,
+    "ehp": 76937
+   },
+   "tirar": [
+    "Tolerant Equipment",
+    "Mutewind Agility",
+    "Afterimage",
+    "Defiance",
+    "Insulated Treads",
+    "Trained Deflection",
+    "Feathered Fletching",
+    "Material Solidification",
+    "Escape Velocity",
+    "Staggering Palm",
+    "Redblade Discipline",
+    "Careful Consideration",
+    "Knight of Chitus",
+    "Maiming Strike",
+    "Strong Chin",
+    "Brinerot Ferocity",
+    "Stand and Deliver"
+   ],
+   "por": [
+    "Spectral Ward",
+    "Killer Instinct",
+    "Honed Instincts",
+    "Inner Faith",
+    "Vile Wounds",
+    "Wild Storm",
+    "First Teachings of the Keeper",
+    "Concussive Attack",
+    "Flow State",
+    "Step Like Mist",
+    "Mindful Awareness",
+    "Drenched",
+    "Exposed to the Storm",
+    "Nature's Bite",
+    "Lightning Quick",
+    "Flow Like Water",
+    "Patient Barrier",
+    "First Principle of the Hollow",
+    "Chaos Inoculation",
+    "Essence of the Storm"
+   ],
+   "pontosMudam": 94,
+   "ascTirar": [],
+   "ascPor": [],
+   "escada": [
+    {
+     "slot": "Arma",
+     "slotEn": "Weapon 1",
+     "base": "Trarthan Cannon",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "179% increased Physical Damage",
+      "Adds 51 to 86 Physical Damage",
+      "+5 to Level of all Projectile Skills",
+      "Adds 18 to 328 Lightning Damage",
+      "19% increased Attack Speed",
+      "66% increased Critical Hit Chance"
+     ],
+     "dano": 157.6,
+     "defesa": 0
+    },
+    {
+     "slot": "Amuleto",
+     "slotEn": "Amulet",
+     "base": "Absent Amulet",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+24 to all Attributes",
+      "+3 to Level of all Projectile Skills",
+      "+45% to Lightning Resistance",
+      "50% increased maximum Energy Shield",
+      "+89 to maximum Energy Shield",
+      "50% increased Evasion Rating"
+     ],
+     "dano": 222.2,
+     "defesa": 18
+    },
+    {
+     "slot": "Peitoral",
+     "slotEn": "Body Armour",
+     "base": "Assassin Garb",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "110% increased Evasion and Energy Shield",
+      "+161 to Evasion Rating",
+      "+48 to maximum Energy Shield",
+      "+50 to Evasion Rating",
+      "+15 to maximum Energy Shield",
+      "42% increased Evasion and Energy Shield",
+      "Gain Deflection Rating equal to 26% of Evasion Rating",
+      "+27% to Chaos Resistance",
+      "+45% to Cold Resistance"
+     ],
+     "dano": 222.2,
+     "defesa": 69.3
+    },
+    {
+     "slot": "Anel",
+     "slotEn": "Ring 1",
+     "base": "Biostatic Ring",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Fire Resistance",
+      "40% increased Lightning Damage",
+      "Adds 4 to 71 Lightning damage to Attacks",
+      "+233 to Evasion Rating",
+      "+13 to all Attributes",
+      "+16% to all Elemental Resistances"
+     ],
+     "dano": 266.9,
+     "defesa": 80.4
+    },
+    {
+     "slot": "Luvas",
+     "slotEn": "Gloves",
+     "base": "Secured Wraps",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Cold Resistance",
+      "+45% to Lightning Resistance",
+      "16% increased Attack Speed",
+      "100% increased Evasion and Energy Shield",
+      "+78 to Evasion Rating",
+      "+25 to maximum Energy Shield",
+      "Adds 4 to 71 Lightning damage to Attacks"
+     ],
+     "dano": 329.5,
+     "defesa": 75.4
+    },
+    {
+     "slot": "Segundo anel",
+     "slotEn": "Ring 2",
+     "base": "Biostatic Ring",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Cold Resistance",
+      "40% increased Lightning Damage",
+      "Adds 4 to 71 Lightning damage to Attacks",
+      "+233 to Evasion Rating",
+      "+13 to all Attributes",
+      "+16% to all Elemental Resistances"
+     ],
+     "dano": 384.2,
+     "defesa": 76.3
+    },
+    {
+     "slot": "Capacete",
+     "slotEn": "Helmet",
+     "base": "Grinning Mask",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "100% increased Evasion and Energy Shield",
+      "+94 to Evasion Rating",
+      "+29 to maximum Energy Shield",
+      "42% increased Evasion and Energy Shield",
+      "+49 to maximum Life",
+      "Gain Deflection Rating equal to 23% of Evasion Rating",
+      "34% increased Critical Hit Chance",
+      "+27% to Chaos Resistance"
+     ],
+     "dano": 396.8,
+     "defesa": 95.9
+    },
+    {
+     "slot": "Botas",
+     "slotEn": "Boots",
+     "base": "Daggerfoot Shoes",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "100% increased Evasion and Energy Shield",
+      "+78 to Evasion Rating",
+      "+25 to maximum Energy Shield",
+      "Gain Deflection Rating equal to 23% of Evasion Rating",
+      "42% increased Evasion and Energy Shield",
+      "+136 to Stun Threshold",
+      "+45% to Fire Resistance",
+      "+27% to Chaos Resistance"
+     ],
+     "dano": 396.8,
+     "defesa": 112.3
+    },
+    {
+     "slot": "Cinto",
+     "slotEn": "Belt",
+     "base": "Fine Belt",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+89 to maximum Energy Shield",
+      "+351 to Armour",
+      "15% of Damage is taken from Mana before Life",
+      "40% increased Charm Charges gained",
+      "40% increased Flask Charges gained",
+      "25% reduced Charm Charges used"
+     ],
+     "dano": 396.8,
+     "defesa": 123.2
+    }
+   ],
+   "ranking": [
+    {
+     "gema": "Plasma Blast",
+     "arma": "Besta com 1 de vida (Chaos Inoculation)",
+     "dps": 672043,
+     "ehp": 69489
+    },
+    {
+     "gema": "Plasma Blast",
+     "arma": "Besta",
+     "dps": 642190,
+     "ehp": 67775
+    },
+    {
+     "gema": "Rain of Arrows",
+     "arma": "Arco e aljava",
+     "dps": 505170,
+     "ehp": 76937
+    },
+    {
+     "gema": "Rain of Arrows",
+     "arma": "Arco e aljava com 1 de vida (Chaos Inoculation)",
+     "dps": 448444,
+     "ehp": 79102
+    },
+    {
+     "gema": "Ember Fusillade",
+     "arma": "Varinha e foco com 1 de vida (Chaos Inoculation)",
+     "dps": 452400,
+     "ehp": 72487
+    },
+    {
+     "gema": "Oil Barrage",
+     "arma": "Talismã com 1 de vida (Chaos Inoculation)",
+     "dps": 317175,
+     "ehp": 81609
+    }
+   ],
+   "calculadoEm": "2026-12-21"
   },
   "atributos": {
    "Dex": 24,
@@ -10070,6 +11412,258 @@
      "atributosOk": true
     }
    ]
+  },
+  "endgame": {
+   "mesma": false,
+   "gema": "Plasma Blast",
+   "arma": "Besta",
+   "suportes": [
+    "Elemental Penetration",
+    "Lightning Attunement",
+    "Elemental Armament II",
+    "Deliberation",
+    "Close Combat II"
+   ],
+   "dps": 733539,
+   "ehp": 93887,
+   "esta": {
+    "dps": 466011,
+    "ehp": 92898
+   },
+   "tirar": [
+    "Lucidity",
+    "Chakra of Impact",
+    "First Teachings of the Keeper",
+    "Kite Runner",
+    "Spectral Ward",
+    "Feathered Fletching",
+    "Staggering Palm",
+    "Staunch Deflection",
+    "Maiming Strike",
+    "First Principle of the Hollow",
+    "Material Solidification",
+    "Stylebender"
+   ],
+   "por": [
+    "Flow State",
+    "Vile Wounds",
+    "The Wild Cat",
+    "Life from Death",
+    "Acceleration",
+    "Mindful Awareness",
+    "Step Like Mist",
+    "Forces of Nature",
+    "Careful Consideration",
+    "Flow Like Water",
+    "Inspiring Ally",
+    "Giantslayer",
+    "Enduring Deflection",
+    "General Electric"
+   ],
+   "pontosMudam": 69,
+   "ascTirar": [
+    "Path Seeker"
+   ],
+   "ascPor": [
+    "Skill Speed"
+   ],
+   "escada": [
+    {
+     "slot": "Arma",
+     "slotEn": "Weapon 1",
+     "base": "Trarthan Cannon",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "179% increased Physical Damage",
+      "Adds 51 to 86 Physical Damage",
+      "+5 to Level of all Projectile Skills",
+      "Adds 18 to 328 Lightning Damage",
+      "19% increased Attack Speed",
+      "66% increased Critical Hit Chance"
+     ],
+     "dano": 159.2,
+     "defesa": 0
+    },
+    {
+     "slot": "Amuleto",
+     "slotEn": "Amulet",
+     "base": "Absent Amulet",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+24 to all Attributes",
+      "+3 to Level of all Projectile Skills",
+      "+45% to Lightning Resistance",
+      "+159 to maximum Life",
+      "8% increased maximum Life",
+      "50% increased Evasion Rating"
+     ],
+     "dano": 224.2,
+     "defesa": 22.6
+    },
+    {
+     "slot": "Peitoral",
+     "slotEn": "Body Armour",
+     "base": "Slipstrike Vest",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "110% increased Evasion Rating",
+      "+300 to Evasion Rating",
+      "+90 to Evasion Rating",
+      "42% increased Evasion Rating",
+      "+27% to Chaos Resistance",
+      "+45% to Cold Resistance",
+      "+33 to Dexterity"
+     ],
+     "dano": 224.2,
+     "defesa": 74.4
+    },
+    {
+     "slot": "Cinto",
+     "slotEn": "Belt",
+     "base": "Fine Belt",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "15% of Damage is taken from Mana before Life",
+      "+179 to maximum Life",
+      "+27% to Chaos Resistance",
+      "+36 to Strength",
+      "+351 to Armour",
+      "40% increased Charm Charges gained"
+     ],
+     "dano": 224.2,
+     "defesa": 124.4
+    },
+    {
+     "slot": "Anel",
+     "slotEn": "Ring 1",
+     "base": "Biostatic Ring",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Fire Resistance",
+      "40% increased Lightning Damage",
+      "+27% to Chaos Resistance",
+      "Adds 4 to 71 Lightning damage to Attacks",
+      "+139 to maximum Life",
+      "+33 to Strength"
+     ],
+     "dano": 265.1,
+     "defesa": 143.8
+    },
+    {
+     "slot": "Luvas",
+     "slotEn": "Gloves",
+     "base": "Polished Bracers",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Cold Resistance",
+      "16% increased Attack Speed",
+      "+45% to Lightning Resistance",
+      "+159 to maximum Life",
+      "Adds 4 to 71 Lightning damage to Attacks",
+      "+176 to Evasion Rating"
+     ],
+     "dano": 321.2,
+     "defesa": 149.6
+    },
+    {
+     "slot": "Segundo anel",
+     "slotEn": "Ring 2",
+     "base": "Biostatic Ring",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Cold Resistance",
+      "40% increased Lightning Damage",
+      "Adds 4 to 71 Lightning damage to Attacks",
+      "+27% to Chaos Resistance",
+      "+139 to maximum Life",
+      "+33 to Strength"
+     ],
+     "dano": 370.3,
+     "defesa": 161.1
+    },
+    {
+     "slot": "Botas",
+     "slotEn": "Boots",
+     "base": "Drakeskin Boots",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Fire Resistance",
+      "+45% to Lightning Resistance",
+      "Gain Deflection Rating equal to 23% of Evasion Rating",
+      "+176 to Evasion Rating",
+      "100% increased Evasion Rating",
+      "42% increased Evasion Rating",
+      "+136 to Stun Threshold"
+     ],
+     "dano": 370.3,
+     "defesa": 209.7
+    },
+    {
+     "slot": "Capacete",
+     "slotEn": "Helmet",
+     "base": "Freebooter Cap",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "100% increased Evasion Rating",
+      "+207 to Evasion Rating",
+      "42% increased Evasion Rating",
+      "+49 to maximum Life",
+      "+45% to Cold Resistance",
+      "+45% to Fire Resistance",
+      "34% increased Critical Hit Chance"
+     ],
+     "dano": 385.3,
+     "defesa": 239.7
+    }
+   ],
+   "ranking": [
+    {
+     "gema": "Plasma Blast",
+     "arma": "Besta",
+     "dps": 733539,
+     "ehp": 93887
+    },
+    {
+     "gema": "Plasma Blast",
+     "arma": "Besta com 1 de vida (Chaos Inoculation)",
+     "dps": 661737,
+     "ehp": 89825
+    },
+    {
+     "gema": "Rain of Arrows",
+     "arma": "Arco e aljava com 1 de vida (Chaos Inoculation)",
+     "dps": 396199,
+     "ehp": 124870
+    },
+    {
+     "gema": "Rain of Arrows",
+     "arma": "Arco e aljava",
+     "dps": 466011,
+     "ehp": 92898
+    },
+    {
+     "gema": "Firestorm",
+     "arma": "Cajado",
+     "dps": 422347,
+     "ehp": 102821
+    },
+    {
+     "gema": "Sunder",
+     "arma": "Maça de uma mão e escudo",
+     "dps": 163199,
+     "ehp": 255807
+    }
+   ],
+   "calculadoEm": "2026-12-21"
   },
   "atributos": {
    "Dex": 22,
@@ -12166,6 +13760,258 @@
      "atributosOk": true
     }
    ]
+  },
+  "endgame": {
+   "mesma": false,
+   "gema": "Sunder",
+   "arma": "Maça de uma mão e escudo",
+   "suportes": [
+    "Heavy Swing",
+    "Pure Brutality",
+    "Concentrated Area",
+    "Heft",
+    "Close Combat II"
+   ],
+   "dps": 147095,
+   "ehp": 802549,
+   "esta": {
+    "dps": 329021,
+    "ehp": 253816
+   },
+   "tirar": [
+    "Short Shot",
+    "Overwhelm"
+   ],
+   "por": [
+    "Armed to the Teeth",
+    "Coated Arms",
+    "Heavy Weaponry",
+    "Combatant"
+   ],
+   "pontosMudam": 19,
+   "ascTirar": [],
+   "ascPor": [],
+   "escada": [
+    {
+     "slot": "Arma",
+     "slotEn": "Weapon 1",
+     "base": "Fortified Hammer",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "179% increased Physical Damage",
+      "Adds 39 to 66 Physical Damage",
+      "+4 to Level of all Melee Skills",
+      "79% increased Physical Damage",
+      "+200 to Accuracy Rating",
+      "66% increased Critical Hit Chance",
+      "+33 to Strength"
+     ],
+     "dano": 75.7,
+     "defesa": 1.9
+    },
+    {
+     "slot": "Mão secundária",
+     "slotEn": "Weapon 2",
+     "base": "Tawhoan Tower Shield",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+50% of Armour also applies to Elemental Damage",
+      "8% additional Physical Damage Reduction",
+      "+199 to maximum Life",
+      "110% increased Armour",
+      "+277 to Armour",
+      "+27% to Chaos Resistance"
+     ],
+     "dano": 75.7,
+     "defesa": 70.6
+    },
+    {
+     "slot": "Amuleto",
+     "slotEn": "Amulet",
+     "base": "Absent Amulet",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+33 to Dexterity",
+      "+3 to Level of all Melee Skills",
+      "+45% to Lightning Resistance",
+      "50% increased Armour",
+      "8% increased maximum Life",
+      "50% increased Evasion Rating"
+     ],
+     "dano": 120,
+     "defesa": 104.8
+    },
+    {
+     "slot": "Peitoral",
+     "slotEn": "Body Armour",
+     "base": "Death Mail",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "110% increased Armour and Evasion",
+      "+170 to Armour",
+      "+161 to Evasion Rating",
+      "+52 to Armour",
+      "+50 to Evasion Rating",
+      "42% increased Armour and Evasion",
+      "+50% of Armour also applies to Elemental Damage",
+      "+33 to Strength",
+      "+27% to Chaos Resistance"
+     ],
+     "dano": 120,
+     "defesa": 219.6
+    },
+    {
+     "slot": "Luvas",
+     "slotEn": "Gloves",
+     "base": "Blacksteel Gauntlets",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+2 to Level of all Melee Skills",
+      "+45% to Cold Resistance",
+      "100% increased Armour and Evasion",
+      "+85 to Armour",
+      "+78 to Evasion Rating",
+      "42% increased Armour and Evasion",
+      "+49 to maximum Life",
+      "+45% to Lightning Resistance"
+     ],
+     "dano": 155.6,
+     "defesa": 283.6
+    },
+    {
+     "slot": "Cinto",
+     "slotEn": "Belt",
+     "base": "Fine Belt",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "15% of Damage is taken from Mana before Life",
+      "+351 to Armour",
+      "+179 to maximum Life",
+      "+27% to Chaos Resistance",
+      "+36 to Strength",
+      "40% increased Charm Charges gained"
+     ],
+     "dano": 155.6,
+     "defesa": 383.8
+    },
+    {
+     "slot": "Capacete",
+     "slotEn": "Helmet",
+     "base": "Gladiatorial Helm",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "100% increased Armour and Evasion",
+      "+45% to Fire Resistance",
+      "+45% to Cold Resistance",
+      "+102 to Armour",
+      "+94 to Evasion Rating",
+      "42% increased Armour and Evasion",
+      "+49 to maximum Life",
+      "+43% of Armour also applies to Elemental Damage"
+     ],
+     "dano": 155.6,
+     "defesa": 495.1
+    },
+    {
+     "slot": "Anel",
+     "slotEn": "Ring 1",
+     "base": "Biostatic Ring",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Fire Resistance",
+      "+139 to maximum Life",
+      "Adds 19 to 32 Physical Damage to Attacks",
+      "+233 to Evasion Rating",
+      "+33 to Strength",
+      "+13 to all Attributes"
+     ],
+     "dano": 167.4,
+     "defesa": 593.2
+    },
+    {
+     "slot": "Segundo anel",
+     "slotEn": "Ring 2",
+     "base": "Biostatic Ring",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Cold Resistance",
+      "+233 to Evasion Rating",
+      "+27% to Chaos Resistance",
+      "Adds 19 to 32 Physical Damage to Attacks",
+      "+139 to maximum Life",
+      "+33 to Strength"
+     ],
+     "dano": 179.3,
+     "defesa": 662.4
+    },
+    {
+     "slot": "Botas",
+     "slotEn": "Boots",
+     "base": "Blacksteel Sabatons",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Fire Resistance",
+      "+45% to Lightning Resistance",
+      "100% increased Armour and Evasion",
+      "+43% of Armour also applies to Elemental Damage",
+      "+85 to Armour",
+      "+78 to Evasion Rating",
+      "42% increased Armour and Evasion",
+      "+136 to Stun Threshold"
+     ],
+     "dano": 179.3,
+     "defesa": 740.6
+    }
+   ],
+   "ranking": [
+    {
+     "gema": "Sunder",
+     "arma": "Maça de uma mão e escudo",
+     "dps": 147095,
+     "ehp": 802549
+    },
+    {
+     "gema": "Plasma Blast",
+     "arma": "Besta",
+     "dps": 479943,
+     "ehp": 166242
+    },
+    {
+     "gema": "Rain of Arrows",
+     "arma": "Arco e aljava",
+     "dps": 329021,
+     "ehp": 253816
+    },
+    {
+     "gema": "Leap Slam",
+     "arma": "Maça de uma mão e escudo",
+     "dps": 108811,
+     "ehp": 739437
+    },
+    {
+     "gema": "Sunder",
+     "arma": "Maça de duas mãos",
+     "dps": 295698,
+     "ehp": 179419
+    },
+    {
+     "gema": "Supercharged Slam",
+     "arma": "Maça de duas mãos",
+     "dps": 296456,
+     "ehp": 178307
+    }
+   ],
+   "calculadoEm": "2026-12-21"
   },
   "atributos": {
    "Dex": 19,
@@ -14266,6 +16112,276 @@
      "atributosOk": true
     }
    ]
+  },
+  "endgame": {
+   "mesma": false,
+   "gema": "Sunder",
+   "arma": "Maça de uma mão e escudo",
+   "suportes": [
+    "Heavy Swing",
+    "Pure Brutality",
+    "Concentrated Area",
+    "Close Combat II",
+    "Heft"
+   ],
+   "dps": 176018,
+   "ehp": 427466,
+   "esta": {
+    "dps": 278010,
+    "ehp": 196940
+   },
+   "tirar": [
+    "Tempered Defences",
+    "Catlike Agility",
+    "Blur",
+    "Overwhelm",
+    "Crushing Judgement",
+    "Heavy Ammunition",
+    "General's Bindings",
+    "Leather Bound Gauntlets",
+    "Careful Aim"
+   ],
+   "por": [
+    "Armed to the Teeth",
+    "Blazing Arms",
+    "Crushing Verdict",
+    "Unerring Impact",
+    "Lay Siege",
+    "Skullcrusher",
+    "Split the Earth",
+    "Heavy Weaponry",
+    "Heavy Armour",
+    "Coated Arms",
+    "Combatant"
+   ],
+   "pontosMudam": 57,
+   "ascTirar": [
+    "Companion Damage"
+   ],
+   "ascPor": [
+    "Block"
+   ],
+   "escada": [
+    {
+     "slot": "Arma",
+     "slotEn": "Weapon 1",
+     "base": "Fortified Hammer",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "179% increased Physical Damage",
+      "Adds 39 to 66 Physical Damage",
+      "+4 to Level of all Melee Skills",
+      "79% increased Physical Damage",
+      "+200 to Accuracy Rating",
+      "66% increased Critical Hit Chance",
+      "+33 to Strength"
+     ],
+     "dano": 66.3,
+     "defesa": 3
+    },
+    {
+     "slot": "Mão secundária",
+     "slotEn": "Weapon 2",
+     "base": "Tawhoan Tower Shield",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "30% increased Block chance",
+      "+50% of Armour also applies to Elemental Damage",
+      "8% additional Physical Damage Reduction",
+      "+199 to maximum Life",
+      "110% increased Armour",
+      "+33 to Strength"
+     ],
+     "dano": 69.3,
+     "defesa": 74.6
+    },
+    {
+     "slot": "Amuleto",
+     "slotEn": "Amulet",
+     "base": "Absent Amulet",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+24 to all Attributes",
+      "+3 to Level of all Melee Skills",
+      "+45% to Lightning Resistance",
+      "8% increased maximum Life",
+      "50% increased Armour",
+      "+159 to maximum Life"
+     ],
+     "dano": 111.9,
+     "defesa": 108.1
+    },
+    {
+     "slot": "Peitoral",
+     "slotEn": "Body Armour",
+     "base": "Death Mail",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "110% increased Armour and Evasion",
+      "+170 to Armour",
+      "+161 to Evasion Rating",
+      "+52 to Armour",
+      "+50 to Evasion Rating",
+      "42% increased Armour and Evasion",
+      "+50% of Armour also applies to Elemental Damage",
+      "Gain Deflection Rating equal to 26% of Evasion Rating",
+      "+33 to Strength"
+     ],
+     "dano": 111.9,
+     "defesa": 234
+    },
+    {
+     "slot": "Luvas",
+     "slotEn": "Gloves",
+     "base": "Blacksteel Gauntlets",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+2 to Level of all Melee Skills",
+      "+45% to Cold Resistance",
+      "+45% to Lightning Resistance",
+      "100% increased Armour and Evasion",
+      "+85 to Armour",
+      "+78 to Evasion Rating",
+      "42% increased Armour and Evasion",
+      "+49 to maximum Life"
+     ],
+     "dano": 146.2,
+     "defesa": 279.9
+    },
+    {
+     "slot": "Cinto",
+     "slotEn": "Belt",
+     "base": "Fine Belt",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "15% of Damage is taken from Mana before Life",
+      "+351 to Armour",
+      "+179 to maximum Life",
+      "+27% to Chaos Resistance",
+      "+36 to Strength",
+      "40% increased Charm Charges gained"
+     ],
+     "dano": 146.2,
+     "defesa": 386.2
+    },
+    {
+     "slot": "Anel",
+     "slotEn": "Ring 1",
+     "base": "Biostatic Ring",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Fire Resistance",
+      "+27% to Chaos Resistance",
+      "+233 to Evasion Rating",
+      "Adds 19 to 32 Physical Damage to Attacks",
+      "+139 to maximum Life",
+      "+33 to Strength"
+     ],
+     "dano": 157.6,
+     "defesa": 461.8
+    },
+    {
+     "slot": "Capacete",
+     "slotEn": "Helmet",
+     "base": "Gladiatorial Helm",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Fire Resistance",
+      "100% increased Armour and Evasion",
+      "+102 to Armour",
+      "+94 to Evasion Rating",
+      "42% increased Armour and Evasion",
+      "+49 to maximum Life",
+      "+45% to Cold Resistance",
+      "+43% of Armour also applies to Elemental Damage"
+     ],
+     "dano": 157.6,
+     "defesa": 574.7
+    },
+    {
+     "slot": "Botas",
+     "slotEn": "Boots",
+     "base": "Blacksteel Sabatons",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Fire Resistance",
+      "+45% to Lightning Resistance",
+      "+43% of Armour also applies to Elemental Damage",
+      "100% increased Armour and Evasion",
+      "+85 to Armour",
+      "+78 to Evasion Rating",
+      "42% increased Armour and Evasion",
+      "+136 to Stun Threshold"
+     ],
+     "dano": 157.6,
+     "defesa": 694.2
+    },
+    {
+     "slot": "Segundo anel",
+     "slotEn": "Ring 2",
+     "base": "Biostatic Ring",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Cold Resistance",
+      "+233 to Evasion Rating",
+      "+27% to Chaos Resistance",
+      "Adds 19 to 32 Physical Damage to Attacks",
+      "+139 to maximum Life",
+      "+33 to Strength"
+     ],
+     "dano": 169,
+     "defesa": 792
+    }
+   ],
+   "ranking": [
+    {
+     "gema": "Sunder",
+     "arma": "Maça de uma mão e escudo",
+     "dps": 176018,
+     "ehp": 427466
+    },
+    {
+     "gema": "Plasma Blast",
+     "arma": "Besta",
+     "dps": 434392,
+     "ehp": 137022
+    },
+    {
+     "gema": "Rain of Arrows",
+     "arma": "Arco e aljava",
+     "dps": 278010,
+     "ehp": 196940
+    },
+    {
+     "gema": "Ember Fusillade",
+     "arma": "Varinha e foco",
+     "dps": 286016,
+     "ehp": 161304
+    },
+    {
+     "gema": "Oil Barrage",
+     "arma": "Talismã",
+     "dps": 255293,
+     "ehp": 172290
+    },
+    {
+     "gema": "Leap Slam",
+     "arma": "Maça de uma mão e escudo",
+     "dps": 122519,
+     "ehp": 428888
+    }
+   ],
+   "calculadoEm": "2026-12-21"
   },
   "atributos": {
    "Dex": 22,
@@ -16383,6 +18499,273 @@
      "o_que": "Jade Talisman. Procure: 160% increased Physical Damage; Adds 30 to 56 Physical Damage; 13% increased Attack Speed; +3 to Level of all Melee Skills."
     }
    ]
+  },
+  "endgame": {
+   "mesma": false,
+   "gema": "Rain of Arrows",
+   "arma": "Arco e aljava",
+   "suportes": [
+    "Concentrated Area",
+    "Hourglass",
+    "Pure Brutality",
+    "Deliberation",
+    "Heft"
+   ],
+   "dps": 586025,
+   "ehp": 118597,
+   "esta": {
+    "dps": 174811,
+    "ehp": 512079
+   },
+   "tirar": [
+    "Clean Shot",
+    "Agile Succession",
+    "Careful Planning",
+    "Honed Instincts",
+    "Disorientation",
+    "Chakra of Rhythm",
+    "Acceleration",
+    "Pure Energy",
+    "Dampening Shield",
+    "Nimble Hands",
+    "Blinding Strike"
+   ],
+   "por": [
+    "Spectral Ward",
+    "Shimmering",
+    "Trained Deflection",
+    "The Wild Cat",
+    "Beastial Skin",
+    "Distracted Target",
+    "Feathered Fletching",
+    "Shadewalk",
+    "Enhanced Reflexes",
+    "First Teachings of the Keeper",
+    "Stylebender"
+   ],
+   "pontosMudam": 64,
+   "ascTirar": [],
+   "ascPor": [],
+   "escada": [
+    {
+     "slot": "Arma",
+     "slotEn": "Weapon 1",
+     "base": "Warmonger Bow",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "179% increased Physical Damage",
+      "Adds 39 to 66 Physical Damage",
+      "+4 to Level of all Projectile Skills",
+      "79% increased Physical Damage",
+      "+200 to Accuracy Rating",
+      "66% increased Critical Hit Chance",
+      "+25% to Critical Damage Bonus"
+     ],
+     "dano": 69.8,
+     "defesa": 0
+    },
+    {
+     "slot": "Amuleto",
+     "slotEn": "Amulet",
+     "base": "Absent Amulet",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+24 to all Attributes",
+      "+3 to Level of all Projectile Skills",
+      "+45% to Lightning Resistance",
+      "50% increased maximum Energy Shield",
+      "50% increased Evasion Rating",
+      "+89 to maximum Energy Shield"
+     ],
+     "dano": 106.8,
+     "defesa": 24.9
+    },
+    {
+     "slot": "Peitoral",
+     "slotEn": "Body Armour",
+     "base": "Assassin Garb",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "110% increased Evasion and Energy Shield",
+      "+161 to Evasion Rating",
+      "+48 to maximum Energy Shield",
+      "+50 to Evasion Rating",
+      "+15 to maximum Energy Shield",
+      "42% increased Evasion and Energy Shield",
+      "+27% to Chaos Resistance",
+      "+45% to Cold Resistance",
+      "+33 to Dexterity"
+     ],
+     "dano": 106.8,
+     "defesa": 103.2
+    },
+    {
+     "slot": "Mão secundária",
+     "slotEn": "Weapon 2",
+     "base": "Visceral Quiver",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "45% increased Damage with Bow Skills",
+      "+1 to Level of all Projectile Skills",
+      "40% increased Projectile Speed",
+      "38% increased Critical Hit Chance for Attacks",
+      "Adds 19 to 32 Physical Damage to Attacks",
+      "39% increased Critical Damage Bonus for Attack Damage"
+     ],
+     "dano": 168.5,
+     "defesa": 103.2
+    },
+    {
+     "slot": "Capacete",
+     "slotEn": "Helmet",
+     "base": "Grinning Mask",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Cold Resistance",
+      "+45% to Fire Resistance",
+      "100% increased Evasion and Energy Shield",
+      "+94 to Evasion Rating",
+      "+29 to maximum Energy Shield",
+      "42% increased Evasion and Energy Shield",
+      "+49 to maximum Life",
+      "34% increased Critical Hit Chance"
+     ],
+     "dano": 182.6,
+     "defesa": 133.9
+    },
+    {
+     "slot": "Luvas",
+     "slotEn": "Gloves",
+     "base": "Secured Wraps",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Cold Resistance",
+      "+45% to Lightning Resistance",
+      "34% increased Critical Hit Chance",
+      "Adds 19 to 32 Physical Damage to Attacks",
+      "100% increased Evasion and Energy Shield",
+      "+78 to Evasion Rating",
+      "+25 to maximum Energy Shield"
+     ],
+     "dano": 210.5,
+     "defesa": 149.4
+    },
+    {
+     "slot": "Anel",
+     "slotEn": "Ring 1",
+     "base": "Biostatic Ring",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Fire Resistance",
+      "+27% to Chaos Resistance",
+      "+233 to Evasion Rating",
+      "Adds 19 to 32 Physical Damage to Attacks",
+      "+139 to maximum Life",
+      "+33 to Strength"
+     ],
+     "dano": 224.4,
+     "defesa": 167.6
+    },
+    {
+     "slot": "Cinto",
+     "slotEn": "Belt",
+     "base": "Fine Belt",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "15% of Damage is taken from Mana before Life",
+      "+89 to maximum Energy Shield",
+      "+27% to Chaos Resistance",
+      "+179 to maximum Life",
+      "+36 to Strength",
+      "40% increased Charm Charges gained"
+     ],
+     "dano": 224.4,
+     "defesa": 202.7
+    },
+    {
+     "slot": "Segundo anel",
+     "slotEn": "Ring 2",
+     "base": "Biostatic Ring",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Cold Resistance",
+      "+27% to Chaos Resistance",
+      "+233 to Evasion Rating",
+      "Adds 19 to 32 Physical Damage to Attacks",
+      "+139 to maximum Life",
+      "+33 to Strength"
+     ],
+     "dano": 238.3,
+     "defesa": 222.7
+    },
+    {
+     "slot": "Botas",
+     "slotEn": "Boots",
+     "base": "Daggerfoot Shoes",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Fire Resistance",
+      "+45% to Lightning Resistance",
+      "100% increased Evasion and Energy Shield",
+      "+78 to Evasion Rating",
+      "+25 to maximum Energy Shield",
+      "42% increased Evasion and Energy Shield",
+      "+136 to Stun Threshold",
+      "Gain Deflection Rating equal to 23% of Evasion Rating"
+     ],
+     "dano": 238.3,
+     "defesa": 245.2
+    }
+   ],
+   "ranking": [
+    {
+     "gema": "Rain of Arrows",
+     "arma": "Arco e aljava",
+     "dps": 586025,
+     "ehp": 118597
+    },
+    {
+     "gema": "High Velocity Rounds",
+     "arma": "Besta",
+     "dps": 174811,
+     "ehp": 512079
+    },
+    {
+     "gema": "Bone Cage",
+     "arma": "Cajado",
+     "dps": 557395,
+     "ehp": 118193
+    },
+    {
+     "gema": "Bone Cage",
+     "arma": "Varinha e foco com 1 de vida (Chaos Inoculation)",
+     "dps": 421210,
+     "ehp": 138571
+    },
+    {
+     "gema": "Firestorm",
+     "arma": "Cajado com 1 de vida (Chaos Inoculation)",
+     "dps": 496017,
+     "ehp": 111904
+    },
+    {
+     "gema": "Firestorm",
+     "arma": "Cajado",
+     "dps": 395169,
+     "ehp": 144880
+    }
+   ],
+   "calculadoEm": "2026-12-21"
   },
   "atributos": {
    "Dex": 7,
@@ -18596,6 +20979,260 @@
     }
    ]
   },
+  "endgame": {
+   "mesma": false,
+   "gema": "Firestorm",
+   "arma": "Cajado",
+   "suportes": [
+    "Considered Casting",
+    "Concentrated Area",
+    "Hourglass",
+    "Elemental Penetration",
+    "Fire Attunement"
+   ],
+   "dps": 528152,
+   "ehp": 78503,
+   "esta": {
+    "dps": 365919,
+    "ehp": 97198
+   },
+   "tirar": [
+    "Honed Blade",
+    "Chakra of Impact",
+    "Material Solidification",
+    "Concussive Attack",
+    "Ossification",
+    "Nimble Hands",
+    "Endured Suffering",
+    "Stylebender",
+    "Tempered Mind"
+   ],
+   "por": [
+    "Volcanic Skin",
+    "Turn the Clock Forward",
+    "Cremation",
+    "Sacrificial Blood",
+    "Turn the Clock Back",
+    "Intense Flames",
+    "Moment of Truth",
+    "Wildsurge Incantation",
+    "Pyromancer",
+    "Echoing Flames",
+    "All Natural"
+   ],
+   "pontosMudam": 54,
+   "ascTirar": [
+    "Target: Cadigan's Forge",
+    "Target: Maligaro's Workshop"
+   ],
+   "ascPor": [
+    "Expert Planning",
+    "Cooldown Recovery Rate"
+   ],
+   "escada": [
+    {
+     "slot": "Arma",
+     "slotEn": "Weapon 1",
+     "base": "Ravenous Staff",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "99% more Spell Damage",
+      "+5 to Level of all Fire Spell Skills",
+      "+4 to Level of all Spell Skills",
+      "109% increased Critical Hit Chance for Spells",
+      "59% increased Critical Spell Damage Bonus",
+      "+33 to Intelligence"
+     ],
+     "dano": 277,
+     "defesa": 1.3
+    },
+    {
+     "slot": "Amuleto",
+     "slotEn": "Amulet",
+     "base": "Absent Amulet",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+24 to all Attributes",
+      "+3 to Level of all Spell Skills",
+      "+45% to Lightning Resistance",
+      "45% increased Spell Damage",
+      "+89 to maximum Energy Shield",
+      "50% increased maximum Energy Shield"
+     ],
+     "dano": 514.9,
+     "defesa": 11.6
+    },
+    {
+     "slot": "Anel",
+     "slotEn": "Ring 1",
+     "base": "Biostatic Ring",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+1 to Level of all Spell Skills",
+      "+27% to Chaos Resistance",
+      "40% increased Fire Damage",
+      "39% increased Spell Damage",
+      "+16% to all Elemental Resistances",
+      "+233 to Evasion Rating"
+     ],
+     "dano": 703.2,
+     "defesa": 17.8
+    },
+    {
+     "slot": "Peitoral",
+     "slotEn": "Body Armour",
+     "base": "Assassin Garb",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "110% increased Evasion and Energy Shield",
+      "+161 to Evasion Rating",
+      "+48 to maximum Energy Shield",
+      "+50 to Evasion Rating",
+      "+15 to maximum Energy Shield",
+      "42% increased Evasion and Energy Shield",
+      "Gain Deflection Rating equal to 26% of Evasion Rating",
+      "+33 to Intelligence",
+      "+27% to Chaos Resistance"
+     ],
+     "dano": 703.2,
+     "defesa": 70.6
+    },
+    {
+     "slot": "Segundo anel",
+     "slotEn": "Ring 2",
+     "base": "Biostatic Ring",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+1 to Level of all Spell Skills",
+      "40% increased Fire Damage",
+      "+233 to Evasion Rating",
+      "39% increased Spell Damage",
+      "+16% to all Elemental Resistances",
+      "+27% to Chaos Resistance"
+     ],
+     "dano": 934.5,
+     "defesa": 75.4
+    },
+    {
+     "slot": "Capacete",
+     "slotEn": "Helmet",
+     "base": "Grinning Mask",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Cold Resistance",
+      "100% increased Evasion and Energy Shield",
+      "+45% to Fire Resistance",
+      "+94 to Evasion Rating",
+      "+29 to maximum Energy Shield",
+      "42% increased Evasion and Energy Shield",
+      "+49 to maximum Life",
+      "Gain Deflection Rating equal to 23% of Evasion Rating"
+     ],
+     "dano": 934.5,
+     "defesa": 112.1
+    },
+    {
+     "slot": "Botas",
+     "slotEn": "Boots",
+     "base": "Daggerfoot Shoes",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Fire Resistance",
+      "Gain Deflection Rating equal to 23% of Evasion Rating",
+      "100% increased Evasion and Energy Shield",
+      "+78 to Evasion Rating",
+      "+25 to maximum Energy Shield",
+      "42% increased Evasion and Energy Shield",
+      "+136 to Stun Threshold",
+      "+33 to Intelligence"
+     ],
+     "dano": 934.5,
+     "defesa": 149.7
+    },
+    {
+     "slot": "Luvas",
+     "slotEn": "Gloves",
+     "base": "Secured Wraps",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Cold Resistance",
+      "+45% to Lightning Resistance",
+      "34% increased Critical Hit Chance",
+      "100% increased Evasion and Energy Shield",
+      "+78 to Evasion Rating",
+      "+25 to maximum Energy Shield",
+      "42% increased Evasion and Energy Shield",
+      "+49 to maximum Life"
+     ],
+     "dano": 976.8,
+     "defesa": 168.2
+    },
+    {
+     "slot": "Cinto",
+     "slotEn": "Belt",
+     "base": "Fine Belt",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+89 to maximum Energy Shield",
+      "+27% to Chaos Resistance",
+      "+179 to maximum Life",
+      "+124 to maximum Mana",
+      "+36 to Strength",
+      "40% increased Charm Charges gained"
+     ],
+     "dano": 976.8,
+     "defesa": 189
+    }
+   ],
+   "ranking": [
+    {
+     "gema": "Firestorm",
+     "arma": "Cajado",
+     "dps": 528152,
+     "ehp": 78503
+    },
+    {
+     "gema": "Rain of Arrows",
+     "arma": "Arco e aljava",
+     "dps": 365919,
+     "ehp": 97198
+    },
+    {
+     "gema": "Firestorm",
+     "arma": "Varinha e foco",
+     "dps": 333539,
+     "ehp": 108277
+    },
+    {
+     "gema": "Plasma Blast",
+     "arma": "Besta",
+     "dps": 462206,
+     "ehp": 67374
+    },
+    {
+     "gema": "Ember Fusillade",
+     "arma": "Varinha e foco",
+     "dps": 366445,
+     "ehp": 83629
+    },
+    {
+     "gema": "Plasma Blast",
+     "arma": "Besta com 1 de vida (Chaos Inoculation)",
+     "dps": 500525,
+     "ehp": 55792
+    }
+   ],
+   "calculadoEm": "2026-12-21"
+  },
   "atributos": {
    "Dex": 24,
    "Int": 3,
@@ -20657,6 +23294,242 @@
      "atributosOk": false
     }
    ]
+  },
+  "endgame": {
+   "mesma": true,
+   "gema": "Sunder",
+   "arma": "Maça de uma mão e escudo",
+   "suportes": [
+    "Heavy Swing",
+    "Pure Brutality",
+    "Concentrated Area",
+    "Close Combat II",
+    "Heft"
+   ],
+   "dps": 372951,
+   "ehp": 177850,
+   "esta": {
+    "dps": 372951,
+    "ehp": 177850
+   },
+   "tirar": [],
+   "por": [],
+   "pontosMudam": 0,
+   "ascTirar": [],
+   "ascPor": [],
+   "escada": [
+    {
+     "slot": "Arma",
+     "slotEn": "Weapon 1",
+     "base": "Fortified Hammer",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "179% increased Physical Damage",
+      "Adds 39 to 66 Physical Damage",
+      "+4 to Level of all Melee Skills",
+      "79% increased Physical Damage",
+      "+200 to Accuracy Rating",
+      "+33 to Strength",
+      "66% increased Critical Hit Chance"
+     ],
+     "dano": 65.2,
+     "defesa": 7.2
+    },
+    {
+     "slot": "Mão secundária",
+     "slotEn": "Weapon 2",
+     "base": "Tawhoan Tower Shield",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "8% additional Physical Damage Reduction",
+      "+50% of Armour also applies to Elemental Damage",
+      "+27% to Chaos Resistance",
+      "+199 to maximum Life",
+      "+277 to Armour",
+      "110% increased Armour"
+     ],
+     "dano": 65.2,
+     "defesa": 79.7
+    },
+    {
+     "slot": "Amuleto",
+     "slotEn": "Amulet",
+     "base": "Absent Amulet",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+3 to Level of all Melee Skills",
+      "+45% to Lightning Resistance",
+      "50% increased Armour",
+      "8% increased maximum Life",
+      "+159 to maximum Life",
+      "40% increased Critical Hit Chance"
+     ],
+     "dano": 108.3,
+     "defesa": 117.4
+    },
+    {
+     "slot": "Luvas",
+     "slotEn": "Gloves",
+     "base": "Massive Mitts",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+2 to Level of all Melee Skills",
+      "+45% to Cold Resistance",
+      "+45% to Lightning Resistance",
+      "+159 to maximum Life",
+      "Adds 19 to 32 Physical Damage to Attacks",
+      "42% increased Armour",
+      "+49 to maximum Life"
+     ],
+     "dano": 153,
+     "defesa": 129.2
+    },
+    {
+     "slot": "Peitoral",
+     "slotEn": "Body Armour",
+     "base": "Abyssal Cuirass",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "110% increased Armour",
+      "+310 to Armour",
+      "+250 to maximum Life",
+      "+33 to Strength",
+      "+50% of Armour also applies to Elemental Damage",
+      "+27% to Chaos Resistance"
+     ],
+     "dano": 155.9,
+     "defesa": 198
+    },
+    {
+     "slot": "Segundo anel",
+     "slotEn": "Ring 2",
+     "base": "Biostatic Ring",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Cold Resistance",
+      "+139 to maximum Life",
+      "Adds 19 to 32 Physical Damage to Attacks",
+      "+33 to Strength",
+      "+233 to Evasion Rating",
+      "+13 to all Attributes"
+     ],
+     "dano": 170.1,
+     "defesa": 226.6
+    },
+    {
+     "slot": "Cinto",
+     "slotEn": "Belt",
+     "base": "Fine Belt",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+27% to Chaos Resistance",
+      "15% of Damage is taken from Mana before Life",
+      "+179 to maximum Life",
+      "+351 to Armour",
+      "+36 to Strength",
+      "40% increased Charm Charges gained"
+     ],
+     "dano": 170.1,
+     "defesa": 280.4
+    },
+    {
+     "slot": "Anel",
+     "slotEn": "Ring 1",
+     "base": "Biostatic Ring",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Fire Resistance",
+      "+27% to Chaos Resistance",
+      "+139 to maximum Life",
+      "Adds 19 to 32 Physical Damage to Attacks",
+      "+233 to Evasion Rating",
+      "+33 to Strength"
+     ],
+     "dano": 181.5,
+     "defesa": 304.3
+    },
+    {
+     "slot": "Capacete",
+     "slotEn": "Helmet",
+     "base": "Imperial Greathelm",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Cold Resistance",
+      "+45% to Fire Resistance",
+      "+43% of Armour also applies to Elemental Damage",
+      "+179 to maximum Life",
+      "+221 to Armour",
+      "100% increased Armour"
+     ],
+     "dano": 181.5,
+     "defesa": 340
+    },
+    {
+     "slot": "Botas",
+     "slotEn": "Boots",
+     "base": "Tasalian Greaves",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Fire Resistance",
+      "+45% to Lightning Resistance",
+      "+43% of Armour also applies to Elemental Damage",
+      "+159 to maximum Life",
+      "100% increased Armour",
+      "+190 to Armour"
+     ],
+     "dano": 181.5,
+     "defesa": 365.2
+    }
+   ],
+   "ranking": [
+    {
+     "gema": "Sunder",
+     "arma": "Maça de uma mão e escudo",
+     "dps": 372951,
+     "ehp": 177850
+    },
+    {
+     "gema": "Firestorm",
+     "arma": "Cajado com 1 de vida (Chaos Inoculation)",
+     "dps": 576734,
+     "ehp": 92276
+    },
+    {
+     "gema": "Plasma Blast",
+     "arma": "Besta",
+     "dps": 809547,
+     "ehp": 57637
+    },
+    {
+     "gema": "Bone Cage",
+     "arma": "Cajado com 1 de vida (Chaos Inoculation)",
+     "dps": 416343,
+     "ehp": 106584
+    },
+    {
+     "gema": "Plasma Blast",
+     "arma": "Besta com 1 de vida (Chaos Inoculation)",
+     "dps": 532803,
+     "ehp": 78127
+    },
+    {
+     "gema": "Ember Fusillade",
+     "arma": "Varinha e foco com 1 de vida (Chaos Inoculation)",
+     "dps": 379681,
+     "ehp": 114211
+    }
+   ],
+   "calculadoEm": "2026-12-21"
   },
   "atributos": {
    "Dex": 0,
@@ -22997,6 +25870,291 @@
     }
    ]
   },
+  "endgame": {
+   "mesma": false,
+   "gema": "Sunder",
+   "arma": "Maça de uma mão e escudo",
+   "suportes": [
+    "Heavy Swing",
+    "Pure Brutality",
+    "Concentrated Area",
+    "Close Combat II",
+    "Heft"
+   ],
+   "dps": 309993,
+   "ehp": 119746,
+   "esta": {
+    "dps": 397527,
+    "ehp": 66323
+   },
+   "tirar": [
+    "Heavy Buffer",
+    "Tempered Mind",
+    "Cirel of Tarth's Light",
+    "Melding",
+    "Sling Shots",
+    "Pure Energy",
+    "Mind Over Matter",
+    "All Natural",
+    "Dampening Shield",
+    "Endured Suffering",
+    "Ossification",
+    "Patient Barrier",
+    "Ruinic Helm",
+    "Spiral into Depression",
+    "Bringer of Order",
+    "Personal Touch",
+    "Ancient Aegis",
+    "Chaos Inoculation",
+    "Relentless Vindicator"
+   ],
+   "por": [
+    "Tempered Defences",
+    "In Your Face",
+    "Crushing Verdict",
+    "Chillproof",
+    "Polished Iron",
+    "Shockproof",
+    "Sturdy Metal",
+    "Clawed Hammer",
+    "Behemoth",
+    "Impair",
+    "Heavy Armour",
+    "Resolute Technique",
+    "Made to Last",
+    "Unstoppable Barrier",
+    "Prism Guard",
+    "Skullcrusher",
+    "Smash",
+    "Split the Earth",
+    "Giants Bellow",
+    "Brutal",
+    "Impact Force",
+    "Pile On"
+   ],
+   "pontosMudam": 108,
+   "ascTirar": [
+    "Warcry Speed",
+    "Jade Heritage"
+   ],
+   "ascPor": [
+    "Block Chance",
+    "Renly's Training"
+   ],
+   "escada": [
+    {
+     "slot": "Arma",
+     "slotEn": "Weapon 1",
+     "base": "Fortified Hammer",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "179% increased Physical Damage",
+      "Adds 39 to 66 Physical Damage",
+      "+4 to Level of all Melee Skills",
+      "79% increased Physical Damage",
+      "+200 to Accuracy Rating",
+      "+33 to Strength",
+      "50% chance when you gain an Endurance Charge to gain an additional Endurance Charge"
+     ],
+     "dano": 59.2,
+     "defesa": 3
+    },
+    {
+     "slot": "Mão secundária",
+     "slotEn": "Weapon 2",
+     "base": "Tawhoan Tower Shield",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "8% additional Physical Damage Reduction",
+      "+50% of Armour also applies to Elemental Damage",
+      "+27% to Chaos Resistance",
+      "+199 to maximum Life",
+      "+277 to Armour",
+      "110% increased Armour"
+     ],
+     "dano": 59.2,
+     "defesa": 70.6
+    },
+    {
+     "slot": "Amuleto",
+     "slotEn": "Amulet",
+     "base": "Absent Amulet",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+3 to Level of all Melee Skills",
+      "+45% to Lightning Resistance",
+      "50% increased Armour",
+      "8% increased maximum Life",
+      "+159 to maximum Life",
+      "+18% to all Elemental Resistances"
+     ],
+     "dano": 98.8,
+     "defesa": 114.3
+    },
+    {
+     "slot": "Luvas",
+     "slotEn": "Gloves",
+     "base": "Massive Mitts",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+2 to Level of all Melee Skills",
+      "+45% to Cold Resistance",
+      "+43% of Armour also applies to Elemental Damage",
+      "+159 to maximum Life",
+      "Adds 19 to 32 Physical Damage to Attacks",
+      "+190 to Armour"
+     ],
+     "dano": 141.2,
+     "defesa": 120.9
+    },
+    {
+     "slot": "Cinto",
+     "slotEn": "Belt",
+     "base": "Fine Belt",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+27% to Chaos Resistance",
+      "15% of Damage is taken from Mana before Life",
+      "+179 to maximum Life",
+      "+351 to Armour",
+      "+36 to Strength",
+      "40% increased Charm Charges gained"
+     ],
+     "dano": 141.2,
+     "defesa": 169.2
+    },
+    {
+     "slot": "Peitoral",
+     "slotEn": "Body Armour",
+     "base": "Abyssal Cuirass",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "110% increased Armour",
+      "+250 to maximum Life",
+      "+310 to Armour",
+      "+33 to Strength",
+      "+50% of Armour also applies to Elemental Damage",
+      "+27% to Chaos Resistance"
+     ],
+     "dano": 141.2,
+     "defesa": 225.8
+    },
+    {
+     "slot": "Segundo anel",
+     "slotEn": "Ring 2",
+     "base": "Biostatic Ring",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+139 to maximum Life",
+      "Adds 19 to 32 Physical Damage to Attacks",
+      "+16% to all Elemental Resistances",
+      "+33 to Strength",
+      "+233 to Evasion Rating",
+      "+13 to all Attributes"
+     ],
+     "dano": 151.8,
+     "defesa": 268.5
+    },
+    {
+     "slot": "Anel",
+     "slotEn": "Ring 1",
+     "base": "Biostatic Ring",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+16% to all Elemental Resistances",
+      "+27% to Chaos Resistance",
+      "+139 to maximum Life",
+      "Adds 19 to 32 Physical Damage to Attacks",
+      "+233 to Evasion Rating",
+      "+33 to Strength"
+     ],
+     "dano": 162.4,
+     "defesa": 298
+    },
+    {
+     "slot": "Botas",
+     "slotEn": "Boots",
+     "base": "Tasalian Greaves",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Fire Resistance",
+      "+45% to Lightning Resistance",
+      "+43% of Armour also applies to Elemental Damage",
+      "+159 to maximum Life",
+      "100% increased Armour",
+      "+190 to Armour"
+     ],
+     "dano": 162.4,
+     "defesa": 322.8
+    },
+    {
+     "slot": "Capacete",
+     "slotEn": "Helmet",
+     "base": "Imperial Greathelm",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Cold Resistance",
+      "+45% to Fire Resistance",
+      "+179 to maximum Life",
+      "42% increased Armour",
+      "+49 to maximum Life",
+      "+221 to Armour",
+      "+43% of Armour also applies to Elemental Damage"
+     ],
+     "dano": 162.4,
+     "defesa": 338.7
+    }
+   ],
+   "ranking": [
+    {
+     "gema": "Sunder",
+     "arma": "Maça de uma mão e escudo",
+     "dps": 309993,
+     "ehp": 119746
+    },
+    {
+     "gema": "Bone Cage",
+     "arma": "Cajado com 1 de vida (Chaos Inoculation)",
+     "dps": 530301,
+     "ehp": 53530
+    },
+    {
+     "gema": "Firestorm",
+     "arma": "Cajado com 1 de vida (Chaos Inoculation)",
+     "dps": 517054,
+     "ehp": 53966
+    },
+    {
+     "gema": "Firestorm",
+     "arma": "Varinha e foco com 1 de vida (Chaos Inoculation)",
+     "dps": 489987,
+     "ehp": 55408
+    },
+    {
+     "gema": "Sunder",
+     "arma": "Maça de uma mão e escudo com 1 de vida (Chaos Inoculation)",
+     "dps": 272579,
+     "ehp": 109191
+    },
+    {
+     "gema": "Rain of Arrows",
+     "arma": "Arco e aljava com 1 de vida (Chaos Inoculation)",
+     "dps": 397527,
+     "ehp": 66323
+    }
+   ],
+   "calculadoEm": "2026-12-21"
+  },
   "atributos": {
    "Dex": 27,
    "Int": 15,
@@ -25141,6 +28299,256 @@
     }
    ]
   },
+  "endgame": {
+   "mesma": false,
+   "gema": "Firestorm",
+   "arma": "Cajado com 1 de vida (Chaos Inoculation)",
+   "suportes": [
+    "Considered Casting",
+    "Concentrated Area",
+    "Elemental Penetration",
+    "Hourglass",
+    "Fire Attunement"
+   ],
+   "dps": 612134,
+   "ehp": 49056,
+   "esta": {
+    "dps": 385661,
+    "ehp": 55622
+   },
+   "tirar": [
+    "Tempered Mind",
+    "Singular Purpose",
+    "Patient Barrier",
+    "Endured Suffering",
+    "Ossification",
+    "Bringer of Order",
+    "Sling Shots",
+    "Personal Touch",
+    "Devoted Protector"
+   ],
+   "por": [
+    "Echoing Flames",
+    "Illuminated Crown",
+    "Cremation",
+    "Insightfulness",
+    "Wildsurge Incantation",
+    "Exploit the Elements",
+    "Direct Approach",
+    "All Natural",
+    "Potent Incantation",
+    "Volcanic Skin",
+    "Enhanced Barrier",
+    "Lasting Incantations",
+    "Intense Flames"
+   ],
+   "pontosMudam": 50,
+   "ascTirar": [],
+   "ascPor": [],
+   "escada": [
+    {
+     "slot": "Arma",
+     "slotEn": "Weapon 1",
+     "base": "Ravenous Staff",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "99% more Spell Damage",
+      "+5 to Level of all Fire Spell Skills",
+      "+4 to Level of all Spell Skills",
+      "109% increased Critical Hit Chance for Spells",
+      "59% increased Critical Spell Damage Bonus",
+      "+33 to Intelligence"
+     ],
+     "dano": 276.8,
+     "defesa": 0.7
+    },
+    {
+     "slot": "Amuleto",
+     "slotEn": "Amulet",
+     "base": "Absent Amulet",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+24 to all Attributes",
+      "+3 to Level of all Spell Skills",
+      "45% increased Spell Damage",
+      "50% increased maximum Energy Shield",
+      "40% increased Critical Hit Chance",
+      "+89 to maximum Energy Shield"
+     ],
+     "dano": 544.2,
+     "defesa": 8.8
+    },
+    {
+     "slot": "Segundo anel",
+     "slotEn": "Ring 2",
+     "base": "Biostatic Ring",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+1 to Level of all Spell Skills",
+      "40% increased Fire Damage",
+      "39% increased Spell Damage",
+      "29% increased Critical Spell Damage Bonus",
+      "25% increased Critical Hit Chance for Spells",
+      "+233 to Evasion Rating"
+     ],
+     "dano": 799.2,
+     "defesa": 9.1
+    },
+    {
+     "slot": "Anel",
+     "slotEn": "Ring 1",
+     "base": "Biostatic Ring",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+1 to Level of all Spell Skills",
+      "+45% to Fire Resistance",
+      "40% increased Fire Damage",
+      "39% increased Spell Damage",
+      "29% increased Critical Spell Damage Bonus",
+      "+233 to Evasion Rating"
+     ],
+     "dano": 1101.5,
+     "defesa": 8.2
+    },
+    {
+     "slot": "Peitoral",
+     "slotEn": "Body Armour",
+     "base": "Zenith Vestments",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "110% increased Armour and Energy Shield",
+      "+170 to Armour",
+      "+48 to maximum Energy Shield",
+      "+52 to Armour",
+      "+15 to maximum Energy Shield",
+      "42% increased Armour and Energy Shield",
+      "+50% of Armour also applies to Elemental Damage",
+      "+33 to Intelligence",
+      "+27% to Chaos Resistance"
+     ],
+     "dano": 1101.5,
+     "defesa": 31.1
+    },
+    {
+     "slot": "Luvas",
+     "slotEn": "Gloves",
+     "base": "Adherent Cuffs",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+43% of Armour also applies to Elemental Damage",
+      "34% increased Critical Hit Chance",
+      "100% increased Armour and Energy Shield",
+      "+85 to Armour",
+      "+25 to maximum Energy Shield",
+      "42% increased Armour and Energy Shield",
+      "+49 to maximum Life",
+      "+33 to Intelligence"
+     ],
+     "dano": 1154.4,
+     "defesa": 41.9
+    },
+    {
+     "slot": "Capacete",
+     "slotEn": "Helmet",
+     "base": "Cryptic Crown",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Cold Resistance",
+      "100% increased Armour and Energy Shield",
+      "+102 to Armour",
+      "+29 to maximum Energy Shield",
+      "+45% to Fire Resistance",
+      "+43% of Armour also applies to Elemental Damage",
+      "42% increased Armour and Energy Shield",
+      "+39 to maximum Mana"
+     ],
+     "dano": 1154.4,
+     "defesa": 60.3
+    },
+    {
+     "slot": "Cinto",
+     "slotEn": "Belt",
+     "base": "Fine Belt",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+89 to maximum Energy Shield",
+      "+351 to Armour",
+      "+124 to maximum Mana",
+      "40% increased Charm Charges gained",
+      "40% increased Flask Charges gained",
+      "25% reduced Charm Charges used"
+     ],
+     "dano": 1154.4,
+     "defesa": 71.4
+    },
+    {
+     "slot": "Botas",
+     "slotEn": "Boots",
+     "base": "Cryptic Leggings",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Lightning Resistance",
+      "+45% to Fire Resistance",
+      "+43% of Armour also applies to Elemental Damage",
+      "100% increased Armour and Energy Shield",
+      "+85 to Armour",
+      "+25 to maximum Energy Shield",
+      "42% increased Armour and Energy Shield",
+      "+136 to Stun Threshold"
+     ],
+     "dano": 1154.4,
+     "defesa": 81.2
+    }
+   ],
+   "ranking": [
+    {
+     "gema": "Firestorm",
+     "arma": "Cajado com 1 de vida (Chaos Inoculation)",
+     "dps": 612134,
+     "ehp": 49056
+    },
+    {
+     "gema": "Firestorm",
+     "arma": "Varinha e foco com 1 de vida (Chaos Inoculation)",
+     "dps": 499274,
+     "ehp": 61945
+    },
+    {
+     "gema": "Bone Cage",
+     "arma": "Cajado com 1 de vida (Chaos Inoculation)",
+     "dps": 565168,
+     "ehp": 51090
+    },
+    {
+     "gema": "Sunder",
+     "arma": "Maça de uma mão e escudo",
+     "dps": 218005,
+     "ehp": 156539
+    },
+    {
+     "gema": "Plasma Blast",
+     "arma": "Besta",
+     "dps": 529706,
+     "ehp": 47164
+    },
+    {
+     "gema": "Firestorm",
+     "arma": "Varinha e foco",
+     "dps": 449767,
+     "ehp": 55623
+    }
+   ],
+   "calculadoEm": "2026-12-21"
+  },
   "atributos": {
    "Dex": 27,
    "Int": 18,
@@ -27222,6 +30630,278 @@
     }
    ]
   },
+  "endgame": {
+   "mesma": false,
+   "gema": "Bone Cage",
+   "arma": "Varinha e foco com 1 de vida (Chaos Inoculation)",
+   "suportes": [
+    "Concentrated Area",
+    "Pure Brutality",
+    "Deliberation",
+    "Heft",
+    "Considered Casting"
+   ],
+   "dps": 623461,
+   "ehp": 45652,
+   "esta": {
+    "dps": 480807,
+    "ehp": 43724
+   },
+   "tirar": [
+    "Honed Blade",
+    "Autumn Forest",
+    "Concussive Attack",
+    "Killer Instinct",
+    "Step Like Mist",
+    "Staggering Palm",
+    "Subterfuge Mask",
+    "First Principle of the Hollow",
+    "Material Solidification"
+   ],
+   "por": [
+    "Flow State",
+    "Inner Faith",
+    "Raw Power",
+    "Mental Alacrity",
+    "Practiced Signs",
+    "Turn the Clock Forward",
+    "Dampening Shield",
+    "Overzealous",
+    "Crashing Wave",
+    "Insightfulness",
+    "Mind Over Matter",
+    "Moment of Truth",
+    "Turn the Clock Back"
+   ],
+   "pontosMudam": 54,
+   "ascTirar": [
+    "Shaper of Storms",
+    "Shock Chance",
+    "Strike Twice",
+    "Shock Chance"
+   ],
+   "ascPor": [
+    "Spell Critical Damage",
+    "Remnant Range",
+    "Tempest Caller",
+    "Spell Critical Damage"
+   ],
+   "escada": [
+    {
+     "slot": "Arma",
+     "slotEn": "Weapon 1",
+     "base": "Dueling Wand",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+4 to Level of all Physical Spell Skills",
+      "57% more Spell Damage",
+      "+3 to Level of all Spell Skills",
+      "73% increased Critical Hit Chance for Spells",
+      "30% increased Cast Speed",
+      "39% increased Critical Spell Damage Bonus"
+     ],
+     "dano": 274,
+     "defesa": 0
+    },
+    {
+     "slot": "Amuleto",
+     "slotEn": "Amulet",
+     "base": "Absent Amulet",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+3 to Level of all Spell Skills",
+      "+45% to Lightning Resistance",
+      "45% increased Spell Damage",
+      "24% increased Cast Speed",
+      "50% increased maximum Energy Shield",
+      "+89 to maximum Energy Shield"
+     ],
+     "dano": 599.6,
+     "defesa": 11.2
+    },
+    {
+     "slot": "Mão secundária",
+     "slotEn": "Weapon 2",
+     "base": "Tasalian Focus",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "21% more Spell Damage",
+      "59% increased Critical Hit Chance for Spells",
+      "+1 to Level of all Spell Skills",
+      "27% increased Cast Speed",
+      "34% increased Critical Spell Damage Bonus",
+      "100% increased Energy Shield"
+     ],
+     "dano": 1080.7,
+     "defesa": 13
+    },
+    {
+     "slot": "Anel",
+     "slotEn": "Ring 1",
+     "base": "Biostatic Ring",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Fire Resistance",
+      "+1 to Level of all Spell Skills",
+      "39% increased Spell Damage",
+      "20% increased Cast Speed",
+      "+233 to Evasion Rating",
+      "39% increased effect of Arcane Surge on you"
+     ],
+     "dano": 1521.2,
+     "defesa": 22.7
+    },
+    {
+     "slot": "Segundo anel",
+     "slotEn": "Ring 2",
+     "base": "Biostatic Ring",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Cold Resistance",
+      "+1 to Level of all Spell Skills",
+      "39% increased Spell Damage",
+      "20% increased Cast Speed",
+      "+233 to Evasion Rating",
+      "39% increased effect of Arcane Surge on you"
+     ],
+     "dano": 2096.7,
+     "defesa": 32.6
+    },
+    {
+     "slot": "Capacete",
+     "slotEn": "Helmet",
+     "base": "Ancestral Tiara",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Cold Resistance",
+      "+45% to Fire Resistance",
+      "34% increased Critical Hit Chance",
+      "100% increased Energy Shield",
+      "+73 to maximum Energy Shield",
+      "42% increased Energy Shield",
+      "+39 to maximum Mana"
+     ],
+     "dano": 2273.7,
+     "defesa": 38.9
+    },
+    {
+     "slot": "Luvas",
+     "slotEn": "Gloves",
+     "base": "Sirenscale Gloves",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Cold Resistance",
+      "+45% to Lightning Resistance",
+      "34% increased Critical Hit Chance",
+      "+60 to maximum Energy Shield",
+      "100% increased Energy Shield",
+      "42% increased Energy Shield",
+      "+49 to maximum Life"
+     ],
+     "dano": 2450.7,
+     "defesa": 40.8
+    },
+    {
+     "slot": "Peitoral",
+     "slotEn": "Body Armour",
+     "base": "Vile Robe",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "110% increased Energy Shield",
+      "+96 to maximum Energy Shield",
+      "+30 to maximum Energy Shield",
+      "42% increased Energy Shield",
+      "+33 to Intelligence",
+      "+27% to Chaos Resistance",
+      "+45% to Cold Resistance"
+     ],
+     "dano": 2450.7,
+     "defesa": 53.7
+    },
+    {
+     "slot": "Cinto",
+     "slotEn": "Belt",
+     "base": "Fine Belt",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+89 to maximum Energy Shield",
+      "+351 to Armour",
+      "+124 to maximum Mana",
+      "40% increased Charm Charges gained",
+      "40% increased Flask Charges gained",
+      "25% reduced Charm Charges used"
+     ],
+     "dano": 2450.7,
+     "defesa": 60.9
+    },
+    {
+     "slot": "Botas",
+     "slotEn": "Boots",
+     "base": "Sekhema Sandals",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Fire Resistance",
+      "+45% to Lightning Resistance",
+      "100% increased Energy Shield",
+      "+60 to maximum Energy Shield",
+      "42% increased Energy Shield",
+      "+136 to Stun Threshold",
+      "+33 to Intelligence"
+     ],
+     "dano": 2450.7,
+     "defesa": 64.7
+    }
+   ],
+   "ranking": [
+    {
+     "gema": "Bone Cage",
+     "arma": "Varinha e foco com 1 de vida (Chaos Inoculation)",
+     "dps": 623461,
+     "ehp": 45652
+    },
+    {
+     "gema": "Firestorm",
+     "arma": "Varinha e foco",
+     "dps": 612978,
+     "ehp": 48660
+    },
+    {
+     "gema": "Firestorm",
+     "arma": "Cajado com 1 de vida (Chaos Inoculation)",
+     "dps": 672060,
+     "ehp": 43135
+    },
+    {
+     "gema": "Bone Cage",
+     "arma": "Cajado com 1 de vida (Chaos Inoculation)",
+     "dps": 652455,
+     "ehp": 41692
+    },
+    {
+     "gema": "Bone Cage",
+     "arma": "Cajado",
+     "dps": 535546,
+     "ehp": 47478
+    },
+    {
+     "gema": "Firestorm",
+     "arma": "Cajado",
+     "dps": 540558,
+     "ehp": 48770
+    }
+   ],
+   "calculadoEm": "2026-12-21"
+  },
   "atributos": {
    "Dex": 25,
    "Int": 11,
@@ -29248,6 +32928,259 @@
     }
    ]
   },
+  "endgame": {
+   "mesma": false,
+   "gema": "Bone Cage",
+   "arma": "Cajado",
+   "suportes": [
+    "Concentrated Area",
+    "Pure Brutality",
+    "Deliberation",
+    "Heft",
+    "Considered Casting"
+   ],
+   "dps": 747377,
+   "ehp": 56248,
+   "esta": {
+    "dps": 438407,
+    "ehp": 60362
+   },
+   "tirar": [
+    "Tempered Mind",
+    "Honed Blade",
+    "Chaos Inoculation",
+    "Autumn Forest",
+    "Concussive Attack",
+    "Material Solidification",
+    "Killer Instinct",
+    "First Principle of the Hollow",
+    "Staggering Palm",
+    "Subterfuge Mask",
+    "Endured Suffering",
+    "Patient Barrier",
+    "Insightfulness"
+   ],
+   "por": [
+    "Cruel Fate",
+    "Illuminated Crown",
+    "Spiral into Depression",
+    "Ruin",
+    "Heavy Buffer",
+    "Sacrificial Blood",
+    "Raw Power",
+    "Dangerous Blossom",
+    "Practiced Signs",
+    "All Natural",
+    "Critical Overload",
+    "Potent Incantation",
+    "Overzealous",
+    "Spiral into Mania",
+    "Mind Over Matter",
+    "Lasting Incantations",
+    "Direct Approach"
+   ],
+   "pontosMudam": 90,
+   "ascTirar": [],
+   "ascPor": [],
+   "escada": [
+    {
+     "slot": "Arma",
+     "slotEn": "Weapon 1",
+     "base": "Ravenous Staff",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+5 to Level of all Physical Spell Skills",
+      "99% more Spell Damage",
+      "+4 to Level of all Spell Skills",
+      "109% increased Critical Hit Chance for Spells",
+      "48% increased Cast Speed",
+      "59% increased Critical Spell Damage Bonus"
+     ],
+     "dano": 484.9,
+     "defesa": 0
+    },
+    {
+     "slot": "Amuleto",
+     "slotEn": "Amulet",
+     "base": "Absent Amulet",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+24 to all Attributes",
+      "+3 to Level of all Spell Skills",
+      "+45% to Lightning Resistance",
+      "45% increased Spell Damage",
+      "50% increased maximum Energy Shield",
+      "+89 to maximum Energy Shield"
+     ],
+     "dano": 882.7,
+     "defesa": 13.6
+    },
+    {
+     "slot": "Segundo anel",
+     "slotEn": "Ring 2",
+     "base": "Biostatic Ring",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+1 to Level of all Spell Skills",
+      "+45% to Cold Resistance",
+      "20% increased Cast Speed",
+      "39% increased Spell Damage",
+      "+233 to Evasion Rating",
+      "+179 to maximum Mana"
+     ],
+     "dano": 1232.7,
+     "defesa": 14.9
+    },
+    {
+     "slot": "Anel",
+     "slotEn": "Ring 1",
+     "base": "Biostatic Ring",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+1 to Level of all Spell Skills",
+      "+45% to Fire Resistance",
+      "20% increased Cast Speed",
+      "39% increased Spell Damage",
+      "+233 to Evasion Rating",
+      "+139 to maximum Life"
+     ],
+     "dano": 1687.9,
+     "defesa": 13.2
+    },
+    {
+     "slot": "Peitoral",
+     "slotEn": "Body Armour",
+     "base": "Vile Robe",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "110% increased Energy Shield",
+      "+96 to maximum Energy Shield",
+      "+30 to maximum Energy Shield",
+      "42% increased Energy Shield",
+      "+27% to Chaos Resistance",
+      "+33 to Intelligence",
+      "+45% to Cold Resistance"
+     ],
+     "dano": 1687.9,
+     "defesa": 44.8
+    },
+    {
+     "slot": "Capacete",
+     "slotEn": "Helmet",
+     "base": "Ancestral Tiara",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Cold Resistance",
+      "+45% to Fire Resistance",
+      "34% increased Critical Hit Chance",
+      "100% increased Energy Shield",
+      "+73 to maximum Energy Shield",
+      "42% increased Energy Shield",
+      "+49 to maximum Life"
+     ],
+     "dano": 1847.2,
+     "defesa": 60.6
+    },
+    {
+     "slot": "Luvas",
+     "slotEn": "Gloves",
+     "base": "Sirenscale Gloves",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Cold Resistance",
+      "+45% to Lightning Resistance",
+      "34% increased Critical Hit Chance",
+      "+60 to maximum Energy Shield",
+      "100% increased Energy Shield",
+      "42% increased Energy Shield",
+      "+49 to maximum Life"
+     ],
+     "dano": 2006.5,
+     "defesa": 69.9
+    },
+    {
+     "slot": "Botas",
+     "slotEn": "Boots",
+     "base": "Sekhema Sandals",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Fire Resistance",
+      "+45% to Lightning Resistance",
+      "+27% to Chaos Resistance",
+      "100% increased Energy Shield",
+      "+60 to maximum Energy Shield",
+      "42% increased Energy Shield",
+      "+136 to Stun Threshold"
+     ],
+     "dano": 2006.5,
+     "defesa": 87
+    },
+    {
+     "slot": "Cinto",
+     "slotEn": "Belt",
+     "base": "Fine Belt",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+27% to Chaos Resistance",
+      "+89 to maximum Energy Shield",
+      "+179 to maximum Life",
+      "+351 to Armour",
+      "+36 to Strength",
+      "40% increased Charm Charges gained"
+     ],
+     "dano": 2006.5,
+     "defesa": 100.8
+    }
+   ],
+   "ranking": [
+    {
+     "gema": "Bone Cage",
+     "arma": "Cajado",
+     "dps": 747377,
+     "ehp": 56248
+    },
+    {
+     "gema": "Firestorm",
+     "arma": "Cajado",
+     "dps": 586849,
+     "ehp": 56019
+    },
+    {
+     "gema": "Ember Fusillade",
+     "arma": "Varinha e foco com 1 de vida (Chaos Inoculation)",
+     "dps": 526357,
+     "ehp": 62936
+    },
+    {
+     "gema": "Firestorm",
+     "arma": "Varinha e foco",
+     "dps": 519090,
+     "ehp": 62332
+    },
+    {
+     "gema": "Plasma Blast",
+     "arma": "Besta com 1 de vida (Chaos Inoculation)",
+     "dps": 604726,
+     "ehp": 49884
+    },
+    {
+     "gema": "Bone Cage",
+     "arma": "Cajado com 1 de vida (Chaos Inoculation)",
+     "dps": 479177,
+     "ehp": 61230
+    }
+   ],
+   "calculadoEm": "2026-12-21"
+  },
   "atributos": {
    "Dex": 27,
    "Int": 12,
@@ -31159,6 +35092,258 @@
      "atributosOk": true
     }
    ]
+  },
+  "endgame": {
+   "mesma": false,
+   "gema": "Firestorm",
+   "arma": "Cajado com 1 de vida (Chaos Inoculation)",
+   "suportes": [
+    "Considered Casting",
+    "Concentrated Area",
+    "Hourglass",
+    "Elemental Penetration",
+    "Fire Attunement"
+   ],
+   "dps": 580702,
+   "ehp": 67320,
+   "esta": {
+    "dps": 378709,
+    "ehp": 71665
+   },
+   "tirar": [
+    "Honed Blade",
+    "Tempered Mind",
+    "Inner Faith",
+    "First Principle of the Hollow",
+    "Autumn Forest",
+    "Concussive Attack",
+    "Blinding Strike",
+    "Endured Suffering",
+    "Staggering Palm",
+    "Reaching Strike",
+    "Subterfuge Mask",
+    "Material Solidification",
+    "Proficiency"
+   ],
+   "por": [
+    "Illuminated Crown",
+    "Heavy Buffer",
+    "Volcanic Skin",
+    "Turn the Clock Back",
+    "Wildsurge Incantation",
+    "Pyromancer",
+    "Echoing Flames",
+    "Rhythm of Fire",
+    "Intense Flames",
+    "Repulsion",
+    "All Natural",
+    "Dampening Shield",
+    "Mind Over Matter",
+    "Enhanced Barrier",
+    "Cremation",
+    "Turn the Clock Forward"
+   ],
+   "pontosMudam": 71,
+   "ascTirar": [],
+   "ascPor": [],
+   "escada": [
+    {
+     "slot": "Arma",
+     "slotEn": "Weapon 1",
+     "base": "Ravenous Staff",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "99% more Spell Damage",
+      "+5 to Level of all Fire Spell Skills",
+      "+4 to Level of all Spell Skills",
+      "109% increased Critical Hit Chance for Spells",
+      "59% increased Critical Spell Damage Bonus",
+      "+33 to Intelligence"
+     ],
+     "dano": 267.6,
+     "defesa": 0.5
+    },
+    {
+     "slot": "Amuleto",
+     "slotEn": "Amulet",
+     "base": "Absent Amulet",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+3 to Level of all Spell Skills",
+      "+45% to Lightning Resistance",
+      "45% increased Spell Damage",
+      "50% increased maximum Energy Shield",
+      "39% increased Critical Damage Bonus",
+      "+89 to maximum Energy Shield"
+     ],
+     "dano": 525.5,
+     "defesa": 11.7
+    },
+    {
+     "slot": "Segundo anel",
+     "slotEn": "Ring 2",
+     "base": "Biostatic Ring",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Cold Resistance",
+      "+1 to Level of all Spell Skills",
+      "40% increased Fire Damage",
+      "39% increased Spell Damage",
+      "29% increased Critical Spell Damage Bonus",
+      "+233 to Evasion Rating"
+     ],
+     "dano": 740.8,
+     "defesa": 17.3
+    },
+    {
+     "slot": "Anel",
+     "slotEn": "Ring 1",
+     "base": "Biostatic Ring",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+1 to Level of all Spell Skills",
+      "+45% to Fire Resistance",
+      "40% increased Fire Damage",
+      "39% increased Spell Damage",
+      "29% increased Critical Spell Damage Bonus",
+      "+233 to Evasion Rating"
+     ],
+     "dano": 1014.2,
+     "defesa": 19
+    },
+    {
+     "slot": "Capacete",
+     "slotEn": "Helmet",
+     "base": "Ancestral Tiara",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Cold Resistance",
+      "100% increased Energy Shield",
+      "+73 to maximum Energy Shield",
+      "+45% to Fire Resistance",
+      "42% increased Energy Shield",
+      "+39 to maximum Mana",
+      "34% increased Critical Hit Chance"
+     ],
+     "dano": 1063.6,
+     "defesa": 27.6
+    },
+    {
+     "slot": "Peitoral",
+     "slotEn": "Body Armour",
+     "base": "Vile Robe",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "110% increased Energy Shield",
+      "+96 to maximum Energy Shield",
+      "+30 to maximum Energy Shield",
+      "42% increased Energy Shield",
+      "+33 to Intelligence",
+      "+27% to Chaos Resistance",
+      "+45% to Cold Resistance"
+     ],
+     "dano": 1063.6,
+     "defesa": 42.3
+    },
+    {
+     "slot": "Luvas",
+     "slotEn": "Gloves",
+     "base": "Sirenscale Gloves",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Cold Resistance",
+      "+45% to Lightning Resistance",
+      "34% increased Critical Hit Chance",
+      "+60 to maximum Energy Shield",
+      "100% increased Energy Shield",
+      "42% increased Energy Shield",
+      "+49 to maximum Life"
+     ],
+     "dano": 1113,
+     "defesa": 45.4
+    },
+    {
+     "slot": "Cinto",
+     "slotEn": "Belt",
+     "base": "Fine Belt",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+89 to maximum Energy Shield",
+      "+124 to maximum Mana",
+      "+351 to Armour",
+      "40% increased Charm Charges gained",
+      "40% increased Flask Charges gained",
+      "25% reduced Charm Charges used"
+     ],
+     "dano": 1113,
+     "defesa": 50.1
+    },
+    {
+     "slot": "Botas",
+     "slotEn": "Boots",
+     "base": "Sekhema Sandals",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Lightning Resistance",
+      "+45% to Fire Resistance",
+      "100% increased Energy Shield",
+      "+60 to maximum Energy Shield",
+      "42% increased Energy Shield",
+      "+136 to Stun Threshold",
+      "+33 to Intelligence"
+     ],
+     "dano": 1113,
+     "defesa": 55
+    }
+   ],
+   "ranking": [
+    {
+     "gema": "Firestorm",
+     "arma": "Cajado com 1 de vida (Chaos Inoculation)",
+     "dps": 580702,
+     "ehp": 67320
+    },
+    {
+     "gema": "Ember Fusillade",
+     "arma": "Varinha e foco",
+     "dps": 655593,
+     "ehp": 55275
+    },
+    {
+     "gema": "Firestorm",
+     "arma": "Varinha e foco com 1 de vida (Chaos Inoculation)",
+     "dps": 526614,
+     "ehp": 64042
+    },
+    {
+     "gema": "Firestorm",
+     "arma": "Cajado",
+     "dps": 533902,
+     "ehp": 59840
+    },
+    {
+     "gema": "Firestorm",
+     "arma": "Varinha e foco",
+     "dps": 519636,
+     "ehp": 58899
+    },
+    {
+     "gema": "Plasma Blast",
+     "arma": "Besta",
+     "dps": 499649,
+     "ehp": 61809
+    }
+   ],
+   "calculadoEm": "2026-12-21"
   },
   "atributos": {
    "Dex": 3,
@@ -33212,6 +37397,260 @@
     }
    ]
   },
+  "endgame": {
+   "mesma": false,
+   "gema": "Plasma Blast",
+   "arma": "Besta com 1 de vida (Chaos Inoculation)",
+   "suportes": [
+    "Lightning Attunement",
+    "Elemental Penetration",
+    "Elemental Armament II",
+    "Deliberation",
+    "Close Combat II"
+   ],
+   "dps": 718469,
+   "ehp": 65986,
+   "esta": {
+    "dps": 412571,
+    "ehp": 86113
+   },
+   "tirar": [
+    "Lucidity",
+    "Agile Succession",
+    "Inner Faith",
+    "The Soul Meridian",
+    "Chakra of Thought",
+    "Flow State",
+    "Autumn Forest",
+    "Stylebender",
+    "Staggering Palm",
+    "Escape Velocity",
+    "Material Solidification",
+    "Tempered Mind"
+   ],
+   "por": [
+    "Stand and Deliver",
+    "Exploit",
+    "Killer Instinct",
+    "Sand in the Eyes",
+    "Chaos Inoculation",
+    "Careful Consideration",
+    "Frazzled",
+    "Catalysis",
+    "Giantslayer",
+    "Flash Storm"
+   ],
+   "pontosMudam": 74,
+   "ascTirar": [
+    "Accuracy"
+   ],
+   "ascPor": [
+    "Elemental Damage"
+   ],
+   "escada": [
+    {
+     "slot": "Arma",
+     "slotEn": "Weapon 1",
+     "base": "Trarthan Cannon",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "179% increased Physical Damage",
+      "Adds 51 to 86 Physical Damage",
+      "+5 to Level of all Projectile Skills",
+      "Adds 18 to 328 Lightning Damage",
+      "19% increased Attack Speed",
+      "66% increased Critical Hit Chance"
+     ],
+     "dano": 159.4,
+     "defesa": 0
+    },
+    {
+     "slot": "Amuleto",
+     "slotEn": "Amulet",
+     "base": "Absent Amulet",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+24 to all Attributes",
+      "+45% to Lightning Resistance",
+      "+3 to Level of all Projectile Skills",
+      "50% increased maximum Energy Shield",
+      "+89 to maximum Energy Shield",
+      "50% increased Evasion Rating"
+     ],
+     "dano": 224.5,
+     "defesa": 20.5
+    },
+    {
+     "slot": "Capacete",
+     "slotEn": "Helmet",
+     "base": "Grinning Mask",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "100% increased Evasion and Energy Shield",
+      "+94 to Evasion Rating",
+      "+29 to maximum Energy Shield",
+      "+45% to Cold Resistance",
+      "+45% to Fire Resistance",
+      "42% increased Evasion and Energy Shield",
+      "+49 to maximum Life",
+      "Gain Deflection Rating equal to 23% of Evasion Rating"
+     ],
+     "dano": 224.5,
+     "defesa": 58.6
+    },
+    {
+     "slot": "Peitoral",
+     "slotEn": "Body Armour",
+     "base": "Assassin Garb",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "110% increased Evasion and Energy Shield",
+      "+161 to Evasion Rating",
+      "+48 to maximum Energy Shield",
+      "+50 to Evasion Rating",
+      "+15 to maximum Energy Shield",
+      "42% increased Evasion and Energy Shield",
+      "Gain Deflection Rating equal to 26% of Evasion Rating",
+      "+33 to Dexterity",
+      "+27% to Chaos Resistance"
+     ],
+     "dano": 226.3,
+     "defesa": 96.7
+    },
+    {
+     "slot": "Luvas",
+     "slotEn": "Gloves",
+     "base": "Secured Wraps",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Cold Resistance",
+      "+45% to Lightning Resistance",
+      "16% increased Attack Speed",
+      "100% increased Evasion and Energy Shield",
+      "+78 to Evasion Rating",
+      "+25 to maximum Energy Shield",
+      "42% increased Evasion and Energy Shield",
+      "+49 to maximum Life"
+     ],
+     "dano": 261.1,
+     "defesa": 105.2
+    },
+    {
+     "slot": "Anel",
+     "slotEn": "Ring 1",
+     "base": "Biostatic Ring",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Fire Resistance",
+      "40% increased Lightning Damage",
+      "Adds 4 to 71 Lightning damage to Attacks",
+      "+13 to all Attributes",
+      "Adds 19 to 32 Physical Damage to Attacks",
+      "+33 to Dexterity"
+     ],
+     "dano": 324.3,
+     "defesa": 98.8
+    },
+    {
+     "slot": "Botas",
+     "slotEn": "Boots",
+     "base": "Daggerfoot Shoes",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Fire Resistance",
+      "+45% to Lightning Resistance",
+      "100% increased Evasion and Energy Shield",
+      "+78 to Evasion Rating",
+      "+25 to maximum Energy Shield",
+      "Gain Deflection Rating equal to 23% of Evasion Rating",
+      "42% increased Evasion and Energy Shield",
+      "+136 to Stun Threshold"
+     ],
+     "dano": 324.3,
+     "defesa": 130.8
+    },
+    {
+     "slot": "Segundo anel",
+     "slotEn": "Ring 2",
+     "base": "Biostatic Ring",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Cold Resistance",
+      "40% increased Lightning Damage",
+      "Adds 4 to 71 Lightning damage to Attacks",
+      "Adds 19 to 32 Physical Damage to Attacks",
+      "+33 to Dexterity",
+      "+13 to all Attributes"
+     ],
+     "dano": 391.8,
+     "defesa": 123.2
+    },
+    {
+     "slot": "Cinto",
+     "slotEn": "Belt",
+     "base": "Fine Belt",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+89 to maximum Energy Shield",
+      "+351 to Armour",
+      "15% of Damage is taken from Mana before Life",
+      "40% increased Charm Charges gained",
+      "40% increased Flask Charges gained",
+      "25% reduced Charm Charges used"
+     ],
+     "dano": 391.8,
+     "defesa": 135.6
+    }
+   ],
+   "ranking": [
+    {
+     "gema": "Plasma Blast",
+     "arma": "Besta com 1 de vida (Chaos Inoculation)",
+     "dps": 718469,
+     "ehp": 65986
+    },
+    {
+     "gema": "Plasma Blast",
+     "arma": "Besta",
+     "dps": 609501,
+     "ehp": 77844
+    },
+    {
+     "gema": "Firestorm",
+     "arma": "Cajado com 1 de vida (Chaos Inoculation)",
+     "dps": 404842,
+     "ehp": 111738
+    },
+    {
+     "gema": "Rain of Arrows",
+     "arma": "Arco e aljava com 1 de vida (Chaos Inoculation)",
+     "dps": 555083,
+     "ehp": 73147
+    },
+    {
+     "gema": "Rain of Arrows",
+     "arma": "Arco e aljava",
+     "dps": 505389,
+     "ehp": 79879
+    },
+    {
+     "gema": "Oil Barrage",
+     "arma": "Talismã",
+     "dps": 412571,
+     "ehp": 86113
+    }
+   ],
+   "calculadoEm": "2026-12-21"
+  },
   "atributos": {
    "Dex": 13,
    "Int": 6,
@@ -35239,6 +39678,257 @@
      "atributosOk": true
     }
    ]
+  },
+  "endgame": {
+   "mesma": false,
+   "gema": "Plasma Blast",
+   "arma": "Besta",
+   "suportes": [
+    "Elemental Penetration",
+    "Shock",
+    "Lightning Attunement",
+    "Elemental Armament II",
+    "Deliberation"
+   ],
+   "dps": 525539,
+   "ehp": 79608,
+   "esta": {
+    "dps": 656134,
+    "ehp": 60274
+   },
+   "tirar": [
+    "Spectral Ward",
+    "Essence of the Storm",
+    "Flow State",
+    "Tenfold Attacks",
+    "Chakra of Impact",
+    "Wild Storm",
+    "Chakra of Rhythm",
+    "Killer Instinct",
+    "First Teachings of the Keeper",
+    "Concussive Attack",
+    "Brain Storm",
+    "Exposed to the Storm",
+    "Nature's Bite",
+    "Patient Barrier",
+    "Chakra of Thought",
+    "First Principle of the Hollow",
+    "Chaos Inoculation"
+   ],
+   "por": [
+    "Trained Deflection",
+    "Agile Succession",
+    "Enduring Deflection",
+    "Life from Death",
+    "Forces of Nature",
+    "Captivating Companionship",
+    "Careful Consideration",
+    "Inspiring Ally",
+    "Catalysis",
+    "Giantslayer",
+    "Sturdy Ally",
+    "The Wild Cat",
+    "Stand and Deliver"
+   ],
+   "pontosMudam": 85,
+   "ascTirar": [],
+   "ascPor": [],
+   "escada": [
+    {
+     "slot": "Arma",
+     "slotEn": "Weapon 1",
+     "base": "Trarthan Cannon",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "179% increased Physical Damage",
+      "Adds 51 to 86 Physical Damage",
+      "+5 to Level of all Projectile Skills",
+      "Adds 18 to 328 Lightning Damage",
+      "19% increased Attack Speed",
+      "66% increased Critical Hit Chance"
+     ],
+     "dano": 159.3,
+     "defesa": 0
+    },
+    {
+     "slot": "Amuleto",
+     "slotEn": "Amulet",
+     "base": "Absent Amulet",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+24 to all Attributes",
+      "+45% to Lightning Resistance",
+      "+3 to Level of all Projectile Skills",
+      "+159 to maximum Life",
+      "8% increased maximum Life",
+      "50% increased Evasion Rating"
+     ],
+     "dano": 224.4,
+     "defesa": 24.6
+    },
+    {
+     "slot": "Segundo anel",
+     "slotEn": "Ring 2",
+     "base": "Biostatic Ring",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Cold Resistance",
+      "40% increased Lightning Damage",
+      "Adds 4 to 71 Lightning damage to Attacks",
+      "+139 to maximum Life",
+      "+27% to Chaos Resistance",
+      "+33 to Strength"
+     ],
+     "dano": 263.7,
+     "defesa": 40.8
+    },
+    {
+     "slot": "Cinto",
+     "slotEn": "Belt",
+     "base": "Fine Belt",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "15% of Damage is taken from Mana before Life",
+      "+179 to maximum Life",
+      "+27% to Chaos Resistance",
+      "+89 to maximum Energy Shield",
+      "+36 to Strength",
+      "40% increased Charm Charges gained"
+     ],
+     "dano": 263.7,
+     "defesa": 84.5
+    },
+    {
+     "slot": "Anel",
+     "slotEn": "Ring 1",
+     "base": "Biostatic Ring",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Fire Resistance",
+      "40% increased Lightning Damage",
+      "Adds 4 to 71 Lightning damage to Attacks",
+      "+139 to maximum Life",
+      "+27% to Chaos Resistance",
+      "+33 to Strength"
+     ],
+     "dano": 305.4,
+     "defesa": 102.4
+    },
+    {
+     "slot": "Luvas",
+     "slotEn": "Gloves",
+     "base": "Polished Bracers",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Cold Resistance",
+      "+45% to Lightning Resistance",
+      "16% increased Attack Speed",
+      "Adds 4 to 71 Lightning damage to Attacks",
+      "+159 to maximum Life",
+      "+176 to Evasion Rating"
+     ],
+     "dano": 375.7,
+     "defesa": 107.1
+    },
+    {
+     "slot": "Peitoral",
+     "slotEn": "Body Armour",
+     "base": "Slipstrike Vest",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "110% increased Evasion Rating",
+      "+300 to Evasion Rating",
+      "+90 to Evasion Rating",
+      "42% increased Evasion Rating",
+      "+27% to Chaos Resistance",
+      "+45% to Cold Resistance",
+      "+33 to Dexterity"
+     ],
+     "dano": 375.7,
+     "defesa": 157.7
+    },
+    {
+     "slot": "Capacete",
+     "slotEn": "Helmet",
+     "base": "Freebooter Cap",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Cold Resistance",
+      "+45% to Fire Resistance",
+      "100% increased Evasion Rating",
+      "+207 to Evasion Rating",
+      "42% increased Evasion Rating",
+      "+49 to maximum Life",
+      "34% increased Critical Hit Chance"
+     ],
+     "dano": 390.9,
+     "defesa": 177.8
+    },
+    {
+     "slot": "Botas",
+     "slotEn": "Boots",
+     "base": "Drakeskin Boots",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Fire Resistance",
+      "+45% to Lightning Resistance",
+      "100% increased Evasion Rating",
+      "+176 to Evasion Rating",
+      "+159 to maximum Life",
+      "Gain Deflection Rating equal to 23% of Evasion Rating"
+     ],
+     "dano": 390.9,
+     "defesa": 197.9
+    }
+   ],
+   "ranking": [
+    {
+     "gema": "Plasma Blast",
+     "arma": "Besta",
+     "dps": 525539,
+     "ehp": 79608
+    },
+    {
+     "gema": "Plasma Blast",
+     "arma": "Besta com 1 de vida (Chaos Inoculation)",
+     "dps": 656134,
+     "ehp": 60274
+    },
+    {
+     "gema": "Rain of Arrows",
+     "arma": "Arco e aljava",
+     "dps": 507563,
+     "ehp": 77667
+    },
+    {
+     "gema": "Rain of Arrows",
+     "arma": "Arco e aljava com 1 de vida (Chaos Inoculation)",
+     "dps": 414255,
+     "ehp": 89966
+    },
+    {
+     "gema": "Firestorm",
+     "arma": "Varinha e foco com 1 de vida (Chaos Inoculation)",
+     "dps": 364156,
+     "ehp": 98815
+    },
+    {
+     "gema": "Sunder",
+     "arma": "Maça de duas mãos com 1 de vida (Chaos Inoculation)",
+     "dps": 355460,
+     "ehp": 92074
+    }
+   ],
+   "calculadoEm": "2026-12-21"
   },
   "atributos": {
    "Dex": 2,
@@ -37368,6 +42058,249 @@
     }
    ]
   },
+  "endgame": {
+   "mesma": true,
+   "gema": "Rain of Arrows",
+   "arma": "Arco e aljava com 1 de vida (Chaos Inoculation)",
+   "suportes": [
+    "Concentrated Area",
+    "Hourglass",
+    "Pure Brutality",
+    "Deliberation",
+    "Heft"
+   ],
+   "dps": 526906,
+   "ehp": 98548,
+   "esta": {
+    "dps": 526906,
+    "ehp": 98548
+   },
+   "tirar": [],
+   "por": [],
+   "pontosMudam": 0,
+   "ascTirar": [],
+   "ascPor": [],
+   "escada": [
+    {
+     "slot": "Arma",
+     "slotEn": "Weapon 1",
+     "base": "Warmonger Bow",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "179% increased Physical Damage",
+      "Adds 39 to 66 Physical Damage",
+      "+4 to Level of all Projectile Skills",
+      "79% increased Physical Damage",
+      "+200 to Accuracy Rating",
+      "66% increased Critical Hit Chance",
+      "+25% to Critical Damage Bonus"
+     ],
+     "dano": 64,
+     "defesa": 0
+    },
+    {
+     "slot": "Amuleto",
+     "slotEn": "Amulet",
+     "base": "Absent Amulet",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+24 to all Attributes",
+      "+3 to Level of all Projectile Skills",
+      "+45% to Lightning Resistance",
+      "50% increased maximum Energy Shield",
+      "+89 to maximum Energy Shield",
+      "50% increased Evasion Rating"
+     ],
+     "dano": 99,
+     "defesa": 18.2
+    },
+    {
+     "slot": "Peitoral",
+     "slotEn": "Body Armour",
+     "base": "Assassin Garb",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "110% increased Evasion and Energy Shield",
+      "+161 to Evasion Rating",
+      "+48 to maximum Energy Shield",
+      "+50 to Evasion Rating",
+      "+15 to maximum Energy Shield",
+      "42% increased Evasion and Energy Shield",
+      "Gain Deflection Rating equal to 26% of Evasion Rating",
+      "+33 to Intelligence",
+      "+27% to Chaos Resistance"
+     ],
+     "dano": 99,
+     "defesa": 60.8
+    },
+    {
+     "slot": "Mão secundária",
+     "slotEn": "Weapon 2",
+     "base": "Visceral Quiver",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "45% increased Damage with Bow Skills",
+      "+1 to Level of all Projectile Skills",
+      "Adds 19 to 32 Physical Damage to Attacks",
+      "39% increased Critical Damage Bonus for Attack Damage",
+      "38% increased Critical Hit Chance for Attacks",
+      "Adds 3 to 59 Lightning damage to Attacks"
+     ],
+     "dano": 153.7,
+     "defesa": 60.8
+    },
+    {
+     "slot": "Anel",
+     "slotEn": "Ring 1",
+     "base": "Biostatic Ring",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Fire Resistance",
+      "+233 to Evasion Rating",
+      "Adds 19 to 32 Physical Damage to Attacks",
+      "+179 to maximum Mana",
+      "+33 to Intelligence",
+      "+13 to all Attributes"
+     ],
+     "dano": 168.2,
+     "defesa": 74.1
+    },
+    {
+     "slot": "Segundo anel",
+     "slotEn": "Ring 2",
+     "base": "Biostatic Ring",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Cold Resistance",
+      "Adds 19 to 32 Physical Damage to Attacks",
+      "+233 to Evasion Rating",
+      "+179 to maximum Mana",
+      "+33 to Intelligence",
+      "+13 to all Attributes"
+     ],
+     "dano": 182.7,
+     "defesa": 87.7
+    },
+    {
+     "slot": "Capacete",
+     "slotEn": "Helmet",
+     "base": "Grinning Mask",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Fire Resistance",
+      "100% increased Evasion and Energy Shield",
+      "+94 to Evasion Rating",
+      "+29 to maximum Energy Shield",
+      "+45% to Cold Resistance",
+      "Gain Deflection Rating equal to 23% of Evasion Rating",
+      "42% increased Evasion and Energy Shield",
+      "+39 to maximum Mana"
+     ],
+     "dano": 182.7,
+     "defesa": 108.7
+    },
+    {
+     "slot": "Botas",
+     "slotEn": "Boots",
+     "base": "Daggerfoot Shoes",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Fire Resistance",
+      "+45% to Lightning Resistance",
+      "Gain Deflection Rating equal to 23% of Evasion Rating",
+      "100% increased Evasion and Energy Shield",
+      "+78 to Evasion Rating",
+      "+25 to maximum Energy Shield",
+      "42% increased Evasion and Energy Shield",
+      "+136 to Stun Threshold"
+     ],
+     "dano": 182.7,
+     "defesa": 134
+    },
+    {
+     "slot": "Cinto",
+     "slotEn": "Belt",
+     "base": "Fine Belt",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+89 to maximum Energy Shield",
+      "+351 to Armour",
+      "+124 to maximum Mana",
+      "40% increased Charm Charges gained",
+      "40% increased Flask Charges gained",
+      "25% reduced Charm Charges used"
+     ],
+     "dano": 182.7,
+     "defesa": 147.3
+    },
+    {
+     "slot": "Luvas",
+     "slotEn": "Gloves",
+     "base": "Secured Wraps",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Cold Resistance",
+      "+33 to Intelligence",
+      "+45% to Lightning Resistance",
+      "Adds 19 to 32 Physical Damage to Attacks",
+      "100% increased Evasion and Energy Shield",
+      "+78 to Evasion Rating",
+      "+25 to maximum Energy Shield"
+     ],
+     "dano": 194.4,
+     "defesa": 137.9
+    }
+   ],
+   "ranking": [
+    {
+     "gema": "Plasma Blast",
+     "arma": "Besta com 1 de vida (Chaos Inoculation)",
+     "dps": 697152,
+     "ehp": 74322
+    },
+    {
+     "gema": "Rain of Arrows",
+     "arma": "Arco e aljava com 1 de vida (Chaos Inoculation)",
+     "dps": 526906,
+     "ehp": 98548
+    },
+    {
+     "gema": "Firestorm",
+     "arma": "Cajado com 1 de vida (Chaos Inoculation)",
+     "dps": 634765,
+     "ehp": 56298
+    },
+    {
+     "gema": "Plasma Blast",
+     "arma": "Besta",
+     "dps": 514445,
+     "ehp": 69421
+    },
+    {
+     "gema": "Rain of Arrows",
+     "arma": "Arco e aljava",
+     "dps": 430733,
+     "ehp": 77526
+    },
+    {
+     "gema": "Bone Cage",
+     "arma": "Varinha e foco com 1 de vida (Chaos Inoculation)",
+     "dps": 440982,
+     "ehp": 71353
+    }
+   ],
+   "calculadoEm": "2026-12-21"
+  },
   "atributos": {
    "Dex": 22,
    "Int": 20,
@@ -39391,6 +44324,244 @@
      "atributosOk": true
     }
    ]
+  },
+  "endgame": {
+   "mesma": true,
+   "gema": "Rain of Arrows",
+   "arma": "Arco e aljava",
+   "suportes": [
+    "Brutality II",
+    "Concentrated Area",
+    "Hourglass",
+    "Deliberation",
+    "Heft"
+   ],
+   "dps": 511294,
+   "ehp": 79537,
+   "esta": {
+    "dps": 511294,
+    "ehp": 79537
+   },
+   "tirar": [],
+   "por": [],
+   "pontosMudam": 0,
+   "ascTirar": [],
+   "ascPor": [],
+   "escada": [
+    {
+     "slot": "Arma",
+     "slotEn": "Weapon 1",
+     "base": "Warmonger Bow",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+33 to Dexterity",
+      "179% increased Physical Damage",
+      "Adds 39 to 66 Physical Damage",
+      "35% reduced Attribute Requirements",
+      "+4 to Level of all Projectile Skills",
+      "79% increased Physical Damage",
+      "+200 to Accuracy Rating"
+     ],
+     "dano": 61.1,
+     "defesa": 0
+    },
+    {
+     "slot": "Amuleto",
+     "slotEn": "Amulet",
+     "base": "Absent Amulet",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+24 to all Attributes",
+      "+33 to Dexterity",
+      "+3 to Level of all Projectile Skills",
+      "+159 to maximum Life",
+      "8% increased maximum Life",
+      "50% increased Armour"
+     ],
+     "dano": 95.5,
+     "defesa": 3.2
+    },
+    {
+     "slot": "Peitoral",
+     "slotEn": "Body Armour",
+     "base": "Death Mail",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "110% increased Armour and Evasion",
+      "+250 to maximum Life",
+      "+170 to Armour",
+      "+161 to Evasion Rating",
+      "Gain Deflection Rating equal to 26% of Evasion Rating",
+      "+50% of Armour also applies to Elemental Damage",
+      "+33 to Strength"
+     ],
+     "dano": 95.5,
+     "defesa": 35.7
+    },
+    {
+     "slot": "Cinto",
+     "slotEn": "Belt",
+     "base": "Fine Belt",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "15% of Damage is taken from Mana before Life",
+      "+179 to maximum Life",
+      "+351 to Armour",
+      "+27% to Chaos Resistance",
+      "+36 to Strength",
+      "40% increased Charm Charges gained"
+     ],
+     "dano": 95.5,
+     "defesa": 72.8
+    },
+    {
+     "slot": "Mão secundária",
+     "slotEn": "Weapon 2",
+     "base": "Visceral Quiver",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+33 to Dexterity",
+      "45% increased Damage with Bow Skills",
+      "+1 to Level of all Projectile Skills",
+      "Adds 19 to 32 Physical Damage to Attacks",
+      "38% increased Critical Hit Chance for Attacks",
+      "Adds 3 to 59 Lightning damage to Attacks"
+     ],
+     "dano": 136.2,
+     "defesa": 76.9
+    },
+    {
+     "slot": "Anel",
+     "slotEn": "Ring 1",
+     "base": "Biostatic Ring",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Fire Resistance",
+      "+45% to Lightning Resistance",
+      "+27% to Chaos Resistance",
+      "+139 to maximum Life",
+      "Adds 19 to 32 Physical Damage to Attacks",
+      "Adds 4 to 71 Lightning damage to Attacks"
+     ],
+     "dano": 152.7,
+     "defesa": 99.8
+    },
+    {
+     "slot": "Luvas",
+     "slotEn": "Gloves",
+     "base": "Blacksteel Gauntlets",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+43% of Armour also applies to Elemental Damage",
+      "+45% to Lightning Resistance",
+      "+45% to Cold Resistance",
+      "+159 to maximum Life",
+      "Adds 19 to 32 Physical Damage to Attacks",
+      "Adds 4 to 71 Lightning damage to Attacks"
+     ],
+     "dano": 169.3,
+     "defesa": 109.6
+    },
+    {
+     "slot": "Segundo anel",
+     "slotEn": "Ring 2",
+     "base": "Biostatic Ring",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Cold Resistance",
+      "+139 to maximum Life",
+      "Adds 19 to 32 Physical Damage to Attacks",
+      "+27% to Chaos Resistance",
+      "+33 to Strength",
+      "Adds 4 to 71 Lightning damage to Attacks"
+     ],
+     "dano": 185.8,
+     "defesa": 118.6
+    },
+    {
+     "slot": "Capacete",
+     "slotEn": "Helmet",
+     "base": "Gladiatorial Helm",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Fire Resistance",
+      "+45% to Cold Resistance",
+      "+179 to maximum Life",
+      "100% increased Armour and Evasion",
+      "+43% of Armour also applies to Elemental Damage",
+      "+102 to Armour",
+      "+94 to Evasion Rating"
+     ],
+     "dano": 185.8,
+     "defesa": 141.2
+    },
+    {
+     "slot": "Botas",
+     "slotEn": "Boots",
+     "base": "Blacksteel Sabatons",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Fire Resistance",
+      "100% increased Armour and Evasion",
+      "+43% of Armour also applies to Elemental Damage",
+      "+45% to Lightning Resistance",
+      "+159 to maximum Life",
+      "+85 to Armour",
+      "+78 to Evasion Rating"
+     ],
+     "dano": 185.8,
+     "defesa": 157.2
+    }
+   ],
+   "ranking": [
+    {
+     "gema": "Rain of Arrows",
+     "arma": "Arco e aljava",
+     "dps": 511294,
+     "ehp": 79537
+    },
+    {
+     "gema": "Plasma Blast",
+     "arma": "Besta",
+     "dps": 504316,
+     "ehp": 70793
+    },
+    {
+     "gema": "Sunder",
+     "arma": "Maça de uma mão e escudo",
+     "dps": 211523,
+     "ehp": 183512
+    },
+    {
+     "gema": "Firestorm",
+     "arma": "Varinha e foco",
+     "dps": 211852,
+     "ehp": 192977
+    },
+    {
+     "gema": "Firestorm",
+     "arma": "Cajado com 1 de vida (Chaos Inoculation)",
+     "dps": 368136,
+     "ehp": 86424
+    },
+    {
+     "gema": "Oil Barrage",
+     "arma": "Talismã",
+     "dps": 402033,
+     "ehp": 75249
+    }
+   ],
+   "calculadoEm": "2026-12-21"
   },
   "atributos": {
    "Dex": 21,
@@ -41713,6 +46884,300 @@
     }
    ]
   },
+  "endgame": {
+   "mesma": false,
+   "gema": "Sunder",
+   "arma": "Maça de uma mão e escudo",
+   "suportes": [
+    "Heavy Swing",
+    "Pure Brutality",
+    "Concentrated Area",
+    "Close Combat II",
+    "Heft"
+   ],
+   "dps": 125079,
+   "ehp": 820539,
+   "esta": {
+    "dps": 569624,
+    "ehp": 79091
+   },
+   "tirar": [
+    "Spectral Ward",
+    "Honed Blade",
+    "Shimmering",
+    "Mindful Awareness",
+    "First Teachings of the Keeper",
+    "Clean Shot",
+    "First Principle of the Hollow",
+    "Concussive Attack",
+    "Ricochet",
+    "Killer Instinct",
+    "Step Like Mist",
+    "Heavy Ammunition",
+    "High Alert",
+    "Remorseless",
+    "Careful Aim",
+    "Subterfuge Mask",
+    "Patient Barrier",
+    "Blinding Strike",
+    "Material Solidification",
+    "Blur",
+    "Chaos Inoculation",
+    "Stylebender"
+   ],
+   "por": [
+    "Tolerant Equipment",
+    "Mutewind Agility",
+    "Unexpected Finesse",
+    "Afterimage",
+    "Battle-hardened",
+    "Relentless",
+    "Knight of Izaro",
+    "Sturdy Metal",
+    "Defiance",
+    "Backup Plan",
+    "Insulated Treads",
+    "Devastation",
+    "Redblade Discipline",
+    "Strong Chin",
+    "Leather Bound Gauntlets",
+    "General's Bindings",
+    "Paranoia",
+    "Knight of Chitus",
+    "Feel no Pain",
+    "Smash",
+    "Giantslayer",
+    "Careful Consideration",
+    "Coated Arms",
+    "Path of the Renegade",
+    "Brutal",
+    "Quick Sand",
+    "Knight of Tarcus",
+    "Brinerot Ferocity"
+   ],
+   "pontosMudam": 113,
+   "ascTirar": [],
+   "ascPor": [],
+   "escada": [
+    {
+     "slot": "Mão secundária",
+     "slotEn": "Weapon 2",
+     "base": "Tawhoan Tower Shield",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "30% increased Block chance",
+      "+50% of Armour also applies to Elemental Damage",
+      "8% additional Physical Damage Reduction",
+      "+277 to Armour",
+      "110% increased Armour",
+      "+33 to Strength"
+     ],
+     "dano": 2.1,
+     "defesa": 91.2
+    },
+    {
+     "slot": "Arma",
+     "slotEn": "Weapon 1",
+     "base": "Fortified Hammer",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "179% increased Physical Damage",
+      "Adds 39 to 66 Physical Damage",
+      "+4 to Level of all Melee Skills",
+      "79% increased Physical Damage",
+      "+200 to Accuracy Rating",
+      "66% increased Critical Hit Chance",
+      "+33 to Strength"
+     ],
+     "dano": 68.3,
+     "defesa": 91.8
+    },
+    {
+     "slot": "Peitoral",
+     "slotEn": "Body Armour",
+     "base": "Death Mail",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "110% increased Armour and Evasion",
+      "+170 to Armour",
+      "+161 to Evasion Rating",
+      "+250 to maximum Life",
+      "+50% of Armour also applies to Elemental Damage",
+      "+33 to Strength",
+      "+27% to Chaos Resistance"
+     ],
+     "dano": 68.3,
+     "defesa": 192.1
+    },
+    {
+     "slot": "Luvas",
+     "slotEn": "Gloves",
+     "base": "Blacksteel Gauntlets",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+2 to Level of all Melee Skills",
+      "+45% to Cold Resistance",
+      "+45% to Lightning Resistance",
+      "100% increased Armour and Evasion",
+      "+85 to Armour",
+      "+78 to Evasion Rating",
+      "42% increased Armour and Evasion",
+      "+49 to maximum Life"
+     ],
+     "dano": 95.3,
+     "defesa": 257
+    },
+    {
+     "slot": "Cinto",
+     "slotEn": "Belt",
+     "base": "Fine Belt",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "15% of Damage is taken from Mana before Life",
+      "+27% to Chaos Resistance",
+      "+179 to maximum Life",
+      "+351 to Armour",
+      "+36 to Strength",
+      "40% increased Charm Charges gained"
+     ],
+     "dano": 95.3,
+     "defesa": 364.1
+    },
+    {
+     "slot": "Segundo anel",
+     "slotEn": "Ring 2",
+     "base": "Biostatic Ring",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Cold Resistance",
+      "+27% to Chaos Resistance",
+      "+139 to maximum Life",
+      "+233 to Evasion Rating",
+      "Adds 19 to 32 Physical Damage to Attacks",
+      "+33 to Strength"
+     ],
+     "dano": 104.3,
+     "defesa": 417
+    },
+    {
+     "slot": "Botas",
+     "slotEn": "Boots",
+     "base": "Blacksteel Sabatons",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Fire Resistance",
+      "+45% to Lightning Resistance",
+      "100% increased Armour and Evasion",
+      "+85 to Armour",
+      "+78 to Evasion Rating",
+      "+43% of Armour also applies to Elemental Damage",
+      "42% increased Armour and Evasion",
+      "+136 to Stun Threshold"
+     ],
+     "dano": 104.3,
+     "defesa": 531.6
+    },
+    {
+     "slot": "Anel",
+     "slotEn": "Ring 1",
+     "base": "Biostatic Ring",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+33 to Intelligence",
+      "+45% to Fire Resistance",
+      "+45% to Lightning Resistance",
+      "+139 to maximum Life",
+      "Adds 19 to 32 Physical Damage to Attacks",
+      "+233 to Evasion Rating"
+     ],
+     "dano": 113.2,
+     "defesa": 599.9
+    },
+    {
+     "slot": "Amuleto",
+     "slotEn": "Amulet",
+     "base": "Absent Amulet",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+24 to all Attributes",
+      "+33 to Intelligence",
+      "+33 to Dexterity",
+      "50% increased Evasion Rating",
+      "8% increased maximum Life",
+      "+159 to maximum Life"
+     ],
+     "dano": 113.2,
+     "defesa": 755.1
+    },
+    {
+     "slot": "Capacete",
+     "slotEn": "Helmet",
+     "base": "Gladiatorial Helm",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "100% increased Armour and Evasion",
+      "+45% to Cold Resistance",
+      "+45% to Fire Resistance",
+      "+102 to Armour",
+      "+94 to Evasion Rating",
+      "42% increased Armour and Evasion",
+      "+49 to maximum Life",
+      "+27% to Chaos Resistance"
+     ],
+     "dano": 113.2,
+     "defesa": 827.5
+    }
+   ],
+   "ranking": [
+    {
+     "gema": "Sunder",
+     "arma": "Maça de uma mão e escudo",
+     "dps": 125079,
+     "ehp": 820539
+    },
+    {
+     "gema": "Plasma Blast",
+     "arma": "Besta",
+     "dps": 517638,
+     "ehp": 130562
+    },
+    {
+     "gema": "Rain of Arrows",
+     "arma": "Arco e aljava",
+     "dps": 397424,
+     "ehp": 146989
+    },
+    {
+     "gema": "Supercharged Slam",
+     "arma": "Maça de duas mãos",
+     "dps": 321448,
+     "ehp": 164796
+    },
+    {
+     "gema": "Oil Barrage",
+     "arma": "Talismã",
+     "dps": 318212,
+     "ehp": 169008
+    },
+    {
+     "gema": "Rain of Arrows",
+     "arma": "Arco e aljava com 1 de vida (Chaos Inoculation)",
+     "dps": 569624,
+     "ehp": 79091
+    }
+   ],
+   "calculadoEm": "2026-12-21"
+  },
   "atributos": {
    "Dex": 22,
    "Int": 5,
@@ -43661,6 +49126,286 @@
      "atributosOk": true
     }
    ]
+  },
+  "endgame": {
+   "mesma": false,
+   "gema": "Sunder",
+   "arma": "Maça de uma mão e escudo",
+   "suportes": [
+    "Heavy Swing",
+    "Pure Brutality",
+    "Concentrated Area",
+    "Heft",
+    "Close Combat II"
+   ],
+   "dps": 287515,
+   "ehp": 611446,
+   "esta": {
+    "dps": 428509,
+    "ehp": 322684
+   },
+   "tirar": [
+    "Overwhelm",
+    "Mutewind Agility",
+    "Passthrough Rounds",
+    "Saqawal's Talon",
+    "Leather Bound Gauntlets",
+    "Remorseless",
+    "Saqawal's Hide",
+    "General's Bindings",
+    "Giantslayer",
+    "Redblade Discipline",
+    "Quick Sand",
+    "Ricochet",
+    "Path of the Renegade",
+    "Brinerot Ferocity"
+   ],
+   "por": [
+    "Coated Arms",
+    "Defender's Resolve",
+    "Smash",
+    "Relentless",
+    "Impair",
+    "Sturdy Metal",
+    "Behemoth",
+    "Crushing Verdict",
+    "Devastation",
+    "Unstoppable Barrier",
+    "Prism Guard",
+    "Paranoia",
+    "Split the Earth",
+    "Brutal",
+    "Impact Force"
+   ],
+   "pontosMudam": 75,
+   "ascTirar": [
+    "Advanced Thaumaturgy",
+    "Skill Gem Quality"
+   ],
+   "ascPor": [
+    "Integrated Efficiency",
+    "Reduced Attribute Requirements"
+   ],
+   "escada": [
+    {
+     "slot": "Arma",
+     "slotEn": "Weapon 1",
+     "base": "Fortified Hammer",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "179% increased Physical Damage",
+      "Adds 39 to 66 Physical Damage",
+      "+4 to Level of all Melee Skills",
+      "79% increased Physical Damage",
+      "+200 to Accuracy Rating",
+      "66% increased Critical Hit Chance",
+      "+33 to Strength"
+     ],
+     "dano": 73,
+     "defesa": -0.2
+    },
+    {
+     "slot": "Mão secundária",
+     "slotEn": "Weapon 2",
+     "base": "Tawhoan Tower Shield",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+50% of Armour also applies to Elemental Damage",
+      "8% additional Physical Damage Reduction",
+      "+199 to maximum Life",
+      "+27% to Chaos Resistance",
+      "+277 to Armour",
+      "110% increased Armour"
+     ],
+     "dano": 73,
+     "defesa": 78.2
+    },
+    {
+     "slot": "Peitoral",
+     "slotEn": "Body Armour",
+     "base": "Death Mail",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "110% increased Armour and Evasion",
+      "+170 to Armour",
+      "+161 to Evasion Rating",
+      "+52 to Armour",
+      "+50 to Evasion Rating",
+      "42% increased Armour and Evasion",
+      "Gain Deflection Rating equal to 26% of Evasion Rating",
+      "+50% of Armour also applies to Elemental Damage",
+      "+33 to Strength"
+     ],
+     "dano": 73,
+     "defesa": 191.3
+    },
+    {
+     "slot": "Amuleto",
+     "slotEn": "Amulet",
+     "base": "Absent Amulet",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+24 to all Attributes",
+      "+33 to Intelligence",
+      "+3 to Level of all Melee Skills",
+      "50% increased Armour",
+      "+159 to maximum Life",
+      "50% increased Evasion Rating"
+     ],
+     "dano": 116.4,
+     "defesa": 227.3
+    },
+    {
+     "slot": "Luvas",
+     "slotEn": "Gloves",
+     "base": "Blacksteel Gauntlets",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+2 to Level of all Melee Skills",
+      "+45% to Cold Resistance",
+      "+45% to Lightning Resistance",
+      "100% increased Armour and Evasion",
+      "+85 to Armour",
+      "+78 to Evasion Rating",
+      "42% increased Armour and Evasion",
+      "+49 to maximum Life"
+     ],
+     "dano": 151.1,
+     "defesa": 267.3
+    },
+    {
+     "slot": "Cinto",
+     "slotEn": "Belt",
+     "base": "Fine Belt",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+27% to Chaos Resistance",
+      "15% of Damage is taken from Mana before Life",
+      "+179 to maximum Life",
+      "+351 to Armour",
+      "+36 to Strength",
+      "40% increased Charm Charges gained"
+     ],
+     "dano": 151.1,
+     "defesa": 375.7
+    },
+    {
+     "slot": "Capacete",
+     "slotEn": "Helmet",
+     "base": "Gladiatorial Helm",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "100% increased Armour and Evasion",
+      "+45% to Cold Resistance",
+      "+45% to Fire Resistance",
+      "+102 to Armour",
+      "+94 to Evasion Rating",
+      "42% increased Armour and Evasion",
+      "+49 to maximum Life",
+      "Gain Deflection Rating equal to 23% of Evasion Rating"
+     ],
+     "dano": 151.1,
+     "defesa": 497.3
+    },
+    {
+     "slot": "Anel",
+     "slotEn": "Ring 1",
+     "base": "Biostatic Ring",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+33 to Intelligence",
+      "+45% to Fire Resistance",
+      "+45% to Lightning Resistance",
+      "+233 to Evasion Rating",
+      "+139 to maximum Life",
+      "Adds 19 to 32 Physical Damage to Attacks"
+     ],
+     "dano": 162.7,
+     "defesa": 603.5
+    },
+    {
+     "slot": "Segundo anel",
+     "slotEn": "Ring 2",
+     "base": "Biostatic Ring",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+27% to Chaos Resistance",
+      "+45% to Cold Resistance",
+      "+233 to Evasion Rating",
+      "+139 to maximum Life",
+      "Adds 19 to 32 Physical Damage to Attacks",
+      "+33 to Strength"
+     ],
+     "dano": 174.2,
+     "defesa": 764.4
+    },
+    {
+     "slot": "Botas",
+     "slotEn": "Boots",
+     "base": "Blacksteel Sabatons",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Fire Resistance",
+      "+45% to Lightning Resistance",
+      "+43% of Armour also applies to Elemental Damage",
+      "100% increased Armour and Evasion",
+      "+85 to Armour",
+      "+78 to Evasion Rating",
+      "+159 to maximum Life"
+     ],
+     "dano": 174.2,
+     "defesa": 842.3
+    }
+   ],
+   "ranking": [
+    {
+     "gema": "Sunder",
+     "arma": "Maça de uma mão e escudo",
+     "dps": 287515,
+     "ehp": 611446
+    },
+    {
+     "gema": "Rain of Arrows",
+     "arma": "Arco e aljava",
+     "dps": 428509,
+     "ehp": 322684
+    },
+    {
+     "gema": "Plasma Blast",
+     "arma": "Besta",
+     "dps": 642286,
+     "ehp": 160889
+    },
+    {
+     "gema": "Supercharged Slam",
+     "arma": "Maça de duas mãos",
+     "dps": 376975,
+     "ehp": 228579
+    },
+    {
+     "gema": "Living Bomb",
+     "arma": "Cajado",
+     "dps": 394680,
+     "ehp": 213362
+    },
+    {
+     "gema": "Oil Barrage",
+     "arma": "Talismã",
+     "dps": 351448,
+     "ehp": 218268
+    }
+   ],
+   "calculadoEm": "2026-12-21"
   },
   "atributos": {
    "Dex": 19,
@@ -45823,6 +51568,270 @@
     }
    ]
   },
+  "endgame": {
+   "mesma": false,
+   "gema": "Plasma Blast",
+   "arma": "Besta",
+   "suportes": [
+    "Lightning Attunement",
+    "Elemental Armament II",
+    "Deliberation",
+    "Close Combat II",
+    "Heavy Projectiles II"
+   ],
+   "dps": 671872,
+   "ehp": 62743,
+   "esta": {
+    "dps": 632029,
+    "ehp": 57506
+   },
+   "tirar": [
+    "Honed Blade",
+    "Tempered Mind",
+    "Inner Faith",
+    "Autumn Forest",
+    "Bond of the Cat",
+    "Stand and Deliver",
+    "Pure Energy",
+    "Killer Instinct",
+    "Endured Suffering",
+    "Staggering Palm",
+    "First Principle of the Hollow",
+    "Material Solidification",
+    "First Teachings of the Keeper",
+    "Chaos Inoculation"
+   ],
+   "por": [
+    "Exploit the Elements",
+    "Heavy Buffer",
+    "Flow State",
+    "Sling Shots",
+    "Breaking Point",
+    "Elemental Force",
+    "Enhanced Barrier",
+    "Electric Amplification",
+    "Step Like Mist",
+    "Focused Channel",
+    "Mind Over Matter",
+    "Breath of Lightning",
+    "All Natural",
+    "Pure Power",
+    "Essence of the Storm"
+   ],
+   "pontosMudam": 83,
+   "ascTirar": [
+    "Hollow Resonance Technique",
+    "Area of Effect",
+    "Hollow Focus Technique"
+   ],
+   "ascPor": [
+    "Attack Speed",
+    "Attack Speed",
+    "Martial Adept"
+   ],
+   "escada": [
+    {
+     "slot": "Arma",
+     "slotEn": "Weapon 1",
+     "base": "Trarthan Cannon",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "Adds 18 to 328 Lightning Damage",
+      "179% increased Physical Damage",
+      "Adds 51 to 86 Physical Damage",
+      "+5 to Level of all Projectile Skills",
+      "19% increased Attack Speed",
+      "+33 to Dexterity"
+     ],
+     "dano": 153.7,
+     "defesa": 0.7
+    },
+    {
+     "slot": "Peitoral",
+     "slotEn": "Body Armour",
+     "base": "Assassin Garb",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "110% increased Evasion and Energy Shield",
+      "+161 to Evasion Rating",
+      "+48 to maximum Energy Shield",
+      "+50 to Evasion Rating",
+      "+15 to maximum Energy Shield",
+      "42% increased Evasion and Energy Shield",
+      "Gain Deflection Rating equal to 26% of Evasion Rating",
+      "+33 to Intelligence",
+      "+27% to Chaos Resistance"
+     ],
+     "dano": 164.9,
+     "defesa": 38.7
+    },
+    {
+     "slot": "Luvas",
+     "slotEn": "Gloves",
+     "base": "Secured Wraps",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Cold Resistance",
+      "+45% to Lightning Resistance",
+      "100% increased Evasion and Energy Shield",
+      "16% increased Attack Speed",
+      "+78 to Evasion Rating",
+      "+25 to maximum Energy Shield",
+      "Adds 4 to 71 Lightning damage to Attacks"
+     ],
+     "dano": 213.6,
+     "defesa": 50.1
+    },
+    {
+     "slot": "Segundo anel",
+     "slotEn": "Ring 2",
+     "base": "Biostatic Ring",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Cold Resistance",
+      "40% increased Lightning Damage",
+      "+27% to Chaos Resistance",
+      "Adds 4 to 71 Lightning damage to Attacks",
+      "Adds 19 to 32 Physical Damage to Attacks",
+      "+33 to Strength"
+     ],
+     "dano": 270.8,
+     "defesa": 48.2
+    },
+    {
+     "slot": "Amuleto",
+     "slotEn": "Amulet",
+     "base": "Absent Amulet",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+24 to all Attributes",
+      "+33 to Intelligence",
+      "+45% to Lightning Resistance",
+      "+89 to maximum Energy Shield",
+      "50% increased maximum Energy Shield",
+      "50% increased Evasion Rating"
+     ],
+     "dano": 270.8,
+     "defesa": 76.4
+    },
+    {
+     "slot": "Capacete",
+     "slotEn": "Helmet",
+     "base": "Grinning Mask",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Cold Resistance",
+      "+45% to Fire Resistance",
+      "100% increased Evasion and Energy Shield",
+      "+94 to Evasion Rating",
+      "+29 to maximum Energy Shield",
+      "42% increased Evasion and Energy Shield",
+      "+49 to maximum Life",
+      "Gain Deflection Rating equal to 23% of Evasion Rating"
+     ],
+     "dano": 270.8,
+     "defesa": 115.6
+    },
+    {
+     "slot": "Botas",
+     "slotEn": "Boots",
+     "base": "Daggerfoot Shoes",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Fire Resistance",
+      "+45% to Lightning Resistance",
+      "100% increased Evasion and Energy Shield",
+      "+78 to Evasion Rating",
+      "+25 to maximum Energy Shield",
+      "Gain Deflection Rating equal to 23% of Evasion Rating",
+      "42% increased Evasion and Energy Shield",
+      "+136 to Stun Threshold"
+     ],
+     "dano": 270.8,
+     "defesa": 151.8
+    },
+    {
+     "slot": "Anel",
+     "slotEn": "Ring 1",
+     "base": "Biostatic Ring",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Fire Resistance",
+      "+27% to Chaos Resistance",
+      "40% increased Lightning Damage",
+      "Adds 4 to 71 Lightning damage to Attacks",
+      "+450 to Accuracy Rating",
+      "+33 to Strength"
+     ],
+     "dano": 316.8,
+     "defesa": 159.2
+    },
+    {
+     "slot": "Cinto",
+     "slotEn": "Belt",
+     "base": "Fine Belt",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+27% to Chaos Resistance",
+      "+89 to maximum Energy Shield",
+      "+179 to maximum Life",
+      "+124 to maximum Mana",
+      "+36 to Strength",
+      "40% increased Charm Charges gained"
+     ],
+     "dano": 316.8,
+     "defesa": 180.8
+    }
+   ],
+   "ranking": [
+    {
+     "gema": "Plasma Blast",
+     "arma": "Besta",
+     "dps": 671872,
+     "ehp": 62743
+    },
+    {
+     "gema": "Sunder",
+     "arma": "Maça de uma mão e escudo",
+     "dps": 281679,
+     "ehp": 169747
+    },
+    {
+     "gema": "Firestorm",
+     "arma": "Varinha e foco",
+     "dps": 412671,
+     "ehp": 110623
+    },
+    {
+     "gema": "Rain of Arrows",
+     "arma": "Arco e aljava com 1 de vida (Chaos Inoculation)",
+     "dps": 632029,
+     "ehp": 57506
+    },
+    {
+     "gema": "Bone Cage",
+     "arma": "Cajado",
+     "dps": 440293,
+     "ehp": 87405
+    },
+    {
+     "gema": "Ember Fusillade",
+     "arma": "Varinha e foco",
+     "dps": 414910,
+     "ehp": 90927
+    }
+   ],
+   "calculadoEm": "2026-12-21"
+  },
   "atributos": {
    "Dex": 24,
    "Int": 1,
@@ -47895,6 +53904,290 @@
      "atributosOk": true
     }
    ]
+  },
+  "endgame": {
+   "mesma": false,
+   "gema": "Firestorm",
+   "arma": "Varinha e foco",
+   "suportes": [
+    "Considered Casting",
+    "Concentrated Area",
+    "Hourglass",
+    "Elemental Penetration",
+    "Controlled Destruction"
+   ],
+   "dps": 850536,
+   "ehp": 89901,
+   "esta": {
+    "dps": 466682,
+    "ehp": 71143
+   },
+   "tirar": [
+    "Flow State",
+    "Tenfold Attacks",
+    "Agile Succession",
+    "Inner Faith",
+    "Stand and Deliver",
+    "Chaos Inoculation",
+    "First Teachings of the Keeper",
+    "Autumn Forest",
+    "Honed Blade",
+    "Killer Instinct",
+    "Deep Trance",
+    "Staggering Palm",
+    "Flow Like Water",
+    "Subterfuge Mask",
+    "Endured Suffering",
+    "Bond of the Cat",
+    "First Principle of the Hollow",
+    "Material Solidification",
+    "High Alert",
+    "Maiming Strike"
+   ],
+   "por": [
+    "Exploit the Elements",
+    "Ancient Aegis",
+    "Illuminated Crown",
+    "Essence of the Storm",
+    "Heavy Buffer",
+    "Intense Flames",
+    "Elemental Force",
+    "Mind Over Matter",
+    "Insightfulness",
+    "Stormcharged",
+    "Wildsurge Incantation",
+    "Echoing Flames",
+    "Dimensional Weakspot",
+    "Sacrificial Blood",
+    "All Natural",
+    "Potent Incantation",
+    "Essence of the Mountain",
+    "Bringer of Order",
+    "Shimmering"
+   ],
+   "pontosMudam": 98,
+   "ascTirar": [],
+   "ascPor": [],
+   "escada": [
+    {
+     "slot": "Arma",
+     "slotEn": "Weapon 1",
+     "base": "Dueling Wand",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+4 to Level of all Fire Spell Skills",
+      "57% more Spell Damage",
+      "+3 to Level of all Spell Skills",
+      "+33 to Intelligence",
+      "50% chance when you gain a Power Charge to gain an additional Power Charge",
+      "25% increased Curse Magnitudes"
+     ],
+     "dano": 229.7,
+     "defesa": 1
+    },
+    {
+     "slot": "Amuleto",
+     "slotEn": "Amulet",
+     "base": "Absent Amulet",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+24 to all Attributes",
+      "+3 to Level of all Spell Skills",
+      "+45% to Lightning Resistance",
+      "45% increased Spell Damage",
+      "50% increased Evasion Rating",
+      "+89 to maximum Energy Shield"
+     ],
+     "dano": 429.6,
+     "defesa": 15.8
+    },
+    {
+     "slot": "Mão secundária",
+     "slotEn": "Weapon 2",
+     "base": "Tasalian Focus",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "21% more Spell Damage",
+      "+1 to Level of all Spell Skills",
+      "100% increased Energy Shield",
+      "+27% to Chaos Resistance",
+      "+33 to Intelligence",
+      "+45% to Cold Resistance"
+     ],
+     "dano": 583.8,
+     "defesa": 27.2
+    },
+    {
+     "slot": "Segundo anel",
+     "slotEn": "Ring 2",
+     "base": "Biostatic Ring",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Cold Resistance",
+      "+1 to Level of all Spell Skills",
+      "39% increased Spell Damage",
+      "+179 to maximum Mana",
+      "+233 to Evasion Rating",
+      "+33 to Strength"
+     ],
+     "dano": 753.3,
+     "defesa": 36.4
+    },
+    {
+     "slot": "Peitoral",
+     "slotEn": "Body Armour",
+     "base": "Assassin Garb",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "110% increased Evasion and Energy Shield",
+      "+161 to Evasion Rating",
+      "+48 to maximum Energy Shield",
+      "+50 to Evasion Rating",
+      "+15 to maximum Energy Shield",
+      "42% increased Evasion and Energy Shield",
+      "Gain Deflection Rating equal to 26% of Evasion Rating",
+      "+33 to Intelligence",
+      "+27% to Chaos Resistance"
+     ],
+     "dano": 772.2,
+     "defesa": 92.3
+    },
+    {
+     "slot": "Capacete",
+     "slotEn": "Helmet",
+     "base": "Grinning Mask",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Cold Resistance",
+      "+45% to Fire Resistance",
+      "100% increased Evasion and Energy Shield",
+      "+94 to Evasion Rating",
+      "+29 to maximum Energy Shield",
+      "42% increased Evasion and Energy Shield",
+      "+49 to maximum Life",
+      "Gain Deflection Rating equal to 23% of Evasion Rating"
+     ],
+     "dano": 772.2,
+     "defesa": 129.1
+    },
+    {
+     "slot": "Anel",
+     "slotEn": "Ring 1",
+     "base": "Biostatic Ring",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+1 to Level of all Spell Skills",
+      "39% increased Spell Damage",
+      "+233 to Evasion Rating",
+      "+179 to maximum Mana",
+      "+33 to Intelligence",
+      "+27% to Chaos Resistance"
+     ],
+     "dano": 1007,
+     "defesa": 105.2
+    },
+    {
+     "slot": "Luvas",
+     "slotEn": "Gloves",
+     "base": "Secured Wraps",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Lightning Resistance",
+      "100% increased Evasion and Energy Shield",
+      "+78 to Evasion Rating",
+      "+25 to maximum Energy Shield",
+      "42% increased Evasion and Energy Shield",
+      "+49 to maximum Life",
+      "Gain Deflection Rating equal to 23% of Evasion Rating",
+      "+45% to Fire Resistance"
+     ],
+     "dano": 1007,
+     "defesa": 184.9
+    },
+    {
+     "slot": "Botas",
+     "slotEn": "Boots",
+     "base": "Daggerfoot Shoes",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Fire Resistance",
+      "+45% to Lightning Resistance",
+      "100% increased Evasion and Energy Shield",
+      "+78 to Evasion Rating",
+      "+25 to maximum Energy Shield",
+      "Gain Deflection Rating equal to 23% of Evasion Rating",
+      "42% increased Evasion and Energy Shield",
+      "+136 to Stun Threshold"
+     ],
+     "dano": 1007,
+     "defesa": 223.5
+    },
+    {
+     "slot": "Cinto",
+     "slotEn": "Belt",
+     "base": "Fine Belt",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+27% to Chaos Resistance",
+      "+89 to maximum Energy Shield",
+      "+124 to maximum Mana",
+      "+179 to maximum Life",
+      "+36 to Strength",
+      "40% increased Charm Charges gained"
+     ],
+     "dano": 1053,
+     "defesa": 247.8
+    }
+   ],
+   "ranking": [
+    {
+     "gema": "Firestorm",
+     "arma": "Varinha e foco",
+     "dps": 850536,
+     "ehp": 89901
+    },
+    {
+     "gema": "Firestorm",
+     "arma": "Cajado",
+     "dps": 776410,
+     "ehp": 100088
+    },
+    {
+     "gema": "Plasma Blast",
+     "arma": "Besta",
+     "dps": 696722,
+     "ehp": 81813
+    },
+    {
+     "gema": "Bone Cage",
+     "arma": "Cajado",
+     "dps": 517822,
+     "ehp": 92396
+    },
+    {
+     "gema": "Rain of Arrows",
+     "arma": "Arco e aljava com 1 de vida (Chaos Inoculation)",
+     "dps": 558475,
+     "ehp": 82419
+    },
+    {
+     "gema": "Rain of Arrows",
+     "arma": "Arco e aljava",
+     "dps": 445742,
+     "ehp": 103570
+    }
+   ],
+   "calculadoEm": "2026-12-21"
   },
   "atributos": {
    "Dex": 20,
@@ -50007,6 +56300,288 @@
     }
    ]
   },
+  "endgame": {
+   "mesma": false,
+   "gema": "Firestorm",
+   "arma": "Varinha e foco com 1 de vida (Chaos Inoculation)",
+   "suportes": [
+    "Considered Casting",
+    "Concentrated Area",
+    "Hourglass",
+    "Controlled Destruction",
+    "Deliberation"
+   ],
+   "dps": 1056784,
+   "ehp": 91736,
+   "esta": {
+    "dps": 743635,
+    "ehp": 102044
+   },
+   "tirar": [
+    "Stand and Deliver",
+    "Flow State",
+    "The Winter Owl",
+    "Chakra of Thought",
+    "Shimmering",
+    "Chakra of Impact",
+    "First Principle of the Hollow",
+    "Concussive Attack",
+    "Deep Trance",
+    "Spectral Ward",
+    "Maiming Strike",
+    "Lucidity",
+    "The Soul Meridian",
+    "First Teachings of the Keeper",
+    "Enhanced Reflexes"
+   ],
+   "por": [
+    "Exploit the Elements",
+    "Illuminated Crown",
+    "Heavy Buffer",
+    "Blackflame Covenant",
+    "Void",
+    "Melding",
+    "High Alert",
+    "Mind Over Matter",
+    "Wildsurge Incantation",
+    "Spiral into Insanity",
+    "All Natural",
+    "Subterfuge Mask",
+    "Potent Incantation",
+    "Step Like Mist",
+    "Chaos Inoculation"
+   ],
+   "pontosMudam": 79,
+   "ascTirar": [
+    "Skill Speed",
+    "Skill Speed",
+    "Lucid Dreaming"
+   ],
+   "ascPor": [
+    "Chaos Damage",
+    "Chaos Damage",
+    "Chaos Damage"
+   ],
+   "escada": [
+    {
+     "slot": "Arma",
+     "slotEn": "Weapon 1",
+     "base": "Dueling Wand",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+4 to Level of all Fire Spell Skills",
+      "57% more Spell Damage",
+      "+3 to Level of all Spell Skills",
+      "+33 to Intelligence",
+      "50% chance when you gain a Power Charge to gain an additional Power Charge",
+      "25% increased Curse Magnitudes"
+     ],
+     "dano": 163.6,
+     "defesa": 0.8
+    },
+    {
+     "slot": "Amuleto",
+     "slotEn": "Amulet",
+     "base": "Absent Amulet",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+24 to all Attributes",
+      "+3 to Level of all Spell Skills",
+      "50% increased maximum Energy Shield",
+      "45% increased Spell Damage",
+      "+89 to maximum Energy Shield",
+      "+33 to Intelligence"
+     ],
+     "dano": 324.4,
+     "defesa": -8.3
+    },
+    {
+     "slot": "Mão secundária",
+     "slotEn": "Weapon 2",
+     "base": "Tasalian Focus",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "21% more Spell Damage",
+      "+1 to Level of all Spell Skills",
+      "100% increased Energy Shield",
+      "+45% to Cold Resistance",
+      "+45% to Fire Resistance",
+      "+45% to Lightning Resistance"
+     ],
+     "dano": 437.9,
+     "defesa": 22.1
+    },
+    {
+     "slot": "Anel",
+     "slotEn": "Ring 1",
+     "base": "Biostatic Ring",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+1 to Level of all Spell Skills",
+      "39% increased Spell Damage",
+      "40% increased Chaos Damage",
+      "+233 to Evasion Rating",
+      "+33 to Intelligence",
+      "+13 to all Attributes"
+     ],
+     "dano": 593.7,
+     "defesa": 26.3
+    },
+    {
+     "slot": "Segundo anel",
+     "slotEn": "Ring 2",
+     "base": "Biostatic Ring",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Cold Resistance",
+      "+1 to Level of all Spell Skills",
+      "39% increased Spell Damage",
+      "40% increased Chaos Damage",
+      "+233 to Evasion Rating",
+      "+33 to Intelligence"
+     ],
+     "dano": 784.9,
+     "defesa": 29.7
+    },
+    {
+     "slot": "Peitoral",
+     "slotEn": "Body Armour",
+     "base": "Assassin Garb",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "110% increased Evasion and Energy Shield",
+      "+161 to Evasion Rating",
+      "+48 to maximum Energy Shield",
+      "+50 to Evasion Rating",
+      "+15 to maximum Energy Shield",
+      "42% increased Evasion and Energy Shield",
+      "Gain Deflection Rating equal to 26% of Evasion Rating",
+      "+33 to Intelligence",
+      "+27% to Chaos Resistance"
+     ],
+     "dano": 784.9,
+     "defesa": 67.5
+    },
+    {
+     "slot": "Luvas",
+     "slotEn": "Gloves",
+     "base": "Secured Wraps",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Lightning Resistance",
+      "Gain Deflection Rating equal to 23% of Evasion Rating",
+      "100% increased Evasion and Energy Shield",
+      "+78 to Evasion Rating",
+      "+25 to maximum Energy Shield",
+      "42% increased Evasion and Energy Shield",
+      "+49 to maximum Life",
+      "+33 to Intelligence"
+     ],
+     "dano": 789.4,
+     "defesa": 87.1
+    },
+    {
+     "slot": "Botas",
+     "slotEn": "Boots",
+     "base": "Daggerfoot Shoes",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Fire Resistance",
+      "+45% to Lightning Resistance",
+      "Gain Deflection Rating equal to 23% of Evasion Rating",
+      "100% increased Evasion and Energy Shield",
+      "+78 to Evasion Rating",
+      "+25 to maximum Energy Shield",
+      "42% increased Evasion and Energy Shield",
+      "+136 to Stun Threshold"
+     ],
+     "dano": 789.4,
+     "defesa": 101.7
+    },
+    {
+     "slot": "Cinto",
+     "slotEn": "Belt",
+     "base": "Fine Belt",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+89 to maximum Energy Shield",
+      "+351 to Armour",
+      "+124 to maximum Mana",
+      "40% increased Charm Charges gained",
+      "40% increased Flask Charges gained",
+      "25% reduced Charm Charges used"
+     ],
+     "dano": 793.8,
+     "defesa": 114.9
+    },
+    {
+     "slot": "Capacete",
+     "slotEn": "Helmet",
+     "base": "Grinning Mask",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+149 to maximum Mana",
+      "+45% to Cold Resistance",
+      "+45% to Fire Resistance",
+      "100% increased Evasion and Energy Shield",
+      "+94 to Evasion Rating",
+      "+29 to maximum Energy Shield",
+      "Gain Deflection Rating equal to 23% of Evasion Rating"
+     ],
+     "dano": 977.9,
+     "defesa": 127.1
+    }
+   ],
+   "ranking": [
+    {
+     "gema": "Firestorm",
+     "arma": "Varinha e foco com 1 de vida (Chaos Inoculation)",
+     "dps": 1056784,
+     "ehp": 91736
+    },
+    {
+     "gema": "Plasma Blast",
+     "arma": "Besta",
+     "dps": 1037840,
+     "ehp": 89842
+    },
+    {
+     "gema": "Bone Cage",
+     "arma": "Cajado",
+     "dps": 861974,
+     "ehp": 98602
+    },
+    {
+     "gema": "Ember Fusillade",
+     "arma": "Varinha e foco",
+     "dps": 668551,
+     "ehp": 125065
+    },
+    {
+     "gema": "Plasma Blast",
+     "arma": "Besta com 1 de vida (Chaos Inoculation)",
+     "dps": 1172443,
+     "ehp": 59303
+    },
+    {
+     "gema": "Oil Barrage",
+     "arma": "Talismã",
+     "dps": 743635,
+     "ehp": 102044
+    }
+   ],
+   "calculadoEm": "2026-12-21"
+  },
   "atributos": {
    "Dex": 2,
    "Int": 17,
@@ -52084,6 +58659,274 @@
      "atributosOk": true
     }
    ]
+  },
+  "endgame": {
+   "mesma": false,
+   "gema": "Firestorm",
+   "arma": "Varinha e foco",
+   "suportes": [
+    "Considered Casting",
+    "Concentrated Area",
+    "Hourglass",
+    "Elemental Focus",
+    "Fire Attunement"
+   ],
+   "dps": 798901,
+   "ehp": 75137,
+   "esta": {
+    "dps": 323941,
+    "ehp": 84670
+   },
+   "tirar": [
+    "Guardian of the Wilds",
+    "Comradery",
+    "Battle Fever",
+    "Cower Before the First Ones",
+    "Ossification",
+    "Sling Shots",
+    "Personal Touch",
+    "Barrier of Venarius",
+    "Iron Slippers",
+    "Voll's Protection"
+   ],
+   "por": [
+    "Volcanic Skin",
+    "Sacrificial Blood",
+    "Cremation",
+    "Wildsurge Incantation",
+    "Direct Approach",
+    "Burning Nature",
+    "Patient Barrier",
+    "Dimensional Weakspot",
+    "Molten Being"
+   ],
+   "pontosMudam": 57,
+   "ascTirar": [
+    "The Unseen Path"
+   ],
+   "ascPor": [
+    "Spell Damage"
+   ],
+   "escada": [
+    {
+     "slot": "Arma",
+     "slotEn": "Weapon 1",
+     "base": "Dueling Wand",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+4 to Level of all Fire Spell Skills",
+      "57% more Spell Damage",
+      "+3 to Level of all Spell Skills",
+      "73% increased Critical Hit Chance for Spells",
+      "39% increased Critical Spell Damage Bonus",
+      "+33 to Intelligence"
+     ],
+     "dano": 194.9,
+     "defesa": 1
+    },
+    {
+     "slot": "Amuleto",
+     "slotEn": "Amulet",
+     "base": "Absent Amulet",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+3 to Level of all Spell Skills",
+      "+45% to Lightning Resistance",
+      "45% increased Spell Damage",
+      "40% increased Critical Hit Chance",
+      "50% increased maximum Energy Shield",
+      "+89 to maximum Energy Shield"
+     ],
+     "dano": 404.7,
+     "defesa": 11.1
+    },
+    {
+     "slot": "Mão secundária",
+     "slotEn": "Weapon 2",
+     "base": "Tasalian Focus",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "21% more Spell Damage",
+      "+1 to Level of all Spell Skills",
+      "+27% to Chaos Resistance",
+      "59% increased Critical Hit Chance for Spells",
+      "100% increased Energy Shield",
+      "34% increased Critical Spell Damage Bonus"
+     ],
+     "dano": 611.8,
+     "defesa": 22.4
+    },
+    {
+     "slot": "Anel",
+     "slotEn": "Ring 1",
+     "base": "Biostatic Ring",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+1 to Level of all Spell Skills",
+      "40% increased Fire Damage",
+      "39% increased Spell Damage",
+      "+45% to Fire Resistance",
+      "29% increased Critical Spell Damage Bonus",
+      "+233 to Evasion Rating"
+     ],
+     "dano": 903.7,
+     "defesa": 19.2
+    },
+    {
+     "slot": "Segundo anel",
+     "slotEn": "Ring 2",
+     "base": "Biostatic Ring",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+1 to Level of all Spell Skills",
+      "+45% to Cold Resistance",
+      "+27% to Chaos Resistance",
+      "40% increased Fire Damage",
+      "39% increased Spell Damage",
+      "+179 to maximum Mana"
+     ],
+     "dano": 1221.9,
+     "defesa": 27.8
+    },
+    {
+     "slot": "Peitoral",
+     "slotEn": "Body Armour",
+     "base": "Zenith Vestments",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "110% increased Armour and Energy Shield",
+      "+170 to Armour",
+      "+48 to maximum Energy Shield",
+      "+52 to Armour",
+      "+15 to maximum Energy Shield",
+      "42% increased Armour and Energy Shield",
+      "+50% of Armour also applies to Elemental Damage",
+      "+45% to Fire Resistance",
+      "+33 to Strength"
+     ],
+     "dano": 1221.9,
+     "defesa": 77.5
+    },
+    {
+     "slot": "Capacete",
+     "slotEn": "Helmet",
+     "base": "Cryptic Crown",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Cold Resistance",
+      "100% increased Armour and Energy Shield",
+      "+102 to Armour",
+      "+29 to maximum Energy Shield",
+      "42% increased Armour and Energy Shield",
+      "+49 to maximum Life",
+      "34% increased Critical Hit Chance",
+      "+43% of Armour also applies to Elemental Damage"
+     ],
+     "dano": 1282,
+     "defesa": 115.5
+    },
+    {
+     "slot": "Luvas",
+     "slotEn": "Gloves",
+     "base": "Adherent Cuffs",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Cold Resistance",
+      "+45% to Lightning Resistance",
+      "+43% of Armour also applies to Elemental Damage",
+      "100% increased Armour and Energy Shield",
+      "+85 to Armour",
+      "+25 to maximum Energy Shield",
+      "42% increased Armour and Energy Shield",
+      "+49 to maximum Life"
+     ],
+     "dano": 1282,
+     "defesa": 141.3
+    },
+    {
+     "slot": "Botas",
+     "slotEn": "Boots",
+     "base": "Cryptic Leggings",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Lightning Resistance",
+      "+43% of Armour also applies to Elemental Damage",
+      "+45% to Fire Resistance",
+      "100% increased Armour and Energy Shield",
+      "+85 to Armour",
+      "+25 to maximum Energy Shield",
+      "42% increased Armour and Energy Shield",
+      "+136 to Stun Threshold"
+     ],
+     "dano": 1282,
+     "defesa": 171.4
+    },
+    {
+     "slot": "Cinto",
+     "slotEn": "Belt",
+     "base": "Fine Belt",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+27% to Chaos Resistance",
+      "+351 to Armour",
+      "+89 to maximum Energy Shield",
+      "+179 to maximum Life",
+      "+36 to Strength",
+      "40% increased Charm Charges gained"
+     ],
+     "dano": 1282,
+     "defesa": 190.5
+    }
+   ],
+   "ranking": [
+    {
+     "gema": "Firestorm",
+     "arma": "Varinha e foco",
+     "dps": 798901,
+     "ehp": 75137
+    },
+    {
+     "gema": "Firestorm",
+     "arma": "Cajado",
+     "dps": 768085,
+     "ehp": 74342
+    },
+    {
+     "gema": "Bone Cage",
+     "arma": "Cajado com 1 de vida (Chaos Inoculation)",
+     "dps": 724828,
+     "ehp": 57523
+    },
+    {
+     "gema": "Firestorm",
+     "arma": "Cajado com 1 de vida (Chaos Inoculation)",
+     "dps": 498465,
+     "ehp": 89806
+    },
+    {
+     "gema": "Firestorm",
+     "arma": "Varinha e foco com 1 de vida (Chaos Inoculation)",
+     "dps": 447563,
+     "ehp": 100400
+    },
+    {
+     "gema": "Sunder",
+     "arma": "Maça de uma mão e escudo",
+     "dps": 252549,
+     "ehp": 182923
+    }
+   ],
+   "calculadoEm": "2026-12-21"
   },
   "atributos": {
    "Dex": 27,
@@ -54177,6 +61020,255 @@
      "atributosOk": true
     }
    ]
+  },
+  "endgame": {
+   "mesma": false,
+   "gema": "Firestorm",
+   "arma": "Cajado",
+   "suportes": [
+    "Considered Casting",
+    "Concentrated Area",
+    "Hourglass",
+    "Controlled Destruction",
+    "Deliberation"
+   ],
+   "dps": 704606,
+   "ehp": 77882,
+   "esta": {
+    "dps": 378839,
+    "ehp": 83236
+   },
+   "tirar": [
+    "Battle Fever",
+    "Personal Touch",
+    "Patient Barrier",
+    "Sigil of Fire",
+    "Harbinger of Disaster",
+    "Ossification",
+    "Barrier of Venarius",
+    "Sling Shots",
+    "Impact Force",
+    "Guardian of the Wilds"
+   ],
+   "por": [
+    "Cremation",
+    "Ancient Aegis",
+    "Cirel of Tarth's Light",
+    "Sacrificial Blood",
+    "Intense Flames",
+    "Flamekeeper",
+    "Wildsurge Incantation",
+    "Molten Being",
+    "Dimensional Weakspot",
+    "Bringer of Order",
+    "Volcanic Skin"
+   ],
+   "pontosMudam": 64,
+   "ascTirar": [],
+   "ascPor": [],
+   "escada": [
+    {
+     "slot": "Arma",
+     "slotEn": "Weapon 1",
+     "base": "Ravenous Staff",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "99% more Spell Damage",
+      "+5 to Level of all Fire Spell Skills",
+      "+4 to Level of all Spell Skills",
+      "+33 to Intelligence",
+      "37% increased Withered Magnitude",
+      "50% chance when you gain a Power Charge to gain an additional Power Charge"
+     ],
+     "dano": 219.9,
+     "defesa": 1.3
+    },
+    {
+     "slot": "Amuleto",
+     "slotEn": "Amulet",
+     "base": "Absent Amulet",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+24 to all Attributes",
+      "+3 to Level of all Spell Skills",
+      "+45% to Lightning Resistance",
+      "45% increased Spell Damage",
+      "+89 to maximum Energy Shield",
+      "50% increased maximum Energy Shield"
+     ],
+     "dano": 420.6,
+     "defesa": 11.7
+    },
+    {
+     "slot": "Anel",
+     "slotEn": "Ring 1",
+     "base": "Biostatic Ring",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+1 to Level of all Spell Skills",
+      "39% increased Spell Damage",
+      "40% increased Fire Damage",
+      "+16% to all Elemental Resistances",
+      "+27% to Chaos Resistance",
+      "+233 to Evasion Rating"
+     ],
+     "dano": 576.3,
+     "defesa": 19.1
+    },
+    {
+     "slot": "Segundo anel",
+     "slotEn": "Ring 2",
+     "base": "Biostatic Ring",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+1 to Level of all Spell Skills",
+      "+16% to all Elemental Resistances",
+      "39% increased Spell Damage",
+      "40% increased Fire Damage",
+      "+233 to Evasion Rating",
+      "+27% to Chaos Resistance"
+     ],
+     "dano": 767.4,
+     "defesa": 25.1
+    },
+    {
+     "slot": "Peitoral",
+     "slotEn": "Body Armour",
+     "base": "Zenith Vestments",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "110% increased Armour and Energy Shield",
+      "+170 to Armour",
+      "+48 to maximum Energy Shield",
+      "+52 to Armour",
+      "+15 to maximum Energy Shield",
+      "42% increased Armour and Energy Shield",
+      "+50% of Armour also applies to Elemental Damage",
+      "+33 to Strength",
+      "+33 to Intelligence"
+     ],
+     "dano": 767.4,
+     "defesa": 78.8
+    },
+    {
+     "slot": "Capacete",
+     "slotEn": "Helmet",
+     "base": "Cryptic Crown",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Cold Resistance",
+      "100% increased Armour and Energy Shield",
+      "+102 to Armour",
+      "+29 to maximum Energy Shield",
+      "42% increased Armour and Energy Shield",
+      "+49 to maximum Life",
+      "+45% to Fire Resistance",
+      "+43% of Armour also applies to Elemental Damage"
+     ],
+     "dano": 767.4,
+     "defesa": 122.2
+    },
+    {
+     "slot": "Botas",
+     "slotEn": "Boots",
+     "base": "Cryptic Leggings",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Fire Resistance",
+      "+43% of Armour also applies to Elemental Damage",
+      "100% increased Armour and Energy Shield",
+      "+85 to Armour",
+      "+25 to maximum Energy Shield",
+      "42% increased Armour and Energy Shield",
+      "+136 to Stun Threshold",
+      "+33 to Strength"
+     ],
+     "dano": 767.4,
+     "defesa": 152
+    },
+    {
+     "slot": "Luvas",
+     "slotEn": "Gloves",
+     "base": "Adherent Cuffs",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+45% to Cold Resistance",
+      "+45% to Lightning Resistance",
+      "+27% to Chaos Resistance",
+      "100% increased Armour and Energy Shield",
+      "+85 to Armour",
+      "+25 to maximum Energy Shield",
+      "42% increased Armour and Energy Shield",
+      "+49 to maximum Life"
+     ],
+     "dano": 767.4,
+     "defesa": 166
+    },
+    {
+     "slot": "Cinto",
+     "slotEn": "Belt",
+     "base": "Fine Belt",
+     "tipo": null,
+     "sub": null,
+     "linhas": [
+      "+351 to Armour",
+      "+89 to maximum Energy Shield",
+      "+179 to maximum Life",
+      "+36 to Strength",
+      "40% increased Charm Charges gained",
+      "40% increased Flask Charges gained"
+     ],
+     "dano": 767.4,
+     "defesa": 188.9
+    }
+   ],
+   "ranking": [
+    {
+     "gema": "Firestorm",
+     "arma": "Cajado",
+     "dps": 704606,
+     "ehp": 77882
+    },
+    {
+     "gema": "Firestorm",
+     "arma": "Varinha e foco",
+     "dps": 561390,
+     "ehp": 85520
+    },
+    {
+     "gema": "Firestorm",
+     "arma": "Varinha e foco com 1 de vida (Chaos Inoculation)",
+     "dps": 401935,
+     "ehp": 114342
+    },
+    {
+     "gema": "Ember Fusillade",
+     "arma": "Varinha e foco",
+     "dps": 567831,
+     "ehp": 73328
+    },
+    {
+     "gema": "Sunder",
+     "arma": "Maça de uma mão e escudo",
+     "dps": 302635,
+     "ehp": 156714
+    },
+    {
+     "gema": "Ember Fusillade",
+     "arma": "Cajado",
+     "dps": 571572,
+     "ehp": 71419
+    }
+   ],
+   "calculadoEm": "2026-12-21"
   },
   "atributos": {
    "Dex": 27,

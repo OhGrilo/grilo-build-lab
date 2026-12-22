@@ -13,14 +13,7 @@ const comPacote = new Set([...lua.matchAll(/no = (\d+), nome = "/g)].map(m => Nu
 const ci = Number((lua.match(/local VIDA1, CI = false, (\d+)/) || [])[1]);
 if (ci) comPacote.add(ci);
 // Ainda sem pacote, com o motivo. Tirar daqui exige pôr o pacote no otimizador.
-const FALTA = {
-  'Arcane Archery': 'arco com varinha',
-  'Lord of the Wilds': 'talismã com cetro',
-  'Trarthan Ingenuity': 'granadas com qualquer arma',
-  'Hollow Palm Technique': 'atacar de mãos vazias como bastão',
-  'Trusted Kinship': 'dois companheiros',
-  'Whispers of Doom': 'uma maldição a mais'
-};
+const FALTA = {}; // todos os keystones que mudam regra já têm pacote no otimizador
 const vistos = new Set(), regras = [];
 for (const [id, n] of Object.entries(A.nos)) {
   if (!(n.f & 2) || vistos.has(n.n)) continue; vistos.add(n.n);

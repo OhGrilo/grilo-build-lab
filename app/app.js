@@ -11,7 +11,7 @@
   const COR_ARVORE = '#f2c14e';
   const CORES_CONJ = { I: '#ff5a4a', II: '#5fd36a', III: '#4f9dff' };
   const FOCOS = [['mapas', 'Mais mapas'], ['equilibrado', 'Equilibrado'], ['chefes', 'Mais chefes']];
-  const ABAS = [['agora', 'Agora'], ['explica', 'Como funciona'], ['passos', 'Passo a passo'], ['arvore', 'Árvore'], ['conjuntos', 'Alternativa de armas'], ['equip', 'Itens'], ['set2', 'Set secundário'], ['conflitos', 'Conflitos'], ['calculo', 'Como foi calculado']];
+  const ABAS = [['agora', 'Agora'], ['explica', 'Como funciona'], ['passos', 'Passo a passo'], ['arvore', 'Árvore'], ['conjuntos', 'Alternativa de armas'], ['equip', 'Itens'], ['endgame', 'Endgame'], ['set2', 'Set secundário'], ['conflitos', 'Conflitos'], ['calculo', 'Como foi calculado']];
 
   // Os três caminhos do app. "zero" monta uma build; os outros dois partem de um personagem lido.
   const MODOS = {
@@ -898,6 +898,33 @@
     ];
   }
 
+  // Endgame: a campanha segue o caminho fácil; depois a árvore se redistribui pagando ouro. Esta aba mostra a build mais forte
+  // da ascensão com itens de topo (sem olhar o preço), o que mudar para chegar nela e a ordem de troca das peças.
+  function abaEndgame(guia) {
+    const e = guia.endgame, num = v => Math.round(v || 0).toLocaleString('pt-BR');
+    const lista = (t, l) => l.length ? [h('h3', {}, t), h('ul', {}, l.map(x => h('li', {}, x)))] : [];
+    return [
+      h('section', { class: 'painel' }, h('h2', {}, 'Campanha e endgame'),
+        e.mesma
+          ? h('p', {}, `Esta já é a build mais forte da ${guia.ascensao} no endgame. Termine a campanha com ela e, depois, troque as peças na ordem abaixo até chegar em ${num(e.dps)} de dano por segundo e ${num(e.ehp)} de vida efetiva.`)
+          : h('p', {}, `Termine a campanha com esta build: ela é a mais fácil de levar até o fim. No endgame, a mais forte da ${guia.ascensao} é `, h('b', {}, `${e.gema} com ${e.arma.charAt(0).toLowerCase() + e.arma.slice(1)}`),
+            `: ${num(e.dps)} de dano por segundo e ${num(e.ehp)} de vida efetiva com os melhores itens${e.esta ? ` (esta build, com os mesmos itens, chega a ${num(e.esta.dps)} e ${num(e.esta.ehp)})` : ''}. A árvore se redistribui pagando ouro, ponto por ponto: não precisa de personagem novo.`),
+        h('p', {}, h('small', {}, 'Os números são do Path of Building com o melhor raro possível em cada peça. O preço não conta: a ordem de troca abaixo deixa você subir aos poucos, começando pelo que mais rende.'))),
+      e.mesma ? null : h('section', { class: 'painel' }, h('h2', {}, 'O que mudar no endgame'),
+        h('p', {}, `Arma: ${e.arma}. Habilidade principal: ${e.gema}${e.suportes.length ? `, com ${e.suportes.join(', ')}` : ''}.`),
+        ...lista('Pontos da árvore para tirar', e.tirar), ...lista('Pontos da árvore para pôr', e.por),
+        ...lista('Ascensão: tirar', e.ascTirar), ...lista('Ascensão: pôr', e.ascPor),
+        h('p', {}, h('small', {}, `Ao todo mudam ${e.pontosMudam} pontos da árvore, contando os pequenos do caminho. Redistribua com o ouro do personagem, num dos NPCs que reembolsam pontos.`))),
+      e.escada.length ? h('section', { class: 'painel' }, h('h2', {}, 'Do econômico ao máximo'),
+        h('p', {}, 'Troque uma peça por vez, nesta ordem: cada uma é a que mais sobe a build naquele momento. Os números são o total ganho até ali.'),
+        h('ol', {}, e.escada.map(x => h('li', {}, h('b', {}, x.slot), ` (${x.base}): `, x.linhas.join('; '), '. ', h('small', {}, `Até aqui: ${x.dano >= 0 ? '+' : ''}${fmt(x.dano)}% de dano, ${x.defesa >= 0 ? '+' : ''}${fmt(x.defesa)}% de vida efetiva.`),
+          // A busca pede as três primeiras linhas (as que mais renderam, na ordem em que a conta as escolheu): a peça inteira no máximo não existe à venda.
+          buscarItem(x.slotEn, { nome: x.base, base: x.base, tipo: x.tipo, sub: x.sub, linhas: x.linhas.slice(0, 3) }, true, 0, null, 'endgame-' + x.slotEn))))) : null,
+      e.ranking.length ? h('section', { class: 'painel' }, h('h2', {}, 'As mais fortes desta ascensão no endgame'),
+        h('table', { class: 'tabela' }, h('thead', {}, h('tr', {}, ['Habilidade', 'Arma', 'Dano/s', 'Vida efetiva'].map(t => h('th', {}, t)))),
+          h('tbody', {}, e.ranking.map(r => h('tr', {}, [r.gema, r.arma, num(r.dps), num(r.ehp)].map(t => h('td', {}, t))))))) : null
+    ];
+  }
   function abaConjuntos(guia, p) {
     const ac = analiseConjuntos(guia, p);
     if (!ac) return [h('section', { class: 'painel' }, h('h2', {}, 'Conjuntos de armas'), h('p', {}, 'Este guia ainda não tem variações de conjunto de armas.'))];
@@ -1849,16 +1876,16 @@
     garantirBuild();
     const guia = guiaAtual(), p = perfil();
     const acD = guia ? analiseConjuntos(guia, p) : null;
-    const abasVisiveis = ABAS.filter(([id]) => guia && (id !== 'conjuntos' || (acD && acD.alternativaVence)) && (id !== 'calculo' || (guia && guia.calculo)) && (id !== 'explica' || guia.explica) && (id !== 'set2' || (guia && guia.conjunto2)));
+    const abasVisiveis = ABAS.filter(([id]) => guia && (id !== 'conjuntos' || (acD && acD.alternativaVence)) && (id !== 'calculo' || (guia && guia.calculo)) && (id !== 'explica' || guia.explica) && (id !== 'set2' || (guia && guia.conjunto2)) && (id !== 'endgame' || (guia && guia.endgame)));
     if (guia && !abasVisiveis.some(([id]) => id === estado.aba)) estado.aba = 'agora';
     let n = 0;
     if (guia) n = achadosDoGuia(guia, p).filter(a => a.faseIdx === faseDoNivel(guia, p.nivel) && (a.nivel === 'erro' || a.nivel === 'aviso')).length;
     $('abas').replaceChildren(...abasVisiveis.map(([id, nome]) => h('button', { role: 'tab', 'aria-selected': estado.aba === id ? 'true' : 'false', onclick: () => irPara(id) }, nome, id === 'conflitos' && n ? h('span', { class: 'conta' }, n) : null)),
       guia ? botaoPdf(() => ({ titulo: [`${guia.classe} ${guia.ascensao}`, guia.gema, (OPC.armas[p.arma || guia.armaId] || {}).nome].filter(Boolean).join(' · '),
-        abas: abasVisiveis.map(([id, nome]) => [nome, () => ({ agora: abaAgora, explica: abaExplica, passos: abaPassos, arvore: abaArvore, conjuntos: abaConjuntos, equip: abaEquip, set2: abaSet2, conflitos: abaConflitos, calculo: abaCalculo }[id](guia, p))]) })) : null);
+        abas: abasVisiveis.map(([id, nome]) => [nome, () => ({ agora: abaAgora, explica: abaExplica, passos: abaPassos, arvore: abaArvore, conjuntos: abaConjuntos, equip: abaEquip, endgame: abaEndgame, set2: abaSet2, conflitos: abaConflitos, calculo: abaCalculo }[id](guia, p))]) })) : null);
     let corpo;
     try {
-      corpo = !guia ? (p.arma ? telaCalculo() : semGuia()) : { agora: abaAgora, explica: abaExplica, passos: abaPassos, arvore: abaArvore, conjuntos: abaConjuntos, equip: abaEquip, set2: abaSet2, conflitos: abaConflitos, calculo: abaCalculo }[estado.aba](guia, p);
+      corpo = !guia ? (p.arma ? telaCalculo() : semGuia()) : { agora: abaAgora, explica: abaExplica, passos: abaPassos, arvore: abaArvore, conjuntos: abaConjuntos, equip: abaEquip, endgame: abaEndgame, set2: abaSet2, conflitos: abaConflitos, calculo: abaCalculo }[estado.aba](guia, p);
     } catch (err) { corpo = telaErro(err); }
     $('conteudo').replaceChildren(...[corpo].flat(Infinity).filter(Boolean));
     rodape();

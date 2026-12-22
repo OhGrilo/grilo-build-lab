@@ -12,7 +12,7 @@ const EXPLICA = require(R('motor/explicar.js')), { noDaClasse } = require(R('mot
 const MEC = (globalThis.window || globalThis).Mecanicas || globalThis.Mecanicas;
 const A = window.ARVORE, M = window.MISSOES, GEMAS = window.GEMAS.gemas;
 
-const { ARMA_NOME, ASCENSOES, ETAPA_A, DIR: DIR_ESCOLHAS, arquivo, ascCalculo } = require('./lista.js');
+const L = require('./lista.js'), { ARMA_NOME, ASCENSOES, ETAPA_A, DIR: DIR_ESCOLHAS, arquivo, ascCalculo } = L;
 const HERALD = { Lightning: 'Herald of Thunder', Cold: 'Herald of Ice', Fire: 'Herald of Ash', Physical: 'Herald of Blood', Chaos: 'Herald of Plague' };
 const DEFESA = { Warrior: 'Armour', Ranger: 'Evasion', Huntress: 'Evasion', Witch: 'Energy Shield', Sorceress: 'Energy Shield',
   Mercenary: 'Armour/Evasion', Monk: 'Evasion/Energy Shield', Shadow: 'Evasion/Energy Shield', Duelist: 'Armour/Evasion', Druid: 'Armour/Energy Shield' };
@@ -163,7 +163,38 @@ function explicarVida1(v, ascensao, outro) {
   if (outro) l.push(`A mesma busca sem Chaos Inoculation chegou a ${fmt(outro.dps)} de dano e ${fmt(outro.ehp)} de vida efetiva${outro.gema !== v.gema ? ` com ${outro.gema}` : ''}.`);
   return l;
 }
+// Endgame: na campanha a build segue um caminho fácil; no endgame a árvore se redistribui pagando ouro, então o guia mostra
+// a build mais forte da ascensão com itens de topo (sem olhar o preço), o que mudar para chegar nela e a escada de troca
+// de peças, da que mais rende para a que menos rende. Vem de otimizador/escolhas/<classe>-<ascensão>-_endgame.json.
+// Nome da arma com o pacote de regra, para listas: o mesmo texto que o guia usa.
+const SUFIXO_PACOTE = { gigante: n => `${n} em cada mão (Giant's Blood)`, arqueiro: n => `${n.replace(' e aljava', '')} e varinha (Arcane Archery)`, selvagem: n => `${n} e cetro (Lord of the Wilds)`,
+  granadeiro: n => `${n} com granadas (Trarthan Ingenuity)`, palma: () => 'Mãos vazias, como bastão (Hollow Palm Technique)', parceria: n => `${n} com dois companheiros (Trusted Kinship)`, maldicao: n => `${n} com duas maldições (Whispers of Doom)` };
+const nomeComPacote = f => { const n = ARMA_NOME[f.arma] || f.arma; return SUFIXO_PACOTE[f.pacote] ? SUFIXO_PACOTE[f.pacote](n) : n; };
+function montarEndgame(eg, v, nosClasse) {
+  if (!eg || !eg.vencedor || !eg.vencedor.topo) return null;
+  const w = eg.vencedor, chave = f => [f.arma, f.gema, f.pacote || '', f.vida1 ? 1 : 0].join('|');
+  const nomeArma = f => nomeComPacote(f) + (f.vida1 ? ' com 1 de vida (Chaos Inoculation)' : '');
+  const mesma = chave(w) === chave(v);
+  const esta = (eg.candidatas || []).find(f => chave(f) === chave(v));
+  const grandes = l => new Set((l || []).filter(id => nosClasse[id] && (nosClasse[id].f & 3 || nosClasse[id].asc)).map(String));
+  const dif = (a, b) => [...a].filter(id => !b.has(id)).map(id => nosClasse[id].n);
+  const pv = grandes(v.principal), pw = grandes(w.principal), av = new Set((v.ascensao || []).map(String)), aw = new Set((w.ascensao || []).map(String));
+  const nomesAsc = (a, b) => [...a].filter(id => !b.has(id) && nosClasse[id]).map(id => nosClasse[id].n);
+  const SLOT = { 'Weapon 1': 'Arma', 'Weapon 2': { gigante: 'Segunda arma', arqueiro: 'Varinha', selvagem: 'Cetro' }[w.pacote] || 'Mão secundária', Helmet: 'Capacete', 'Body Armour': 'Peitoral', Gloves: 'Luvas', Boots: 'Botas', Amulet: 'Amuleto', 'Ring 1': 'Anel', 'Ring 2': 'Segundo anel', Belt: 'Cinto' };
+  return {
+    mesma, gema: w.gema, arma: nomeArma(w), suportes: w.suportes || [],
+    dps: Math.round(w.topo.dps), ehp: Math.round(w.topo.ehp),
+    esta: esta ? { dps: Math.round(esta.dps), ehp: Math.round(esta.ehp) } : null,
+    tirar: mesma ? [] : dif(pv, pw), por: mesma ? [] : dif(pw, pv),
+    pontosMudam: mesma ? 0 : (v.principal || []).map(String).filter(id => !new Set((w.principal || []).map(String)).has(id)).length,
+    ascTirar: mesma ? [] : nomesAsc(av, aw), ascPor: mesma ? [] : nomesAsc(aw, av),
+    escada: ((eg.escada || {}).passos || []).map(x => ({ slot: SLOT[x.slot] || x.slot, slotEn: x.slot, base: x.base, tipo: x.tipo || null, sub: x.sub || null, linhas: x.linhas || [], dano: x.dano, defesa: x.defesa })),
+    ranking: (eg.candidatas || []).slice(0, 6).map(f => ({ gema: f.gema, arma: nomeArma(f), dps: Math.round(f.dps), ehp: Math.round(f.ehp) })),
+    calculadoEm: eg.calculadoEm
+  };
+}
 function montar(res, G) {
+  if (!res || !res.vencedor || !res.fases) return null; // um arquivo _endgame.json não é guia por si
   const { classe, ascensao } = res;
   const cls = A.classes.find(c => c.nome === classe);
   const ascInfo = cls && cls.ascensoes.find(a => a.nome === ascensao);
@@ -178,6 +209,56 @@ function montar(res, G) {
         "Giant's Blood, linha 2: os atributos que as armas pedem triplicam. A build junta Força nos itens e nos pontos de atributo para não desligar as armas: confira antes de trocar qualquer peça.",
         "Giant's Blood, linha 3: a Força dá metade da vida que daria. Por isso a vida vem dos itens e da árvore, não da Força.",
         'Pegue o Giant\'s Blood só quando já tiver Força para segurar as duas armas. Antes disso, jogue com uma arma de duas mãos.'
+      ]
+    },
+    arqueiro: {
+      arma: n => `${n.replace(' e aljava', '')} e varinha (Arcane Archery)`, mao2: 'Varinha (Arcane Archery)',
+      dicas: [
+        'Arcane Archery, linha 1: você equipa uma varinha no lugar da aljava, sem largar o arco. Os bônus da varinha (níveis e dano de magia, velocidade de conjuração) passam a valer para você.',
+        'Arcane Archery, linha 2: esses bônus da varinha valem pela metade. Por isso compensa mais uma varinha com "+N níveis de magia" do que uma com dano puro.',
+        'Pegue o Arcane Archery por último, quando já tiver a varinha: antes dele, jogue com arco e aljava.'
+      ]
+    },
+    selvagem: {
+      arma: n => `${n} e cetro (Lord of the Wilds)`, mao2: 'Cetro (Lord of the Wilds)',
+      dicas: [
+        'Lord of the Wilds, linha 1: você equipa um cetro raro (não pode ser único) junto com o talismã. O cetro dá Espírito e bônus de lacaio.',
+        'Lord of the Wilds, linha 2: o seu Espírito cai pela metade. O que o cetro dá precisa compensar essa metade: por isso o cetro tem de ter "+N de Espírito".',
+        'Lord of the Wilds, linha 3: as reservas de habilidades que não são de lacaio rendem metade. Os buffs desta build foram escolhidos já com essa conta.',
+        'Pegue o Lord of the Wilds por último, com o cetro na mão: antes dele, jogue só com o talismã.'
+      ]
+    },
+    granadeiro: {
+      arma: n => `${n} com granadas (Trarthan Ingenuity)`,
+      dicas: [
+        'Trarthan Ingenuity, linha 1: as granadas (habilidades de besta) funcionam com qualquer arma marcial na mão principal. É isso que deixa esta build usar granada sem besta.',
+        'Trarthan Ingenuity, linha 2: cada granada gasta 10 cargas do frasco de mana. Use um frasco de mana com muitas cargas e com ganho de cargas; sem carga, não sai granada. O cálculo não mede essa espera.',
+        'Pegue o Trarthan Ingenuity logo no começo: sem ele a habilidade principal não funciona com esta arma.'
+      ]
+    },
+    palma: {
+      arma: () => 'Mãos vazias, como bastão (Hollow Palm Technique)',
+      dicas: [
+        'Hollow Palm Technique, linha 1: com as duas mãos vazias, você ataca como se tivesse um bastão de combate. Não equipe arma nenhuma: qualquer arma desliga o keystone.',
+        'Hollow Palm Technique, linha 2: o dano base vem do nível da habilidade, não de uma arma. Por isso "+N níveis" de habilidade corpo a corpo valem muito.',
+        'Hollow Palm Technique, linha 3: 1% a mais de velocidade de ataque a cada 75 de evasão nas armaduras, e crítico a cada 10 de escudo de energia nelas. Procure evasão e escudo de energia alto nas peças.',
+        'Pegue o Hollow Palm Technique logo no começo: sem ele a build não ataca.'
+      ]
+    },
+    parceria: {
+      arma: n => `${n} com dois companheiros (Trusted Kinship)`,
+      dicas: [
+        'Trusted Kinship, linha 1: você pode ter dois companheiros de tipos diferentes ao mesmo tempo. Os dois estão entre os buffs desta build.',
+        'Trusted Kinship, linha 2: as habilidades de companheiro reservam 30% menos Espírito; as outras reservam 20% mais. Os buffs foram escolhidos já com essa conta.',
+        'Pegue o Trusted Kinship por último, quando tiver Espírito para o segundo companheiro.'
+      ]
+    },
+    maldicao: {
+      arma: n => `${n} com duas maldições (Whispers of Doom)`,
+      dicas: [
+        'Whispers of Doom, linha 1: você aplica uma maldição a mais no inimigo. As duas maldições estão entre os buffs desta build: lance as duas no chefe.',
+        'Whispers of Doom, linha 2: as maldições demoram o dobro para ativar. Lance antes de entrar na luta, ou de longe.',
+        'Pegue o Whispers of Doom por último, quando já estiver usando a primeira maldição.'
       ]
     }
   }[v.pacote];
@@ -274,7 +355,7 @@ function montar(res, G) {
     const itens = [];
     const armaFase = ARMA_NOME[(principal || {}).arma] || armaNome;
     if (arma) itens.push({ slot: 'Arma', o_que: `${armaFase}. Até o fim desta fase, chegue em ${arma.base}${arma.nivel > 1 ? ` (pede nível ${arma.nivel})` : ''}; antes disso, use a melhor que encontrar. Procure: ${textoMods(arma.raw)}.` });
-    if ((fz.itens || [])[1]) itens.push({ slot: PACOTE && ultima ? "Segunda arma (Giant's Blood)" : 'Mão secundária', o_que: `${fz.itens[1].base}${fz.itens[1].nivel > 1 ? ` (pede nível ${fz.itens[1].nivel})` : ''}. Procure: ${textoMods(fz.itens[1].raw)}.` });
+    if ((fz.itens || [])[1]) itens.push({ slot: PACOTE && ultima ? (PACOTE.mao2 || "Segunda arma (Giant's Blood)") : 'Mão secundária', o_que: `${fz.itens[1].base}${fz.itens[1].nivel > 1 ? ` (pede nível ${fz.itens[1].nivel})` : ''}. Procure: ${textoMods(fz.itens[1].raw)}.` });
     itens.push({ slot: 'Armaduras e joias', o_que: ultima && v.vida1 ? `Defesa: ${defesaTxt}. Nenhuma peça precisa de vida: procure escudo de energia em todas, aumento de escudo no amuleto, e feche as resistências a fogo, frio e raio. Chaos Resistance não serve para nada com Chaos Inoculation.` : `Defesa: ${defesaTxt}. Some cerca de ${vidaDoConjunto(fz.armadura)} de vida nas peças e feche as resistências a fogo, frio e raio.` });
 
     const dicas = [];
@@ -321,7 +402,7 @@ function montar(res, G) {
   const armaTipos = [...new Set([...usadas].map(n => G[n] && G[n].arma).filter(Boolean))];
   return {
     id: `calc-${classe}-${ascensao}-${v.arma}-${v.gema}`.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
-    armaId: v.arma, gema: v.gema, conjunto2, atributos: v.atributos || null, itensUnicos: montarInteracoes(res.interacoes), prioridades: (Array.isArray(res.prioridades) ? res.prioridades : []).filter(p => !MEC.foraDaArvore(p.linha, arvoreSoma)).map(p => ({ nome: p.nome, onde: p.onde, linha: p.linha, dano: p.dano, defesa: p.defesa })),
+    armaId: v.arma, gema: v.gema, conjunto2, endgame: montarEndgame(res.endgame, v, nosClasse), atributos: v.atributos || null, itensUnicos: montarInteracoes(res.interacoes), prioridades: (Array.isArray(res.prioridades) ? res.prioridades : []).filter(p => !MEC.foraDaArvore(p.linha, arvoreSoma)).map(p => ({ nome: p.nome, onde: p.onde, linha: p.linha, dano: p.dano, defesa: p.defesa })),
     classe, ascensao, ascensaoId: ascInfo.id,
     nome: `${v.gema} · ${armaNome}`,
     status: 'calculado', gerado: true, patch: '1.0 (Path of Building 0.26.0)', revisadoEm: res.calculadoEm,
@@ -332,7 +413,7 @@ function montar(res, G) {
     calculo: {
       dps: Math.round(v.dps), ehp: Math.round(v.ehp), vida: Math.round(v.vida || 0), escudo: Math.round(v.es || 0), vida1: v.vida1 ? explicarVida1(v, ascensao, res.outroCaminho) : null,
       semVida1: v.vida1 ? null : res.outroCaminho ? { gema: res.outroCaminho.gema, dps: Math.round(res.outroCaminho.dps), ehp: Math.round(res.outroCaminho.ehp), perto: !!res.outroCaminho.perto } : res.vida1Custa ? 'custo' : null, pontos: res.pontos, nivel: res.nivel,
-      finais: res.finais.map(f => ({ gema: f.gema, vida1: !!f.vida1, pacote: f.pacote || null, arma: (ARMA_NOME[f.arma] || f.arma) + (f.pacote === 'gigante' ? " em cada mão (Giant's Blood)" : ''), dps: Math.round(f.dps), ehp: Math.round(f.ehp) })),
+      finais: res.finais.map(f => ({ gema: f.gema, vida1: !!f.vida1, pacote: f.pacote || null, arma: nomeComPacote(f), dps: Math.round(f.dps), ehp: Math.round(f.ehp) })),
       triagem: res.triagem.map(f => ({ gema: f.gema, arma: ARMA_NOME[f.arma] || f.arma, dps: Math.round(f.dps) })),
       alternativas: alts.map(a => ({ gema: a.gema, arma: ARMA_NOME[a.arma] || a.arma, dps: Math.round(a.dps), mesmaArma: a.mesmaArma })),
       ligacoes: v.ligacoes ? { ...v.ligacoes, estados: (Array.isArray(v.ligacoes.estados) ? v.ligacoes.estados : []).filter(e => e.recurso || e.ganho >= 0) } : null,
@@ -356,7 +437,7 @@ function main() {
     if (!res) res = lerJson(path.join(__dirname, 'resultados', `${classe}-${ascCalculo(asc).replace(/[^A-Za-z]/g, '')}.json`));
     if (!res || !res.vencedor) { console.log('sem resultado', classe, asc); continue; }
     if (porArma.length) melhores[classe + '/' + asc] = porArma.map(r => ({ arma: r.vencedor.arma, gema: r.vencedor.gema, dps: Math.round(r.vencedor.dps), ehp: Math.round(r.vencedor.ehp) }));
-    const g = montar({ ...res, ascensao: asc }, G);
+    const g = montar({ ...res, ascensao: asc, endgame: lerJson(L.arquivoEndgame(classe, asc)) }, G);
     if (!g) { console.log('ascensão fora da árvore do app', classe, asc); continue; }
     if (asc === 'Abyssal Lich') g.fases[0].dicas = (g.fases[0].dicas || []).concat('Nos dados da árvore 1.0 a Abyssal Lich usa os mesmos nós de ascensão da Lich; este guia foi calculado com eles.');
     guias.push(g);

@@ -31,4 +31,7 @@ const arquivo = (classe, asc, arma, gema) => {
 };
 // antes: resultados já calculados que entram na disputa; completar: só procura as habilidades que eles ainda não têm
 const argumentos = (classe, asc, arma, gema, saida, antes = [], completar = false) => ['grilo-otimizar.lua', 'escolha', classe, ascCalculo(asc), ETAPA_A, saida, arma, gema, ...(antes.length ? [antes.join('|'), completar ? 'completar' : ''] : [])];
-module.exports = { ASCENSOES, ARMA_NOME, LUAJIT, POB, ETAPA_A, DIR, ascCalculo, arquivo, argumentos };
+// A build mais forte da ascensão no endgame, com itens de topo (modo "endgame" do otimizador).
+const arquivoEndgame = (classe, asc) => path.join(DIR, `${classe}-${limpo(ascCalculo(asc))}-_endgame.json`);
+const argumentosEndgame = (classe, asc, saida, resultados) => ['grilo-otimizar.lua', 'endgame', classe, ascCalculo(asc), ETAPA_A, saida, resultados.join('|')];
+module.exports = { ASCENSOES, ARMA_NOME, LUAJIT, POB, ETAPA_A, DIR, ascCalculo, arquivo, argumentos, arquivoEndgame, argumentosEndgame };

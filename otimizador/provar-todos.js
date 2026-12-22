@@ -7,7 +7,7 @@ const { LUAJIT, POB, DIR, ascCalculo } = require('./lista.js');
 const args = process.argv.slice(2), refazer = args.includes('--refazer');
 const paralelo = Number((args.find(a => a.startsWith('--paralelo=')) || '').split('=')[1]) || Math.max(1, Math.floor(os.cpus().length / 4));
 const ler = f => JSON.parse(fs.readFileSync(f, 'utf8'));
-const fila = fs.readdirSync(DIR).filter(f => f.endsWith('.json')).map(f => path.join(DIR, f)).filter(f => { const v = ler(f).vencedor; return v && (refazer || !v.prova); });
+const fila = fs.readdirSync(DIR).filter(f => f.endsWith('.json') && !f.includes('_endgame')).map(f => path.join(DIR, f)).filter(f => { const v = ler(f).vencedor; return v && (refazer || !v.prova); });
 // Mesmo formato que o Lua grava, para o histórico do Git mostrar só o que mudou.
 const texto = (x, n = 0) => {
   const i = '  '.repeat(n + 1), q = '  '.repeat(n);

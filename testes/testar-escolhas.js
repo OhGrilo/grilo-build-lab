@@ -7,7 +7,7 @@ let ok = 0, falhas = 0;
 const teste = (n, c, x) => { if (c) ok++; else { falhas++; if (falhas <= 80) console.log('FALHOU:', n, x || ''); } };
 let builds = 0;
 require(R('dados/icones.js')); const ICONES = window.ICONES;
-for (const f of fs.readdirSync(L.DIR).filter(x => x.endsWith('.json'))) {
+for (const f of fs.readdirSync(L.DIR).filter(x => x.endsWith('.json') && !x.includes('_endgame'))) {
   const res = JSON.parse(fs.readFileSync(path.join(L.DIR, f), 'utf8'));
   teste(f + ': tem resultado', res.vencedor, res.erro); if (!res.vencedor) continue;
   builds++;

@@ -346,6 +346,15 @@ O rodapé do app avisa versão nova: `/api/versao` (em `scripts/servidor.mjs`) c
 
 **Descrição das habilidades em português:** `dados/gemas-pt.js` (`window.GEMAS_PT`, gerado por `node scripts/gerar-gemas-pt.mjs`, uns 12 minutos) traz o texto oficial de cada habilidade do PoE2DB em português. `descricaoGema(nome)` em `app/app.js` mostra esse texto; o motor (`Mecanicas`, `conflitos.js`) continua lendo o inglês de `dados/gemas*.js`. As que o jogo ainda não traduziu ficam de fora e o app mostra o inglês. Rode de novo a cada patch.
 
+## Campanha, endgame e a escada de itens
+
+A build sugerida é a mais fácil de levar pela campanha. No endgame a árvore se redistribui pagando ouro, então o guia mostra também a build **mais forte da ascensão**, que pode ser outra arma e outra habilidade:
+
+- `luajit grilo-otimizar.lua endgame <Classe> "<Asc>" etapaA.json <saida> "<arquivo1>|<arquivo2>|..."` lê todas as builds já calculadas da ascensão (vencedoras e finalistas, com pacotes e vida 1), veste cada uma com **itens de topo** (`itensTopo`: o melhor raro possível em cada peça, pelos afixos que a base aceita em `Data/ModItem.lua`, no valor máximo, até 3 prefixos e 3 sufixos escolhidos um a um pela nota) e escolhe a de maior nota com os buffs. Grava `otimizador/escolhas/<Classe>-<Asc>-_endgame.json` com `vencedor`, `candidatas` e a `escada` (uma peça por vez, sempre a que mais sobe a build naquele momento, com o ganho acumulado).
+- `node otimizador/rodar-armas.js` roda o endgame de cada ascensão depois das armas; `--so-endgame` roda só ele (uns 15 minutos para todas).
+- `montar-guias.js` (`montarEndgame`) põe no guia: a build do fim, o que tirar e pôr na árvore e na ascensão (notáveis e keystones; os pontos pequenos contam no total), arma e gemas, a escada e o ranking. O app mostra na aba **Endgame**; o servidor lê o arquivo em `/api/guia`.
+- O preço não entra na escolha: a escada é o caminho do econômico ao máximo.
+
 ## Keystones que mudam regra: pacotes
 
 Leia **todas as linhas** de cada keystone. Uma linha como "You can wield Two-Handed Axes, Maces and Swords in one hand" (Giant's Blood) não é bônus: muda o que a build pode ser. Medido sozinho, um ponto assim só mostra o custo (Giant's Blood triplica os atributos e corta a vida da Força); o ganho vem da peça que ele libera. Por isso o otimizador tem **pacotes** (`PACOTES` em `pob/grilo-otimizar.lua`): para as armas em que o pacote serve, a busca monta a build inteira com ele (keystone, peça liberada, atributos) e compara com a sem ele. Ficou a melhor.
@@ -353,6 +362,8 @@ Leia **todas as linhas** de cada keystone. Uma linha como "You can wield Two-Han
 - **Giant's Blood** (`gigante`): espada ou maça de duas mãos em cada mão. Os bônus das duas armas somam, inclusive os "+N níveis". O keystone é o último ponto do passo a passo e a segunda arma só entra no fim (antes disso falta Força).
 - **O Path of Building não cobra a regra:** ele calcula duas armas de duas mãos mesmo sem o keystone. Quem cobra é o pacote. Na prova peça por peça, tirar o keystone tira a segunda arma junto.
 - **Atributo nos itens:** quando os pontos de atributo da árvore não bastam, `atributosNosItens` põe a linha que falta (até +33) nos anéis, amuleto, cinto, botas, luvas, capacete e peitoral, e o guia diz onde procurar. Sem isso a arma fica desligada no jogo e o cálculo nem percebe.
-- **`testes/testar-regras.js`** lê todos os keystones e falha se algum que muda regra não tiver pacote nem estiver na lista do que falta (Arcane Archery, Lord of the Wilds, Trarthan Ingenuity, Hollow Palm Technique, Trusted Kinship, Whispers of Doom). Para tirar um da lista, ponha o pacote.
+- **Os outros pacotes** (`PACOTES` em `pob/grilo-otimizar.lua`): `arqueiro` (Arcane Archery: arco e varinha no lugar da aljava, bônus da varinha pela metade), `selvagem` (Lord of the Wilds: talismã e cetro raro, metade do Espírito), `granadeiro` (Trarthan Ingenuity: granadas com qualquer arma marcial; o keystone vem cedo porque sem ele a habilidade nem funciona; o gasto de 10 cargas de frasco não é medido), `palma` (Hollow Palm Technique: mãos vazias, ataca como bastão; keystone cedo), `parceria` (Trusted Kinship: dois companheiros; `buffsGulosos` limita companheiros a 1 sem ele) e `maldicao` (Whispers of Doom: uma maldição a mais; as maldições entraram como candidatas de buff em toda build, e o Path of Building respeita o limite). Os dois últimos só são testados na melhor finalista e só quando a build de base já usa companheiro ou maldição (`precisa`).
+- **Buffs dentro da disputa:** `otimizarCandidato` termina com `buffsGulosos(3)`, então a nota de cada finalista já conta buffs e maldições (`semBuffs` guarda os números de antes). Sem isso, pacotes que só valem pelos buffs nunca ganhariam.
+- **`testes/testar-regras.js`** lê todos os keystones e falha se algum que muda regra não tiver pacote nem estiver na lista do que falta (hoje vazia). Para tirar um da lista, ponha o pacote.
 
 Exemplo medido (Master at Arms, Eviscerate, itens modelo do nível 90): uma espada 26.522 de dano/s e 38.020 de vida efetiva; Giant's Blood com duas espadas 38.085 e 27.356.
