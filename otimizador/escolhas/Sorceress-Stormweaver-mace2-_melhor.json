@@ -56,7 +56,7 @@
       "tags":"Melee, AoE, Wind"
     }],
   "ascensao":"Stormweaver",
-  "calculadoEm":"2026-12-21",
+  "calculadoEm":"2026-12-22",
   "classe":"Sorceress",
   "conjunto2":{
     "melhor":{
@@ -164,8 +164,8 @@
           "raw":"Rarity: RARE\nGrilo Ring 2\nSapphire Ring\nItem Level: 82\nQuality: 20\nImplicits: 0\n+9 to maximum Life\n+5% to Cold Resistance\n+2% to Chaos Resistance",
           "slot":"Ring 2"
         },{
-          "base":"Lapis Amulet",
-          "raw":"Rarity: RARE\nGrilo Amulet\nLapis Amulet\nItem Level: 82\nQuality: 20\nImplicits: 0\n+9 to maximum Life\n+5% to Lightning Resistance\n+8 to all Attributes",
+          "base":"Amber Amulet",
+          "raw":"Rarity: RARE\nGrilo Amulet\nAmber Amulet\nItem Level: 82\nQuality: 20\nImplicits: 0\n+9 to maximum Life\n+5% to Lightning Resistance\n+8 to all Attributes",
           "slot":"Amulet"
         }],
       "habilidades":[{
@@ -376,8 +376,8 @@
           "raw":"Rarity: RARE\nGrilo Gloves\nOminous Gloves\nItem Level: 82\nQuality: 20\nImplicits: 0\n+44 to maximum Life\n+22% to Cold Resistance\n+22% to Lightning Resistance\n+13 to maximum Energy Shield\n44% increased Energy Shield",
           "slot":"Gloves"
         },{
-          "base":"Laced Sandals",
-          "raw":"Rarity: RARE\nGrilo Boots\nLaced Sandals\nItem Level: 82\nQuality: 20\nImplicits: 0\n+44 to maximum Life\n+22% to Fire Resistance\n+22% to Lightning Resistance\n18% increased Movement Speed\n+13 to maximum Energy Shield\n44% increased Energy Shield",
+          "base":"Flax Sandals",
+          "raw":"Rarity: RARE\nGrilo Boots\nFlax Sandals\nItem Level: 82\nQuality: 20\nImplicits: 0\n+44 to maximum Life\n+22% to Fire Resistance\n+22% to Lightning Resistance\n18% increased Movement Speed\n+13 to maximum Energy Shield\n44% increased Energy Shield",
           "slot":"Boots"
         },{
           "base":"Heavy Belt",
@@ -603,7 +603,9 @@
       "buffs":[{
           "espirito":30,
           "gema":"Ravenous Swarm",
-          "nivel":10
+          "id":"Metadata/Items/Gems/SkillGemRavenousSwarm",
+          "nivel":10,
+          "tags":"Minion, Persistent, Physical, Chaos, Duration"
         }],
       "custoVida":0,
       "dps":109732.42670231,
@@ -882,7 +884,7 @@
         },{
           "alvo":39204,
           "caminho":[64789,8867,7246,39204],
-          "ganho":0.000004274029104856,
+          "ganho":4.274029104856e-06,
           "nome":"Force of Will",
           "tipo":"Notable"
         }],
@@ -908,6 +910,7 @@
       "parte":1,
       "principal":[11672,14082,6715,6006,4059,10131,50755,34006,3027,62677,61403,61905,13537,23930,49593,57379,46024,10382,54521,37974,65328,48030,53123,30562,64240,49256,4725,55888,62230,8831,60685,40539,48736,28982,41645,54228,27296,30141,3215,39190,56216,8800,44299,3251,1170,4203,14666,25557,23382,56959,34493,2254,4140,58295,47263,41372,18448,47168,15408,14693,50104,38345,29611,49046,24165,59362,60064,21744,12276,9642,33722,58016,46034,38105,32474,5728,41029,58183,32745,13980,14439,41768,59777,46554,41126,50444,44871,8908,48565,49537,8569,42736,116,45885,5088,60241,9485,59785,19355,49455,56349,6490,40276,59093,1200,47931,64443,44495,62436,47177,13711,13937,20874],
       "prova":{
+        "escolhas":[],
         "itens":[{
             "base":"Absent Amulet",
             "dano":-5.7,
@@ -964,15 +967,60 @@
             "slot":"Weapon 1"
           }],
         "pontos":[{
+            "abre":{
+              "dano":-18.4,
+              "defesa":0,
+              "pontos":[39640]
+            },
+            "dano":0,
+            "defesa":0,
+            "id":7998,
+            "nome":"Shock Chance"
+          },{
+            "abre":{
+              "dano":0,
+              "defesa":0,
+              "pontos":[39204]
+            },
+            "dano":0,
+            "defesa":0,
+            "id":7246,
+            "nome":"Mana Regeneration"
+          },{
+            "abre":{
+              "dano":0,
+              "defesa":0,
+              "pontos":[7246,39204]
+            },
             "dano":0,
             "defesa":0,
             "id":8867,
             "nome":"Constant Gale"
           },{
+            "abre":{
+              "dano":0,
+              "defesa":0,
+              "pontos":[8867,7246,39204]
+            },
+            "dano":0,
+            "defesa":0,
+            "id":64789,
+            "nome":"Mana Regeneration"
+          },{
             "dano":4.3,
             "defesa":0,
             "id":2857,
             "nome":"Strike Twice"
+          },{
+            "abre":{
+              "dano":-18.4,
+              "defesa":0,
+              "pontos":[2857,7998,39640]
+            },
+            "dano":0,
+            "defesa":0,
+            "id":49759,
+            "nome":"Shock Chance"
           },{
             "dano":0,
             "defesa":0,
@@ -1103,8 +1151,13 @@
       },
       "req":{
         "Dex":5,
-        "Int":121,
+        "Int":157,
         "Str":163
+      },
+      "semBuffs":{
+        "dps":109732.42670231,
+        "ehp":26165.569095152,
+        "nota":19.743599618986
       },
       "statSet":1,
       "suportes":["Heavy Swing","Pure Brutality","Concentrated Area","Heft","Close Combat II"],
@@ -1125,8 +1178,15 @@
         "Int":12,
         "Str":25
       },
+      "buffs":[{
+          "espirito":30,
+          "gema":"Ravenous Swarm",
+          "id":"Metadata/Items/Gems/SkillGemRavenousSwarm",
+          "nivel":10,
+          "tags":"Minion, Persistent, Physical, Chaos, Duration"
+        }],
       "custoVida":0,
-      "dps":78249.083129572,
+      "dps":102700.08048,
       "ehp":26157.982028368,
       "es":11399,
       "faltaAtributos":0,
@@ -1138,7 +1198,7 @@
           "raw":"Rarity: RARE\nGrilo Arma\nMassive Greathammer\nItem Level: 82\nQuality: 20\nImplicits: 0\n160% increased Physical Damage\nAdds 30 to 56 Physical Damage\n13% increased Attack Speed\n+3 to Level of all Melee Skills",
           "slot":"Weapon 1"
         }],
-      "nota":19.405223483981,
+      "nota":19.677136229822,
       "ordem":[{
           "alvo":61403,
           "caminho":[44871,56216,9485,60685,42736,4203,49046,8569,46034,41029,25557,4059,10382,48736,61403],
@@ -1371,7 +1431,7 @@
       "ordemAsc":[{
           "alvo":39204,
           "caminho":[64789,8867,7246,39204],
-          "ganho":0.00004821931026644,
+          "ganho":4.821931026644e-05,
           "nome":"Force of Will",
           "tipo":"Notable"
         },{
@@ -1416,8 +1476,13 @@
       "principal":[11672,14082,6715,60241,48387,6006,4059,10131,50755,48552,62677,61403,61905,13537,3251,48030,47177,14328,10382,54521,23382,65328,1502,62436,34493,30562,34187,6490,4725,40276,22270,44872,1144,62230,50104,41645,16721,11248,57178,71,12778,4203,34415,3215,49455,44299,46628,9485,25557,45918,6356,14666,39710,4140,1878,2254,8569,47168,15408,56216,10452,19426,43893,55101,24165,59362,34006,19355,37974,9642,44871,54964,46034,38105,21568,41029,27900,31238,15443,41372,20848,58183,42635,46554,32745,13711,58016,49046,8908,48565,54640,50574,42736,116,45885,36556,1433,60685,7128,15782,12232,56349,62376,11087,59093,42070,48736,44495,8831,872,55422,30494,49593],
       "req":{
         "Dex":10,
-        "Int":121,
+        "Int":157,
         "Str":163
+      },
+      "semBuffs":{
+        "dps":78249.083129572,
+        "ehp":26157.982028368,
+        "nota":19.405223483981
       },
       "statSet":1,
       "suportes":["Heavy Swing","Pure Brutality","Concentrated Area","Deliberation","Close Combat II"],
@@ -1438,8 +1503,15 @@
         "Int":12,
         "Str":30
       },
+      "buffs":[{
+          "espirito":30,
+          "gema":"Ravenous Swarm",
+          "id":"Metadata/Items/Gems/SkillGemRavenousSwarm",
+          "nivel":10,
+          "tags":"Minion, Persistent, Physical, Chaos, Duration"
+        }],
       "custoVida":0,
-      "dps":79815.44919378,
+      "dps":104797.35,
       "ehp":24157.777252316,
       "es":8596,
       "faltaAtributos":0,
@@ -1451,7 +1523,7 @@
           "raw":"Rarity: RARE\nGrilo Arma\nMassive Greathammer\nItem Level: 82\nQuality: 20\nImplicits: 0\n160% increased Physical Damage\nAdds 30 to 56 Physical Damage\n13% increased Attack Speed\n+3 to Level of all Melee Skills",
           "slot":"Weapon 1"
         }],
-      "nota":19.273219120325,
+      "nota":19.545527534351,
       "ordem":[{
           "alvo":9642,
           "caminho":[44871,56216,9485,60685,2254,14666,9642],
@@ -1723,14 +1795,304 @@
       "principal":[11672,58397,6715,58329,6006,4059,33366,27910,58593,10131,50755,34006,62677,61905,13537,53150,47177,10382,12253,37974,2254,56045,31286,30562,48030,18314,8560,40276,41877,60241,12761,10944,19355,9485,50104,14658,35696,37695,17367,12778,56216,19426,38676,44299,26556,60685,54521,25557,37026,14666,27513,36931,116,45012,39037,41372,8569,47168,15408,39881,17372,41017,46034,8908,24165,59362,11604,24070,2408,9642,24958,21713,1599,62230,58183,53938,15443,39307,55193,17088,38105,64462,41029,46554,32745,31950,62841,44871,31273,35173,49996,50574,33463,49356,45885,26598,1826,59657,3251,16387,49455,3215,61196,32183,38969,56761,48736,12249,62436,7294,13711,50588,60239],
       "req":{
         "Dex":10,
-        "Int":121,
+        "Int":157,
         "Str":163
+      },
+      "semBuffs":{
+        "dps":79815.44919378,
+        "ehp":24157.777252316,
+        "nota":19.273219120325
       },
       "statSet":1,
       "suportes":["Heavy Swing","Pure Brutality","Concentrated Area","Deliberation","Close Combat II"],
       "tags":"Melee, Slam, AoE, Channelling, Staged",
       "variantes":[],
       "vida":2155,
+      "vida1":false
+    },{
+      "arma":"mace2",
+      "ascensao":[7998,7246,8867,64789,12488,2857,39204,49759],
+      "atr":{
+        "Dex":32,
+        "Int":114,
+        "Str":489
+      },
+      "atributos":{
+        "Dex":0,
+        "Int":0,
+        "Str":50
+      },
+      "atributosItens":[{
+          "linha":"+33 to Strength",
+          "slot":"Ring 1"
+        },{
+          "linha":"+33 to Strength",
+          "slot":"Ring 2"
+        },{
+          "linha":"+33 to Strength",
+          "slot":"Amulet"
+        },{
+          "linha":"+33 to Strength",
+          "slot":"Belt"
+        },{
+          "linha":"+33 to Intelligence",
+          "slot":"Boots"
+        },{
+          "linha":"+33 to Strength",
+          "slot":"Gloves"
+        },{
+          "linha":"+33 to Intelligence",
+          "slot":"Helmet"
+        },{
+          "linha":"+32 to Strength",
+          "slot":"Body Armour"
+        }],
+      "buffs":[{
+          "espirito":30,
+          "gema":"Ravenous Swarm",
+          "id":"Metadata/Items/Gems/SkillGemRavenousSwarm",
+          "nivel":10,
+          "tags":"Minion, Persistent, Physical, Chaos, Duration"
+        }],
+      "custoVida":0,
+      "dps":116985.75223886,
+      "ehp":22054.139735546,
+      "es":7413,
+      "faltaAtributos":7,
+      "gema":"Supercharged Slam",
+      "id":"Metadata/Items/Gems/SkillGemSuperchargedSlam",
+      "itens":[{
+          "base":"Massive Greathammer",
+          "nivel":77,
+          "raw":"Rarity: RARE\nGrilo Arma\nMassive Greathammer\nItem Level: 82\nQuality: 20\nImplicits: 0\n160% increased Physical Damage\nAdds 30 to 56 Physical Damage\n13% increased Attack Speed\n+3 to Level of all Melee Skills",
+          "slot":"Weapon 1"
+        },{
+          "base":"Massive Greathammer",
+          "nivel":77,
+          "raw":"Rarity: RARE\nGrilo Arma 2\nMassive Greathammer\nItem Level: 82\nQuality: 20\nImplicits: 0\n160% increased Physical Damage\nAdds 30 to 56 Physical Damage\n13% increased Attack Speed\n+3 to Level of all Melee Skills",
+          "slot":"Weapon 2"
+        }],
+      "nota":19.496557898899,
+      "ordem":[{
+          "alvo":3446,
+          "caminho":[4739,22419,18407,47555,53697,3041,59795,10156,6744,49357,32194,55933,22558,51052,22616,17468,53405,27373,16725,54811,57703,16845,63114,21387,53719,27082,3446],
+          "ganho":0,
+          "nome":"Strength",
+          "tipo":"Normal"
+        },{
+          "alvo":18505,
+          "caminho":[18073,36027,45090,18505],
+          "ganho":0.16793504483786,
+          "nome":"Crushing Verdict",
+          "tipo":"Notable"
+        },{
+          "alvo":45363,
+          "caminho":[64284,19011,45363],
+          "ganho":0.079774648773591,
+          "nome":"Smash",
+          "tipo":"Notable"
+        },{
+          "alvo":1546,
+          "caminho":[38856,21081,25745,31890,38827,1546],
+          "ganho":0.074133465958224,
+          "nome":"Spiral into Depression",
+          "tipo":"Notable"
+        },{
+          "alvo":10635,
+          "caminho":[51183,10635],
+          "ganho":0.057333146979074,
+          "nome":"Armour and Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":31724,
+          "caminho":[31724],
+          "ganho":0.054488535824667,
+          "nome":"Iron Slippers",
+          "tipo":"Notable"
+        },{
+          "alvo":52392,
+          "caminho":[34210,64939,30123,26092,52392],
+          "ganho":0.051495419721191,
+          "nome":"Singular Purpose",
+          "tipo":"Notable"
+        },{
+          "alvo":7424,
+          "caminho":[19240,46358,30979,44733,29432,4061,27491,36994,7424],
+          "ganho":0.047585340358482,
+          "nome":"Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":5088,
+          "caminho":[1433,43893,55101,58016,49537,5088],
+          "ganho":0.023318753839204,
+          "nome":"Elemental",
+          "tipo":"Normal"
+        },{
+          "alvo":47931,
+          "caminho":[59093,4140,33722,47931],
+          "ganho":0.024315387955338,
+          "nome":"Strength",
+          "tipo":"Normal"
+        },{
+          "alvo":1823,
+          "caminho":[1823],
+          "ganho":0.06203389827154,
+          "nome":"Illuminated Crown",
+          "tipo":"Notable"
+        },{
+          "alvo":13980,
+          "caminho":[59777,13937,14693,13980],
+          "ganho":0.044867167269181,
+          "nome":"Split the Earth",
+          "tipo":"Notable"
+        },{
+          "alvo":40292,
+          "caminho":[22975,5800,43149,40292],
+          "ganho":0.044078085411668,
+          "nome":"Nimble Strength",
+          "tipo":"Notable"
+        },{
+          "alvo":12276,
+          "caminho":[12276],
+          "ganho":0.042283685512473,
+          "nome":"Mace Aftershock Chance",
+          "tipo":"Normal"
+        },{
+          "alvo":44299,
+          "caminho":[23382,44495,50104,47168,6006,38105,44299],
+          "ganho":0.031735363028472,
+          "nome":"Enhanced Barrier",
+          "tipo":"Notable"
+        },{
+          "alvo":10131,
+          "caminho":[54521,45885,59362,62677,46554,10131],
+          "ganho":0.0072675746566348,
+          "nome":"Strength",
+          "tipo":"Normal"
+        },{
+          "alvo":62230,
+          "caminho":[50755,19355,62230],
+          "ganho":0.068674459272142,
+          "nome":"Patient Barrier",
+          "tipo":"Notable"
+        },{
+          "alvo":13537,
+          "caminho":[13537],
+          "ganho":0.05020211998302,
+          "nome":"Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":37974,
+          "caminho":[37974],
+          "ganho":0.049213460553002,
+          "nome":"Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":58183,
+          "caminho":[32745,40276,60241,58183],
+          "ganho":0.042809064406681,
+          "nome":"Ossification",
+          "tipo":"Notable"
+        },{
+          "alvo":5728,
+          "caminho":[32474,55888,49256,14439,5728],
+          "ganho":0.03494744986566,
+          "nome":"Ancient Aegis",
+          "tipo":"Notable"
+        },{
+          "alvo":49455,
+          "caminho":[49455],
+          "ganho":0.044264364373639,
+          "nome":"Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":41414,
+          "caminho":[62498,41363,62518,41414],
+          "ganho":0.038264378202697,
+          "nome":"Cold Resistance",
+          "tipo":"Normal"
+        },{
+          "alvo":14342,
+          "caminho":[14342],
+          "ganho":0.034957419994399,
+          "nome":"Armour and Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":5710,
+          "caminho":[58528,5710],
+          "ganho":0.033529637377915,
+          "nome":"Brutal",
+          "tipo":"Notable"
+        },{
+          "alvo":32349,
+          "caminho":[32349],
+          "ganho":0,
+          "nome":"Giant's Blood",
+          "pacote":"gigante",
+          "tipo":"Keystone"
+        }],
+      "ordemAsc":[{
+          "alvo":39204,
+          "caminho":[64789,8867,7246,39204],
+          "ganho":0.073066491875213,
+          "nome":"Force of Will",
+          "tipo":"Notable"
+        },{
+          "alvo":2857,
+          "caminho":[49759,2857],
+          "ganho":0,
+          "nome":"Strike Twice",
+          "tipo":"Notable"
+        },{
+          "alvo":7998,
+          "caminho":[7998],
+          "ganho":0,
+          "nome":"Shock Chance",
+          "tipo":"Normal"
+        },{
+          "alvo":12488,
+          "caminho":[12488],
+          "ganho":0,
+          "nome":"Remnant Range",
+          "tipo":"Normal"
+        }],
+      "pacote":"gigante",
+      "pares":[{
+          "antes":19.149564474811,
+          "depois":19.149564474811,
+          "efeitos":["rouba"],
+          "ficou":false,
+          "suporte":"Life Leech I"
+        },{
+          "antes":19.149564474811,
+          "depois":19.149564474811,
+          "efeitos":["prende"],
+          "ficou":false,
+          "suporte":"Pin"
+        },{
+          "antes":19.149564474811,
+          "depois":19.149564474811,
+          "efeitos":["congela"],
+          "ficou":false,
+          "suporte":"Freeze"
+        }],
+      "parte":1,
+      "principal":[43149,29432,59795,6006,36027,47555,50755,21081,62677,1546,60241,13537,4739,27491,38827,19011,41414,62518,54521,32474,40276,36994,22616,51052,37974,49256,38856,32349,27082,34210,3446,47931,52392,18505,49357,31890,53697,5800,18073,44299,23382,47168,27373,32194,22558,30123,22975,3041,16725,4140,55933,1823,50104,25745,7424,17468,40292,14693,4061,58528,43893,30979,53405,64939,59362,21387,53719,12276,10156,33722,44733,6744,49537,63114,14342,58016,46358,45363,13980,14439,22419,38105,46554,55101,54811,62230,58183,32745,51183,5728,59777,62498,19240,45885,5088,1433,18407,16845,19355,49455,57703,5710,41363,59093,31724,45090,10635,44495,55888,64284,26092,13937,10131],
+      "req":{
+        "Dex":10,
+        "Int":157,
+        "Str":489
+      },
+      "semBuffs":{
+        "dps":92053.467258169,
+        "ehp":22054.139735546,
+        "nota":19.257241395637
+      },
+      "statSet":1,
+      "suportes":["Heavy Swing","Pure Brutality","Concentrated Area","Deliberation","Close Combat II"],
+      "tags":"Melee, Slam, AoE, Channelling, Staged",
+      "variantes":[],
+      "vida":2279,
       "vida1":false
     },{
       "arma":"mace2",
@@ -1745,8 +2107,15 @@
         "Int":12,
         "Str":25
       },
+      "buffs":[{
+          "espirito":30,
+          "gema":"Ravenous Swarm",
+          "id":"Metadata/Items/Gems/SkillGemRavenousSwarm",
+          "nivel":10,
+          "tags":"Minion, Persistent, Physical, Chaos, Duration"
+        }],
       "custoVida":0,
-      "dps":63109.684743817,
+      "dps":82248.232097531,
       "ehp":25008.662030329,
       "es":9857,
       "faltaAtributos":0,
@@ -1758,7 +2127,7 @@
           "raw":"Rarity: RARE\nGrilo Arma\nMassive Greathammer\nItem Level: 82\nQuality: 20\nImplicits: 0\n160% increased Physical Damage\nAdds 30 to 56 Physical Damage\n13% increased Attack Speed\n+3 to Level of all Melee Skills",
           "slot":"Weapon 1"
         }],
-      "nota":19.107610222503,
+      "nota":19.372474190362,
       "ordem":[{
           "alvo":9642,
           "caminho":[44871,56216,9485,60685,2254,14666,9642],
@@ -2012,14 +2381,304 @@
       "principal":[11672,14082,6715,48387,6006,4059,10131,50755,34006,1823,62677,22270,61905,13537,27491,47177,11248,10382,54521,37974,1144,48030,53123,30562,34415,6490,8831,40276,44495,44872,21568,11741,48736,41645,16721,44299,39190,56216,12778,14328,46628,42070,25557,19355,7128,9485,34187,57379,32474,60241,19426,2254,1878,39037,4061,8569,47168,15408,10452,54640,7424,43893,5728,24165,41372,59362,44733,13711,29611,9642,1826,58016,46034,48552,32745,14342,15427,31238,58183,20848,14439,41768,38105,46554,62230,15443,41029,44871,8908,50104,50574,29432,116,45885,14666,1433,60685,3251,15782,49455,3215,55101,30494,55888,28982,47931,49256,36994,62436,39131,55422,5862,8800],
       "req":{
         "Dex":5,
-        "Int":121,
+        "Int":157,
         "Str":163
+      },
+      "semBuffs":{
+        "dps":63109.684743817,
+        "ehp":25008.662030329,
+        "nota":19.107610222503
       },
       "statSet":1,
       "suportes":["Heavy Swing","Pure Brutality","Concentrated Area","Heft","Close Combat II"],
       "tags":"Melee, Slam, AoE, Duration, Payoff",
       "variantes":[],
       "vida":2125,
+      "vida1":false
+    },{
+      "arma":"mace2",
+      "ascensao":[7998,7246,8867,64789,12488,2857,39204,49759],
+      "atr":{
+        "Dex":32,
+        "Int":111,
+        "Str":470
+      },
+      "atributos":{
+        "Dex":0,
+        "Int":0,
+        "Str":45
+      },
+      "atributosItens":[{
+          "linha":"+33 to Strength",
+          "slot":"Ring 1"
+        },{
+          "linha":"+33 to Strength",
+          "slot":"Ring 2"
+        },{
+          "linha":"+33 to Strength",
+          "slot":"Amulet"
+        },{
+          "linha":"+33 to Strength",
+          "slot":"Belt"
+        },{
+          "linha":"+33 to Strength",
+          "slot":"Boots"
+        },{
+          "linha":"+33 to Intelligence",
+          "slot":"Gloves"
+        },{
+          "linha":"+33 to Strength",
+          "slot":"Helmet"
+        },{
+          "linha":"+33 to Intelligence",
+          "slot":"Body Armour"
+        }],
+      "buffs":[{
+          "espirito":30,
+          "gema":"Ravenous Swarm",
+          "id":"Metadata/Items/Gems/SkillGemRavenousSwarm",
+          "nivel":10,
+          "tags":"Minion, Persistent, Physical, Chaos, Duration"
+        }],
+      "custoVida":0,
+      "dps":86986.147978125,
+      "ehp":21827.912602742,
+      "es":7110,
+      "faltaAtributos":29,
+      "gema":"Sunder",
+      "id":"Metadata/Items/Gems/SkillGemSunder",
+      "itens":[{
+          "base":"Massive Greathammer",
+          "nivel":77,
+          "raw":"Rarity: RARE\nGrilo Arma\nMassive Greathammer\nItem Level: 82\nQuality: 20\nImplicits: 0\n160% increased Physical Damage\nAdds 30 to 56 Physical Damage\n13% increased Attack Speed\n+3 to Level of all Melee Skills",
+          "slot":"Weapon 1"
+        },{
+          "base":"Massive Greathammer",
+          "nivel":77,
+          "raw":"Rarity: RARE\nGrilo Arma 2\nMassive Greathammer\nItem Level: 82\nQuality: 20\nImplicits: 0\n160% increased Physical Damage\nAdds 30 to 56 Physical Damage\n13% increased Attack Speed\n+3 to Level of all Melee Skills",
+          "slot":"Weapon 2"
+        }],
+      "nota":19.177846190682,
+      "ordem":[{
+          "alvo":3446,
+          "caminho":[4739,22419,18407,47555,53697,3041,59795,10156,6744,49357,32194,55933,22558,51052,22616,17468,53405,27373,16725,54811,57703,16845,63114,21387,53719,27082,3446],
+          "ganho":0,
+          "nome":"Strength",
+          "tipo":"Normal"
+        },{
+          "alvo":18505,
+          "caminho":[18073,36027,45090,18505],
+          "ganho":0.16470005171613,
+          "nome":"Crushing Verdict",
+          "tipo":"Notable"
+        },{
+          "alvo":45363,
+          "caminho":[64284,19011,45363],
+          "ganho":0.078714531759921,
+          "nome":"Smash",
+          "tipo":"Notable"
+        },{
+          "alvo":1546,
+          "caminho":[38856,21081,25745,31890,38827,1546],
+          "ganho":0.074133465958225,
+          "nome":"Spiral into Depression",
+          "tipo":"Notable"
+        },{
+          "alvo":10635,
+          "caminho":[51183,10635],
+          "ganho":0.057468039773113,
+          "nome":"Armour and Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":31724,
+          "caminho":[31724],
+          "ganho":0.054451088853913,
+          "nome":"Iron Slippers",
+          "tipo":"Notable"
+        },{
+          "alvo":7424,
+          "caminho":[19240,46358,30979,44733,29432,4061,27491,36994,7424],
+          "ganho":0.047684037134888,
+          "nome":"Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":5088,
+          "caminho":[1433,43893,55101,58016,49537,5088],
+          "ganho":0.02331875240194,
+          "nome":"Elemental",
+          "tipo":"Normal"
+        },{
+          "alvo":5728,
+          "caminho":[59093,4140,33722,47931,32474,55888,49256,14439,5728],
+          "ganho":0.024354428839072,
+          "nome":"Ancient Aegis",
+          "tipo":"Notable"
+        },{
+          "alvo":14328,
+          "caminho":[31238,10452,1878,14328],
+          "ganho":0.02675487581408,
+          "nome":"Energy Shield and Armour applies to Elemental Damage Hits",
+          "tipo":"Normal"
+        },{
+          "alvo":1823,
+          "caminho":[1823],
+          "ganho":0.058125280161239,
+          "nome":"Illuminated Crown",
+          "tipo":"Notable"
+        },{
+          "alvo":40292,
+          "caminho":[22975,5800,43149,40292],
+          "ganho":0.045237196795617,
+          "nome":"Nimble Strength",
+          "tipo":"Notable"
+        },{
+          "alvo":13980,
+          "caminho":[59777,13937,14693,13980],
+          "ganho":0.044518424389617,
+          "nome":"Split the Earth",
+          "tipo":"Notable"
+        },{
+          "alvo":12276,
+          "caminho":[12276],
+          "ganho":0.042037718143995,
+          "nome":"Mace Aftershock Chance",
+          "tipo":"Normal"
+        },{
+          "alvo":41414,
+          "caminho":[62498,41363,62518,41414],
+          "ganho":0.037980360857182,
+          "nome":"Cold Resistance",
+          "tipo":"Normal"
+        },{
+          "alvo":18394,
+          "caminho":[14790,18394],
+          "ganho":0.032945788714988,
+          "nome":"Fissure Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":44299,
+          "caminho":[48552,44495,50104,47168,6006,38105,44299],
+          "ganho":0.031232391456636,
+          "nome":"Enhanced Barrier",
+          "tipo":"Notable"
+        },{
+          "alvo":49455,
+          "caminho":[49455],
+          "ganho":0.046275822290294,
+          "nome":"Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":52392,
+          "caminho":[34210,64939,30123,26092,52392],
+          "ganho":0.0515444085858,
+          "nome":"Singular Purpose",
+          "tipo":"Notable"
+        },{
+          "alvo":14342,
+          "caminho":[14342],
+          "ganho":0.048921007543296,
+          "nome":"Armour and Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":13537,
+          "caminho":[13537],
+          "ganho":0.047062898260773,
+          "nome":"Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":58183,
+          "caminho":[32745,40276,60241,58183],
+          "ganho":0.039927322828725,
+          "nome":"Ossification",
+          "tipo":"Notable"
+        },{
+          "alvo":32597,
+          "caminho":[28950,12777,32597],
+          "ganho":0.034940775291727,
+          "nome":"Armour and Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":5710,
+          "caminho":[58528,5710],
+          "ganho":0.03160906837536,
+          "nome":"Brutal",
+          "tipo":"Notable"
+        },{
+          "alvo":35289,
+          "caminho":[35289],
+          "ganho":0.026954333139223,
+          "nome":"Fissure Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":32349,
+          "caminho":[32349],
+          "ganho":0,
+          "nome":"Giant's Blood",
+          "pacote":"gigante",
+          "tipo":"Keystone"
+        }],
+      "ordemAsc":[{
+          "alvo":39204,
+          "caminho":[64789,8867,7246,39204],
+          "ganho":0.073066491875212,
+          "nome":"Force of Will",
+          "tipo":"Notable"
+        },{
+          "alvo":2857,
+          "caminho":[49759,2857],
+          "ganho":0,
+          "nome":"Strike Twice",
+          "tipo":"Notable"
+        },{
+          "alvo":7998,
+          "caminho":[7998],
+          "ganho":0,
+          "nome":"Shock Chance",
+          "tipo":"Normal"
+        },{
+          "alvo":12488,
+          "caminho":[12488],
+          "ganho":0,
+          "nome":"Remnant Range",
+          "tipo":"Normal"
+        }],
+      "pacote":"gigante",
+      "pares":[{
+          "antes":18.833518949645,
+          "depois":18.833518949645,
+          "efeitos":["prende"],
+          "ficou":false,
+          "suporte":"Pin"
+        },{
+          "antes":18.833518949645,
+          "depois":18.833518949645,
+          "efeitos":["congela"],
+          "ficou":false,
+          "suporte":"Freeze"
+        },{
+          "antes":18.833518949645,
+          "depois":18.833518949645,
+          "efeitos":["eletrocuta"],
+          "ficou":false,
+          "suporte":"Electrocute"
+        }],
+      "parte":1,
+      "principal":[43149,29432,59795,6006,36027,32597,47555,48552,21081,1546,60241,62518,4739,25745,13937,19011,27491,63114,41414,57703,41363,18505,22616,51052,47931,49256,28950,32349,27082,34210,12777,40276,52392,17468,49357,5710,3041,53697,36994,18073,35289,5800,4061,27373,32194,22558,30123,22975,18394,19240,16725,4140,1878,50104,7424,47168,40292,14693,10452,58528,43893,30979,6744,64939,14328,21387,62498,12276,10156,33722,44733,46358,53719,55933,14342,59777,31238,45363,13980,14439,22419,38105,32474,55888,54811,5728,58183,32745,51183,55101,58016,53405,14790,49537,5088,1433,18407,1823,44299,49455,3446,31890,38856,59093,31724,45090,10635,44495,16845,64284,26092,38827,13537],
+      "req":{
+        "Dex":5,
+        "Int":157,
+        "Str":489
+      },
+      "semBuffs":{
+        "dps":68799.943086739,
+        "ehp":21827.912602742,
+        "nota":18.943536054638
+      },
+      "statSet":1,
+      "suportes":["Heavy Swing","Pure Brutality","Concentrated Area","Heft","Close Combat II"],
+      "tags":"Melee, Slam, AoE, Duration, Payoff",
+      "variantes":[],
+      "vida":2260,
       "vida1":false
     },{
       "arma":"mace2",
@@ -2034,6 +2693,13 @@
         "Int":12,
         "Str":30
       },
+      "buffs":[{
+          "espirito":30,
+          "gema":"Ravenous Swarm",
+          "id":"Metadata/Items/Gems/SkillGemRavenousSwarm",
+          "nivel":10,
+          "tags":"Minion, Persistent, Physical, Chaos, Duration"
+        }],
       "ciclo":{
         "ajudam":[],
         "dela":17823.394653929,
@@ -2308,13 +2974,584 @@
       "principal":[11672,6715,6006,4059,57821,56838,7604,33463,32183,34006,62677,61905,13537,26034,53150,7294,50104,10382,31286,37974,58593,13711,10944,30562,8560,41877,60241,40276,48736,12778,56761,54521,39037,16705,14658,35696,10131,16387,42805,56216,35985,12253,59657,26556,26598,45885,25557,37026,49356,44628,25851,39881,45012,2254,49996,8569,47168,15408,24958,31273,41017,62624,40166,52695,41372,59362,46034,17215,3463,9642,17372,35173,1599,32745,2408,51741,41029,9050,55193,64462,62230,58183,38105,46554,42379,29306,50755,44871,8908,1826,17668,24165,116,27513,14666,20820,60685,3251,44299,49455,3215,18314,39307,47177,9485,60138,19355,4328,62436,33366,48030,4552,60239],
       "req":{
         "Dex":10,
-        "Int":121,
+        "Int":157,
         "Str":163
+      },
+      "semBuffs":{
+        "dps":132748.64338246,
+        "ehp":24216.799212029,
+        "nota":19.786834813803
       },
       "suportes":["Concentrated Area","Pure Brutality","Heavy Swing","Deliberation","Close Combat II"],
       "tags":"Melee, Slam, AoE, Duration, Conditional",
       "variantes":[],
       "vida":2175,
+      "vida1":false
+    },{
+      "arma":"mace2",
+      "ascensao":[7998,7246,8867,64789,2857,49759,39204,39640],
+      "atr":{
+        "Dex":32,
+        "Int":111,
+        "Str":489
+      },
+      "atributos":{
+        "Dex":0,
+        "Int":0,
+        "Str":52
+      },
+      "atributosItens":[{
+          "linha":"+33 to Strength",
+          "slot":"Ring 1"
+        },{
+          "linha":"+33 to Strength",
+          "slot":"Ring 2"
+        },{
+          "linha":"+33 to Strength",
+          "slot":"Amulet"
+        },{
+          "linha":"+33 to Strength",
+          "slot":"Belt"
+        },{
+          "linha":"+33 to Intelligence",
+          "slot":"Boots"
+        },{
+          "linha":"+33 to Strength",
+          "slot":"Gloves"
+        },{
+          "linha":"+33 to Intelligence",
+          "slot":"Helmet"
+        },{
+          "linha":"+17 to Strength",
+          "slot":"Body Armour"
+        }],
+      "buffs":[{
+          "espirito":30,
+          "gema":"Ravenous Swarm",
+          "id":"Metadata/Items/Gems/SkillGemRavenousSwarm",
+          "nivel":10,
+          "tags":"Minion, Persistent, Physical, Chaos, Duration"
+        }],
+      "ciclo":{
+        "ajudam":[],
+        "dela":25969.499733011,
+        "dps":61867.821772467,
+        "enquanto":{
+          "dps":42925.084104805,
+          "gema":"Supercharged Slam",
+          "id":"Metadata/Items/Gems/SkillGemSuperchargedSlam",
+          "porSegundo":0.84,
+          "suportes":["Pure Brutality","Heft","Close Combat I","Shock","Pin"],
+          "tags":"Melee, Slam, AoE, Channelling, Staged"
+        },
+        "fontes":[{
+            "estimado":true,
+            "naBuild":true,
+            "nome":"Supercharged Slam",
+            "porSegundo":2.5,
+            "quando":"ao derrubar o chefe",
+            "tipo":"habilidade",
+            "unica":true
+          }],
+        "junta":8,
+        "nome":"Glory",
+        "porSegundo":2.5,
+        "precisa":20,
+        "recurso":"glory",
+        "segundos":9.565925461948,
+        "semParar":158642.47996902,
+        "sozinha":42925.084104805,
+        "usa":1.565925461948
+      },
+      "custoVida":0,
+      "dps":61867.821772467,
+      "ehp":20723.818802124,
+      "es":6654,
+      "faltaAtributos":10,
+      "gema":"Hammer of the Gods",
+      "id":"Metadata/Items/Gems/SkillGemHammerOfTheGods",
+      "itens":[{
+          "base":"Massive Greathammer",
+          "nivel":77,
+          "raw":"Rarity: RARE\nGrilo Arma\nMassive Greathammer\nItem Level: 82\nQuality: 20\nImplicits: 0\n160% increased Physical Damage\nAdds 30 to 56 Physical Damage\n13% increased Attack Speed\n+3 to Level of all Melee Skills",
+          "slot":"Weapon 1"
+        },{
+          "base":"Massive Greathammer",
+          "nivel":77,
+          "raw":"Rarity: RARE\nGrilo Arma 2\nMassive Greathammer\nItem Level: 82\nQuality: 20\nImplicits: 0\n160% increased Physical Damage\nAdds 30 to 56 Physical Damage\n13% increased Attack Speed\n+3 to Level of all Melee Skills",
+          "slot":"Weapon 2"
+        }],
+      "nota":18.737398612282,
+      "ordem":[{
+          "alvo":3446,
+          "caminho":[4739,22419,18407,47555,53697,3041,59795,10156,6744,49357,32194,55933,22558,51052,22616,17468,53405,27373,16725,54811,57703,16845,63114,21387,53719,27082,3446],
+          "ganho":0,
+          "nome":"Strength",
+          "tipo":"Normal"
+        },{
+          "alvo":18505,
+          "caminho":[18073,36027,45090,18505],
+          "ganho":0.14916455083121,
+          "nome":"Crushing Verdict",
+          "tipo":"Notable"
+        },{
+          "alvo":45363,
+          "caminho":[64284,19011,45363],
+          "ganho":0.077361256311799,
+          "nome":"Smash",
+          "tipo":"Notable"
+        },{
+          "alvo":1546,
+          "caminho":[38856,21081,25745,31890,38827,1546],
+          "ganho":0.074133465958224,
+          "nome":"Spiral into Depression",
+          "tipo":"Notable"
+        },{
+          "alvo":10635,
+          "caminho":[51183,10635],
+          "ganho":0.057468039773113,
+          "nome":"Armour and Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":31724,
+          "caminho":[31724],
+          "ganho":0.054488535824671,
+          "nome":"Iron Slippers",
+          "tipo":"Notable"
+        },{
+          "alvo":7424,
+          "caminho":[19240,46358,30979,44733,29432,4061,27491,36994,7424],
+          "ganho":0.047585340358482,
+          "nome":"Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":5088,
+          "caminho":[1433,43893,55101,58016,49537,5088],
+          "ganho":0.023318753839205,
+          "nome":"Elemental",
+          "tipo":"Normal"
+        },{
+          "alvo":5728,
+          "caminho":[59093,4140,33722,47931,32474,55888,49256,14439,5728],
+          "ganho":0.024315387955338,
+          "nome":"Ancient Aegis",
+          "tipo":"Notable"
+        },{
+          "alvo":1823,
+          "caminho":[1823],
+          "ganho":0.06203389827154,
+          "nome":"Illuminated Crown",
+          "tipo":"Notable"
+        },{
+          "alvo":13980,
+          "caminho":[59777,13937,14693,13980],
+          "ganho":0.044087230123745,
+          "nome":"Split the Earth",
+          "tipo":"Notable"
+        },{
+          "alvo":14342,
+          "caminho":[14342],
+          "ganho":0.042965280158683,
+          "nome":"Armour and Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":32597,
+          "caminho":[28950,12777,32597],
+          "ganho":0.04247329548709,
+          "nome":"Armour and Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":12276,
+          "caminho":[12276],
+          "ganho":0.04166080461291,
+          "nome":"Mace Aftershock Chance",
+          "tipo":"Normal"
+        },{
+          "alvo":41414,
+          "caminho":[62498,41363,62518,41414],
+          "ganho":0.037968458129781,
+          "nome":"Cold Resistance",
+          "tipo":"Normal"
+        },{
+          "alvo":54099,
+          "caminho":[51561,21762,28175,64471,8493,54099],
+          "ganho":0.0055000050073729,
+          "nome":"Strength",
+          "tipo":"Normal"
+        },{
+          "alvo":244,
+          "caminho":[2847,55802,58814,244],
+          "ganho":0.029398738023264,
+          "nome":"Attack Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":23702,
+          "caminho":[23702],
+          "ganho":0.039686840540665,
+          "nome":"Attack Speed",
+          "tipo":"Normal"
+        },{
+          "alvo":9020,
+          "caminho":[63731,37767,9020],
+          "ganho":0.11858944868619,
+          "nome":"Giantslayer",
+          "tipo":"Notable"
+        },{
+          "alvo":52354,
+          "caminho":[52354],
+          "ganho":0.05337203852109,
+          "nome":"Attack Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":42354,
+          "caminho":[57196,3660,42354],
+          "ganho":0.04451685384768,
+          "nome":"Quick Sand",
+          "tipo":"Notable"
+        },{
+          "alvo":25619,
+          "caminho":[43562,25619],
+          "ganho":0.056469737687998,
+          "nome":"Sand in the Eyes",
+          "tipo":"Notable"
+        },{
+          "alvo":5710,
+          "caminho":[58528,5710],
+          "ganho":0.036995239433178,
+          "nome":"Brutal",
+          "tipo":"Notable"
+        },{
+          "alvo":44299,
+          "caminho":[23382,44495,50104,47168,6006,38105,44299],
+          "ganho":0.031807421064185,
+          "nome":"Enhanced Barrier",
+          "tipo":"Notable"
+        },{
+          "alvo":49455,
+          "caminho":[49455],
+          "ganho":0.048573792349128,
+          "nome":"Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":13537,
+          "caminho":[13537],
+          "ganho":0.047422003794409,
+          "nome":"Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":32349,
+          "caminho":[32349],
+          "ganho":0,
+          "nome":"Giant's Blood",
+          "pacote":"gigante",
+          "tipo":"Keystone"
+        }],
+      "ordemAsc":[{
+          "alvo":39204,
+          "caminho":[64789,8867,7246,39204],
+          "ganho":0.037145432347828,
+          "nome":"Force of Will",
+          "tipo":"Notable"
+        },{
+          "alvo":39640,
+          "caminho":[49759,2857,7998,39640],
+          "ganho":0.034940291787549,
+          "nome":"Shaper of Storms",
+          "tipo":"Notable"
+        }],
+      "pacote":"gigante",
+      "pares":[{
+          "antes":19.556039172306,
+          "depois":19.613776379916,
+          "efeitos":["rouba"],
+          "ficou":false,
+          "suporte":"Life Leech I"
+        },{
+          "antes":19.556039172306,
+          "depois":19.613776379916,
+          "efeitos":["maim"],
+          "ficou":false,
+          "suporte":"Maim"
+        },{
+          "antes":19.556039172306,
+          "depois":19.613776379916,
+          "efeitos":["resist"],
+          "ficou":false,
+          "suporte":"Enduring Impact I"
+        }],
+      "parte":1,
+      "principal":[29432,59795,2847,36027,32597,23702,47555,21081,6006,1546,13937,62518,4739,25745,21762,19011,244,37767,25619,23382,18505,41363,16845,51052,22558,49256,45090,55101,27082,19240,28950,12777,51561,1823,31890,49357,32349,55802,53697,28175,18073,64471,16725,42354,27373,32194,3660,41414,27491,3041,57196,63114,4140,62498,50104,47168,7424,17468,14342,14693,4061,58528,43893,30979,13537,59777,21387,53719,12276,10156,33722,44733,54811,55888,32474,6744,54099,46358,45363,13980,14439,52354,38105,8493,22419,63731,5728,58016,47931,51183,55933,9020,53405,57703,44495,5088,1433,18407,22616,44299,49455,5710,43562,59093,31724,38856,10635,36994,3446,64284,49537,38827,58814],
+      "req":{
+        "Dex":10,
+        "Int":157,
+        "Str":489
+      },
+      "semBuffs":{
+        "dps":158642.47996902,
+        "ehp":20723.818802124,
+        "nota":19.67922017972
+      },
+      "suportes":["Brutality II","Concentrated Area","Heavy Swing","Deliberation","Close Combat II"],
+      "tags":"Melee, Slam, AoE, Duration, Conditional",
+      "variantes":[],
+      "vida":2279,
+      "vida1":false
+    },{
+      "arma":"mace2",
+      "ascensao":[7246,12488,8867,64789,2857,7998,49759,39204],
+      "atr":{
+        "Dex":87,
+        "Int":125,
+        "Str":172
+      },
+      "atributos":{
+        "Dex":10,
+        "Int":14,
+        "Str":28
+      },
+      "buffs":[{
+          "espirito":30,
+          "gema":"Ravenous Swarm",
+          "id":"Metadata/Items/Gems/SkillGemRavenousSwarm",
+          "nivel":10,
+          "tags":"Minion, Persistent, Physical, Chaos, Duration"
+        }],
+      "custoVida":0,
+      "dps":10409.973894349,
+      "ehp":23671.434520704,
+      "es":6695,
+      "faltaAtributos":0,
+      "gema":"Flash Grenade",
+      "id":"Metadata/Items/Gems/SkillGemFlashGrenade",
+      "itens":[{
+          "base":"Massive Greathammer",
+          "nivel":77,
+          "raw":"Rarity: RARE\nGrilo Arma\nMassive Greathammer\nItem Level: 82\nQuality: 20\nImplicits: 0\n160% increased Physical Damage\nAdds 30 to 56 Physical Damage\n13% increased Attack Speed\n+3 to Level of all Melee Skills",
+          "slot":"Weapon 1"
+        }],
+      "nota":17.195675937228,
+      "ordem":[{
+          "alvo":33420,
+          "caminho":[44871,56216,9485,60685,42736,4203,30555,53960,8975,61196,56045,24647,43691,21746,32701,29517,65009,60505,28050,21280,30047,18882,26786,42250,16484,18923,17118,38814,39298,21274,56978,33420],
+          "ganho":0,
+          "nome":"Trarthan Ingenuity",
+          "pacote":"granadeiro",
+          "tipo":"Keystone"
+        },{
+          "alvo":2254,
+          "caminho":[2254],
+          "ganho":0.1955425062009,
+          "nome":"Pure Energy",
+          "tipo":"Notable"
+        },{
+          "alvo":38459,
+          "caminho":[61373,5988,38459],
+          "ganho":0.099437178161717,
+          "nome":"Disorientation",
+          "tipo":"Notable"
+        },{
+          "alvo":15408,
+          "caminho":[15408],
+          "ganho":0.086539866759569,
+          "nome":"Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":9642,
+          "caminho":[14666,9642],
+          "ganho":0.072926247563035,
+          "nome":"Dampening Shield",
+          "tipo":"Notable"
+        },{
+          "alvo":36931,
+          "caminho":[38676,27910,53938,36931],
+          "ganho":0.049291528042191,
+          "nome":"Concussive Attack",
+          "tipo":"Notable"
+        },{
+          "alvo":517,
+          "caminho":[517],
+          "ganho":0.047075302633097,
+          "liga":"escudo",
+          "nome":"Stun and Ailment Threshold from Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":3215,
+          "caminho":[39037,11672,48030,62436,3215],
+          "ganho":0.047075302633097,
+          "liga":"escudo",
+          "nome":"Melding",
+          "tipo":"Notable"
+        },{
+          "alvo":62984,
+          "caminho":[49220,21336,62984],
+          "ganho":0.047075302633097,
+          "liga":"escudo",
+          "nome":"Mindful Awareness",
+          "tipo":"Notable"
+        },{
+          "alvo":1823,
+          "caminho":[57710,8616,46819,14543,49512,15885,11679,7424,1823],
+          "ganho":0.012904001358349,
+          "nome":"Illuminated Crown",
+          "tipo":"Notable"
+        },{
+          "alvo":1433,
+          "caminho":[29148,34840,1433],
+          "ganho":0.012703146803103,
+          "nome":"Dexterity",
+          "tipo":"Normal"
+        },{
+          "alvo":5088,
+          "caminho":[43893,55101,58016,49537,5088],
+          "ganho":0.018889351562271,
+          "nome":"Elemental",
+          "tipo":"Normal"
+        },{
+          "alvo":59093,
+          "caminho":[59093],
+          "ganho":0.022531122628171,
+          "nome":"Dexterity",
+          "tipo":"Normal"
+        },{
+          "alvo":27491,
+          "caminho":[36994,27491],
+          "ganho":0.085477210172007,
+          "nome":"Heavy Buffer",
+          "tipo":"Notable"
+        },{
+          "alvo":55193,
+          "caminho":[26598,33366,10944,55193],
+          "ganho":0.049850939512218,
+          "nome":"Subterfuge Mask",
+          "tipo":"Notable"
+        },{
+          "alvo":49356,
+          "caminho":[14658,12253,32183,49996,33463,58593,18314,60239,49356],
+          "ganho":0.030503440314837,
+          "nome":"First Principle of the Hollow",
+          "tipo":"Notable"
+        },{
+          "alvo":20916,
+          "caminho":[46782,53698,20916],
+          "ganho":0.04231196233199,
+          "nome":"Blinding Strike",
+          "tipo":"Notable"
+        },{
+          "alvo":15975,
+          "caminho":[15975],
+          "ganho":0.053665901143184,
+          "nome":"Evasion and Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":4061,
+          "caminho":[4061],
+          "ganho":0.038492141023855,
+          "nome":"Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":53150,
+          "caminho":[41017,45012,64462,53150],
+          "ganho":0.070066427650906,
+          "nome":"Honed Blade",
+          "tipo":"Notable"
+        },{
+          "alvo":48429,
+          "caminho":[56608,21755,52274,21077,354,48429],
+          "ganho":0.048025146455691,
+          "nome":"Grenade Cooldown Recovery Rate",
+          "tipo":"Normal"
+        },{
+          "alvo":59657,
+          "caminho":[26556,59657],
+          "ganho":0.047385579708546,
+          "nome":"First Teachings of the Keeper",
+          "tipo":"Notable"
+        },{
+          "alvo":46296,
+          "caminho":[27493,19342,46296],
+          "ganho":0.039704630002371,
+          "nome":"Short Shot",
+          "tipo":"Notable"
+        },{
+          "alvo":12249,
+          "caminho":[62841,17367,12761,12249],
+          "ganho":0.033699716681664,
+          "nome":"Evasion and Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":29432,
+          "caminho":[29432],
+          "ganho":0.042163438700292,
+          "nome":"Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":17955,
+          "caminho":[46402,37220,17955],
+          "ganho":0.041904185908853,
+          "nome":"Careful Consideration",
+          "tipo":"Notable"
+        }],
+      "ordemAsc":[{
+          "alvo":39204,
+          "caminho":[64789,8867,7246,39204],
+          "ganho":0.070457967341155,
+          "nome":"Force of Will",
+          "tipo":"Notable"
+        },{
+          "alvo":2857,
+          "caminho":[49759,2857],
+          "ganho":0,
+          "nome":"Strike Twice",
+          "tipo":"Notable"
+        },{
+          "alvo":7998,
+          "caminho":[7998],
+          "ganho":0,
+          "nome":"Shock Chance",
+          "tipo":"Normal"
+        },{
+          "alvo":12488,
+          "caminho":[12488],
+          "ganho":0,
+          "nome":"Remnant Range",
+          "tipo":"Normal"
+        }],
+      "pacote":"granadeiro",
+      "pares":[{
+          "antes":16.806040033889,
+          "depois":16.939547410518,
+          "efeitos":["rouba"],
+          "ficou":false,
+          "suporte":"Life Leech I"
+        },{
+          "antes":16.806040033889,
+          "depois":16.813834852792,
+          "efeitos":["maim"],
+          "ficou":false,
+          "suporte":"Maim"
+        },{
+          "antes":16.806040033889,
+          "depois":16.939547410518,
+          "efeitos":["congela"],
+          "ficou":false,
+          "suporte":"Freeze"
+        }],
+      "parte":1,
+      "principal":[8975,29432,26786,53960,33366,60505,354,33463,30047,21274,1823,38676,39298,30555,27491,53150,36931,24647,12253,12249,27493,56045,42250,56978,38459,517,46782,38814,21280,58593,49537,12761,32183,33420,32701,14658,4203,11679,10944,61196,46402,28050,49512,15975,36994,56608,43691,5088,62984,60685,20916,19342,52274,17367,45012,2254,7424,26556,15408,26598,4061,41017,43893,21336,55101,15885,21746,55193,9642,8616,58016,61373,46296,17118,53938,65009,62841,29517,49220,48429,64462,17955,18923,18882,39037,14543,44871,5988,11672,49996,57710,42736,49356,37220,14666,1433,9485,46819,29148,53698,3215,27910,16484,59093,56216,34840,59657,18314,62436,21755,48030,21077,60239],
+      "req":{
+        "Dex":86,
+        "Int":157,
+        "Str":163
+      },
+      "semBuffs":{
+        "dps":8010.6716469076,
+        "ehp":23671.434520704,
+        "nota":16.933714939547
+      },
+      "suportes":["Brutality II","Concentrated Area","Cooldown Recovery II","Deliberation","Close Combat II"],
+      "tags":"Projectile, AoE, Grenade",
+      "variantes":[],
+      "vida":2247,
       "vida1":false
     }],
   "interacoes":{
@@ -2434,7 +3671,7 @@
   },
   "nivel":90,
   "outroCaminho":{
-    "dps":79815.44919378,
+    "dps":104797.35,
     "ehp":24157.777252316,
     "es":8596,
     "gema":"Supercharged Slam",
@@ -2564,7 +3801,9 @@
     "buffs":[{
         "espirito":30,
         "gema":"Ravenous Swarm",
-        "nivel":10
+        "id":"Metadata/Items/Gems/SkillGemRavenousSwarm",
+        "nivel":10,
+        "tags":"Minion, Persistent, Physical, Chaos, Duration"
       }],
     "custoVida":0,
     "dps":109732.42670231,
@@ -2843,7 +4082,7 @@
       },{
         "alvo":39204,
         "caminho":[64789,8867,7246,39204],
-        "ganho":0.000004274029104856,
+        "ganho":4.274029104856e-06,
         "nome":"Force of Will",
         "tipo":"Notable"
       }],
@@ -3110,8 +4349,13 @@
     },
     "req":{
       "Dex":5,
-      "Int":121,
+      "Int":157,
       "Str":163
+    },
+    "semBuffs":{
+      "dps":109732.42670231,
+      "ehp":26165.569095152,
+      "nota":19.743599618986
     },
     "statSet":1,
     "suportes":["Heavy Swing","Pure Brutality","Concentrated Area","Heft","Close Combat II"],

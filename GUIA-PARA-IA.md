@@ -344,6 +344,8 @@ O rodapé do app avisa versão nova: `/api/versao` (em `scripts/servidor.mjs`) c
 
 **Licenças:** `LICENSE` (MIT, código do app) e `CREDITOS.md` (o que vem de fora e a licença de cada um). Os dados do PoE2DB são CC BY-NC-SA 3.0: o app não pode ser vendido.
 
+**Comparar a vencedora com as finalistas:** em `otimizador/escolhas`, `vencedor.dps/ehp/nota` são sem os efeitos de Espírito e a maldição; `finais` são com eles. Para comparar, use `comEfeitos(v)` de `otimizador/lista.js`. Maldição (`MALDICOES`, no mesmo arquivo) não gasta Espírito nem fica ligada: no guia ela tem papel próprio.
+
 **Descrição das habilidades em português:** `dados/gemas-pt.js` (`window.GEMAS_PT`, gerado por `node scripts/gerar-gemas-pt.mjs`, uns 12 minutos) traz o texto oficial de cada habilidade do PoE2DB em português. `descricaoGema(nome)` em `app/app.js` mostra esse texto; o motor (`Mecanicas`, `conflitos.js`) continua lendo o inglês de `dados/gemas*.js`. As que o jogo ainda não traduziu ficam de fora e o app mostra o inglês. Rode de novo a cada patch.
 
 ## Campanha, endgame e a escada de itens
@@ -351,7 +353,7 @@ O rodapé do app avisa versão nova: `/api/versao` (em `scripts/servidor.mjs`) c
 A build sugerida é a mais fácil de levar pela campanha. No endgame a árvore se redistribui pagando ouro, então o guia mostra também a build **mais forte da ascensão**, que pode ser outra arma e outra habilidade:
 
 - `luajit grilo-otimizar.lua endgame <Classe> "<Asc>" etapaA.json <saida> "<arquivo1>|<arquivo2>|..."` lê todas as builds já calculadas da ascensão (vencedoras e finalistas, com pacotes e vida 1), veste cada uma com **itens de topo** (`itensTopo`: o melhor raro possível em cada peça, pelos afixos que a base aceita em `Data/ModItem.lua`, no valor máximo, até 3 prefixos e 3 sufixos escolhidos um a um pela nota) e escolhe a de maior nota com os buffs. Grava `otimizador/escolhas/<Classe>-<Asc>-_endgame.json` com `vencedor`, `candidatas` e a `escada` (uma peça por vez, sempre a que mais sobe a build naquele momento, com o ganho acumulado).
-- `node otimizador/rodar-armas.js` roda o endgame de cada ascensão depois das armas; `--so-endgame` roda só ele (uns 15 minutos para todas).
+- `node otimizador/rodar-armas.js` roda o endgame de cada ascensão depois das armas; `--so-endgame` roda só ele (cerca de 1 hora para todas).
 - `montar-guias.js` (`montarEndgame`) põe no guia: a build do fim, o que tirar e pôr na árvore e na ascensão (notáveis e keystones; os pontos pequenos contam no total), arma e gemas, a escada e o ranking. O app mostra na aba **Endgame**; o servidor lê o arquivo em `/api/guia`.
 - O preço não entra na escolha: a escada é o caminho do econômico ao máximo.
 

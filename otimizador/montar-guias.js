@@ -160,7 +160,7 @@ function explicarVida1(v, ascensao, outro) {
     if (v.roubo && v.roubo.porSegundo > 0) l.push(`Vitality Siphon rouba 20% do dano mágico como vida. Com as luvas ${v.roubo.item}, esse roubo vira escudo: ${fmt(v.roubo.porSegundo)} por segundo enquanto você acerta. O preço é defesa: a vida efetiva vai de ${fmt(v.ehp)} para ${fmt(v.roubo.ehp)}, porque as luvas têm menos escudo.`);
   }
   l.push('Troque tudo de uma vez: primeiro o equipamento de escudo, por último o ponto do Chaos Inoculation. Pegar o ponto com equipamento de vida deixa você com 1 de vida e sem defesa.');
-  if (outro) l.push(`A mesma busca sem Chaos Inoculation chegou a ${fmt(outro.dps)} de dano e ${fmt(outro.ehp)} de vida efetiva${outro.gema !== v.gema ? ` com ${outro.gema}` : ''}.`);
+  if (outro) l.push(`A mesma busca sem Chaos Inoculation chegou a ${fmt(outro.dps)} de dano e ${fmt(outro.ehp)} de vida efetiva${outro.gema !== v.gema ? ` com ${outro.gema}` : ''}, contra ${fmt(L.comEfeitos(v).dps)} e ${fmt(L.comEfeitos(v).ehp)} desta build, as duas com os efeitos de Espírito e a maldição ligados.`);
   return l;
 }
 // Endgame: na campanha a build segue um caminho fácil; no endgame a árvore se redistribui pagando ouro, então o guia mostra
@@ -348,7 +348,7 @@ function montar(res, G) {
     let esp = espiritoNoNivel(fz.niveis[1]), usado = 0;
     const buffsFase = [];
     for (const b of buffs) if (b.nivel <= fz.niveis[1] && usado + b.espirito <= esp) { usado += b.espirito; buffsFase.push(b); }
-    for (const b of buffsFase) habilidades.push({ gema: b.gema, papel: 'Buff de Espírito', suportes: [],
+    for (const b of buffsFase) habilidades.push(L.MALDICOES.has(b.gema) ? { gema: b.gema, papel: 'Maldição', suportes: [], como: 'Lance no chefe no começo da luta e de novo quando ela acabar. O dano com ela só vale enquanto o inimigo está amaldiçoado.' } : { gema: b.gema, papel: 'Buff de Espírito', suportes: [],
       como: b.fonte ? 'Deixe ligado: é daqui que vem parte das cargas que a habilidade principal gasta.' : b.calculado ? 'O cálculo mostrou ganho com este buff ligado.' : `Sugerido pela regra (${b.gema.startsWith('Herald') ? 'combina com o dano de ' + PT_TAG[el] : 'combina com a defesa da build'}); o Path of Building não mede o ganho dele: confira no jogo.` });
 
     const arma = (fz.itens || [])[0];
@@ -409,11 +409,11 @@ function montar(res, G) {
     resumo: `${v.gema} com ${armaNome[0].toLowerCase() + armaNome.slice(1)}. No nível 90 chega a ${fmt(v.dps)} de dano por segundo contra chefe e ${fmt(v.ehp)} de vida efetiva, com itens raros comuns.${v.vida1 ? ` Joga com 1 de vida (Chaos Inoculation): a defesa é o escudo de energia, ${fmt(v.es)}.` : ''}`,
     arma: armaNome, armaTipos,
     necessidades: {}, arvoreSoma,
-    explica: EXPLICA.build(v, nosClasse, { classe, ascensao, armaNome, buffs: (fases.at(-1) || { habilidades: [] }).habilidades.filter(h => h.papel === 'Buff de Espírito').map(h => h.gema), itens: [...((res.fases.at(-1) || {}).itens || []), ...((res.fases.at(-1) || {}).armadura || [])], opcao: id => { const o = opcaoDoNo(v, id), e = o && OPCOES_NO[id][v.variantes[id]]; return o ? { nome: o, linhas: e.n && o === e.n ? e.s : [] } : null; }, descricao: n => G[n] && G[n].descricao ? `Texto do jogo: ${G[n].descricao}` : null }),
+    explica: EXPLICA.build(v, nosClasse, { classe, ascensao, armaNome, buffs: (fases.at(-1) || { habilidades: [] }).habilidades.filter(h => h.papel === 'Buff de Espírito' || h.papel === 'Maldição').map(h => h.gema), itens: [...((res.fases.at(-1) || {}).itens || []), ...((res.fases.at(-1) || {}).armadura || [])], opcao: id => { const o = opcaoDoNo(v, id), e = o && OPCOES_NO[id][v.variantes[id]]; return o ? { nome: o, linhas: e.n && o === e.n ? e.s : [] } : null; }, descricao: n => G[n] && G[n].descricao ? `Texto do jogo: ${G[n].descricao}` : null }),
     calculo: {
       dps: Math.round(v.dps), ehp: Math.round(v.ehp), vida: Math.round(v.vida || 0), escudo: Math.round(v.es || 0), vida1: v.vida1 ? explicarVida1(v, ascensao, res.outroCaminho) : null,
-      semVida1: v.vida1 ? null : res.outroCaminho ? { gema: res.outroCaminho.gema, dps: Math.round(res.outroCaminho.dps), ehp: Math.round(res.outroCaminho.ehp), perto: !!res.outroCaminho.perto } : res.vida1Custa ? 'custo' : null, pontos: res.pontos, nivel: res.nivel,
-      finais: res.finais.map(f => ({ gema: f.gema, vida1: !!f.vida1, pacote: f.pacote || null, arma: nomeComPacote(f), dps: Math.round(f.dps), ehp: Math.round(f.ehp) })),
+      semVida1: v.vida1 ? null : res.outroCaminho ? { gema: res.outroCaminho.gema, dps: Math.round(res.outroCaminho.dps), ehp: Math.round(res.outroCaminho.ehp), perto: !!res.outroCaminho.perto, esta: { dps: Math.round(L.comEfeitos(v).dps), ehp: Math.round(L.comEfeitos(v).ehp) } } : res.vida1Custa ? 'custo' : null, pontos: res.pontos, nivel: res.nivel,
+      finais: res.finais.map((f, i) => { const n = i ? f : L.comEfeitos(v); return { gema: f.gema, vida1: !!f.vida1, pacote: f.pacote || null, arma: nomeComPacote(f), dps: Math.round(n.dps), ehp: Math.round(n.ehp) }; }),
       triagem: res.triagem.map(f => ({ gema: f.gema, arma: ARMA_NOME[f.arma] || f.arma, dps: Math.round(f.dps) })),
       alternativas: alts.map(a => ({ gema: a.gema, arma: ARMA_NOME[a.arma] || a.arma, dps: Math.round(a.dps), mesmaArma: a.mesmaArma })),
       ligacoes: v.ligacoes ? { ...v.ligacoes, estados: (Array.isArray(v.ligacoes.estados) ? v.ligacoes.estados : []).filter(e => e.recurso || e.ganho >= 0) } : null,

@@ -6,6 +6,7 @@ const Rota = require(R('motor/rota.js')), C = require(R('motor/conflitos.js')), 
 let ok = 0, falhas = 0;
 const teste = (n, c, x) => { if (c) ok++; else { falhas++; if (falhas <= 80) console.log('FALHOU:', n, x || ''); } };
 let builds = 0;
+const notaDe = o => Math.log(o.dps + 1) + 0.8 * Math.log(o.ehp + 1) + 1.2 * Math.log(Math.min(o.ehp, 26000) / 26000); // a mesma conta do otimizador no nível 90
 require(R('dados/icones.js')); const ICONES = window.ICONES;
 for (const f of fs.readdirSync(L.DIR).filter(x => x.endsWith('.json') && !x.includes('_endgame'))) {
   const res = JSON.parse(fs.readFileSync(path.join(L.DIR, f), 'utf8'));
@@ -16,7 +17,7 @@ for (const f of fs.readdirSync(L.DIR).filter(x => x.endsWith('.json') && !x.incl
   teste(f + ': habilidade pedida', res.escolha.gema === '*' || v.gema === res.escolha.gema);
   if (res.escolha.gema === '*') { // a melhor é mesmo a melhor, e as que gastam recurso não tomam a vaga das comuns
     const m = res.finais.filter(x => !x.vida1).sort((a, b) => b.nota - a.nota)[0], comuns = new Set(res.finais.filter(x => !x.ciclo && !x.vida1).map(x => x.gema));
-    teste(f + ': fica com a melhor nota', v.vida1 ? !m || v.nota >= m.nota : m && v.nota >= m.nota - 0.01, m && [v.nota, m.nota].join());
+    teste(f + ': fica com a melhor nota', !m || notaDe(L.comEfeitos(v)) >= m.nota - 0.03, m && [notaDe(L.comEfeitos(v)), m.nota].join()); // 0,03: os efeitos são escolhidos de novo no fim, com pequena diferença
     teste(f + ': duas habilidades comuns até o fim', comuns.size >= 2 || res.triagem.length < 3, [...comuns].join());
   }
   teste(f + ': dano e vida efetiva positivos', v.dps > 0 && v.ehp > 1000, [v.dps, v.ehp].join());
@@ -33,7 +34,7 @@ for (const f of fs.readdirSync(L.DIR).filter(x => x.endsWith('.json') && !x.incl
   const pa = Rota.planejarAscensao(A, g.classe, g.ascensaoId, g.fases.flatMap((x, i) => x.ascensao.map(p => ({ ...p, fase: i }))));
   teste(f + ': ascensão até 8', pa.total <= 8 && pa.passos.every(p => !p.erro), pa.total);
   teste(f + ': última fase usa a habilidade', g.fases.at(-1).habilidades[0].gema === v.gema);
-  teste(f + ': tem habilidade usável no nível 1', g.fases[0].habilidades.some(h => h.papel !== 'Buff de Espírito' && (G[h.gema].nivelLiberado || 1) === 1), g.fases[0].habilidades.map(h => h.gema).join());
+  teste(f + ': tem habilidade usável no nível 1', g.fases[0].habilidades.some(h => !['Buff de Espírito', 'Maldição'].includes(h.papel) && (G[h.gema].nivelLiberado || 1) === 1), g.fases[0].habilidades.map(h => h.gema).join());
   for (const fz of g.fases) {
     teste(f + ': fase com habilidade ' + fz.id, fz.habilidades.length > 0);
     for (const h of fz.habilidades) for (const s of h.suportes || []) { teste(f + ': suporte conhecido ' + s, G[s] && G[s].suporte); teste(`${f}: ${s} já existe na fase ${fz.id}`, (G[s].nivelLiberado || G[s].nivelItem || 1) <= fz.niveis[1]); }
@@ -48,8 +49,9 @@ for (const f of fs.readdirSync(L.DIR).filter(x => x.endsWith('.json') && !x.incl
     teste(f + ': estado tem quem cria', lst(l && l.estados).every(e => lst(e.cria).length && Number.isFinite(e.recurso ? e.forca : e.ganho) && (e.recurso || e.ganho >= 0)), JSON.stringify(lst(l && l.estados).map(e => [e.id, e.ganho])));
     teste(f + ': segundo conjunto testado', lst(res.conjunto2 && res.conjunto2.testadas).length > 0);
   }
+  teste(f + ': maldição não aparece como efeito de Espírito', g.fases.every(z => z.habilidades.every(h => !(L.MALDICOES.has(h.gema) && h.papel === 'Buff de Espírito'))));
   const c2 = g.conjunto2;
-  if (v.vida1) teste(f + ': vida 1 só com folga', !res.outroCaminho || (v.dps >= res.outroCaminho.dps && v.ehp >= res.outroCaminho.ehp));
+  if (v.vida1) teste(f + ': vida 1 só com folga', !res.outroCaminho || (L.comEfeitos(v).dps >= res.outroCaminho.dps && L.comEfeitos(v).ehp >= res.outroCaminho.ehp));
   teste(f + ': set secundário avaliado', (c2 && typeof c2.vale === 'boolean') || (f.startsWith('Witch-BloodMage') && v.vida1));
   if (c2 && c2.vale) {
     teste(f + ': set secundário usa outra arma', c2.arma !== g.arma);

@@ -56,9 +56,10 @@
       "tags":"Melee, Strike, AoE"
     }],
   "ascensao":"Deadeye",
-  "calculadoEm":"2026-12-21",
+  "calculadoEm":"2026-12-22",
   "classe":"Ranger",
   "conjunto2":{
+    "escolhas":[],
     "itens":[{
         "base":"Jade Talisman",
         "nivel":78,
@@ -158,20 +159,20 @@
           "raw":"Rarity: RARE\nGrilo Boots\nLaced Boots\nItem Level: 82\nQuality: 20\nImplicits: 0\n+11 to maximum Life\n+5% to Fire Resistance\n+5% to Lightning Resistance\n12% increased Movement Speed\n+8 to Evasion Rating\n11% increased Evasion Rating",
           "slot":"Boots"
         },{
-          "base":"Linen Belt",
-          "raw":"Rarity: RARE\nGrilo Belt\nLinen Belt\nItem Level: 82\nQuality: 20\nImplicits: 0\n+13 to maximum Life\n+3% to Chaos Resistance",
+          "base":"Golden Obi",
+          "raw":"Rarity: RARE\nGrilo Belt\nGolden Obi\nItem Level: 82\nQuality: 20\nImplicits: 0\n+13 to maximum Life\n+3% to Chaos Resistance",
           "slot":"Belt"
         },{
-          "base":"Golden Hoop",
-          "raw":"Rarity: RARE\nGrilo Ring 1\nGolden Hoop\nItem Level: 82\nQuality: 20\nImplicits: 0\n+9 to maximum Life\n+5% to Fire Resistance\n+3% to Chaos Resistance",
+          "base":"Sapphire Ring",
+          "raw":"Rarity: RARE\nGrilo Ring 1\nSapphire Ring\nItem Level: 82\nQuality: 20\nImplicits: 0\n+9 to maximum Life\n+5% to Fire Resistance\n+3% to Chaos Resistance",
           "slot":"Ring 1"
         },{
-          "base":"Golden Hoop",
-          "raw":"Rarity: RARE\nGrilo Ring 2\nGolden Hoop\nItem Level: 82\nQuality: 20\nImplicits: 0\n+9 to maximum Life\n+5% to Cold Resistance\n+2% to Chaos Resistance",
+          "base":"Sapphire Ring",
+          "raw":"Rarity: RARE\nGrilo Ring 2\nSapphire Ring\nItem Level: 82\nQuality: 20\nImplicits: 0\n+9 to maximum Life\n+5% to Cold Resistance\n+2% to Chaos Resistance",
           "slot":"Ring 2"
         },{
-          "base":"Amber Amulet",
-          "raw":"Rarity: RARE\nGrilo Amulet\nAmber Amulet\nItem Level: 82\nQuality: 20\nImplicits: 0\n+9 to maximum Life\n+5% to Lightning Resistance\n+8 to all Attributes",
+          "base":"Lapis Amulet",
+          "raw":"Rarity: RARE\nGrilo Amulet\nLapis Amulet\nItem Level: 82\nQuality: 20\nImplicits: 0\n+9 to maximum Life\n+5% to Lightning Resistance\n+8 to all Attributes",
           "slot":"Amulet"
         }],
       "habilidades":[{
@@ -340,8 +341,8 @@
           "raw":"Rarity: RARE\nGrilo Boots\nLizardscale Boots\nItem Level: 82\nQuality: 20\nImplicits: 0\n+32 to maximum Life\n+16% to Fire Resistance\n+16% to Lightning Resistance\n16% increased Movement Speed\n+24 to Evasion Rating\n32% increased Evasion Rating",
           "slot":"Boots"
         },{
-          "base":"Forking Belt",
-          "raw":"Rarity: RARE\nGrilo Belt\nForking Belt\nItem Level: 82\nQuality: 20\nImplicits: 0\n+40 to maximum Life\n+10% to Chaos Resistance",
+          "base":"Sinew Belt",
+          "raw":"Rarity: RARE\nGrilo Belt\nSinew Belt\nItem Level: 82\nQuality: 20\nImplicits: 0\n+40 to maximum Life\n+10% to Chaos Resistance",
           "slot":"Belt"
         },{
           "base":"Prismatic Ring",
@@ -525,9 +526,9 @@
           "raw":"Rarity: RARE\nGrilo Arma\nMassive Spear\nItem Level: 82\nQuality: 20\nImplicits: 0\n131% increased Physical Damage\nAdds 22 to 42 Physical Damage\n11% increased Attack Speed\n+3 to Level of all Melee Skills",
           "slot":"Weapon 1"
         },{
-          "base":"Bladeguard Buckler",
+          "base":"Aegis Buckler",
           "nivel":61,
-          "raw":"Rarity: RARE\nGrilo Secundária\nBladeguard Buckler\nItem Level: 82\nQuality: 20\nImplicits: 0\n+63 to maximum Life",
+          "raw":"Rarity: RARE\nGrilo Secundária\nAegis Buckler\nItem Level: 82\nQuality: 20\nImplicits: 0\n+63 to maximum Life",
           "slot":"Weapon 2"
         }],
       "niveis":[51,64],
@@ -674,15 +675,21 @@
       "buffs":[{
           "espirito":30,
           "gema":"Ravenous Swarm",
-          "nivel":10
+          "id":"Metadata/Items/Gems/SkillGemRavenousSwarm",
+          "nivel":10,
+          "tags":"Minion, Persistent, Physical, Chaos, Duration"
         },{
           "espirito":30,
           "gema":"Magma Barrier",
-          "nivel":10
+          "id":"Metadata/Items/Gems/SkillGemMagmaBarrier",
+          "nivel":10,
+          "tags":"Attack, Persistent, Trigger, Melee, AoE, Fire"
         },{
           "espirito":30,
           "gema":"Charge Regulation",
-          "nivel":58
+          "id":"Metadata/Items/Gems/SkillGemChargeRegulation",
+          "nivel":58,
+          "tags":"Persistent"
         }],
       "custoVida":0,
       "dps":32585.425373911,
@@ -1152,6 +1159,7 @@
       "parte":1,
       "principal":[55275,58814,2847,244,28038,39298,60505,35901,56330,50239,9217,24748,38676,56493,21746,9089,36576,6772,50342,54984,25619,61281,27493,24647,56045,28992,38459,49993,39570,38814,7526,62464,64434,18923,43877,57517,38143,32701,37951,6530,46402,47895,43431,23702,43691,34908,28050,3660,5802,56608,37220,37767,3994,65059,44330,11825,3893,19342,41171,16744,20779,6596,61976,21274,56651,42658,10011,41580,24009,18049,52125,61373,16538,43746,17118,53938,25055,63566,46296,29517,65009,5988,17088,52354,47374,32555,63731,63888,17955,11604,36298,24963,9020,17854,16460,43044,53471,42354,27500,63445,55802,9085,36931,43562,11871,4716,56978,27910,11836,32721,21755,54282,9535],
       "prova":{
+        "escolhas":[],
         "itens":[{
             "base":"Absent Amulet",
             "dano":0,
@@ -1214,10 +1222,40 @@
             "slot":"Weapon 2"
           }],
         "pontos":[{
+            "abre":{
+              "dano":-17.2,
+              "defesa":0,
+              "pontos":[42416,46854,12033]
+            },
+            "dano":0,
+            "defesa":0,
+            "id":61461,
+            "nome":"Projectile Speed"
+          },{
+            "abre":{
+              "dano":-2.1,
+              "defesa":0,
+              "pontos":[5817]
+            },
+            "dano":-2.1,
+            "defesa":0,
+            "id":39723,
+            "nome":"Projectile Damage"
+          },{
             "dano":0,
             "defesa":0,
             "id":5817,
             "nome":"Mirage Deadeye"
+          },{
+            "abre":{
+              "dano":0,
+              "defesa":0,
+              "pontos":[12033]
+            },
+            "dano":0,
+            "defesa":0,
+            "id":46854,
+            "nome":"Projectile Speed"
           },{
             "dano":0,
             "defesa":0,
@@ -1233,6 +1271,16 @@
             "defesa":0,
             "id":42416,
             "nome":"Point Blank"
+          },{
+            "abre":{
+              "dano":-2.6,
+              "defesa":0,
+              "pontos":[30]
+            },
+            "dano":-2.6,
+            "defesa":0,
+            "id":3987,
+            "nome":"Skill Speed"
           },{
             "dano":0,
             "defesa":-3.6,
@@ -1329,6 +1377,7 @@
             "id":9535,
             "nome":"Brinerot Ferocity"
           }],
+        "repete":true,
         "suportes":[{
             "dano":-23.8,
             "defesa":0,
@@ -1353,7 +1402,13 @@
       },
       "req":{
         "Dex":157,
-        "Str":68
+        "Int":157,
+        "Str":157
+      },
+      "semBuffs":{
+        "dps":32585.425373911,
+        "ehp":29881.556418043,
+        "nota":18.63567523446
       },
       "statSet":1,
       "suportes":["Brutality II","Deliberation","Heft","Close Combat II","Heavy Projectiles II"],
@@ -1376,10 +1431,29 @@
         "Int":5,
         "Str":10
       },
+      "buffs":[{
+          "espirito":30,
+          "gema":"Ravenous Swarm",
+          "id":"Metadata/Items/Gems/SkillGemRavenousSwarm",
+          "nivel":10,
+          "tags":"Minion, Persistent, Physical, Chaos, Duration"
+        },{
+          "espirito":30,
+          "gema":"Magma Barrier",
+          "id":"Metadata/Items/Gems/SkillGemMagmaBarrier",
+          "nivel":10,
+          "tags":"Attack, Persistent, Trigger, Melee, AoE, Fire"
+        },{
+          "espirito":30,
+          "gema":"Charge Regulation",
+          "id":"Metadata/Items/Gems/SkillGemChargeRegulation",
+          "nivel":58,
+          "tags":"Persistent"
+        }],
       "custoVida":0,
-      "dps":28848.263712677,
-      "ehp":71869.96080018,
-      "es":5266,
+      "dps":38425.313906437,
+      "ehp":102880.81407237,
+      "es":6320,
       "faltaAtributos":0,
       "gema":"Whirlwind Lance",
       "id":"Metadata/Items/Gems/SkillGemWhirlwindLance",
@@ -1394,7 +1468,7 @@
           "raw":"Rarity: RARE\nGrilo Secundária\nDesert Buckler\nItem Level: 82\nQuality: 20\nImplicits: 0\n+80 to maximum Life",
           "slot":"Weapon 2"
         }],
-      "nota":19.215941813552,
+      "nota":19.789566699644,
       "ordem":[{
           "alvo":61403,
           "caminho":[56651,38143,43746,16460,24825,29479,34136,13411,5702,24647,56045,11604,17088,16387,51741,57821,31765,59538,47976,14446,61403],
@@ -1708,8 +1782,13 @@
       "principal":[65091,48773,21336,57821,56838,15343,56453,34324,14539,34233,15775,38676,47976,58426,26034,16460,7294,10944,30808,18314,11836,37026,56045,13411,56493,28992,38459,38143,46782,14262,60,37691,12761,43877,42750,33366,32701,59720,30456,37695,47895,42805,58593,722,59657,51707,61403,27513,62984,17366,46152,36931,20916,17367,45012,24825,4467,42974,26556,1801,48198,5988,52695,14725,14267,56651,11813,41017,11604,53938,64462,61373,29517,50469,57230,21746,65009,39307,49220,55193,62841,51741,17088,32721,11871,27910,8302,327,29361,43746,34136,29479,59538,44776,49356,26598,53471,15975,14446,16387,56349,5702,15671,3209,53698,60138,38728,12249,24647,58779,53150,31765,60239],
       "req":{
         "Dex":157,
-        "Int":67,
-        "Str":68
+        "Int":157,
+        "Str":157
+      },
+      "semBuffs":{
+        "dps":28848.263712677,
+        "ehp":71869.96080018,
+        "nota":19.215941813552
       },
       "statSet":1,
       "suportes":["Pure Brutality","Deliberation","Heft","Close Combat II","Heavy Projectiles II"],
@@ -1732,10 +1811,29 @@
         "Int":5,
         "Str":16
       },
+      "buffs":[{
+          "espirito":30,
+          "gema":"Ravenous Swarm",
+          "id":"Metadata/Items/Gems/SkillGemRavenousSwarm",
+          "nivel":10,
+          "tags":"Minion, Persistent, Physical, Chaos, Duration"
+        },{
+          "espirito":30,
+          "gema":"Charge Regulation",
+          "id":"Metadata/Items/Gems/SkillGemChargeRegulation",
+          "nivel":58,
+          "tags":"Persistent"
+        },{
+          "espirito":30,
+          "gema":"Magma Barrier",
+          "id":"Metadata/Items/Gems/SkillGemMagmaBarrier",
+          "nivel":10,
+          "tags":"Attack, Persistent, Trigger, Melee, AoE, Fire"
+        }],
       "custoVida":0,
-      "dps":37041.864486661,
-      "ehp":40017.184437291,
-      "es":5266,
+      "dps":55441.978538832,
+      "ehp":57718.879427978,
+      "es":6320,
       "faltaAtributos":0,
       "gema":"Cull The Weak",
       "id":"Metadata/Items/Gems/SkillGemCullTheWeak",
@@ -1750,7 +1848,7 @@
           "raw":"Rarity: RARE\nGrilo Secundária\nDesert Buckler\nItem Level: 82\nQuality: 20\nImplicits: 0\n+80 to maximum Life",
           "slot":"Weapon 2"
         }],
-      "nota":18.997502413302,
+      "nota":19.693795897047,
       "ordem":[{
           "alvo":61403,
           "caminho":[56651,38143,43746,16460,24825,29479,34136,13411,5702,24647,56045,11604,17088,16387,51741,57821,31765,59538,47976,14446,61403],
@@ -2016,8 +2114,13 @@
       "principal":[48773,21336,42750,57821,56838,15343,1841,34324,19880,30808,41017,38676,56493,17101,26034,16460,14446,10944,40270,12253,24647,12249,42805,56045,30456,28992,32701,47976,48531,2334,7294,58593,37691,12761,43877,25362,34233,38143,14658,35696,37695,47895,35985,33366,59390,15975,3640,59538,15775,17366,36931,17367,45012,24825,29479,26556,53150,14725,48198,57230,11472,52695,14267,56651,56453,11604,24070,27910,18548,17372,7604,59720,13987,53938,51741,56761,9050,49220,55193,17088,2408,64462,39307,58397,62841,11813,327,29361,43746,61403,17724,34136,44776,49356,27513,26598,3209,59657,16387,9405,56349,5702,15671,37026,722,60138,13411,18314,8560,58779,62984,31765,60239],
       "req":{
         "Dex":157,
-        "Int":67,
-        "Str":68
+        "Int":157,
+        "Str":157
+      },
+      "semBuffs":{
+        "dps":37041.864486661,
+        "ehp":40017.184437291,
+        "nota":18.997502413302
       },
       "suportes":["Concentrated Area","Pure Brutality","Heavy Swing","Heft","Close Combat II"],
       "tags":"Melee, Strike, AoE",
@@ -2030,7 +2133,7 @@
       "arma":"spear",
       "ascensao":[3987,61461,39723,5817,46854,12033,42416,30],
       "atr":{
-        "Dex":150,
+        "Dex":157,
         "Int":32,
         "Str":72
       },
@@ -2039,11 +2142,34 @@
         "Int":0,
         "Str":6
       },
+      "atributosItens":[{
+          "linha":"+7 to Dexterity",
+          "slot":"Ring 1"
+        }],
+      "buffs":[{
+          "espirito":30,
+          "gema":"Ravenous Swarm",
+          "id":"Metadata/Items/Gems/SkillGemRavenousSwarm",
+          "nivel":10,
+          "tags":"Minion, Persistent, Physical, Chaos, Duration"
+        },{
+          "espirito":30,
+          "gema":"Charge Regulation",
+          "id":"Metadata/Items/Gems/SkillGemChargeRegulation",
+          "nivel":58,
+          "tags":"Persistent"
+        },{
+          "espirito":30,
+          "gema":"Magma Barrier",
+          "id":"Metadata/Items/Gems/SkillGemMagmaBarrier",
+          "nivel":10,
+          "tags":"Attack, Persistent, Trigger, Melee, AoE, Fire"
+        }],
       "custoVida":0,
-      "dps":28096.881727269,
-      "ehp":26541.880172322,
+      "dps":41457.755131579,
+      "ehp":32767.012279541,
       "es":0,
-      "faltaAtributos":7,
+      "faltaAtributos":0,
       "gema":"Cull The Weak",
       "id":"Metadata/Items/Gems/SkillGemCullTheWeak",
       "itens":[{
@@ -2057,7 +2183,7 @@
           "raw":"Rarity: RARE\nGrilo Secundária\nDesert Buckler\nItem Level: 82\nQuality: 20\nImplicits: 0\n+80 to maximum Life",
           "slot":"Weapon 2"
         }],
-      "nota":18.392662928261,
+      "nota":18.950220826282,
       "ordem":[{
           "alvo":30695,
           "caminho":[56651,38143,43746,16460,28992,13783,30695],
@@ -2299,8 +2425,13 @@
       "principal":[55275,34543,2843,50239,60505,7604,37644,35901,11882,61281,51213,2200,49993,40918,13987,53150,27078,9217,26068,12253,21438,18923,34747,39570,21274,28992,1019,1773,38143,24753,7526,61318,64434,31903,38814,62464,6626,43431,35696,35265,19808,30695,35985,25753,27435,56608,16744,32354,46475,13783,37220,42460,9736,42169,24748,61396,48889,3893,24963,36298,41017,151,43746,64747,20779,37389,16538,17854,4716,24009,18548,17372,32555,61309,56651,17118,17955,63888,2408,28050,12890,56761,46874,64462,35689,12751,61976,56488,25990,10998,31273,18489,51299,8510,40632,56978,33838,43461,44330,16460,46402,9085,50342,34433,35604,37258,46182,42118,45012,8560,21755,13030,9535],
       "req":{
         "Dex":157,
-        "Int":5,
-        "Str":68
+        "Int":157,
+        "Str":157
+      },
+      "semBuffs":{
+        "dps":28096.881727269,
+        "ehp":26541.880172322,
+        "nota":18.392662928261
       },
       "suportes":["Brutality II","Concentrated Area","Heavy Swing","Heft","Close Combat II"],
       "tags":"Melee, Strike, AoE",
@@ -2311,7 +2442,668 @@
       "vida1":false
     },{
       "arma":"spear",
-      "ascensao":[61461,5817,46854,12033,3987,42416,30,39723],
+      "ascensao":[39723,61461,3987,5817,46854,12033,42416,30],
+      "atr":{
+        "Dex":167,
+        "Int":47,
+        "Str":192
+      },
+      "atributos":{
+        "Dex":21,
+        "Int":0,
+        "Str":32
+      },
+      "buffs":[{
+          "espirito":30,
+          "gema":"Ravenous Swarm",
+          "id":"Metadata/Items/Gems/SkillGemRavenousSwarm",
+          "nivel":10,
+          "tags":"Minion, Persistent, Physical, Chaos, Duration"
+        },{
+          "espirito":30,
+          "gema":"Magma Barrier",
+          "id":"Metadata/Items/Gems/SkillGemMagmaBarrier",
+          "nivel":10,
+          "tags":"Attack, Persistent, Trigger, Melee, AoE, Fire"
+        },{
+          "espirito":30,
+          "gema":"Charge Regulation",
+          "id":"Metadata/Items/Gems/SkillGemChargeRegulation",
+          "nivel":58,
+          "tags":"Persistent"
+        }],
+      "custoVida":0,
+      "dps":27609.5466675,
+      "ehp":53601.189768058,
+      "es":0,
+      "faltaAtributos":0,
+      "gema":"Whirlwind Lance",
+      "id":"Metadata/Items/Gems/SkillGemWhirlwindLance",
+      "itens":[{
+          "base":"Grand Spear",
+          "nivel":79,
+          "raw":"Rarity: RARE\nGrilo Arma\nGrand Spear\nItem Level: 82\nQuality: 20\nImplicits: 0\n160% increased Physical Damage\nAdds 30 to 56 Physical Damage\n13% increased Attack Speed\n+3 to Level of all Melee Skills",
+          "slot":"Weapon 1"
+        },{
+          "base":"Desert Buckler",
+          "nivel":80,
+          "raw":"Rarity: RARE\nGrilo Secundária\nDesert Buckler\nItem Level: 82\nQuality: 20\nImplicits: 0\n+80 to maximum Life",
+          "slot":"Weapon 2"
+        }],
+      "nota":18.937429264433,
+      "ordem":[{
+          "alvo":62677,
+          "caminho":[56651,38143,43746,16460,24825,29479,34136,13411,5702,24647,56045,61196,58329,31950,8569,46034,41029,25557,4059,10382,48736,3251,10131,46554,62677],
+          "ganho":0,
+          "nome":"Strength",
+          "tipo":"Normal"
+        },{
+          "alvo":28992,
+          "caminho":[28992],
+          "ganho":0.10887959341286,
+          "nome":"Honed Instincts",
+          "tipo":"Notable"
+        },{
+          "alvo":5188,
+          "caminho":[5188],
+          "ganho":0.066554370194087,
+          "nome":"Evasion and Energy Shield Delay",
+          "tipo":"Normal"
+        },{
+          "alvo":36931,
+          "caminho":[38676,27910,53938,36931],
+          "ganho":0.05962333081203,
+          "nome":"Concussive Attack",
+          "tipo":"Notable"
+        },{
+          "alvo":51891,
+          "caminho":[61403,14446,47976,49976,62936,51891],
+          "ganho":0.058115911633191,
+          "nome":"Lucidity",
+          "tipo":"Notable"
+        },{
+          "alvo":4467,
+          "caminho":[59538,31765,722,15775,30808,42974,8302,4467],
+          "ganho":0.014843646842078,
+          "nome":"Damage vs Blinded",
+          "tipo":"Normal"
+        },{
+          "alvo":44776,
+          "caminho":[14267,15671,48773,44776],
+          "ganho":0.052243754252484,
+          "nome":"Evasion",
+          "tipo":"Normal"
+        },{
+          "alvo":24287,
+          "caminho":[27705,2582,48116,34015,24287],
+          "ganho":0.026291357195426,
+          "nome":"Dexterity",
+          "tipo":"Normal"
+        },{
+          "alvo":14539,
+          "caminho":[14539],
+          "ganho":0.090500401191871,
+          "nome":"Deflection and Evasion",
+          "tipo":"Normal"
+        },{
+          "alvo":51707,
+          "caminho":[38728,51707],
+          "ganho":0.078164893366781,
+          "nome":"Enhanced Reflexes",
+          "tipo":"Notable"
+        },{
+          "alvo":53150,
+          "caminho":[14262,41017,45012,64462,53150],
+          "ganho":0.043605841227119,
+          "nome":"Honed Blade",
+          "tipo":"Notable"
+        },{
+          "alvo":58426,
+          "caminho":[1801,60,58426],
+          "ganho":0.056416631078752,
+          "nome":"Pocket Sand",
+          "tipo":"Notable"
+        },{
+          "alvo":9085,
+          "caminho":[24786,30657,38463,20952,34201,24922,18923,9085],
+          "ganho":0.03474144382404,
+          "nome":"Crimson Assault",
+          "tipo":"Keystone"
+        },{
+          "alvo":61976,
+          "caminho":[61976],
+          "ganho":0.025546749425038,
+          "nome":"Strength",
+          "tipo":"Normal"
+        },{
+          "alvo":9020,
+          "caminho":[17702,51048,58814,244,63731,37767,9020],
+          "ganho":0.025326873818655,
+          "nome":"Giantslayer",
+          "tipo":"Notable"
+        },{
+          "alvo":17955,
+          "caminho":[46402,37220,17955],
+          "ganho":0.060175897754351,
+          "nome":"Careful Consideration",
+          "tipo":"Notable"
+        },{
+          "alvo":52354,
+          "caminho":[52354],
+          "ganho":0.049135739738791,
+          "nome":"Attack Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":42103,
+          "caminho":[32891,331,42103],
+          "ganho":0.043265388651092,
+          "nome":"Enduring Deflection",
+          "tipo":"Notable"
+        },{
+          "alvo":61112,
+          "caminho":[21225,9240,36677,9227,35223,55680,61112],
+          "ganho":0.040100056376009,
+          "nome":"Roll and Strike",
+          "tipo":"Notable"
+        },{
+          "alvo":22329,
+          "caminho":[22329],
+          "ganho":0.090896606859136,
+          "nome":"Deflection",
+          "tipo":"Normal"
+        },{
+          "alvo":59720,
+          "caminho":[65091,3209,59720],
+          "ganho":0.047144070237493,
+          "nome":"Beastial Skin",
+          "tipo":"Notable"
+        },{
+          "alvo":53272,
+          "caminho":[53272],
+          "ganho":0.034870737417787,
+          "nome":"Deflection",
+          "tipo":"Normal"
+        },{
+          "alvo":52180,
+          "caminho":[2560,20044,30736,52180],
+          "ganho":0.033782253102197,
+          "nome":"Trained Deflection",
+          "tipo":"Notable"
+        },{
+          "alvo":49356,
+          "caminho":[15343,60239,49356],
+          "ganho":0.033892982497521,
+          "nome":"First Principle of the Hollow",
+          "tipo":"Notable"
+        },{
+          "alvo":1841,
+          "caminho":[1841],
+          "ganho":0.036631015265396,
+          "nome":"Evasion",
+          "tipo":"Normal"
+        },{
+          "alvo":13895,
+          "caminho":[46882,13895],
+          "ganho":0.030729088750599,
+          "nome":"Precise Point",
+          "tipo":"Notable"
+        },{
+          "alvo":6596,
+          "caminho":[6596],
+          "ganho":0.030303612644023,
+          "nome":"Attack Speed",
+          "tipo":"Normal"
+        },{
+          "alvo":41171,
+          "caminho":[41171],
+          "ganho":0.029412249039257,
+          "nome":"Attack Speed",
+          "tipo":"Normal"
+        },{
+          "alvo":47759,
+          "caminho":[47759],
+          "ganho":0,
+          "nome":"Whispers of Doom",
+          "pacote":"maldicao",
+          "tipo":"Keystone"
+        }],
+      "ordemAsc":[{
+          "alvo":42416,
+          "caminho":[61461,42416],
+          "ganho":0.14000462719952,
+          "nome":"Point Blank",
+          "tipo":"Notable"
+        },{
+          "alvo":39723,
+          "caminho":[39723],
+          "ganho":0.081267991974714,
+          "nome":"Projectile Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":46854,
+          "caminho":[46854],
+          "ganho":0.063009350531187,
+          "nome":"Projectile Speed",
+          "tipo":"Normal"
+        },{
+          "alvo":3987,
+          "caminho":[3987],
+          "ganho":0.027913502900791,
+          "nome":"Skill Speed",
+          "tipo":"Normal"
+        },{
+          "alvo":30,
+          "caminho":[30],
+          "ganho":0,
+          "nome":"Gathering Winds",
+          "tipo":"Notable"
+        },{
+          "alvo":5817,
+          "caminho":[5817],
+          "ganho":0,
+          "nome":"Mirage Deadeye",
+          "tipo":"Notable"
+        },{
+          "alvo":12033,
+          "caminho":[12033],
+          "ganho":0,
+          "nome":"Endless Munitions",
+          "tipo":"Notable"
+        }],
+      "pacote":"maldicao",
+      "pares":[{
+          "antes":18.393331642565,
+          "depois":18.523769447455,
+          "efeitos":["rouba"],
+          "ficou":false,
+          "suporte":"Life Leech I"
+        },{
+          "antes":18.393331642565,
+          "depois":18.523769447455,
+          "efeitos":["maim"],
+          "ficou":false,
+          "suporte":"Maim"
+        },{
+          "antes":18.393331642565,
+          "depois":18.523769447455,
+          "efeitos":["eletrocuta"],
+          "ficou":false,
+          "suporte":"Electrocute"
+        }],
+      "parte":1,
+      "principal":[65091,48773,58814,2582,58329,51891,244,4059,27910,15343,10131,61112,62677,61403,38676,47976,16460,14446,51048,10382,30657,51707,32891,47759,13411,31765,28992,53272,20952,14262,24647,60,38463,18923,48116,20044,22329,38143,59720,13895,61196,46402,3209,722,24287,5188,30808,35223,15775,42103,36931,37767,1841,49976,1801,29479,42974,2560,37220,41017,331,6596,45012,14267,56651,3251,9240,4467,27705,56045,24922,24825,34201,21225,62936,53938,17955,14539,46034,59538,52354,8302,34015,41029,46554,61976,63731,64462,31950,43746,9227,53150,9020,44776,49356,36677,46882,34136,17702,8569,9085,5702,15671,25557,52180,48736,38728,30736,58426,41171,24786,55680,60239],
+      "req":{
+        "Dex":157,
+        "Int":157,
+        "Str":157
+      },
+      "semBuffs":{
+        "dps":21081.943518232,
+        "ehp":43797.241161641,
+        "nota":18.506098780042
+      },
+      "statSet":1,
+      "suportes":["Brutality II","Deliberation","Heft","Close Combat II","Heavy Projectiles II"],
+      "tags":"Projectile, AoE, Duration, Repeatable, Wind",
+      "variantes":{
+        "42416":41875
+      },
+      "vida":2373,
+      "vida1":false
+    },{
+      "arma":"spear",
+      "ascensao":[39723,61461,30,5817,46854,12033,42416,3987],
+      "atr":{
+        "Dex":125,
+        "Int":32,
+        "Str":117
+      },
+      "atributos":{
+        "Dex":14,
+        "Int":0,
+        "Str":16
+      },
+      "buffs":[{
+          "espirito":30,
+          "gema":"Ravenous Swarm",
+          "id":"Metadata/Items/Gems/SkillGemRavenousSwarm",
+          "nivel":10,
+          "tags":"Minion, Persistent, Physical, Chaos, Duration"
+        },{
+          "espirito":30,
+          "gema":"Magma Barrier",
+          "id":"Metadata/Items/Gems/SkillGemMagmaBarrier",
+          "nivel":10,
+          "tags":"Attack, Persistent, Trigger, Melee, AoE, Fire"
+        },{
+          "espirito":30,
+          "gema":"Charge Regulation",
+          "id":"Metadata/Items/Gems/SkillGemChargeRegulation",
+          "nivel":58,
+          "tags":"Persistent"
+        }],
+      "custoVida":0,
+      "dps":19274.959071649,
+      "ehp":37433.2176182,
+      "es":0,
+      "faltaAtributos":0,
+      "gema":"Flash Grenade",
+      "id":"Metadata/Items/Gems/SkillGemFlashGrenade",
+      "itens":[{
+          "base":"Grand Spear",
+          "nivel":79,
+          "raw":"Rarity: RARE\nGrilo Arma\nGrand Spear\nItem Level: 82\nQuality: 20\nImplicits: 0\n160% increased Physical Damage\nAdds 30 to 56 Physical Damage\n13% increased Attack Speed\n+3 to Level of all Melee Skills",
+          "slot":"Weapon 1"
+        },{
+          "base":"Desert Buckler",
+          "nivel":80,
+          "raw":"Rarity: RARE\nGrilo Secundária\nDesert Buckler\nItem Level: 82\nQuality: 20\nImplicits: 0\n+80 to maximum Life",
+          "slot":"Weapon 2"
+        }],
+      "nota":18.290886334242,
+      "ordem":[{
+          "alvo":33420,
+          "caminho":[13828,1140,15507,48401,10909,16489,28556,59881,54417,49657,63526,48635,21755,56608,56978,33420],
+          "ganho":0,
+          "nome":"Trarthan Ingenuity",
+          "pacote":"granadeiro",
+          "tipo":"Keystone"
+        },{
+          "alvo":4716,
+          "caminho":[24009,16744,24748,4716],
+          "ganho":0.14246708213797,
+          "nome":"Afterimage",
+          "tipo":"Notable"
+        },{
+          "alvo":44605,
+          "caminho":[44605],
+          "ganho":0.10420494194847,
+          "nome":"Remorseless",
+          "tipo":"Notable"
+        },{
+          "alvo":35987,
+          "caminho":[35987],
+          "ganho":0.089723773811393,
+          "nome":"Blur",
+          "tipo":"Notable"
+        },{
+          "alvo":20831,
+          "caminho":[29843,20831],
+          "ganho":0.089540374053442,
+          "nome":"Catlike Agility",
+          "tipo":"Notable"
+        },{
+          "alvo":11826,
+          "caminho":[33053,17726,11826],
+          "ganho":0.083020447287145,
+          "nome":"Heavy Ammunition",
+          "tipo":"Notable"
+        },{
+          "alvo":62237,
+          "caminho":[58109,59281,1221,62237],
+          "ganho":0.060104986762946,
+          "nome":"Saqawal's Talon",
+          "tipo":"Notable"
+        },{
+          "alvo":35743,
+          "caminho":[35743],
+          "ganho":0.097192187707579,
+          "nome":"Saqawal's Hide",
+          "tipo":"Notable"
+        },{
+          "alvo":50795,
+          "caminho":[4844,58013,50795],
+          "ganho":0.060067389110857,
+          "nome":"Careful Aim",
+          "tipo":"Notable"
+        },{
+          "alvo":43431,
+          "caminho":[21274,24963,32555,43431],
+          "ganho":0.05847148873776,
+          "nome":"Deflection",
+          "tipo":"Normal"
+        },{
+          "alvo":28038,
+          "caminho":[38814,17118,18923,61976,7526,49993,40632,48889,28038],
+          "ganho":0.025294710147469,
+          "nome":"Evasion",
+          "tipo":"Normal"
+        },{
+          "alvo":17955,
+          "caminho":[46402,37220,17955],
+          "ganho":0.1821870015011,
+          "nome":"Careful Consideration",
+          "tipo":"Notable"
+        },{
+          "alvo":61309,
+          "caminho":[42169,61309],
+          "ganho":0.061971317904041,
+          "nome":"Redblade Discipline",
+          "tipo":"Notable"
+        },{
+          "alvo":36298,
+          "caminho":[36298],
+          "ganho":0.049877248168096,
+          "nome":"Ailment Effect",
+          "tipo":"Normal"
+        },{
+          "alvo":44330,
+          "caminho":[61281,9217,16538,44330],
+          "ganho":0.038427340210673,
+          "nome":"Coated Arms",
+          "tipo":"Notable"
+        },{
+          "alvo":48429,
+          "caminho":[52274,21077,354,48429],
+          "ganho":0.036802058061218,
+          "nome":"Grenade Cooldown Recovery Rate",
+          "tipo":"Normal"
+        },{
+          "alvo":18115,
+          "caminho":[18115],
+          "ganho":0.028057364346999,
+          "nome":"Grenade Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":65322,
+          "caminho":[15182,65322],
+          "ganho":0.024361431904812,
+          "nome":"Bleeding Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":55066,
+          "caminho":[54282,52125,21721,55066],
+          "ganho":0.024166871594025,
+          "nome":"Attack Damage against Bleeding Enemies",
+          "tipo":"Normal"
+        },{
+          "alvo":65468,
+          "caminho":[2847,55802,3717,35653,65468],
+          "ganho":0.0094871895779174,
+          "nome":"Repeating Explosives",
+          "tipo":"Notable"
+        },{
+          "alvo":9020,
+          "caminho":[58814,244,63731,37767,9020],
+          "ganho":0.023111502525406,
+          "nome":"Giantslayer",
+          "tipo":"Notable"
+        },{
+          "alvo":52354,
+          "caminho":[52354],
+          "ganho":0.027785834575852,
+          "nome":"Attack Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":11037,
+          "caminho":[14572,11037],
+          "ganho":0.034975725730527,
+          "nome":"Volatile Catalyst",
+          "tipo":"Notable"
+        },{
+          "alvo":46296,
+          "caminho":[27493,19342,46296],
+          "ganho":0.027689556742237,
+          "nome":"Short Shot",
+          "tipo":"Notable"
+        },{
+          "alvo":8810,
+          "caminho":[24922,12451,33751,8810],
+          "ganho":0.022740974067839,
+          "nome":"Multitasking",
+          "tipo":"Notable"
+        },{
+          "alvo":17026,
+          "caminho":[54099,8493,23373,17026],
+          "ganho":0.022305088255962,
+          "nome":"Grenade Cooldown Recovery Rate",
+          "tipo":"Normal"
+        },{
+          "alvo":23428,
+          "caminho":[23428],
+          "ganho":0.022835337807539,
+          "nome":"Grenade Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":20779,
+          "caminho":[20779],
+          "ganho":0.033032245174581,
+          "nome":"Deflection",
+          "tipo":"Normal"
+        },{
+          "alvo":41210,
+          "caminho":[43578,41210],
+          "ganho":0.028077109846537,
+          "nome":"Ricochet",
+          "tipo":"Notable"
+        },{
+          "alvo":33613,
+          "caminho":[33613],
+          "ganho":0.025864098304627,
+          "nome":"Physical Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":47623,
+          "caminho":[47623],
+          "ganho":0.025213595065267,
+          "nome":"Grenade Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":48856,
+          "caminho":[48856],
+          "ganho":0.024619336925042,
+          "nome":"Grenade Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":31189,
+          "caminho":[64665,51847,33974,31189],
+          "ganho":0.021341317687845,
+          "nome":"Unexpected Finesse",
+          "tipo":"Notable"
+        },{
+          "alvo":42354,
+          "caminho":[23702,57196,3660,42354],
+          "ganho":0.019659856782765,
+          "nome":"Quick Sand",
+          "tipo":"Notable"
+        },{
+          "alvo":9535,
+          "caminho":[9535],
+          "ganho":0.0190932723286,
+          "nome":"Brinerot Ferocity",
+          "tipo":"Notable"
+        },{
+          "alvo":17150,
+          "caminho":[23888,7390,17150],
+          "ganho":0.019944042628628,
+          "nome":"General's Bindings",
+          "tipo":"Notable"
+        },{
+          "alvo":50239,
+          "caminho":[50239],
+          "ganho":0.022572541255087,
+          "nome":"Mutewind Agility",
+          "tipo":"Notable"
+        }],
+      "ordemAsc":[{
+          "alvo":42416,
+          "caminho":[61461,42416],
+          "ganho":0.1344750496609,
+          "nome":"Point Blank",
+          "tipo":"Notable"
+        },{
+          "alvo":39723,
+          "caminho":[39723],
+          "ganho":0.081742326887944,
+          "nome":"Projectile Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":46854,
+          "caminho":[46854],
+          "ganho":0.063504816889932,
+          "nome":"Projectile Speed",
+          "tipo":"Normal"
+        },{
+          "alvo":30,
+          "caminho":[3987,30],
+          "ganho":0,
+          "nome":"Gathering Winds",
+          "tipo":"Notable"
+        },{
+          "alvo":5817,
+          "caminho":[5817],
+          "ganho":0,
+          "nome":"Mirage Deadeye",
+          "tipo":"Notable"
+        },{
+          "alvo":12033,
+          "caminho":[12033],
+          "ganho":0,
+          "nome":"Endless Munitions",
+          "tipo":"Notable"
+        }],
+      "pacote":"granadeiro",
+      "pares":[{
+          "antes":17.720124952294,
+          "depois":17.861609904338,
+          "efeitos":["rouba"],
+          "ficou":false,
+          "suporte":"Life Leech I"
+        },{
+          "antes":17.720124952294,
+          "depois":17.861609904338,
+          "efeitos":["maim"],
+          "ficou":false,
+          "suporte":"Maim"
+        },{
+          "antes":17.720124952294,
+          "depois":17.861609904338,
+          "efeitos":["prende"],
+          "ficou":false,
+          "suporte":"Pin"
+        }],
+      "parte":1,
+      "principal":[10909,58814,2847,244,49657,50239,16744,14572,21274,47623,354,24748,21077,11037,31189,1140,4716,1221,13828,20831,61281,27493,4844,28556,55066,7390,16489,49993,9217,38814,7526,43431,64665,18923,43578,3660,23702,8810,51847,62237,59881,46402,65468,54282,33751,56608,33613,44330,58109,61309,19342,52274,42169,35987,24922,28038,48889,44605,36298,20779,54417,11826,17118,35743,16538,32555,17726,24009,65322,57196,33053,29843,23428,17150,17955,54099,18115,46296,50795,15507,41210,52354,33974,8493,61976,63731,52125,48429,17026,48856,24963,9020,40632,23888,59281,3717,48401,42354,37220,58013,55802,48635,21721,33420,56978,23373,37767,35653,63526,21755,15182,9535,12451],
+      "req":{
+        "Dex":121,
+        "Int":157,
+        "Str":157
+      },
+      "semBuffs":{
+        "dps":14958.31531696,
+        "ehp":29914.98383595,
+        "nota":17.858008037296
+      },
+      "suportes":["Brutality II","Concentrated Area","Deliberation","Heft","Cooldown Recovery II"],
+      "tags":"Projectile, AoE, Grenade",
+      "variantes":{
+        "42416":41875
+      },
+      "vida":2216,
+      "vida1":false
+    },{
+      "arma":"spear",
+      "ascensao":[39723,3987,61461,5817,46854,12033,42416,30],
       "atr":{
         "Dex":160,
         "Int":32,
@@ -2708,9 +3500,9 @@
   },
   "nivel":90,
   "outroCaminho":{
-    "dps":28848.263712677,
-    "ehp":71869.96080018,
-    "es":5266,
+    "dps":38425.313906437,
+    "ehp":102880.81407237,
+    "es":6320,
     "gema":"Whirlwind Lance",
     "perto":true,
     "vida":1,
@@ -2874,15 +3666,21 @@
     "buffs":[{
         "espirito":30,
         "gema":"Ravenous Swarm",
-        "nivel":10
+        "id":"Metadata/Items/Gems/SkillGemRavenousSwarm",
+        "nivel":10,
+        "tags":"Minion, Persistent, Physical, Chaos, Duration"
       },{
         "espirito":30,
         "gema":"Magma Barrier",
-        "nivel":10
+        "id":"Metadata/Items/Gems/SkillGemMagmaBarrier",
+        "nivel":10,
+        "tags":"Attack, Persistent, Trigger, Melee, AoE, Fire"
       },{
         "espirito":30,
         "gema":"Charge Regulation",
-        "nivel":58
+        "id":"Metadata/Items/Gems/SkillGemChargeRegulation",
+        "nivel":58,
+        "tags":"Persistent"
       }],
     "custoVida":0,
     "dps":32585.425373911,
@@ -3595,7 +4393,13 @@
     },
     "req":{
       "Dex":157,
-      "Str":68
+      "Int":157,
+      "Str":157
+    },
+    "semBuffs":{
+      "dps":32585.425373911,
+      "ehp":29881.556418043,
+      "nota":18.63567523446
     },
     "statSet":1,
     "suportes":["Brutality II","Deliberation","Heft","Close Combat II","Heavy Projectiles II"],

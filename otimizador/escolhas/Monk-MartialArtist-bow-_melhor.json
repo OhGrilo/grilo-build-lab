@@ -152,8 +152,8 @@
           "raw":"Rarity: RARE\nGrilo Boots\nFrayed Shoes\nItem Level: 82\nQuality: 20\nImplicits: 0\n+11 to maximum Life\n+5% to Fire Resistance\n+5% to Lightning Resistance\n12% increased Movement Speed\n+4 to Evasion Rating\n+2 to maximum Energy Shield\n11% increased Evasion and Energy Shield",
           "slot":"Boots"
         },{
-          "base":"Golden Obi",
-          "raw":"Rarity: RARE\nGrilo Belt\nGolden Obi\nItem Level: 82\nQuality: 20\nImplicits: 0\n+13 to maximum Life\n+3% to Chaos Resistance",
+          "base":"Linen Belt",
+          "raw":"Rarity: RARE\nGrilo Belt\nLinen Belt\nItem Level: 82\nQuality: 20\nImplicits: 0\n+13 to maximum Life\n+3% to Chaos Resistance",
           "slot":"Belt"
         },{
           "base":"Sapphire Ring",
@@ -164,8 +164,8 @@
           "raw":"Rarity: RARE\nGrilo Ring 2\nSapphire Ring\nItem Level: 82\nQuality: 20\nImplicits: 0\n+9 to maximum Life\n+5% to Cold Resistance\n+2% to Chaos Resistance",
           "slot":"Ring 2"
         },{
-          "base":"Lapis Amulet",
-          "raw":"Rarity: RARE\nGrilo Amulet\nLapis Amulet\nItem Level: 82\nQuality: 20\nImplicits: 0\n+9 to maximum Life\n+5% to Lightning Resistance\n+8 to all Attributes",
+          "base":"Amber Amulet",
+          "raw":"Rarity: RARE\nGrilo Amulet\nAmber Amulet\nItem Level: 82\nQuality: 20\nImplicits: 0\n+9 to maximum Life\n+5% to Lightning Resistance\n+8 to all Attributes",
           "slot":"Amulet"
         }],
       "habilidades":[{
@@ -387,8 +387,8 @@
           "raw":"Rarity: RARE\nGrilo Helmet\nBandit Mask\nItem Level: 82\nQuality: 20\nImplicits: 0\n+50 to maximum Life\n+22% to Fire Resistance\n+22% to Cold Resistance\n+19 to Evasion Rating\n+8 to maximum Energy Shield\n44% increased Evasion and Energy Shield",
           "slot":"Helmet"
         },{
-          "base":"Buckled Wraps",
-          "raw":"Rarity: RARE\nGrilo Gloves\nBuckled Wraps\nItem Level: 82\nQuality: 20\nImplicits: 0\n+44 to maximum Life\n+22% to Cold Resistance\n+22% to Lightning Resistance\n+17 to Evasion Rating\n+7 to maximum Energy Shield\n44% increased Evasion and Energy Shield",
+          "base":"Bandage Wraps",
+          "raw":"Rarity: RARE\nGrilo Gloves\nBandage Wraps\nItem Level: 82\nQuality: 20\nImplicits: 0\n+44 to maximum Life\n+22% to Cold Resistance\n+22% to Lightning Resistance\n+17 to Evasion Rating\n+7 to maximum Energy Shield\n44% increased Evasion and Energy Shield",
           "slot":"Gloves"
         },{
           "base":"Wayfarer Shoes",
@@ -637,8 +637,10 @@
       },
       "buffs":[{
           "espirito":30,
-          "gema":"Ravenous Swarm",
-          "nivel":10
+          "gema":"Scavenged Plating",
+          "id":"Metadata/Items/Gems/SkillGemScavengedPlating",
+          "nivel":10,
+          "tags":"Persistent, Physical, Duration"
         }],
       "custoVida":0,
       "dps":141057.64598354,
@@ -1002,6 +1004,7 @@
       "parte":1,
       "principal":[11672,30555,21336,4059,10733,27910,58593,10131,50755,34006,61403,61905,42857,12253,53150,47177,13711,1990,10382,42118,37974,8831,18314,53941,10364,30562,14543,6490,32183,8975,41877,37691,62984,8616,3215,41645,46819,6530,12078,16387,12778,4203,3251,28272,60685,8569,19426,25557,1448,5802,15975,36931,50574,17367,45012,2254,56453,11825,26556,15408,56045,62230,11604,61196,24165,12761,2408,18049,46034,15443,64462,39881,24958,35173,1599,14082,40783,53938,55342,39307,49220,6792,9050,17088,41029,17248,47374,62841,49046,8908,41017,49996,57710,42736,49356,27513,24269,31286,59657,19355,56349,37026,7294,33463,38676,48736,35696,12249,62436,53960,48030,38025,60239],
       "prova":{
+        "escolhas":[],
         "itens":[{
             "base":"Absent Amulet",
             "dano":0,
@@ -1069,11 +1072,56 @@
             "id":17356,
             "nome":"Hollow Resonance Technique"
           },{
+            "abre":{
+              "dano":0,
+              "defesa":0,
+              "pontos":[17356]
+            },
+            "dano":0,
+            "defesa":0,
+            "id":57449,
+            "nome":"Area of Effect"
+          },{
+            "dano":0,
+            "defesa":-4.4,
+            "id":52295,
+            "nome":"Evasion and Energy Shield"
+          },{
             "dano":0,
             "defesa":0,
             "id":1739,
             "nome":"Hollow Form Technique"
           },{
+            "dano":0,
+            "defesa":0,
+            "id":20437,
+            "nome":"Attributes"
+          },{
+            "abre":{
+              "dano":0,
+              "defesa":0,
+              "pontos":[1739]
+            },
+            "dano":0,
+            "defesa":0,
+            "id":36643,
+            "nome":"Additional Power Charge Chance"
+          },{
+            "abre":{
+              "dano":0,
+              "defesa":0,
+              "pontos":[19370,57449,17356]
+            },
+            "dano":0,
+            "defesa":0,
+            "id":34081,
+            "nome":"Area of Effect"
+          },{
+            "abre":{
+              "dano":0,
+              "defesa":0,
+              "pontos":[57449,17356]
+            },
             "dano":0,
             "defesa":0,
             "id":19370,
@@ -1114,6 +1162,11 @@
             "id":28272,
             "nome":"Autumn Forest"
           },{
+            "abre":{
+              "dano":-10.6,
+              "defesa":-1.7,
+              "pontos":[5802]
+            },
             "dano":0,
             "defesa":0,
             "id":1448,
@@ -1154,6 +1207,11 @@
             "id":39881,
             "nome":"Staggering Palm"
           },{
+            "abre":{
+              "dano":0,
+              "defesa":-15,
+              "pontos":[62984]
+            },
             "dano":0,
             "defesa":0,
             "id":49220,
@@ -1204,7 +1262,12 @@
       "req":{
         "Dex":163,
         "Int":67,
-        "Str":10
+        "Str":157
+      },
+      "semBuffs":{
+        "dps":141057.64598354,
+        "ehp":28691.87637284,
+        "nota":20.068454340593
       },
       "suportes":["Concentrated Area","Hourglass","Pure Brutality","Deliberation","Heft"],
       "tags":"Projectile, AoE, Sustained",
@@ -1224,8 +1287,15 @@
         "Int":2,
         "Str":20
       },
+      "buffs":[{
+          "espirito":30,
+          "gema":"Scavenged Plating",
+          "id":"Metadata/Items/Gems/SkillGemScavengedPlating",
+          "nivel":10,
+          "tags":"Persistent, Physical, Duration"
+        }],
       "custoVida":0,
-      "dps":113175.60393317,
+      "dps":153894.0703125,
       "ehp":25482.343624231,
       "es":4610,
       "faltaAtributos":0,
@@ -1242,7 +1312,7 @@
           "raw":"Rarity: RARE\nGrilo Secundária\nVisceral Quiver\nItem Level: 82\nQuality: 20\nImplicits: 0\nAdds 12 to 22 Physical Damage to Attacks\n30% increased Projectile Speed",
           "slot":"Weapon 2"
         }],
-      "nota":19.729196126479,
+      "nota":20.036517669681,
       "ordem":[{
           "alvo":10364,
           "caminho":[10364],
@@ -1506,12 +1576,631 @@
       "req":{
         "Dex":163,
         "Int":67,
-        "Str":10
+        "Str":157
+      },
+      "semBuffs":{
+        "dps":113175.60393317,
+        "ehp":25482.343624231,
+        "nota":19.729196126479
       },
       "suportes":["Concentrated Area","Hourglass","Pure Brutality","Deliberation","Heft"],
       "tags":"Projectile, AoE, Sustained",
       "variantes":[],
       "vida":2085,
+      "vida1":false
+    },{
+      "arma":"bow",
+      "ascensao":[17356,1739,57449,52295,19370,20437,36643,34081],
+      "atr":{
+        "Dex":166,
+        "Int":111,
+        "Str":97
+      },
+      "atributos":{
+        "Dex":23,
+        "Int":10,
+        "Str":10
+      },
+      "buffs":[{
+          "espirito":30,
+          "gema":"Scavenged Plating",
+          "id":"Metadata/Items/Gems/SkillGemScavengedPlating",
+          "nivel":10,
+          "tags":"Persistent, Physical, Duration"
+        }],
+      "custoVida":0,
+      "dps":134471.328125,
+      "ehp":26688.666200062,
+      "es":2934,
+      "faltaAtributos":0,
+      "gema":"Rain of Arrows",
+      "id":"Metadata/Items/Gems/SkillGemRainOfArrows",
+      "itens":[{
+          "base":"Warmonger Bow",
+          "nivel":77,
+          "raw":"Rarity: RARE\nGrilo Arma\nWarmonger Bow\nItem Level: 82\nQuality: 20\nImplicits: 0\n160% increased Physical Damage\nAdds 30 to 56 Physical Damage\n13% increased Attack Speed\n+3 to Level of all Projectile Skills",
+          "slot":"Weapon 1"
+        },{
+          "base":"Dueling Wand",
+          "nivel":61,
+          "raw":"Rarity: RARE\nGrilo Varinha\nDueling Wand\nItem Level: 82\nQuality: 20\nImplicits: 0\n+2 to Level of all Spell Skills\n100% increased Spell Damage\n14% increased Cast Speed",
+          "slot":"Weapon 2"
+        }],
+      "nota":19.962739106622,
+      "ordem":[{
+          "alvo":144,
+          "caminho":[52980,44343,55276,13411,34136,29479,50469,32701,26598,144],
+          "ganho":0,
+          "nome":"Elemental Damage and Freeze Buildup",
+          "tipo":"Normal"
+        },{
+          "alvo":33366,
+          "caminho":[33366],
+          "ganho":0.1089757856908,
+          "nome":"Evasion and Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":21336,
+          "caminho":[48198,15975,62984,21336],
+          "ganho":0.097583739618418,
+          "nome":"Evasion and Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":2254,
+          "caminho":[49220,53960,30555,4203,42736,60685,2254],
+          "ganho":0.028037683704448,
+          "nome":"Pure Energy",
+          "tipo":"Notable"
+        },{
+          "alvo":39037,
+          "caminho":[1826,39037],
+          "ganho":0.041333579966989,
+          "nome":"Dexterity",
+          "tipo":"Normal"
+        },{
+          "alvo":7424,
+          "caminho":[57710,8616,46819,14543,49512,15885,11679,7424],
+          "ganho":0.01147328743332,
+          "nome":"Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":53150,
+          "caminho":[14658,12253,41017,45012,64462,53150],
+          "ganho":0.08281142442437,
+          "nome":"Honed Blade",
+          "tipo":"Notable"
+        },{
+          "alvo":1990,
+          "caminho":[35696,2408,42118,10733,38025,1990],
+          "ganho":0.031609818015538,
+          "nome":"Flask Effect Duration and Physical Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":5802,
+          "caminho":[24269,1448,6530,11825,47374,18049,5802],
+          "ganho":0.040722177500673,
+          "nome":"Stand and Deliver",
+          "tipo":"Notable"
+        },{
+          "alvo":34015,
+          "caminho":[54984,34015],
+          "ganho":0.025771734578273,
+          "nome":"Intelligence",
+          "tipo":"Normal"
+        },{
+          "alvo":10944,
+          "caminho":[10944],
+          "ganho":0.06671431455095,
+          "nome":"Evasion and Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":29361,
+          "caminho":[29361],
+          "ganho":0.066439166210408,
+          "nome":"Evasion and Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":17366,
+          "caminho":[17366],
+          "ganho":0.066201690360444,
+          "nome":"Evasion and Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":45918,
+          "caminho":[29148,34840,1433,31238,45918],
+          "ganho":0.048549870553911,
+          "nome":"Mind Over Matter",
+          "tipo":"Keystone"
+        },{
+          "alvo":27491,
+          "caminho":[36994,27491],
+          "ganho":0.043020475433748,
+          "nome":"Heavy Buffer",
+          "tipo":"Notable"
+        },{
+          "alvo":49356,
+          "caminho":[32183,49996,33463,58593,18314,60239,49356],
+          "ganho":0.050643833553457,
+          "nome":"First Principle of the Hollow",
+          "tipo":"Notable"
+        },{
+          "alvo":26034,
+          "caminho":[41877,24958,16387,51741,57821,26034],
+          "ganho":0.01623995147629,
+          "nome":"Evasion and Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":34324,
+          "caminho":[42805,56838,34324],
+          "ganho":0.085152492641965,
+          "nome":"Spectral Ward",
+          "tipo":"Notable"
+        },{
+          "alvo":59657,
+          "caminho":[26556,59657],
+          "ganho":0.064420533058708,
+          "nome":"First Teachings of the Keeper",
+          "tipo":"Notable"
+        },{
+          "alvo":58016,
+          "caminho":[43893,55101,58016],
+          "ganho":0.048682523107568,
+          "nome":"All Natural",
+          "tipo":"Notable"
+        },{
+          "alvo":56493,
+          "caminho":[43877,47895,56493],
+          "ganho":0.040590878389949,
+          "nome":"Agile Succession",
+          "tipo":"Notable"
+        },{
+          "alvo":55193,
+          "caminho":[55193],
+          "ganho":0.048018812258515,
+          "nome":"Subterfuge Mask",
+          "tipo":"Notable"
+        },{
+          "alvo":62624,
+          "caminho":[62624],
+          "ganho":0.062906564093389,
+          "nome":"Evasion and Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":28272,
+          "caminho":[28272],
+          "ganho":0.087010964481799,
+          "nome":"Autumn Forest",
+          "tipo":"Notable"
+        },{
+          "alvo":60138,
+          "caminho":[57230,52695,60138],
+          "ganho":0.059960482489217,
+          "nome":"Stylebender",
+          "tipo":"Notable"
+        },{
+          "alvo":41580,
+          "caminho":[36576,25055,41580],
+          "ganho":0.047017287380102,
+          "nome":"Maiming Strike",
+          "tipo":"Notable"
+        },{
+          "alvo":3630,
+          "caminho":[3630],
+          "ganho":0.046360867337192,
+          "nome":"Evasion and Energy Shield Delay",
+          "tipo":"Normal"
+        },{
+          "alvo":37951,
+          "caminho":[37951],
+          "ganho":0.043850241650688,
+          "nome":"Deflection",
+          "tipo":"Normal"
+        },{
+          "alvo":11813,
+          "caminho":[37695,11813],
+          "ganho":0.043214925387542,
+          "nome":"Evasion",
+          "tipo":"Normal"
+        },{
+          "alvo":9089,
+          "caminho":[3994,9089],
+          "ganho":0.042422560329415,
+          "nome":"Evasion Rating",
+          "tipo":"Normal"
+        },{
+          "alvo":31286,
+          "caminho":[31286],
+          "ganho":0.036020431664134,
+          "nome":"Physical Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":1599,
+          "caminho":[1599],
+          "ganho":0.034855026352805,
+          "nome":"Physical Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":39881,
+          "caminho":[35173,39881],
+          "ganho":0.050279432643093,
+          "nome":"Staggering Palm",
+          "tipo":"Notable"
+        },{
+          "alvo":27513,
+          "caminho":[7294,39307,37026,27513],
+          "ganho":0.029895119970337,
+          "nome":"Material Solidification",
+          "tipo":"Notable"
+        },{
+          "alvo":38044,
+          "caminho":[38044],
+          "ganho":0.025535040065822,
+          "nome":"Evasion",
+          "tipo":"Normal"
+        },{
+          "alvo":6792,
+          "caminho":[6792],
+          "ganho":0.02412804751393,
+          "nome":"Projectile Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":55208,
+          "caminho":[55208],
+          "ganho":0,
+          "nome":"Arcane Archery",
+          "pacote":"arqueiro",
+          "tipo":"Keystone"
+        }],
+      "ordemAsc":[{
+          "alvo":52295,
+          "caminho":[52295],
+          "ganho":0.12470156623061,
+          "nome":"Evasion and Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":20437,
+          "caminho":[20437],
+          "ganho":0.020720334282336,
+          "nome":"Attributes",
+          "tipo":"Normal"
+        },{
+          "alvo":1739,
+          "caminho":[36643,1739],
+          "ganho":0,
+          "nome":"Hollow Form Technique",
+          "tipo":"Notable"
+        },{
+          "alvo":17356,
+          "caminho":[34081,19370,57449,17356],
+          "ganho":0,
+          "nome":"Hollow Resonance Technique",
+          "tipo":"Notable"
+        }],
+      "pacote":"arqueiro",
+      "pares":[{
+          "antes":19.527717689231,
+          "depois":19.532477093321,
+          "efeitos":["queima"],
+          "ficou":false,
+          "suporte":"Fire Attunement"
+        },{
+          "antes":19.527717689231,
+          "depois":19.643087129825,
+          "efeitos":["maim"],
+          "ficou":false,
+          "suporte":"Maim"
+        },{
+          "antes":19.527717689231,
+          "depois":19.643087129825,
+          "efeitos":["prende"],
+          "ficou":false,
+          "suporte":"Pin"
+        }],
+      "parte":1,
+      "principal":[30555,21336,10733,56838,58593,33463,34324,5802,29148,27491,53150,60685,34136,9089,36576,7294,10944,57821,1990,12253,36994,42118,13411,60138,53960,14543,14658,49512,55101,38044,33366,43877,55208,37951,32701,6530,37695,47895,42805,4203,18314,28272,31286,3994,45918,11679,26598,1448,17366,56493,8616,7424,52980,38025,2254,55276,29479,26556,11825,57710,41017,43893,48198,52695,1826,29361,18049,58016,2408,45012,39881,24958,35173,1599,50469,144,51741,25055,39307,49220,55193,6792,34015,64462,31238,47374,11813,62624,15885,44343,49996,41580,42736,49356,27513,24269,1433,59657,16387,37026,57230,32183,39037,46819,35696,34840,26034,41877,15975,54984,62984,3630,60239],
+      "req":{
+        "Dex":163,
+        "Int":108,
+        "Str":157
+      },
+      "semBuffs":{
+        "dps":98142.888756816,
+        "ehp":26688.666200062,
+        "nota":19.647815322057
+      },
+      "suportes":["Concentrated Area","Hourglass","Pure Brutality","Deliberation","Heft"],
+      "tags":"Projectile, AoE, Sustained",
+      "variantes":[],
+      "vida":2090,
+      "vida1":false
+    },{
+      "arma":"bow",
+      "ascensao":[17356,57449,1739,52295,19370,20437,34081,36643],
+      "atr":{
+        "Dex":166,
+        "Int":69,
+        "Str":162
+      },
+      "atributos":{
+        "Dex":23,
+        "Int":0,
+        "Str":25
+      },
+      "buffs":[{
+          "espirito":30,
+          "gema":"Scavenged Plating",
+          "id":"Metadata/Items/Gems/SkillGemScavengedPlating",
+          "nivel":10,
+          "tags":"Persistent, Physical, Duration"
+        }],
+      "custoVida":0,
+      "dps":138099.6640625,
+      "ehp":25772.027407899,
+      "es":3618,
+      "faltaAtributos":0,
+      "gema":"Rain of Arrows",
+      "id":"Metadata/Items/Gems/SkillGemRainOfArrows",
+      "itens":[{
+          "base":"Warmonger Bow",
+          "nivel":77,
+          "raw":"Rarity: RARE\nGrilo Arma\nWarmonger Bow\nItem Level: 82\nQuality: 20\nImplicits: 0\n160% increased Physical Damage\nAdds 30 to 56 Physical Damage\n13% increased Attack Speed\n+3 to Level of all Projectile Skills",
+          "slot":"Weapon 1"
+        },{
+          "base":"Visceral Quiver",
+          "nivel":64,
+          "raw":"Rarity: RARE\nGrilo Secundária\nVisceral Quiver\nItem Level: 82\nQuality: 20\nImplicits: 0\nAdds 12 to 22 Physical Damage to Attacks\n30% increased Projectile Speed",
+          "slot":"Weapon 2"
+        }],
+      "nota":19.950836955817,
+      "ordem":[{
+          "alvo":62677,
+          "caminho":[10364,55342,17248,53960,30555,4203,42736,60685,1826,39037,57710,8616,46819,14543,5314,29009,59362,62677],
+          "ganho":0,
+          "nome":"Strength",
+          "tipo":"Normal"
+        },{
+          "alvo":2254,
+          "caminho":[2254],
+          "ganho":0.13578186421317,
+          "nome":"Pure Energy",
+          "tipo":"Notable"
+        },{
+          "alvo":62984,
+          "caminho":[49220,21336,62984],
+          "ganho":0.098099966474425,
+          "nome":"Mindful Awareness",
+          "tipo":"Notable"
+        },{
+          "alvo":15975,
+          "caminho":[15975],
+          "ganho":0.075001637630228,
+          "nome":"Evasion and Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":44299,
+          "caminho":[45885,54521,13537,49455,44299],
+          "ganho":0.057691064670678,
+          "nome":"Enhanced Barrier",
+          "tipo":"Notable"
+        },{
+          "alvo":4140,
+          "caminho":[47168,50104,44495,23382,59093,4140],
+          "ganho":0.019765888372852,
+          "nome":"Dexterity",
+          "tipo":"Normal"
+        },{
+          "alvo":32474,
+          "caminho":[33722,47931,32474],
+          "ganho":0.018056127344256,
+          "nome":"Dexterity",
+          "tipo":"Normal"
+        },{
+          "alvo":32549,
+          "caminho":[32549],
+          "ganho":0.028006310663608,
+          "nome":"Attack and Spell Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":45918,
+          "caminho":[48552,31238,45918],
+          "ganho":0.065872581078216,
+          "nome":"Mind Over Matter",
+          "tipo":"Keystone"
+        },{
+          "alvo":58183,
+          "caminho":[32745,40276,60241,58183],
+          "ganho":0.059803065621413,
+          "nome":"Ossification",
+          "tipo":"Notable"
+        },{
+          "alvo":17366,
+          "caminho":[48198,29361,17366],
+          "ganho":0.055652941325758,
+          "nome":"Evasion and Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":55193,
+          "caminho":[13411,34136,29479,50469,32701,26598,33366,10944,55193],
+          "ganho":0.02038405448547,
+          "nome":"Subterfuge Mask",
+          "tipo":"Notable"
+        },{
+          "alvo":58016,
+          "caminho":[5088,49537,58016],
+          "ganho":0.044959807101253,
+          "nome":"All Natural",
+          "tipo":"Notable"
+        },{
+          "alvo":62230,
+          "caminho":[46554,50816,37974,62230],
+          "ganho":0.043670884402445,
+          "nome":"Patient Barrier",
+          "tipo":"Notable"
+        },{
+          "alvo":49356,
+          "caminho":[14658,12253,32183,49996,33463,58593,18314,60239,49356],
+          "ganho":0.040538110325774,
+          "nome":"First Principle of the Hollow",
+          "tipo":"Notable"
+        },{
+          "alvo":1990,
+          "caminho":[35696,2408,42118,10733,38025,1990],
+          "ganho":0.020978381883795,
+          "nome":"Flask Effect Duration and Physical Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":59657,
+          "caminho":[26556,59657],
+          "ganho":0.061163881620441,
+          "nome":"First Teachings of the Keeper",
+          "tipo":"Notable"
+        },{
+          "alvo":53150,
+          "caminho":[41017,45012,64462,53150],
+          "ganho":0.047371079850345,
+          "nome":"Honed Blade",
+          "tipo":"Notable"
+        },{
+          "alvo":37695,
+          "caminho":[37695],
+          "ganho":0.038307978889272,
+          "nome":"Evasion",
+          "tipo":"Normal"
+        },{
+          "alvo":17854,
+          "caminho":[12890,55275,17854],
+          "ganho":0.039900642585896,
+          "nome":"Escape Velocity",
+          "tipo":"Notable"
+        },{
+          "alvo":6792,
+          "caminho":[6792],
+          "ganho":0.025010525458015,
+          "nome":"Projectile Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":28272,
+          "caminho":[28272],
+          "ganho":0.075442973013349,
+          "nome":"Autumn Forest",
+          "tipo":"Notable"
+        },{
+          "alvo":11813,
+          "caminho":[11813],
+          "ganho":0.044356257075993,
+          "nome":"Evasion",
+          "tipo":"Normal"
+        },{
+          "alvo":31286,
+          "caminho":[31286],
+          "ganho":0.042678605385294,
+          "nome":"Physical Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":3215,
+          "caminho":[11672,48030,62436,3215],
+          "ganho":0.041051579522626,
+          "nome":"Melding",
+          "tipo":"Notable"
+        },{
+          "alvo":1599,
+          "caminho":[1599],
+          "ganho":0.041017834146018,
+          "nome":"Physical Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":39881,
+          "caminho":[35173,39881],
+          "ganho":0.05845502428398,
+          "nome":"Staggering Palm",
+          "tipo":"Notable"
+        },{
+          "alvo":56493,
+          "caminho":[43877,47895,56493],
+          "ganho":0.039899270395337,
+          "nome":"Agile Succession",
+          "tipo":"Notable"
+        },{
+          "alvo":27513,
+          "caminho":[7294,39307,37026,27513],
+          "ganho":0.036022003060713,
+          "nome":"Material Solidification",
+          "tipo":"Notable"
+        },{
+          "alvo":48565,
+          "caminho":[4725,49593,34493,65328,48565],
+          "ganho":0.030967014150808,
+          "nome":"Bringer of Order",
+          "tipo":"Notable"
+        },{
+          "alvo":47759,
+          "caminho":[47759],
+          "ganho":0,
+          "nome":"Whispers of Doom",
+          "pacote":"maldicao",
+          "tipo":"Keystone"
+        }],
+      "ordemAsc":[{
+          "alvo":52295,
+          "caminho":[52295],
+          "ganho":0.12217361827899,
+          "nome":"Evasion and Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":20437,
+          "caminho":[20437],
+          "ganho":0.019671542856475,
+          "nome":"Attributes",
+          "tipo":"Normal"
+        },{
+          "alvo":1739,
+          "caminho":[36643,1739],
+          "ganho":0,
+          "nome":"Hollow Form Technique",
+          "tipo":"Notable"
+        },{
+          "alvo":17356,
+          "caminho":[34081,19370,57449,17356],
+          "ganho":0,
+          "nome":"Hollow Resonance Technique",
+          "tipo":"Notable"
+        }],
+      "pacote":"maldicao",
+      "pares":[{
+          "antes":19.585211333077,
+          "depois":19.597407314201,
+          "efeitos":["maim"],
+          "ficou":false,
+          "suporte":"Maim"
+        },{
+          "antes":19.585211333077,
+          "depois":19.597407314201,
+          "efeitos":["queima"],
+          "ficou":false,
+          "suporte":"Fire Attunement"
+        },{
+          "antes":19.585211333077,
+          "depois":19.629410105739,
+          "efeitos":["prende"],
+          "ficou":false,
+          "suporte":"Pin"
+        }],
+      "parte":1,
+      "principal":[11672,60241,53960,21336,49593,33366,58593,33463,32183,48552,62677,39037,34136,10364,53150,7294,49537,56493,1990,12253,32474,65328,47759,13411,34493,10944,14543,31286,4725,40276,44495,43877,46819,42118,12890,35696,37695,47895,32701,4203,23382,28272,37974,37026,13537,55275,15975,62984,17366,30555,8616,4140,26598,38025,50104,45885,29479,47168,41017,26556,50816,48198,59657,32549,17854,32745,59362,58016,55342,39881,1826,35173,1599,50469,64462,46554,5314,39307,49220,55193,6792,58183,62230,17248,2408,11813,29009,29361,33722,48565,49996,57710,42736,49356,27513,5088,45918,60685,44299,49455,3215,2254,54521,59093,14658,47931,10733,18314,62436,45012,48030,31238,60239],
+      "req":{
+        "Dex":163,
+        "Int":67,
+        "Str":157
+      },
+      "semBuffs":{
+        "dps":100947.34789725,
+        "ehp":25772.027407899,
+        "nota":19.637463065921
+      },
+      "suportes":["Concentrated Area","Hourglass","Pure Brutality","Deliberation","Heft"],
+      "tags":"Projectile, AoE, Sustained",
+      "variantes":[],
+      "vida":2115,
       "vida1":false
     },{
       "arma":"bow",
@@ -1526,8 +2215,21 @@
         "Int":0,
         "Str":16
       },
+      "buffs":[{
+          "espirito":30,
+          "gema":"Scavenged Plating",
+          "id":"Metadata/Items/Gems/SkillGemScavengedPlating",
+          "nivel":10,
+          "tags":"Persistent, Physical, Duration"
+        },{
+          "espirito":0,
+          "gema":"Despair",
+          "id":"Metadata/Items/Gems/SkillGemDespair",
+          "nivel":31,
+          "tags":"AoE, Chaos, Duration, Curse, Repeatable"
+        }],
       "custoVida":0,
-      "dps":25430.533618852,
+      "dps":35584.7923515,
       "ehp":29930.403100836,
       "es":7563,
       "faltaAtributos":0,
@@ -1544,7 +2246,7 @@
           "raw":"Rarity: RARE\nGrilo Secundária\nVisceral Quiver\nItem Level: 82\nQuality: 20\nImplicits: 0\nAdds 12 to 22 Physical Damage to Attacks\n30% increased Projectile Speed",
           "slot":"Weapon 2"
         }],
-      "nota":18.389075947392,
+      "nota":18.725032529261,
       "ordem":[{
           "alvo":61403,
           "caminho":[10364,55342,17248,53960,30555,4203,49046,8569,46034,41029,25557,4059,10382,48736,61403],
@@ -1834,8 +2536,13 @@
       "principal":[11672,30555,21336,4059,27910,58593,10131,10364,34006,12253,61403,61905,34233,13711,42857,53150,47177,25971,8831,10382,31286,37974,41877,12078,53941,50635,30562,14543,33463,6490,61196,37691,3215,32183,37026,41645,52361,60685,42750,12761,4203,44628,14725,12778,50574,41017,14082,25557,32545,17366,11604,8616,49046,17367,45012,2254,56453,8569,26556,15408,24165,17088,48198,41029,40166,53771,15975,62230,18314,56045,62841,39881,24958,35173,1599,40783,53938,39307,9050,49220,55342,46034,64462,15443,17248,8975,36931,29361,8908,19426,49996,57710,42736,49356,27513,4328,20820,59657,3251,19355,26107,56349,62984,38676,46819,48736,50755,12249,62436,7294,48030,53960,60239],
       "req":{
         "Dex":163,
-        "Int":67,
-        "Str":10
+        "Int":157,
+        "Str":157
+      },
+      "semBuffs":{
+        "dps":25430.533618852,
+        "ehp":29930.403100836,
+        "nota":18.389075947392
       },
       "statSet":1,
       "suportes":["Brutality II","Deliberation","Close Combat II","Heft","Heavy Projectiles II"],
@@ -1856,8 +2563,21 @@
         "Int":2,
         "Str":14
       },
+      "buffs":[{
+          "espirito":30,
+          "gema":"Scavenged Plating",
+          "id":"Metadata/Items/Gems/SkillGemScavengedPlating",
+          "nivel":10,
+          "tags":"Persistent, Physical, Duration"
+        },{
+          "espirito":0,
+          "gema":"Despair",
+          "id":"Metadata/Items/Gems/SkillGemDespair",
+          "nivel":31,
+          "tags":"AoE, Chaos, Duration, Curse, Repeatable"
+        }],
       "custoVida":0,
-      "dps":15765.670627439,
+      "dps":22057.24857,
       "ehp":26771.835071999,
       "es":4997,
       "faltaAtributos":0,
@@ -1874,7 +2594,7 @@
           "raw":"Rarity: RARE\nGrilo Secundária\nVisceral Quiver\nItem Level: 82\nQuality: 20\nImplicits: 0\nAdds 12 to 22 Physical Damage to Attacks\n30% increased Projectile Speed",
           "slot":"Weapon 2"
         }],
-      "nota":17.821767965604,
+      "nota":18.157556324311,
       "ordem":[{
           "alvo":10364,
           "caminho":[10364],
@@ -2161,14 +2881,580 @@
       "principal":[8975,29432,60241,53960,6006,21336,4059,57821,27910,10131,34324,48552,62677,38676,13537,22613,27491,34233,47177,43964,10382,54521,10364,53941,42857,30562,13711,50755,6490,62436,40276,4328,42805,12761,48736,11672,12778,41645,55101,14082,26034,12249,19355,32399,16387,20820,38668,57230,62984,25557,32545,17366,58329,36931,24165,17367,50104,40166,8569,47168,8908,29361,4061,48198,43893,30979,52695,7576,44733,59362,46358,32681,61905,15443,58016,46034,58183,3251,51741,41029,31238,32745,49220,62841,17088,62230,46554,53938,31950,62624,11604,56045,19426,50574,45885,52971,45918,15975,44299,49455,3215,33866,5188,44628,61196,60138,50423,44495,8831,1433,48030,36994,56838],
       "req":{
         "Dex":163,
-        "Int":67,
-        "Str":10
+        "Int":157,
+        "Str":157
+      },
+      "semBuffs":{
+        "dps":15765.670627439,
+        "ehp":26771.835071999,
+        "nota":17.821767965604
       },
       "statSet":1,
       "suportes":["Brutality II","Deliberation","Close Combat II","Heft","Heavy Projectiles II"],
       "tags":"Projectile, AoE, Chaos, Duration, Repeatable",
       "variantes":[],
       "vida":2045,
+      "vida1":false
+    },{
+      "arma":"bow",
+      "ascensao":[17356,19370,1739,57449,20437,36643,34081,52295],
+      "atr":{
+        "Dex":166,
+        "Int":71,
+        "Str":87
+      },
+      "atributos":{
+        "Dex":24,
+        "Int":5,
+        "Str":10
+      },
+      "buffs":[{
+          "espirito":30,
+          "gema":"Scavenged Plating",
+          "id":"Metadata/Items/Gems/SkillGemScavengedPlating",
+          "nivel":10,
+          "tags":"Persistent, Physical, Duration"
+        }],
+      "custoVida":0,
+      "dps":12821.499155405,
+      "ehp":37476.935206591,
+      "es":1714,
+      "faltaAtributos":0,
+      "gema":"Flash Grenade",
+      "id":"Metadata/Items/Gems/SkillGemFlashGrenade",
+      "itens":[{
+          "base":"Warmonger Bow",
+          "nivel":77,
+          "raw":"Rarity: RARE\nGrilo Arma\nWarmonger Bow\nItem Level: 82\nQuality: 20\nImplicits: 0\n160% increased Physical Damage\nAdds 30 to 56 Physical Damage\n13% increased Attack Speed\n+3 to Level of all Projectile Skills",
+          "slot":"Weapon 1"
+        },{
+          "base":"Visceral Quiver",
+          "nivel":64,
+          "raw":"Rarity: RARE\nGrilo Secundária\nVisceral Quiver\nItem Level: 82\nQuality: 20\nImplicits: 0\nAdds 12 to 22 Physical Damage to Attacks\n30% increased Projectile Speed",
+          "slot":"Weapon 2"
+        }],
+      "nota":17.884162768832,
+      "ordem":[{
+          "alvo":43431,
+          "caminho":[52980,44343,55276,13411,34136,29479,24825,16460,6772,60505,28050,21280,30047,18882,26786,42250,16484,18923,17118,38814,43431],
+          "ganho":0.055917431031609,
+          "nome":"Deflection",
+          "tipo":"Normal"
+        },{
+          "alvo":32555,
+          "caminho":[32555],
+          "ganho":0.055005033400337,
+          "nome":"Deflection",
+          "tipo":"Normal"
+        },{
+          "alvo":33420,
+          "caminho":[24963,21274,56978,33420],
+          "ganho":0,
+          "nome":"Trarthan Ingenuity",
+          "pacote":"granadeiro",
+          "tipo":"Keystone"
+        },{
+          "alvo":17955,
+          "caminho":[46402,37220,17955],
+          "ganho":0.15925712409535,
+          "nome":"Careful Consideration",
+          "tipo":"Notable"
+        },{
+          "alvo":62984,
+          "caminho":[48198,15975,62984],
+          "ganho":0.089389451796198,
+          "nome":"Mindful Awareness",
+          "tipo":"Notable"
+        },{
+          "alvo":21336,
+          "caminho":[21336],
+          "ganho":0.086256131437239,
+          "nome":"Evasion and Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":29361,
+          "caminho":[29361],
+          "ganho":0.086279675131927,
+          "nome":"Evasion and Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":17366,
+          "caminho":[17366],
+          "ganho":0.085106955228158,
+          "nome":"Evasion and Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":38459,
+          "caminho":[65009,61373,5988,38459],
+          "ganho":0.065071335424912,
+          "nome":"Disorientation",
+          "tipo":"Notable"
+        },{
+          "alvo":61309,
+          "caminho":[42169,61309],
+          "ganho":0.058889206073196,
+          "nome":"Redblade Discipline",
+          "tipo":"Notable"
+        },{
+          "alvo":63610,
+          "caminho":[63610],
+          "ganho":0.057391518372896,
+          "nome":"Blind Effect",
+          "tipo":"Normal"
+        },{
+          "alvo":4716,
+          "caminho":[56608,21755,24009,16744,24748,4716],
+          "ganho":0.048212461265338,
+          "nome":"Afterimage",
+          "tipo":"Notable"
+        },{
+          "alvo":51299,
+          "caminho":[34433,32354,6626,46475,51299],
+          "ganho":0.026411516282766,
+          "nome":"Dexterity",
+          "tipo":"Normal"
+        },{
+          "alvo":31903,
+          "caminho":[35265,31903],
+          "ganho":0.013603139264987,
+          "nome":"Dexterity",
+          "tipo":"Normal"
+        },{
+          "alvo":50342,
+          "caminho":[50342],
+          "ganho":0.052260244603776,
+          "nome":"Evasion",
+          "tipo":"Normal"
+        },{
+          "alvo":48429,
+          "caminho":[52274,21077,354,48429],
+          "ganho":0.040988314193021,
+          "nome":"Grenade Cooldown Recovery Rate",
+          "tipo":"Normal"
+        },{
+          "alvo":55193,
+          "caminho":[50469,32701,26598,33366,10944,55193],
+          "ganho":0.039939617461119,
+          "nome":"Subterfuge Mask",
+          "tipo":"Notable"
+        },{
+          "alvo":8302,
+          "caminho":[14658,12253,41017,14262,15671,14267,30808,42974,8302],
+          "ganho":0.011851265332082,
+          "nome":"Damage vs Blinded",
+          "tipo":"Normal"
+        },{
+          "alvo":58426,
+          "caminho":[1801,60,58426],
+          "ganho":0.056635180627363,
+          "nome":"Pocket Sand",
+          "tipo":"Notable"
+        },{
+          "alvo":53150,
+          "caminho":[45012,64462,53150],
+          "ganho":0.056001643864456,
+          "nome":"Honed Blade",
+          "tipo":"Notable"
+        },{
+          "alvo":40110,
+          "caminho":[46152,40110],
+          "ganho":0.034029631478207,
+          "nome":"Blind Effect",
+          "tipo":"Normal"
+        },{
+          "alvo":4467,
+          "caminho":[4467],
+          "ganho":0.04808002126229,
+          "nome":"Damage vs Blinded",
+          "tipo":"Normal"
+        },{
+          "alvo":46296,
+          "caminho":[27493,19342,46296],
+          "ganho":0.03929310819487,
+          "nome":"Short Shot",
+          "tipo":"Notable"
+        },{
+          "alvo":20916,
+          "caminho":[21746,46782,53698,20916],
+          "ganho":0.035057603730453,
+          "nome":"Blinding Strike",
+          "tipo":"Notable"
+        },{
+          "alvo":18115,
+          "caminho":[18115],
+          "ganho":0.029626580297855,
+          "nome":"Grenade Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":48856,
+          "caminho":[48856],
+          "ganho":0.034577328679141,
+          "nome":"Grenade Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":49356,
+          "caminho":[15775,15343,60239,49356],
+          "ganho":0.033844891652309,
+          "nome":"First Principle of the Hollow",
+          "tipo":"Notable"
+        },{
+          "alvo":42781,
+          "caminho":[22049,55429,42781],
+          "ganho":0.031519280994117,
+          "nome":"Clean Shot",
+          "tipo":"Notable"
+        },{
+          "alvo":20779,
+          "caminho":[20779],
+          "ganho":0.029605500703269,
+          "nome":"Deflection",
+          "tipo":"Normal"
+        },{
+          "alvo":27513,
+          "caminho":[7294,39307,37026,27513],
+          "ganho":0.029375207251245,
+          "nome":"Material Solidification",
+          "tipo":"Notable"
+        },{
+          "alvo":58593,
+          "caminho":[18314,58593],
+          "ganho":0.033212715493706,
+          "nome":"Evasion and Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":25362,
+          "caminho":[3640,17724,17101,25362],
+          "ganho":0.02599566610358,
+          "nome":"Chakra of Impact",
+          "tipo":"Notable"
+        },{
+          "alvo":59657,
+          "caminho":[26556,59657],
+          "ganho":0.02262511898838,
+          "nome":"First Teachings of the Keeper",
+          "tipo":"Notable"
+        }],
+      "ordemAsc":[{
+          "alvo":52295,
+          "caminho":[52295],
+          "ganho":0.12322312175046,
+          "nome":"Evasion and Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":20437,
+          "caminho":[20437],
+          "ganho":0.01378298273551,
+          "nome":"Attributes",
+          "tipo":"Normal"
+        },{
+          "alvo":1739,
+          "caminho":[36643,1739],
+          "ganho":0,
+          "nome":"Hollow Form Technique",
+          "tipo":"Notable"
+        },{
+          "alvo":17356,
+          "caminho":[34081,19370,57449,17356],
+          "ganho":0,
+          "nome":"Hollow Resonance Technique",
+          "tipo":"Notable"
+        }],
+      "pacote":"granadeiro",
+      "pares":[{
+          "antes":17.454390668855,
+          "depois":17.624003218926,
+          "efeitos":["rouba"],
+          "ficou":false,
+          "suporte":"Life Leech I"
+        },{
+          "antes":17.454390668855,
+          "depois":17.549961169444,
+          "efeitos":["maim"],
+          "ficou":false,
+          "suporte":"Maim"
+        },{
+          "antes":17.454390668855,
+          "depois":17.624003218926,
+          "efeitos":["prende"],
+          "ficou":false,
+          "suporte":"Pin"
+        }],
+      "parte":1,
+      "principal":[26786,18882,21336,33366,60505,354,30047,35265,55276,24748,16460,34136,17101,62984,4716,6772,50342,30808,12253,27493,22049,13411,42250,56978,38459,46782,38814,21280,60,34433,18923,21274,25362,16484,32701,14658,10944,48198,63610,33420,46402,19342,42169,42974,4467,28050,15975,32354,15775,17366,46152,37220,52274,52980,45012,44343,3640,29479,26556,24825,15343,17724,20779,55429,20916,14267,18115,55193,24963,14262,24009,17955,61309,61373,40110,50469,17118,48429,65009,39307,46296,16744,21746,64462,56608,31903,32555,8302,29361,5988,48856,51299,41017,43431,49356,27513,26598,6626,59657,42781,53698,37026,7294,15671,53150,1801,46475,18314,58426,21755,58593,21077,60239],
+      "req":{
+        "Dex":163,
+        "Int":67,
+        "Str":157
+      },
+      "semBuffs":{
+        "dps":9639.100860269,
+        "ehp":37476.935206591,
+        "nota":17.59889296567
+      },
+      "suportes":["Concentrated Area","Pure Brutality","Cooldown Recovery II","Deliberation","Heft"],
+      "tags":"Projectile, AoE, Grenade",
+      "variantes":[],
+      "vida":2069,
+      "vida1":false
+    },{
+      "arma":"bow",
+      "ascensao":[1739,53280,52295,20437,65228,36643,41751,34081],
+      "atr":{
+        "Dex":166,
+        "Int":111,
+        "Str":112
+      },
+      "atributos":{
+        "Dex":21,
+        "Int":10,
+        "Str":15
+      },
+      "buffs":[{
+          "espirito":30,
+          "gema":"Scavenged Plating",
+          "id":"Metadata/Items/Gems/SkillGemScavengedPlating",
+          "nivel":10,
+          "tags":"Persistent, Physical, Duration"
+        },{
+          "espirito":0,
+          "gema":"Despair",
+          "id":"Metadata/Items/Gems/SkillGemDespair",
+          "nivel":31,
+          "tags":"AoE, Chaos, Duration, Curse, Repeatable"
+        }],
+      "custoVida":0,
+      "dps":16926.0075,
+      "ehp":25336.916204579,
+      "es":3693,
+      "faltaAtributos":0,
+      "gema":"Poisonburst Arrow",
+      "id":"Metadata/Items/Gems/SkillGemPoisonBurstArrow",
+      "itens":[{
+          "base":"Warmonger Bow",
+          "nivel":77,
+          "raw":"Rarity: RARE\nGrilo Arma\nWarmonger Bow\nItem Level: 82\nQuality: 20\nImplicits: 0\n160% increased Physical Damage\nAdds 39 to 73 Chaos Damage\n13% increased Attack Speed\n+3 to Level of all Projectile Skills",
+          "slot":"Weapon 1"
+        },{
+          "base":"Dueling Wand",
+          "nivel":61,
+          "raw":"Rarity: RARE\nGrilo Varinha\nDueling Wand\nItem Level: 82\nQuality: 20\nImplicits: 0\n+2 to Level of all Spell Skills\n100% increased Spell Damage\n14% increased Cast Speed",
+          "slot":"Weapon 2"
+        }],
+      "nota":17.817710595179,
+      "ordem":[{
+          "alvo":144,
+          "caminho":[52980,44343,55276,13411,34136,29479,50469,32701,26598,144],
+          "ganho":0,
+          "nome":"Elemental Damage and Freeze Buildup",
+          "tipo":"Normal"
+        },{
+          "alvo":33366,
+          "caminho":[33366],
+          "ganho":0.1089757856908,
+          "nome":"Evasion and Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":21336,
+          "caminho":[48198,15975,62984,21336],
+          "ganho":0.097053415925477,
+          "nome":"Evasion and Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":34006,
+          "caminho":[49220,53960,30555,4203,42736,60685,2254,15408,34006],
+          "ganho":0.033959906345218,
+          "nome":"Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":3215,
+          "caminho":[1826,39037,11672,48030,62436,3215],
+          "ganho":0.041333579966989,
+          "nome":"Melding",
+          "tipo":"Notable"
+        },{
+          "alvo":1823,
+          "caminho":[57710,8616,46819,14543,49512,15885,11679,7424,1823],
+          "ganho":0.01147328743332,
+          "nome":"Illuminated Crown",
+          "tipo":"Notable"
+        },{
+          "alvo":53150,
+          "caminho":[14658,12253,41017,45012,64462,53150],
+          "ganho":0.082798125213914,
+          "nome":"Honed Blade",
+          "tipo":"Notable"
+        },{
+          "alvo":3597,
+          "caminho":[35696,2408,42118,10733,38025,1990,28272,3597],
+          "ganho":0.028127403633961,
+          "nome":"Flask Effect Duration and Physical Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":5802,
+          "caminho":[24269,1448,6530,11825,47374,18049,5802],
+          "ganho":0.044108798202373,
+          "nome":"Stand and Deliver",
+          "tipo":"Notable"
+        },{
+          "alvo":7651,
+          "caminho":[54984,34015,48116,21112,328,60764,34612,21788,7651],
+          "ganho":0.02643653326377,
+          "nome":"Pierce the Heart",
+          "tipo":"Notable"
+        },{
+          "alvo":22811,
+          "caminho":[24287,15625,23253,22811],
+          "ganho":0.030503854178478,
+          "nome":"The Wild Cat",
+          "tipo":"Notable"
+        },{
+          "alvo":10944,
+          "caminho":[10944],
+          "ganho":0.07643719872506,
+          "nome":"Evasion and Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":29361,
+          "caminho":[29361],
+          "ganho":0.067748299129381,
+          "nome":"Evasion and Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":56493,
+          "caminho":[43877,47895,56493],
+          "ganho":0.066100015759498,
+          "nome":"Agile Succession",
+          "tipo":"Notable"
+        },{
+          "alvo":55193,
+          "caminho":[55193],
+          "ganho":0.067286981997441,
+          "nome":"Subterfuge Mask",
+          "tipo":"Notable"
+        },{
+          "alvo":17366,
+          "caminho":[17366],
+          "ganho":0.057647575637803,
+          "nome":"Evasion and Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":27491,
+          "caminho":[36994,27491],
+          "ganho":0.055716057642057,
+          "nome":"Heavy Buffer",
+          "tipo":"Notable"
+        },{
+          "alvo":49356,
+          "caminho":[32183,49996,33463,58593,18314,60239,49356],
+          "ganho":0.057692314187994,
+          "nome":"First Principle of the Hollow",
+          "tipo":"Notable"
+        },{
+          "alvo":19359,
+          "caminho":[15343,15775,722,31765,41886,9663,19359],
+          "ganho":0.014592417961319,
+          "nome":"Chaos Damage and Resistance",
+          "tipo":"Normal"
+        },{
+          "alvo":29306,
+          "caminho":[41877,24958,16387,16705,42379,4552,17215,17668,29306],
+          "ganho":0.020972820843765,
+          "nome":"Chakra of Thought",
+          "tipo":"Notable"
+        },{
+          "alvo":34324,
+          "caminho":[57821,26034,42805,56838,34324],
+          "ganho":0.058205760148521,
+          "nome":"Spectral Ward",
+          "tipo":"Notable"
+        },{
+          "alvo":59657,
+          "caminho":[26556,59657],
+          "ganho":0.071028120148467,
+          "nome":"First Teachings of the Keeper",
+          "tipo":"Notable"
+        },{
+          "alvo":55208,
+          "caminho":[55208],
+          "ganho":0,
+          "nome":"Arcane Archery",
+          "pacote":"arqueiro",
+          "tipo":"Keystone"
+        }],
+      "ordemAsc":[{
+          "alvo":52295,
+          "caminho":[52295],
+          "ganho":0.12470156623061,
+          "nome":"Evasion and Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":53280,
+          "caminho":[53280],
+          "ganho":0.029707323482963,
+          "nome":"Attack Speed",
+          "tipo":"Normal"
+        },{
+          "alvo":20437,
+          "caminho":[20437],
+          "ganho":0.018493375296506,
+          "nome":"Attributes",
+          "tipo":"Normal"
+        },{
+          "alvo":65228,
+          "caminho":[41751,65228],
+          "ganho":0.014426909963847,
+          "nome":"Attack Speed",
+          "tipo":"Normal"
+        },{
+          "alvo":1739,
+          "caminho":[36643,1739],
+          "ganho":0,
+          "nome":"Hollow Form Technique",
+          "tipo":"Notable"
+        },{
+          "alvo":34081,
+          "caminho":[34081],
+          "ganho":0,
+          "nome":"Area of Effect",
+          "tipo":"Normal"
+        }],
+      "pacote":"arqueiro",
+      "pares":[{
+          "antes":17.482605116986,
+          "depois":17.457590983329,
+          "efeitos":["maim"],
+          "ficou":false,
+          "suporte":"Maim"
+        },{
+          "antes":17.482605116986,
+          "depois":17.457590983329,
+          "efeitos":["eletrocuta"],
+          "ficou":false,
+          "suporte":"Electrocute"
+        },{
+          "antes":17.482605116986,
+          "depois":17.457590983329,
+          "efeitos":["congela"],
+          "ficou":false,
+          "suporte":"Freeze"
+        }],
+      "parte":1,
+      "principal":[11672,30555,21336,10733,56838,21112,33463,34324,34006,1823,29479,55276,34136,7651,27491,53150,11825,10944,45012,1990,42118,9663,23253,15885,15775,15343,14543,35696,49512,14658,41877,32183,48116,26034,16387,32701,46819,6530,59657,47895,42805,4203,722,28272,24287,58593,16705,11679,18314,55208,17366,57821,8616,52980,38025,39037,5802,7424,26556,15408,1448,17668,48198,44343,43877,1826,41886,60764,34612,4552,21788,18049,24958,15625,42379,50469,144,22811,17215,2408,49220,55193,34015,41017,64462,3597,47374,29361,56493,24269,49996,57710,42736,49356,53960,26598,12253,15975,328,29306,3215,19359,62984,60685,33366,2254,13411,36994,62436,54984,48030,31765,60239],
+      "req":{
+        "Dex":163,
+        "Int":157,
+        "Str":157
+      },
+      "semBuffs":{
+        "dps":12151.54582838,
+        "ehp":25336.916204579,
+        "nota":17.486338852931
+      },
+      "statSet":1,
+      "suportes":["Brutality II","Deliberation","Close Combat II","Heft","Heavy Projectiles II"],
+      "tags":"Projectile, AoE, Chaos, Duration, Repeatable",
+      "variantes":[],
+      "vida":2121,
       "vida1":false
     }],
   "interacoes":{
@@ -2313,7 +3599,7 @@
   },
   "nivel":90,
   "outroCaminho":{
-    "dps":113175.60393317,
+    "dps":153894.0703125,
     "ehp":25482.343624231,
     "es":4610,
     "gema":"Rain of Arrows",
@@ -2449,8 +3735,10 @@
     },
     "buffs":[{
         "espirito":30,
-        "gema":"Ravenous Swarm",
-        "nivel":10
+        "gema":"Scavenged Plating",
+        "id":"Metadata/Items/Gems/SkillGemScavengedPlating",
+        "nivel":10,
+        "tags":"Persistent, Physical, Duration"
       }],
     "custoVida":0,
     "dps":141057.64598354,
@@ -3072,7 +4360,12 @@
     "req":{
       "Dex":163,
       "Int":67,
-      "Str":10
+      "Str":157
+    },
+    "semBuffs":{
+      "dps":141057.64598354,
+      "ehp":28691.87637284,
+      "nota":20.068454340593
     },
     "suportes":["Concentrated Area","Hourglass","Pure Brutality","Deliberation","Heft"],
     "tags":"Projectile, AoE, Sustained",

@@ -56,7 +56,7 @@
       "tags":"Ammunition, Projectile, AoE, Lightning, Channelling"
     }],
   "ascensao":"Tactician",
-  "calculadoEm":"2026-12-21",
+  "calculadoEm":"2026-12-22",
   "classe":"Mercenary",
   "conjunto2":{
     "melhor":{
@@ -156,12 +156,12 @@
           "raw":"Rarity: RARE\nGrilo Belt\nGolden Obi\nItem Level: 82\nQuality: 20\nImplicits: 0\n+13 to maximum Life\n+3% to Chaos Resistance\n+13 to Armour",
           "slot":"Belt"
         },{
-          "base":"Sapphire Ring",
-          "raw":"Rarity: RARE\nGrilo Ring 1\nSapphire Ring\nItem Level: 82\nQuality: 20\nImplicits: 0\n+9 to maximum Life\n+5% to Fire Resistance\n+3% to Chaos Resistance",
+          "base":"Golden Hoop",
+          "raw":"Rarity: RARE\nGrilo Ring 1\nGolden Hoop\nItem Level: 82\nQuality: 20\nImplicits: 0\n+9 to maximum Life\n+5% to Fire Resistance\n+3% to Chaos Resistance",
           "slot":"Ring 1"
         },{
-          "base":"Sapphire Ring",
-          "raw":"Rarity: RARE\nGrilo Ring 2\nSapphire Ring\nItem Level: 82\nQuality: 20\nImplicits: 0\n+9 to maximum Life\n+5% to Cold Resistance\n+2% to Chaos Resistance",
+          "base":"Golden Hoop",
+          "raw":"Rarity: RARE\nGrilo Ring 2\nGolden Hoop\nItem Level: 82\nQuality: 20\nImplicits: 0\n+9 to maximum Life\n+5% to Cold Resistance\n+2% to Chaos Resistance",
           "slot":"Ring 2"
         },{
           "base":"Lapis Amulet",
@@ -334,8 +334,8 @@
           "raw":"Rarity: RARE\nGrilo Boots\nStacked Sabatons\nItem Level: 82\nQuality: 20\nImplicits: 0\n+32 to maximum Life\n+16% to Fire Resistance\n+16% to Lightning Resistance\n16% increased Movement Speed\n+12 to Armour\n+12 to Evasion Rating\n32% increased Armour and Evasion",
           "slot":"Boots"
         },{
-          "base":"Invoking Belt",
-          "raw":"Rarity: RARE\nGrilo Belt\nInvoking Belt\nItem Level: 82\nQuality: 20\nImplicits: 0\n+40 to maximum Life\n+10% to Chaos Resistance\n+40 to Armour",
+          "base":"Sinew Belt",
+          "raw":"Rarity: RARE\nGrilo Belt\nSinew Belt\nItem Level: 82\nQuality: 20\nImplicits: 0\n+40 to maximum Life\n+10% to Chaos Resistance\n+40 to Armour",
           "slot":"Belt"
         },{
           "base":"Prismatic Ring",
@@ -391,8 +391,8 @@
           "raw":"Rarity: RARE\nGrilo Gloves\nPlate Gauntlets\nItem Level: 82\nQuality: 20\nImplicits: 0\n+44 to maximum Life\n+22% to Cold Resistance\n+22% to Lightning Resistance\n+17 to Armour\n+17 to Evasion Rating\n44% increased Armour and Evasion",
           "slot":"Gloves"
         },{
-          "base":"Covered Sabatons",
-          "raw":"Rarity: RARE\nGrilo Boots\nCovered Sabatons\nItem Level: 82\nQuality: 20\nImplicits: 0\n+44 to maximum Life\n+22% to Fire Resistance\n+22% to Lightning Resistance\n18% increased Movement Speed\n+17 to Armour\n+17 to Evasion Rating\n44% increased Armour and Evasion",
+          "base":"Soldiering Sabatons",
+          "raw":"Rarity: RARE\nGrilo Boots\nSoldiering Sabatons\nItem Level: 82\nQuality: 20\nImplicits: 0\n+44 to maximum Life\n+22% to Fire Resistance\n+22% to Lightning Resistance\n18% increased Movement Speed\n+17 to Armour\n+17 to Evasion Rating\n44% increased Armour and Evasion",
           "slot":"Boots"
         },{
           "base":"Heavy Belt",
@@ -489,9 +489,9 @@
           "raw":"Rarity: RARE\nGrilo Arma\nTorment Club\nItem Level: 82\nQuality: 20\nImplicits: 0\n131% increased Physical Damage\nAdds 22 to 42 Physical Damage\n11% increased Attack Speed\n+3 to Level of all Melee Skills",
           "slot":"Weapon 1"
         },{
-          "base":"Goldworked Tower Shield",
+          "base":"Blacksteel Tower Shield",
           "nivel":61,
-          "raw":"Rarity: RARE\nGrilo Secundária\nGoldworked Tower Shield\nItem Level: 82\nQuality: 20\nImplicits: 0\n+63 to maximum Life",
+          "raw":"Rarity: RARE\nGrilo Secundária\nBlacksteel Tower Shield\nItem Level: 82\nQuality: 20\nImplicits: 0\n+63 to maximum Life",
           "slot":"Weapon 2"
         }],
       "niveis":[51,64],
@@ -637,16 +637,22 @@
       },
       "buffs":[{
           "espirito":30,
-          "gema":"Ravenous Swarm",
-          "nivel":10
+          "gema":"Scavenged Plating",
+          "id":"Metadata/Items/Gems/SkillGemScavengedPlating",
+          "nivel":10,
+          "tags":"Persistent, Physical, Duration"
         },{
           "espirito":30,
           "gema":"Magma Barrier",
-          "nivel":10
+          "id":"Metadata/Items/Gems/SkillGemMagmaBarrier",
+          "nivel":10,
+          "tags":"Attack, Persistent, Trigger, Melee, AoE, Fire"
         },{
           "espirito":30,
           "gema":"Charge Regulation",
-          "nivel":58
+          "id":"Metadata/Items/Gems/SkillGemChargeRegulation",
+          "nivel":58,
+          "tags":"Persistent"
         }],
       "custoVida":0,
       "dps":76979.866241139,
@@ -961,6 +967,7 @@
       "parte":1,
       "principal":[38057,36027,50239,16744,63526,43149,21274,9535,15738,24748,5800,23993,31189,65324,4716,19011,9217,21755,64665,61281,51903,61657,56978,1019,2864,56910,46696,43431,18505,34433,7628,47150,6626,51847,48670,51850,57552,54818,45037,9863,26725,14693,27373,56608,33613,32354,28370,28510,34061,16725,44330,9736,42169,51921,41646,11311,13474,40292,36629,10998,14091,13241,1861,55058,33974,16538,21387,52829,24009,12276,61309,17138,10247,658,16845,3191,59779,53719,2645,16084,13980,59777,44836,24736,3980,32555,54811,45363,36170,57703,24963,53308,63114,1466,20779,58528,52298,53853,26278,18073,48635,5710,42981,12418,21438,45090,22975,17750,3988,64284,15182,13937,52403],
       "prova":{
+        "escolhas":[],
         "itens":[{
             "base":"Absent Amulet",
             "dano":-3.1,
@@ -1033,10 +1040,50 @@
             "id":1988,
             "nome":"Unleash Hell!"
           },{
+            "abre":{
+              "dano":0,
+              "defesa":0,
+              "pontos":[1988]
+            },
+            "dano":0,
+            "defesa":0,
+            "id":762,
+            "nome":"Minion Damage"
+          },{
             "dano":0,
             "defesa":-13.5,
             "id":32637,
             "nome":"Stay Light, Use Cover"
+          },{
+            "abre":{
+              "dano":0,
+              "defesa":-17.4,
+              "pontos":[32637]
+            },
+            "dano":0,
+            "defesa":-2.6,
+            "id":30151,
+            "nome":"Armour and Evasion"
+          },{
+            "dano":0,
+            "defesa":0,
+            "id":29162,
+            "nome":"Spirit"
+          },{
+            "dano":0,
+            "defesa":0,
+            "id":12054,
+            "nome":"Totem Damage"
+          },{
+            "abre":{
+              "dano":0,
+              "defesa":-24,
+              "pontos":[44371,30151,32637]
+            },
+            "dano":0,
+            "defesa":-2.6,
+            "id":54892,
+            "nome":"Armour and Evasion"
           },{
             "dano":0,
             "defesa":-6.6,
@@ -1191,9 +1238,14 @@
           }]
       },
       "req":{
-        "Dex":67,
-        "Int":5,
+        "Dex":86,
+        "Int":86,
         "Str":163
+      },
+      "semBuffs":{
+        "dps":76979.866241139,
+        "ehp":42875.31823893,
+        "nota":19.858543638148
       },
       "statSet":1,
       "suportes":["Heavy Swing","Pure Brutality","Concentrated Area","Close Combat II","Heft"],
@@ -1214,10 +1266,29 @@
         "Int":5,
         "Str":24
       },
+      "buffs":[{
+          "espirito":30,
+          "gema":"Scavenged Plating",
+          "id":"Metadata/Items/Gems/SkillGemScavengedPlating",
+          "nivel":10,
+          "tags":"Persistent, Physical, Duration"
+        },{
+          "espirito":30,
+          "gema":"Magma Barrier",
+          "id":"Metadata/Items/Gems/SkillGemMagmaBarrier",
+          "nivel":10,
+          "tags":"Attack, Persistent, Trigger, Melee, AoE, Fire"
+        },{
+          "espirito":30,
+          "gema":"Charge Regulation",
+          "id":"Metadata/Items/Gems/SkillGemChargeRegulation",
+          "nivel":58,
+          "tags":"Persistent"
+        }],
       "custoVida":0,
-      "dps":54252.384999827,
-      "ehp":47611.726506748,
-      "es":7450,
+      "dps":70872.7228125,
+      "ehp":65263.063335591,
+      "es":8940,
       "faltaAtributos":0,
       "gema":"Sunder",
       "id":"Metadata/Items/Gems/SkillGemSunder",
@@ -1232,7 +1303,7 @@
           "raw":"Rarity: RARE\nGrilo Secundária\nTawhoan Tower Shield\nItem Level: 82\nQuality: 20\nImplicits: 0\n+80 to maximum Life",
           "slot":"Weapon 2"
         }],
-      "nota":19.518104960223,
+      "nota":20.037612486193,
       "ordem":[{
           "alvo":61403,
           "caminho":[59915,7741,42500,59881,28556,16489,10909,48401,61312,21280,28050,60505,65009,29517,32701,21746,43691,24647,56045,11604,17088,16387,51741,57821,31765,59538,47976,14446,61403],
@@ -1527,9 +1598,14 @@
       "parte":1,
       "principal":[10909,60241,6006,42750,33366,60505,15343,34324,47168,62677,61403,42500,13537,16489,26034,53150,57230,10944,21336,61312,37974,56838,13411,48401,9941,54521,46782,12249,40276,37691,28556,12761,48736,32701,14658,57821,57178,59881,12778,21280,722,42805,17686,58593,28050,43691,49455,15775,17366,44299,36931,61905,17367,45012,50104,56453,15975,26556,41017,59538,45885,52695,53996,20916,59362,48198,7294,37026,12253,51741,29361,21746,39307,58183,53938,65009,62841,32745,29517,64462,62230,17088,38105,46554,55193,7741,62624,11604,27910,38676,62984,35987,49356,27513,26598,19355,59657,3251,16387,53698,56349,5702,56045,50755,47976,60138,59915,18314,24647,10131,14446,31765,60239],
       "req":{
-        "Dex":67,
-        "Int":67,
+        "Dex":86,
+        "Int":86,
         "Str":163
+      },
+      "semBuffs":{
+        "dps":54252.384999827,
+        "ehp":47611.726506748,
+        "nota":19.518104960223
       },
       "statSet":1,
       "suportes":["Heavy Swing","Pure Brutality","Concentrated Area","Close Combat II","Heft"],
@@ -1550,9 +1626,28 @@
         "Int":0,
         "Str":23
       },
+      "buffs":[{
+          "espirito":30,
+          "gema":"Scavenged Plating",
+          "id":"Metadata/Items/Gems/SkillGemScavengedPlating",
+          "nivel":10,
+          "tags":"Persistent, Physical, Duration"
+        },{
+          "espirito":30,
+          "gema":"Magma Barrier",
+          "id":"Metadata/Items/Gems/SkillGemMagmaBarrier",
+          "nivel":10,
+          "tags":"Attack, Persistent, Trigger, Melee, AoE, Fire"
+        },{
+          "espirito":30,
+          "gema":"Charge Regulation",
+          "id":"Metadata/Items/Gems/SkillGemChargeRegulation",
+          "nivel":58,
+          "tags":"Persistent"
+        }],
       "custoVida":0,
-      "dps":52707.648659351,
-      "ehp":42875.31823893,
+      "dps":66877.125,
+      "ehp":50795.044932566,
       "es":0,
       "faltaAtributos":0,
       "gema":"Leap Slam",
@@ -1568,7 +1663,7 @@
           "raw":"Rarity: RARE\nGrilo Secundária\nTawhoan Tower Shield\nItem Level: 82\nQuality: 20\nImplicits: 0\n+80 to maximum Life",
           "slot":"Weapon 2"
         }],
-      "nota":19.480061004694,
+      "nota":19.852803638967,
       "ordem":[{
           "alvo":56910,
           "caminho":[59779,11311,38057,34061,56910],
@@ -1803,9 +1898,14 @@
       "parte":1,
       "principal":[38057,36027,50239,16744,63526,52403,21274,13937,15738,24748,23993,42981,31189,65324,4716,19011,9217,64284,21438,61281,51903,2864,61657,56978,1019,5800,54818,45090,22975,18505,34433,7628,3988,6626,51847,5710,48635,57552,17750,45037,9863,10998,14091,27373,56608,33613,32354,28370,26278,34061,16725,53853,9736,42169,51921,52298,11311,40292,18073,58528,20779,1466,63114,55058,33974,16538,21387,52829,24009,12276,61309,57703,36170,658,16084,3191,45363,2645,53719,13980,24736,44836,59777,3980,32555,54811,59779,16845,10247,17138,24963,53308,1861,13241,36629,13474,41646,44330,28510,14693,26725,51850,48670,47150,12418,43431,46696,56910,64665,21755,15182,9535,43149],
       "req":{
-        "Dex":67,
-        "Int":5,
+        "Dex":86,
+        "Int":86,
         "Str":163
+      },
+      "semBuffs":{
+        "dps":52707.648659351,
+        "ehp":42875.31823893,
+        "nota":19.480061004694
       },
       "suportes":["Heavy Swing","Pure Brutality","Concentrated Area","Close Combat II","Heft"],
       "tags":"Melee, Slam, AoE, Travel, Payoff",
@@ -1825,10 +1925,29 @@
         "Int":5,
         "Str":24
       },
+      "buffs":[{
+          "espirito":30,
+          "gema":"Scavenged Plating",
+          "id":"Metadata/Items/Gems/SkillGemScavengedPlating",
+          "nivel":10,
+          "tags":"Persistent, Physical, Duration"
+        },{
+          "espirito":30,
+          "gema":"Magma Barrier",
+          "id":"Metadata/Items/Gems/SkillGemMagmaBarrier",
+          "nivel":10,
+          "tags":"Attack, Persistent, Trigger, Melee, AoE, Fire"
+        },{
+          "espirito":30,
+          "gema":"Charge Regulation",
+          "id":"Metadata/Items/Gems/SkillGemChargeRegulation",
+          "nivel":58,
+          "tags":"Persistent"
+        }],
       "custoVida":0,
-      "dps":37076.522369713,
-      "ehp":47611.726506748,
-      "es":7450,
+      "dps":48751.9921875,
+      "ehp":65263.063335591,
+      "es":8940,
       "faltaAtributos":0,
       "gema":"Leap Slam",
       "id":"Metadata/Items/Gems/SkillGemLeapSlam",
@@ -1843,7 +1962,7 @@
           "raw":"Rarity: RARE\nGrilo Secundária\nTawhoan Tower Shield\nItem Level: 82\nQuality: 20\nImplicits: 0\n+80 to maximum Life",
           "slot":"Weapon 2"
         }],
-      "nota":19.137450493396,
+      "nota":19.663479318355,
       "ordem":[{
           "alvo":61403,
           "caminho":[59915,7741,42500,59881,28556,16489,10909,48401,61312,21280,28050,60505,65009,29517,32701,21746,43691,24647,56045,11604,17088,16387,51741,57821,31765,59538,47976,14446,61403],
@@ -2138,9 +2257,14 @@
       "parte":1,
       "principal":[10909,60241,6006,42750,57821,60505,58593,34324,59538,62677,61403,42500,13537,26034,53150,14446,10944,21336,61312,37974,54521,56045,48401,9941,56838,46782,12249,40276,47976,28556,12761,48736,32701,14658,21280,57178,17686,12778,42805,722,33366,13411,10131,28050,43691,49455,62984,17366,44299,36931,61905,17367,45012,50104,56453,15975,47168,57230,48198,15775,45885,52695,53996,20916,59362,41017,7294,37026,12253,51741,29361,21746,39307,58183,53938,65009,62841,32745,29517,64462,62230,17088,38105,46554,55193,7741,62624,11604,27910,38676,26556,35987,49356,27513,26598,19355,59657,3251,16387,53698,56349,5702,37691,59881,16489,60138,59915,18314,24647,50755,15343,31765,60239],
       "req":{
-        "Dex":67,
-        "Int":67,
+        "Dex":86,
+        "Int":86,
         "Str":163
+      },
+      "semBuffs":{
+        "dps":37076.522369713,
+        "ehp":47611.726506748,
+        "nota":19.137450493396
       },
       "suportes":["Heavy Swing","Pure Brutality","Concentrated Area","Close Combat II","Heft"],
       "tags":"Melee, Slam, AoE, Travel, Payoff",
@@ -2160,6 +2284,25 @@
         "Int":0,
         "Str":22
       },
+      "buffs":[{
+          "espirito":30,
+          "gema":"Scavenged Plating",
+          "id":"Metadata/Items/Gems/SkillGemScavengedPlating",
+          "nivel":10,
+          "tags":"Persistent, Physical, Duration"
+        },{
+          "espirito":30,
+          "gema":"Magma Barrier",
+          "id":"Metadata/Items/Gems/SkillGemMagmaBarrier",
+          "nivel":10,
+          "tags":"Attack, Persistent, Trigger, Melee, AoE, Fire"
+        },{
+          "espirito":30,
+          "gema":"Charge Regulation",
+          "id":"Metadata/Items/Gems/SkillGemChargeRegulation",
+          "nivel":58,
+          "tags":"Persistent"
+        }],
       "ciclo":{
         "ajudam":[],
         "dela":22208.197982879,
@@ -2193,7 +2336,7 @@
       },
       "custoVida":8,
       "dps":37280.844544172,
-      "ehp":26246.471525108,
+      "ehp":32497.426004224,
       "es":0,
       "faltaAtributos":0,
       "gema":"Hammer of the Gods",
@@ -2209,7 +2352,7 @@
           "raw":"Rarity: RARE\nGrilo Secundária\nTawhoan Tower Shield\nItem Level: 82\nQuality: 20\nImplicits: 0\n+80 to maximum Life",
           "slot":"Weapon 2"
         }],
-      "nota":18.739951204913,
+      "nota":18.910600490392,
       "ordem":[{
           "alvo":44836,
           "caminho":[59779,11311,38057,34061,56910,47150,44836],
@@ -2480,14 +2623,320 @@
       "parte":1,
       "principal":[38057,36027,52403,25648,54228,10100,3027,38707,26725,14511,64327,45969,18629,64443,19011,45090,36163,10671,57703,39083,51903,19820,38779,47150,64240,54232,1466,7721,24871,18505,58894,47263,5710,18073,3980,3988,57552,4442,9638,26798,26278,59945,27373,1170,5642,46696,97,55931,34061,63114,38345,44659,36629,25591,28510,11311,56959,14693,17138,58528,53308,57405,16725,15825,48006,13474,21387,52829,12276,53719,64807,49280,33978,62034,2645,25374,10824,45363,13980,28693,44836,59777,49734,16084,54811,60064,59779,36170,53785,56910,30390,53405,50444,55478,16168,52298,53853,23307,40539,4527,20645,10602,25315,12418,55058,10474,5686,59886,16845,64284,15738,13937,45736],
       "req":{
-        "Dex":67,
-        "Int":5,
+        "Dex":86,
+        "Int":86,
         "Str":163
+      },
+      "semBuffs":{
+        "dps":169768.34866032,
+        "ehp":26246.471525108,
+        "nota":20.255885481418
       },
       "suportes":["Brutality II","Concentrated Area","Heavy Swing","Deliberation","Close Combat II"],
       "tags":"Melee, Slam, AoE, Duration, Conditional",
       "variantes":[],
       "vida":2395,
+      "vida1":false
+    },{
+      "arma":"mace1",
+      "ascensao":[44371,30151,32637,44746,54892,4245,54838,46522],
+      "atr":{
+        "Dex":86,
+        "Int":32,
+        "Str":216
+      },
+      "atributos":{
+        "Dex":9,
+        "Int":0,
+        "Str":35
+      },
+      "buffs":[{
+          "espirito":30,
+          "gema":"Scavenged Plating",
+          "id":"Metadata/Items/Gems/SkillGemScavengedPlating",
+          "nivel":10,
+          "tags":"Persistent, Physical, Duration"
+        },{
+          "espirito":30,
+          "gema":"Magma Barrier",
+          "id":"Metadata/Items/Gems/SkillGemMagmaBarrier",
+          "nivel":10,
+          "tags":"Attack, Persistent, Trigger, Melee, AoE, Fire"
+        },{
+          "espirito":30,
+          "gema":"Charge Regulation",
+          "id":"Metadata/Items/Gems/SkillGemChargeRegulation",
+          "nivel":58,
+          "tags":"Persistent"
+        }],
+      "custoVida":0,
+      "dps":12623.209414575,
+      "ehp":38552.166545147,
+      "es":0,
+      "faltaAtributos":0,
+      "gema":"Flash Grenade",
+      "id":"Metadata/Items/Gems/SkillGemFlashGrenade",
+      "itens":[{
+          "base":"Fortified Hammer",
+          "nivel":79,
+          "raw":"Rarity: RARE\nGrilo Arma\nFortified Hammer\nItem Level: 82\nQuality: 20\nImplicits: 0\n160% increased Physical Damage\nAdds 30 to 56 Physical Damage\n13% increased Attack Speed\n+3 to Level of all Melee Skills",
+          "slot":"Weapon 1"
+        },{
+          "base":"Tawhoan Tower Shield",
+          "nivel":80,
+          "raw":"Rarity: RARE\nGrilo Secundária\nTawhoan Tower Shield\nItem Level: 82\nQuality: 20\nImplicits: 0\n+80 to maximum Life",
+          "slot":"Weapon 2"
+        }],
+      "nota":17.891206445049,
+      "ordem":[{
+          "alvo":33420,
+          "caminho":[59779,42350,61438,28510,10247,28370,63526,48635,21755,56608,56978,33420],
+          "ganho":0,
+          "nome":"Trarthan Ingenuity",
+          "pacote":"granadeiro",
+          "tipo":"Keystone"
+        },{
+          "alvo":56910,
+          "caminho":[56910],
+          "ganho":0.15303917639529,
+          "nome":"Battle-hardened",
+          "tipo":"Notable"
+        },{
+          "alvo":4716,
+          "caminho":[24009,16744,24748,4716],
+          "ganho":0.090224655421002,
+          "nome":"Afterimage",
+          "tipo":"Notable"
+        },{
+          "alvo":44330,
+          "caminho":[61281,9217,16538,44330],
+          "ganho":0.088332609958484,
+          "nome":"Coated Arms",
+          "tipo":"Notable"
+        },{
+          "alvo":32354,
+          "caminho":[34433,32354],
+          "ganho":0.081925858767275,
+          "nome":"Defiance",
+          "tipo":"Notable"
+        },{
+          "alvo":52274,
+          "caminho":[52274],
+          "ganho":0.063229602746555,
+          "nome":"Grenade Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":9863,
+          "caminho":[15182,54818,2864,61657,17750,658,1861,65324,9863],
+          "ganho":0.068062479807173,
+          "nome":"Knight of Izaro",
+          "tipo":"Notable"
+        },{
+          "alvo":12751,
+          "caminho":[13279,37612,31903,37258,18489,12751],
+          "ganho":0.020323244770388,
+          "nome":"One Handed Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":62498,
+          "caminho":[28304,21762,51561,62498],
+          "ganho":0.029512072405098,
+          "nome":"Dexterity",
+          "tipo":"Normal"
+        },{
+          "alvo":18073,
+          "caminho":[3446,27082,53719,21387,63114,18073],
+          "ganho":0.02391199899592,
+          "nome":"Attack Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":24736,
+          "caminho":[3191,24736],
+          "ganho":0.095772354567847,
+          "nome":"Knight of Chitus",
+          "tipo":"Notable"
+        },{
+          "alvo":18505,
+          "caminho":[36027,45090,18505],
+          "ganho":0.089522393575092,
+          "nome":"Crushing Verdict",
+          "tipo":"Notable"
+        },{
+          "alvo":6626,
+          "caminho":[6626],
+          "ganho":0.060033064877153,
+          "nome":"Armour and Evasion",
+          "tipo":"Normal"
+        },{
+          "alvo":21077,
+          "caminho":[21077],
+          "ganho":0.04973940008243,
+          "nome":"Grenade Cooldown Recovery Rate",
+          "tipo":"Normal"
+        },{
+          "alvo":48429,
+          "caminho":[354,48429],
+          "ganho":0.046790573373212,
+          "nome":"Grenade Cooldown Recovery Rate",
+          "tipo":"Normal"
+        },{
+          "alvo":65322,
+          "caminho":[65322],
+          "ganho":0.04199546463175,
+          "nome":"Bleeding Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":32314,
+          "caminho":[32314],
+          "ganho":0.037624490197388,
+          "nome":"Physical Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":56330,
+          "caminho":[21274,39298,38814,17118,18923,39570,56330],
+          "ganho":0.036922797563963,
+          "nome":"Bleeding Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":36298,
+          "caminho":[61976,36298],
+          "ganho":0.030830032993333,
+          "nome":"Ailment Effect",
+          "tipo":"Normal"
+        },{
+          "alvo":5802,
+          "caminho":[7526,43044,63566,42658,27500,11825,47374,18049,5802],
+          "ganho":0.01844347728107,
+          "nome":"Stand and Deliver",
+          "tipo":"Notable"
+        },{
+          "alvo":57517,
+          "caminho":[35901,65059,57517],
+          "ganho":0.021597437850541,
+          "nome":"Bleeding Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":44836,
+          "caminho":[47150,44836],
+          "ganho":0.063980459442631,
+          "nome":"Feel no Pain",
+          "tipo":"Notable"
+        },{
+          "alvo":9736,
+          "caminho":[1019,45037,9736],
+          "ganho":0.030967868887001,
+          "nome":"Insulated Treads",
+          "tipo":"Notable"
+        },{
+          "alvo":46296,
+          "caminho":[27493,19342,46296],
+          "ganho":0.033758510878755,
+          "nome":"Short Shot",
+          "tipo":"Notable"
+        },{
+          "alvo":18115,
+          "caminho":[18115],
+          "ganho":0.028447992447902,
+          "nome":"Grenade Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":33613,
+          "caminho":[33613],
+          "ganho":0.027725651889345,
+          "nome":"Physical Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":18157,
+          "caminho":[7716,11786,29447,18157],
+          "ganho":0.027173960520199,
+          "nome":"Tempered Defences",
+          "tipo":"Notable"
+        },{
+          "alvo":34291,
+          "caminho":[34291],
+          "ganho":0.026950099418041,
+          "nome":"Physical Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":976,
+          "caminho":[976],
+          "ganho":0.029990045687192,
+          "nome":"Physical Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":48856,
+          "caminho":[48856],
+          "ganho":0.029121291713444,
+          "nome":"Grenade Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":31189,
+          "caminho":[64665,51847,33974,31189],
+          "ganho":0.02501416379304,
+          "nome":"Unexpected Finesse",
+          "tipo":"Notable"
+        },{
+          "alvo":8810,
+          "caminho":[24922,12451,33751,8810],
+          "ganho":0.02483934360286,
+          "nome":"Multitasking",
+          "tipo":"Notable"
+        },{
+          "alvo":65468,
+          "caminho":[54282,52125,2847,55802,3717,35653,65468],
+          "ganho":0.023628021777558,
+          "nome":"Repeating Explosives",
+          "tipo":"Notable"
+        }],
+      "ordemAsc":[{
+          "alvo":32637,
+          "caminho":[54892,44371,30151,32637],
+          "ganho":0.088469128411925,
+          "nome":"Stay Light, Use Cover",
+          "tipo":"Notable"
+        },{
+          "alvo":54838,
+          "caminho":[46522,44746,4245,54838],
+          "ganho":0.0030683380325964,
+          "nome":"Right Where We Want Them",
+          "tipo":"Notable"
+        }],
+      "pacote":"granadeiro",
+      "pares":[{
+          "antes":17.255865862844,
+          "depois":17.495437223453,
+          "efeitos":["rouba"],
+          "ficou":false,
+          "suporte":"Life Leech I"
+        },{
+          "antes":17.255865862844,
+          "depois":17.443807890593,
+          "efeitos":["maim"],
+          "ficou":false,
+          "suporte":"Maim"
+        },{
+          "antes":17.255865862844,
+          "depois":17.495437223453,
+          "efeitos":["congela"],
+          "ficou":false,
+          "suporte":"Freeze"
+        }],
+      "parte":1,
+      "principal":[18157,2847,36027,37258,16744,35901,11786,56330,24922,24748,15182,31189,65324,21762,61438,9217,35653,56910,32314,61281,27493,1861,34433,61657,47150,1019,2864,38814,7526,27082,64665,18923,57517,56978,6626,51847,63526,34291,17750,45037,28304,27500,31903,9863,56608,33613,32354,28370,54818,19342,52274,9736,65059,21274,5802,11825,4716,44330,39298,13279,18073,37612,42350,47374,33751,16538,21387,42658,24009,18049,8810,7716,18505,658,17118,48429,63566,52125,53719,36298,48856,44836,24736,65322,61976,12751,59779,3191,10247,18489,18115,46296,62498,39570,33974,43044,63114,3717,28510,3446,55802,48635,354,33420,51561,29447,45090,65468,976,21755,54282,21077,12451],
+      "req":{
+        "Dex":86,
+        "Int":86,
+        "Str":163
+      },
+      "semBuffs":{
+        "dps":9696.4292425015,
+        "ehp":32973.204528786,
+        "nota":17.502400785884
+      },
+      "suportes":["Brutality II","Concentrated Area","Cooldown Recovery II","Deliberation","Close Combat II"],
+      "tags":"Projectile, AoE, Grenade",
+      "variantes":[],
+      "vida":2423,
       "vida1":false
     }],
   "interacoes":{
@@ -2547,9 +2996,9 @@
   },
   "nivel":90,
   "outroCaminho":{
-    "dps":54252.384999827,
-    "ehp":47611.726506748,
-    "es":7450,
+    "dps":70872.7228125,
+    "ehp":65263.063335591,
+    "es":8940,
     "gema":"Sunder",
     "vida":1,
     "vida1":true
@@ -2683,16 +3132,22 @@
     },
     "buffs":[{
         "espirito":30,
-        "gema":"Ravenous Swarm",
-        "nivel":10
+        "gema":"Scavenged Plating",
+        "id":"Metadata/Items/Gems/SkillGemScavengedPlating",
+        "nivel":10,
+        "tags":"Persistent, Physical, Duration"
       },{
         "espirito":30,
         "gema":"Magma Barrier",
-        "nivel":10
+        "id":"Metadata/Items/Gems/SkillGemMagmaBarrier",
+        "nivel":10,
+        "tags":"Attack, Persistent, Trigger, Melee, AoE, Fire"
       },{
         "espirito":30,
         "gema":"Charge Regulation",
-        "nivel":58
+        "id":"Metadata/Items/Gems/SkillGemChargeRegulation",
+        "nivel":58,
+        "tags":"Persistent"
       }],
     "custoVida":0,
     "dps":76979.866241139,
@@ -3278,9 +3733,14 @@
         }]
     },
     "req":{
-      "Dex":67,
-      "Int":5,
+      "Dex":86,
+      "Int":86,
       "Str":163
+    },
+    "semBuffs":{
+      "dps":76979.866241139,
+      "ehp":42875.31823893,
+      "nota":19.858543638148
     },
     "statSet":1,
     "suportes":["Heavy Swing","Pure Brutality","Concentrated Area","Close Combat II","Heft"],

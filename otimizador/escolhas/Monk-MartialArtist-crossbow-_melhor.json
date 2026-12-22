@@ -56,7 +56,7 @@
       "tags":"AoE, Sustained, Fire, Duration, Repeatable, Storm"
     }],
   "ascensao":"Martial Artist",
-  "calculadoEm":"2026-12-21",
+  "calculadoEm":"2026-12-22",
   "classe":"Monk",
   "conjunto2":{
     "melhor":{
@@ -152,20 +152,20 @@
           "raw":"Rarity: RARE\nGrilo Boots\nFrayed Shoes\nItem Level: 82\nQuality: 20\nImplicits: 0\n+11 to maximum Life\n+5% to Fire Resistance\n+5% to Lightning Resistance\n12% increased Movement Speed\n+4 to Evasion Rating\n+2 to maximum Energy Shield\n11% increased Evasion and Energy Shield",
           "slot":"Boots"
         },{
-          "base":"Linen Belt",
-          "raw":"Rarity: RARE\nGrilo Belt\nLinen Belt\nItem Level: 82\nQuality: 20\nImplicits: 0\n+13 to maximum Life\n+3% to Chaos Resistance",
+          "base":"Golden Obi",
+          "raw":"Rarity: RARE\nGrilo Belt\nGolden Obi\nItem Level: 82\nQuality: 20\nImplicits: 0\n+13 to maximum Life\n+3% to Chaos Resistance",
           "slot":"Belt"
         },{
-          "base":"Sapphire Ring",
-          "raw":"Rarity: RARE\nGrilo Ring 1\nSapphire Ring\nItem Level: 82\nQuality: 20\nImplicits: 0\n+9 to maximum Life\n+5% to Fire Resistance\n+3% to Chaos Resistance",
+          "base":"Golden Hoop",
+          "raw":"Rarity: RARE\nGrilo Ring 1\nGolden Hoop\nItem Level: 82\nQuality: 20\nImplicits: 0\n+9 to maximum Life\n+5% to Fire Resistance\n+3% to Chaos Resistance",
           "slot":"Ring 1"
         },{
-          "base":"Sapphire Ring",
-          "raw":"Rarity: RARE\nGrilo Ring 2\nSapphire Ring\nItem Level: 82\nQuality: 20\nImplicits: 0\n+9 to maximum Life\n+5% to Cold Resistance\n+2% to Chaos Resistance",
+          "base":"Golden Hoop",
+          "raw":"Rarity: RARE\nGrilo Ring 2\nGolden Hoop\nItem Level: 82\nQuality: 20\nImplicits: 0\n+9 to maximum Life\n+5% to Cold Resistance\n+2% to Chaos Resistance",
           "slot":"Ring 2"
         },{
-          "base":"Jade Amulet",
-          "raw":"Rarity: RARE\nGrilo Amulet\nJade Amulet\nItem Level: 82\nQuality: 20\nImplicits: 0\n+9 to maximum Life\n+5% to Lightning Resistance\n+8 to all Attributes",
+          "base":"Amber Amulet",
+          "raw":"Rarity: RARE\nGrilo Amulet\nAmber Amulet\nItem Level: 82\nQuality: 20\nImplicits: 0\n+9 to maximum Life\n+5% to Lightning Resistance\n+8 to all Attributes",
           "slot":"Amulet"
         }],
       "habilidades":[{
@@ -324,8 +324,8 @@
           "raw":"Rarity: RARE\nGrilo Boots\nHunting Shoes\nItem Level: 82\nQuality: 20\nImplicits: 0\n+32 to maximum Life\n+16% to Fire Resistance\n+16% to Lightning Resistance\n16% increased Movement Speed\n+12 to Evasion Rating\n+5 to maximum Energy Shield\n32% increased Evasion and Energy Shield",
           "slot":"Boots"
         },{
-          "base":"Forking Belt",
-          "raw":"Rarity: RARE\nGrilo Belt\nForking Belt\nItem Level: 82\nQuality: 20\nImplicits: 0\n+40 to maximum Life\n+10% to Chaos Resistance",
+          "base":"Invoking Belt",
+          "raw":"Rarity: RARE\nGrilo Belt\nInvoking Belt\nItem Level: 82\nQuality: 20\nImplicits: 0\n+40 to maximum Life\n+10% to Chaos Resistance",
           "slot":"Belt"
         },{
           "base":"Prismatic Ring",
@@ -663,11 +663,15 @@
       "buffs":[{
           "espirito":60,
           "gema":"Elemental Conflux",
-          "nivel":58
+          "id":"Metadata/Items/Gems/SkillGemElementalConflux",
+          "nivel":58,
+          "tags":"Persistent, Lightning, Cold, Fire, Duration"
         },{
           "espirito":30,
           "gema":"Ravenous Swarm",
-          "nivel":10
+          "id":"Metadata/Items/Gems/SkillGemRavenousSwarm",
+          "nivel":10,
+          "tags":"Minion, Persistent, Physical, Chaos, Duration"
         }],
       "custoVida":0,
       "dps":142916.25195458,
@@ -1016,6 +1020,7 @@
       "parte":1,
       "principal":[8975,11736,53960,6006,21336,48581,27910,56935,10364,48552,27785,38676,13537,19203,27491,34233,47177,8569,55308,54521,37974,48030,36293,56045,24338,62436,44495,7777,38856,49357,55101,61196,38668,41129,49938,42857,8821,3823,60230,44299,62677,63863,18651,28800,32545,55708,32194,2955,36994,62984,17366,4061,36931,48198,17367,26905,50104,15969,7424,47168,12925,33730,50816,26739,43893,30979,14725,7576,45918,61338,46554,62230,44733,53941,58016,2653,28975,40783,53938,31238,62841,49220,46358,14363,32681,38105,4776,10260,31950,29361,36479,4456,59362,57710,59376,45885,29432,1433,15975,10192,19355,3215,33866,5188,34058,12761,28002,50423,12249,49172,30896,58329,11672],
       "prova":{
+        "escolhas":[],
         "itens":[{
             "base":"Absent Amulet",
             "dano":-1,
@@ -1073,10 +1078,55 @@
           }],
         "pontos":[{
             "dano":0,
+            "defesa":-0.4,
+            "id":20437,
+            "nome":"Attributes"
+          },{
+            "dano":0,
+            "defesa":-4.9,
+            "id":52295,
+            "nome":"Evasion and Energy Shield"
+          },{
+            "abre":{
+              "dano":-5.9,
+              "defesa":0,
+              "pontos":[41751,65228]
+            },
+            "dano":-3,
+            "defesa":0,
+            "id":53280,
+            "nome":"Attack Speed"
+          },{
+            "dano":-3,
+            "defesa":0,
+            "id":65228,
+            "nome":"Attack Speed"
+          },{
+            "abre":{
+              "dano":0,
+              "defesa":0,
+              "pontos":[1739]
+            },
+            "dano":0,
+            "defesa":0,
+            "id":36643,
+            "nome":"Additional Power Charge Chance"
+          },{
+            "dano":0,
+            "defesa":0,
+            "id":34081,
+            "nome":"Area of Effect"
+          },{
+            "dano":0,
             "defesa":0,
             "id":1739,
             "nome":"Hollow Form Technique"
           },{
+            "abre":{
+              "dano":-3,
+              "defesa":0,
+              "pontos":[65228]
+            },
             "dano":0,
             "defesa":0,
             "id":41751,
@@ -1211,8 +1261,13 @@
       },
       "req":{
         "Dex":86,
-        "Int":67,
+        "Int":157,
         "Str":104
+      },
+      "semBuffs":{
+        "dps":142916.25195458,
+        "ehp":21883.64600654,
+        "nota":19.658025218135
       },
       "suportes":["Lightning Attunement","Elemental Armament II","Deliberation","Close Combat II","Heavy Projectiles II"],
       "tags":"Ammunition, Projectile, AoE, Lightning, Channelling",
@@ -1232,8 +1287,27 @@
         "Int":1,
         "Str":12
       },
+      "buffs":[{
+          "espirito":60,
+          "gema":"Elemental Conflux",
+          "id":"Metadata/Items/Gems/SkillGemElementalConflux",
+          "nivel":58,
+          "tags":"Persistent, Lightning, Cold, Fire, Duration"
+        },{
+          "espirito":0,
+          "gema":"Elemental Weakness",
+          "id":"Metadata/Items/Gems/SkillGemElementalWeakness",
+          "nivel":22,
+          "tags":"AoE, Lightning, Cold, Fire, Duration, Curse, Repeatable"
+        },{
+          "espirito":30,
+          "gema":"Ravenous Swarm",
+          "id":"Metadata/Items/Gems/SkillGemRavenousSwarm",
+          "nivel":10,
+          "tags":"Minion, Persistent, Physical, Chaos, Duration"
+        }],
       "custoVida":0,
-      "dps":96941.053462841,
+      "dps":119772.22989526,
       "ehp":30705.214699768,
       "es":7728,
       "faltaAtributos":0,
@@ -1245,7 +1319,7 @@
           "raw":"Rarity: RARE\nGrilo Arma\nTrarthan Cannon\nItem Level: 82\nQuality: 20\nImplicits: 0\n160% increased Physical Damage\nAdds 39 to 73 Lightning Damage\n13% increased Attack Speed\n+3 to Level of all Projectile Skills",
           "slot":"Weapon 1"
         }],
-      "nota":19.747644969042,
+      "nota":19.959131760104,
       "ordem":[{
           "alvo":61403,
           "caminho":[10364,55342,17248,53960,30555,4203,49046,8569,46034,41029,25557,4059,10382,48736,61403],
@@ -1493,8 +1567,13 @@
       "principal":[11672,30555,21336,4059,57821,56838,15343,10131,10364,56453,61403,38676,54678,34324,26034,34233,47177,25971,29763,10382,8975,58593,56045,41877,30562,14543,61196,57928,49512,27910,62984,37691,5936,7809,13748,3823,46819,19355,22439,18314,60878,722,18717,9141,42805,16387,60685,25557,32545,50635,43303,36931,51741,17367,50755,2254,39423,8569,15408,44405,60230,53207,56935,40166,24165,41029,11604,10192,3251,50498,48030,24958,60483,46034,62841,40783,53938,25565,9050,49220,55342,12761,17088,62230,17248,17420,32123,49046,8908,56349,15775,57710,42736,49356,44628,8616,20820,15975,21560,4328,3215,33292,4203,27875,5703,48736,53960,12249,62436,12078,13711,31765,60239],
       "req":{
         "Dex":86,
-        "Int":67,
+        "Int":157,
         "Str":104
+      },
+      "semBuffs":{
+        "dps":96941.053462841,
+        "ehp":30705.214699768,
+        "nota":19.747644969042
       },
       "suportes":["Elemental Penetration","Shock","Elemental Armament II","Lightning Attunement","Deliberation"],
       "tags":"Ammunition, Projectile, AoE, Lightning, Channelling",
@@ -1514,8 +1593,15 @@
         "Int":1,
         "Str":10
       },
+      "buffs":[{
+          "espirito":30,
+          "gema":"Ravenous Swarm",
+          "id":"Metadata/Items/Gems/SkillGemRavenousSwarm",
+          "nivel":10,
+          "tags":"Minion, Persistent, Physical, Chaos, Duration"
+        }],
       "custoVida":0,
-      "dps":78322.384763328,
+      "dps":106264.41921938,
       "ehp":26473.343317115,
       "es":7055,
       "faltaAtributos":0,
@@ -1527,7 +1613,7 @@
           "raw":"Rarity: RARE\nGrilo Arma\nTrarthan Cannon\nItem Level: 82\nQuality: 20\nImplicits: 0\n160% increased Physical Damage\nAdds 30 to 56 Physical Damage\n13% increased Attack Speed\n+3 to Level of all Projectile Skills",
           "slot":"Weapon 1"
         }],
-      "nota":19.415746586392,
+      "nota":19.720840291343,
       "ordem":[{
           "alvo":61403,
           "caminho":[10364,55342,17248,53960,30555,4203,49046,8569,46034,41029,25557,4059,10382,48736,61403],
@@ -1781,8 +1867,13 @@
       "principal":[11672,30555,21336,4059,10733,27910,58593,10131,50755,34006,61403,61905,11825,1990,30839,7294,25971,53960,42857,42118,8831,18314,53941,12078,30562,14543,10364,50635,6530,14082,12778,37691,41877,3215,62984,41645,46819,35696,16387,60685,4203,5802,28272,38676,37026,47177,36931,25557,1448,50574,35671,8616,38025,17367,45012,2254,56453,8569,32183,15408,11604,8975,41017,11504,12253,14725,2408,12761,31172,62230,18049,24958,64462,46034,62841,40783,53938,9050,39307,49220,55342,41029,17088,15443,17248,47374,24165,49046,8908,53150,49996,57710,42736,49356,27513,24269,10382,15975,3251,19355,61196,56349,56045,33463,13711,48736,6490,12249,62436,34233,48030,19426,60239],
       "req":{
         "Dex":86,
-        "Int":67,
+        "Int":157,
         "Str":104
+      },
+      "semBuffs":{
+        "dps":78322.384763328,
+        "ehp":26473.343317115,
+        "nota":19.415746586392
       },
       "suportes":["Pure Brutality","Heft","Deliberation","Close Combat II","Heavy Projectiles II"],
       "tags":"Ammunition, Projectile, Physical, Duration, Payoff",
@@ -1802,8 +1893,15 @@
         "Int":2,
         "Str":12
       },
+      "buffs":[{
+          "espirito":30,
+          "gema":"Ravenous Swarm",
+          "id":"Metadata/Items/Gems/SkillGemRavenousSwarm",
+          "nivel":10,
+          "tags":"Minion, Persistent, Physical, Chaos, Duration"
+        }],
       "custoVida":0,
-      "dps":54223.697935381,
+      "dps":72082.935236812,
       "ehp":23222.203754441,
       "es":4199,
       "faltaAtributos":0,
@@ -1815,7 +1913,7 @@
           "raw":"Rarity: RARE\nGrilo Arma\nTrarthan Cannon\nItem Level: 82\nQuality: 20\nImplicits: 0\n160% increased Physical Damage\nAdds 30 to 56 Physical Damage\n13% increased Attack Speed\n+3 to Level of all Projectile Skills",
           "slot":"Weapon 1"
         }],
-      "nota":18.807632350437,
+      "nota":19.092327071534,
       "ordem":[{
           "alvo":10364,
           "caminho":[10364],
@@ -2114,8 +2212,13 @@
       "principal":[8975,29432,60241,53960,6006,21336,4059,27910,10131,10364,48552,62677,38676,13537,22613,27491,34233,47177,43964,42857,54521,65328,38668,53941,34493,30562,11672,13711,6490,4725,40276,23382,62436,36994,61905,12761,41645,4328,55101,58329,61196,32545,12778,44299,32399,54964,45918,50755,25557,62984,17366,44628,36931,4140,17367,12249,50104,48198,8569,47168,56045,19426,4061,43893,40166,14725,7576,58016,59362,44733,46358,31238,33722,21227,46034,49220,36290,53938,62841,32745,32681,62230,15443,58183,41029,46554,3251,31950,29361,8908,48565,10382,50574,24165,30979,45885,52971,20820,15975,19355,49455,3215,33866,5188,59093,48736,50423,44495,8831,1433,48030,14082,49593],
       "req":{
         "Dex":86,
-        "Int":67,
+        "Int":157,
         "Str":104
+      },
+      "semBuffs":{
+        "dps":54223.697935381,
+        "ehp":23222.203754441,
+        "nota":18.807632350437
       },
       "suportes":["Brutality II","Heft","Deliberation","Close Combat II","Heavy Projectiles II"],
       "tags":"Ammunition, Projectile, Physical, Duration, Payoff",
@@ -2258,7 +2361,7 @@
   },
   "nivel":90,
   "outroCaminho":{
-    "dps":96941.053462841,
+    "dps":119772.22989526,
     "ehp":30705.214699768,
     "es":7728,
     "gema":"Plasma Blast",
@@ -2424,11 +2527,15 @@
     "buffs":[{
         "espirito":60,
         "gema":"Elemental Conflux",
-        "nivel":58
+        "id":"Metadata/Items/Gems/SkillGemElementalConflux",
+        "nivel":58,
+        "tags":"Persistent, Lightning, Cold, Fire, Duration"
       },{
         "espirito":30,
         "gema":"Ravenous Swarm",
-        "nivel":10
+        "id":"Metadata/Items/Gems/SkillGemRavenousSwarm",
+        "nivel":10,
+        "tags":"Minion, Persistent, Physical, Chaos, Duration"
       }],
     "custoVida":0,
     "dps":142916.25195458,
@@ -3018,8 +3125,13 @@
     },
     "req":{
       "Dex":86,
-      "Int":67,
+      "Int":157,
       "Str":104
+    },
+    "semBuffs":{
+      "dps":142916.25195458,
+      "ehp":21883.64600654,
+      "nota":19.658025218135
     },
     "suportes":["Lightning Attunement","Elemental Armament II","Deliberation","Close Combat II","Heavy Projectiles II"],
     "tags":"Ammunition, Projectile, AoE, Lightning, Channelling",

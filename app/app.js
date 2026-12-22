@@ -1056,10 +1056,10 @@
           h('li', {}, 'Em cada fase, a árvore é o começo da ordem calculada. A sua habilidade entra assim que é liberada; antes disso, vale a melhor da mesma arma.')),
         h('p', {}, `Resultado: ${fmt(c.dps)} de dano por segundo contra chefe e ${fmt(c.ehp)} de vida efetiva.`)),
       c.vida1 ? h('section', { class: 'painel' }, h('h2', {}, 'Esta build joga com 1 de vida'), h('ul', {}, c.vida1.map(t => h('li', {}, t))))
-        : c.semVida1 ? h('section', { class: 'painel' }, h('h2', {}, 'E com 1 de vida (Chaos Inoculation)?'), h('p', {}, c.semVida1 === 'custo' ? `Não dá com ${guia.gema}: a ${guia.ascensao} paga as habilidades com vida, e 1 de vida não cobre o custo.` : `O app montou o pacote inteiro${c.semVida1.gema !== guia.gema ? ` com ${c.semVida1.gema}` : ''}: ${fmt(c.semVida1.dps)} de dano e ${fmt(c.semVida1.ehp)} de vida efetiva. ${c.semVida1.perto ? porPouco : 'No equilíbrio entre dano e defesa, a versão com vida ficou na frente.'}`)) : null,
+        : c.semVida1 ? h('section', { class: 'painel' }, h('h2', {}, 'E com 1 de vida (Chaos Inoculation)?'), h('p', {}, c.semVida1 === 'custo' ? `Não dá com ${guia.gema}: a ${guia.ascensao} paga as habilidades com vida, e 1 de vida não cobre o custo.` : `O app montou o pacote inteiro${c.semVida1.gema !== guia.gema ? ` com ${c.semVida1.gema}` : ''}: ${fmt(c.semVida1.dps)} de dano e ${fmt(c.semVida1.ehp)} de vida efetiva${c.semVida1.esta ? `, contra ${fmt(c.semVida1.esta.dps)} e ${fmt(c.semVida1.esta.ehp)} desta build, as duas com os efeitos de Espírito e a maldição ligados` : ''}. ${c.semVida1.perto ? porPouco : 'No equilíbrio entre dano e defesa, a versão com vida ficou na frente.'}`)) : null,
       (OPC.melhores[guia.classe + '/' + guia.ascensao] || []).length ? h('section', { class: 'painel' }, h('h2', {}, `Todas as armas de ${guia.ascensao}`), h('p', {}, 'A melhor habilidade de cada arma, da melhor para a pior no equilíbrio entre dano e defesa.'),
         tabela(OPC.melhores[guia.classe + '/' + guia.ascensao].map(m => [OPC.armas[m.arma].nome, m.gema, fmt(m.dps), fmt(m.ehp), h('button', { onclick: () => { const p = perfil(); p.arma = m.arma; p.gema = '*'; estado.aba = 'agora'; montarEscolha(); desenhar(); window.scrollTo({ top: 0 }); } }, 'Ver')]), ['Arma', 'Habilidade', 'Dano/s', 'Vida efetiva', ''])) : null,
-      h('section', { class: 'painel' }, h('h2', {}, 'Finalistas (otimização completa)'),
+      h('section', { class: 'painel' }, h('h2', {}, 'Finalistas (otimização completa)'), h('p', {}, 'Todas medidas com os efeitos de Espírito e a maldição ligados, por isso o dano pode ser maior que o do resultado acima.'),
         tabela(c.finais.map(f => [f.gema + (f.vida1 ? ' · vida 1' : ''), f.arma, fmt(f.dps), fmt(f.ehp)]), ['Habilidade', 'Arma', 'Dano/s', 'Vida efetiva'])),
       h('section', { class: 'painel' }, h('h2', {}, 'Triagem com a ascensão'),
         tabela(c.triagem.map(f => [f.gema, f.arma, fmt(f.dps)]), ['Habilidade', 'Arma', 'Dano/s (sem árvore)'])),
@@ -1081,10 +1081,10 @@
     const pedir = () => { const k = chavePedido(); pedidos.set(k, { estado: 'fila', segundos: 0 }); desenhar(); consultar(k, combinacao(), true); };
     if (d.estado === 'carregando') return [h('section', { class: 'painel destaque' }, h('h1', {}, titulo), h('p', {}, 'Abrindo a build…'))];
     if (d.estado === 'fila' || d.estado === 'calculando') return [h('section', { class: 'painel destaque' }, h('h1', {}, titulo), h('h3', {}, d.estado === 'fila' ? 'Na fila para calcular…' : `Calculando há ${d.segundos} segundos…`),
-      h('progress', { max: 480, value: Math.min(470, d.segundos || 0), 'aria-label': 'Progresso estimado' }), h('p', {}, 'Leva de 5 a 8 minutos. O app está testando ascensão, árvore, suportes, itens únicos, joias e set secundário. Pode mexer em outra build enquanto isso; esta fica guardada.'))];
+      h('progress', { max: 1200, value: Math.min(1180, d.segundos || 0), 'aria-label': 'Progresso estimado' }), h('p', {}, 'Leva de 10 a 20 minutos. O app está testando ascensão, árvore, suportes, itens únicos, joias e set secundário. Pode mexer em outra build enquanto isso; esta fica guardada.'))];
     return [h('section', { class: 'painel destaque' }, h('h1', {}, titulo),
       d.estado === 'erro' ? h('p', {}, etiqueta('erro', 'Não deu certo'), ' ', d.erro) : h('p', {}, 'Esta combinação ainda não foi calculada. O app monta tudo para ela: árvore do nível 1 ao 90, suportes, itens, únicos que combinam e set secundário.'),
-      h('button', { class: 'principal', onclick: pedir }, d.estado === 'erro' ? 'Tentar de novo' : 'Montar esta build (5 a 8 minutos)'))];
+      h('button', { class: 'principal', onclick: pedir }, d.estado === 'erro' ? 'Tentar de novo' : 'Montar esta build (10 a 20 minutos)'))];
   }
 
   function semGuia() {

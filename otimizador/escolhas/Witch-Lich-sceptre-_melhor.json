@@ -56,7 +56,7 @@
       "tags":"AoE, Fire, Duration, Remnant"
     }],
   "ascensao":"Lich",
-  "calculadoEm":"2026-12-21",
+  "calculadoEm":"2026-12-22",
   "classe":"Witch",
   "conjunto2":{
     "melhor":{
@@ -156,12 +156,12 @@
           "raw":"Rarity: RARE\nGrilo Belt\nGolden Obi\nItem Level: 82\nQuality: 20\nImplicits: 0\n+13 to maximum Life\n+3% to Chaos Resistance",
           "slot":"Belt"
         },{
-          "base":"Sapphire Ring",
-          "raw":"Rarity: RARE\nGrilo Ring 1\nSapphire Ring\nItem Level: 82\nQuality: 20\nImplicits: 0\n+9 to maximum Life\n+5% to Fire Resistance\n+3% to Chaos Resistance",
+          "base":"Golden Hoop",
+          "raw":"Rarity: RARE\nGrilo Ring 1\nGolden Hoop\nItem Level: 82\nQuality: 20\nImplicits: 0\n+9 to maximum Life\n+5% to Fire Resistance\n+3% to Chaos Resistance",
           "slot":"Ring 1"
         },{
-          "base":"Sapphire Ring",
-          "raw":"Rarity: RARE\nGrilo Ring 2\nSapphire Ring\nItem Level: 82\nQuality: 20\nImplicits: 0\n+9 to maximum Life\n+5% to Cold Resistance\n+2% to Chaos Resistance",
+          "base":"Golden Hoop",
+          "raw":"Rarity: RARE\nGrilo Ring 2\nGolden Hoop\nItem Level: 82\nQuality: 20\nImplicits: 0\n+9 to maximum Life\n+5% to Cold Resistance\n+2% to Chaos Resistance",
           "slot":"Ring 2"
         },{
           "base":"Lapis Amulet",
@@ -334,8 +334,8 @@
           "raw":"Rarity: RARE\nGrilo Boots\nFeathered Sandals\nItem Level: 82\nQuality: 20\nImplicits: 0\n+32 to maximum Life\n+16% to Fire Resistance\n+16% to Lightning Resistance\n16% increased Movement Speed\n+10 to maximum Energy Shield\n32% increased Energy Shield",
           "slot":"Boots"
         },{
-          "base":"Invoking Belt",
-          "raw":"Rarity: RARE\nGrilo Belt\nInvoking Belt\nItem Level: 82\nQuality: 20\nImplicits: 0\n+40 to maximum Life\n+10% to Chaos Resistance",
+          "base":"Forking Belt",
+          "raw":"Rarity: RARE\nGrilo Belt\nForking Belt\nItem Level: 82\nQuality: 20\nImplicits: 0\n+40 to maximum Life\n+10% to Chaos Resistance",
           "slot":"Belt"
         },{
           "base":"Prismatic Ring",
@@ -668,23 +668,29 @@
       "buffs":[{
           "espirito":60,
           "gema":"Elemental Conflux",
-          "nivel":58
+          "id":"Metadata/Items/Gems/SkillGemElementalConflux",
+          "nivel":58,
+          "tags":"Persistent, Lightning, Cold, Fire, Duration"
         },{
           "espirito":100,
           "gema":"Archmage",
-          "nivel":58
+          "id":"Metadata/Items/Gems/SkillGemArchmage",
+          "nivel":58,
+          "tags":"Persistent, Lightning"
         },{
-          "espirito":30,
-          "gema":"Withering Presence",
-          "nivel":10
+          "espirito":0,
+          "gema":"Despair",
+          "id":"Metadata/Items/Gems/SkillGemDespair",
+          "nivel":31,
+          "tags":"AoE, Chaos, Duration, Curse, Repeatable"
         }],
-      "custoVida":9,
+      "custoVida":12,
       "dps":59245.704856459,
-      "dpsComBuffs":72315.742813248,
+      "dpsComBuffs":76580.877625598,
       "ehp":26816.150349795,
       "ehpComBuffs":26816.150349795,
       "es":9300,
-      "espiritoLivre":110,
+      "espiritoLivre":140,
       "faltaAtributos":0,
       "gema":"Firestorm",
       "id":"Metadata/Items/Gems/SkillGemFirestorm",
@@ -1074,6 +1080,7 @@
       "parte":1,
       "principal":[11672,29432,14033,6006,48581,32660,56935,34006,1823,62677,24655,4456,4739,23091,13537,47177,39228,29148,19715,54521,37974,39886,36994,1755,14328,55101,517,14294,55041,35564,19355,33254,41129,51184,41965,15782,60230,23450,49455,44299,46628,26135,22314,1433,27491,558,42127,49363,39130,41573,59376,60692,62436,15969,1878,2254,24483,8569,63021,15408,47168,4061,43893,30979,2335,48552,47555,59362,36286,45319,44733,9642,58016,38105,37876,6752,46358,31238,46554,19125,62230,22419,7378,48530,53975,7424,50816,10452,55507,39037,48030,57710,41130,55104,45885,14666,45918,18407,3251,18845,22359,3215,10131,8631,34058,65016,34840,39515,44495,62603,24338,11366,50104],
       "prova":{
+        "escolhas":[],
         "itens":[{
             "base":"Absent Amulet",
             "dano":0,
@@ -1136,6 +1143,26 @@
             "slot":"Weapon 2"
           }],
         "pontos":[{
+            "abre":{
+              "dano":0,
+              "defesa":-13.2,
+              "pontos":[33570,36696,28431]
+            },
+            "dano":0,
+            "defesa":-0.4,
+            "id":33141,
+            "nome":"Life"
+          },{
+            "abre":{
+              "dano":0,
+              "defesa":-12.2,
+              "pontos":[28431]
+            },
+            "dano":0,
+            "defesa":-0.4,
+            "id":36696,
+            "nome":"Life"
+          },{
             "dano":0,
             "defesa":-8.9,
             "id":33570,
@@ -1146,10 +1173,30 @@
             "id":28431,
             "nome":"Eternal Life"
           },{
+            "dano":0,
+            "defesa":-2.8,
+            "id":58751,
+            "nome":"Energy Shield"
+          },{
             "dano":-13.7,
             "defesa":0,
             "id":26085,
             "nome":"Necromantic Conduit"
+          },{
+            "abre":{
+              "dano":-13.7,
+              "defesa":-0.2,
+              "pontos":[26085]
+            },
+            "dano":0,
+            "defesa":-0.2,
+            "id":51142,
+            "nome":"Mana"
+          },{
+            "dano":0,
+            "defesa":-2.8,
+            "id":39241,
+            "nome":"Energy Shield"
           },{
             "dano":-3.7,
             "defesa":0,
@@ -1287,6 +1334,11 @@
         "Dex":5,
         "Int":157
       },
+      "semBuffs":{
+        "dps":59245.704856459,
+        "ehp":26816.150349795,
+        "nota":19.146902963415
+      },
       "statSet":1,
       "suportes":["Considered Casting","Concentrated Area","Hourglass","Deliberation","Extraction"],
       "tags":"AoE, Sustained, Fire, Duration, Repeatable, Storm",
@@ -1306,8 +1358,27 @@
         "Int":38,
         "Str":0
       },
+      "buffs":[{
+          "espirito":60,
+          "gema":"Elemental Conflux",
+          "id":"Metadata/Items/Gems/SkillGemElementalConflux",
+          "nivel":58,
+          "tags":"Persistent, Lightning, Cold, Fire, Duration"
+        },{
+          "espirito":100,
+          "gema":"Archmage",
+          "id":"Metadata/Items/Gems/SkillGemArchmage",
+          "nivel":58,
+          "tags":"Persistent, Lightning"
+        },{
+          "espirito":0,
+          "gema":"Elemental Weakness",
+          "id":"Metadata/Items/Gems/SkillGemElementalWeakness",
+          "nivel":22,
+          "tags":"AoE, Lightning, Cold, Fire, Duration, Curse, Repeatable"
+        }],
       "custoVida":0,
-      "dps":46830.981985368,
+      "dps":71629.547033493,
       "ehp":35755.265917245,
       "es":12814,
       "faltaAtributos":0,
@@ -1324,7 +1395,7 @@
           "raw":"Rarity: RARE\nGrilo Secundária\nTasalian Focus\nItem Level: 82\nQuality: 20\nImplicits: 0\n60% increased Spell Damage\n+60 to maximum Energy Shield",
           "slot":"Weapon 2"
         }],
-      "nota":19.141906266808,
+      "nota":19.566861539053,
       "ordem":[{
           "alvo":61403,
           "caminho":[44871,56216,9485,60685,42736,4203,49046,8569,46034,41029,25557,4059,10382,48736,61403],
@@ -1622,12 +1693,330 @@
         "Dex":5,
         "Int":157
       },
+      "semBuffs":{
+        "dps":46830.981985368,
+        "ehp":35755.265917245,
+        "nota":19.141906266808
+      },
       "statSet":1,
       "suportes":["Considered Casting","Concentrated Area","Hourglass","Controlled Destruction","Deliberation"],
       "tags":"AoE, Sustained, Fire, Duration, Repeatable, Storm",
       "variantes":[],
       "vida":1,
       "vida1":true
+    },{
+      "arma":"sceptre",
+      "ascensao":[33141,36696,33570,20772,28431,2877,51142,26085],
+      "atr":{
+        "Dex":32,
+        "Int":263,
+        "Str":32
+      },
+      "atributos":{
+        "Dex":0,
+        "Int":41,
+        "Str":0
+      },
+      "buffs":[{
+          "espirito":60,
+          "gema":"Elemental Conflux",
+          "id":"Metadata/Items/Gems/SkillGemElementalConflux",
+          "nivel":58,
+          "tags":"Persistent, Lightning, Cold, Fire, Duration"
+        },{
+          "espirito":100,
+          "gema":"Archmage",
+          "id":"Metadata/Items/Gems/SkillGemArchmage",
+          "nivel":58,
+          "tags":"Persistent, Lightning"
+        },{
+          "espirito":0,
+          "gema":"Elemental Weakness",
+          "id":"Metadata/Items/Gems/SkillGemElementalWeakness",
+          "nivel":22,
+          "tags":"AoE, Lightning, Cold, Fire, Duration, Curse, Repeatable"
+        }],
+      "custoVida":13,
+      "dps":76197.224342105,
+      "ehp":25973.350777437,
+      "es":8419,
+      "faltaAtributos":0,
+      "gema":"Firestorm",
+      "id":"Metadata/Items/Gems/SkillGemFirestorm",
+      "itens":[{
+          "base":"Hallowed Sceptre",
+          "nivel":61,
+          "raw":"Rarity: RARE\nGrilo Arma\nHallowed Sceptre\nItem Level: 82\nQuality: 20\nImplicits: 0\n+3 to Level of all Minion Skills\nMinions deal 100% increased Damage\n+100 to Spirit\n+2 to Level of all Spell Skills",
+          "slot":"Weapon 1"
+        },{
+          "base":"Tasalian Focus",
+          "nivel":80,
+          "raw":"Rarity: RARE\nGrilo Secundária\nTasalian Focus\nItem Level: 82\nQuality: 20\nImplicits: 0\n60% increased Spell Damage\n+60 to maximum Energy Shield",
+          "slot":"Weapon 2"
+        }],
+      "nota":19.371754701138,
+      "ordem":[{
+          "alvo":62677,
+          "caminho":[44871,56216,9485,60685,1826,39037,57710,8616,46819,14543,5314,29009,59362,62677],
+          "ganho":0,
+          "nome":"Strength",
+          "tipo":"Normal"
+        },{
+          "alvo":2254,
+          "caminho":[2254],
+          "ganho":0.14899044356541,
+          "nome":"Pure Energy",
+          "tipo":"Notable"
+        },{
+          "alvo":3215,
+          "caminho":[11672,48030,62436,3215],
+          "ganho":0.1072299988747,
+          "nome":"Melding",
+          "tipo":"Notable"
+        },{
+          "alvo":62230,
+          "caminho":[46554,50816,37974,62230],
+          "ganho":0.082082555397887,
+          "nome":"Patient Barrier",
+          "tipo":"Notable"
+        },{
+          "alvo":19125,
+          "caminho":[53975,33254,55104,19125],
+          "ganho":0.079876835596655,
+          "nome":"Potent Incantation",
+          "tipo":"Notable"
+        },{
+          "alvo":4061,
+          "caminho":[49512,15885,11679,7424,36994,27491,4061],
+          "ganho":0.060066647655369,
+          "nome":"Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":49363,
+          "caminho":[29432,44733,1433,15782,46628,49363],
+          "ganho":0.077762747901409,
+          "nome":"Wildsurge Incantation",
+          "tipo":"Keystone"
+        },{
+          "alvo":44872,
+          "caminho":[44872],
+          "ganho":0.03343962211773,
+          "nome":"Intelligence",
+          "tipo":"Normal"
+        },{
+          "alvo":37619,
+          "caminho":[11248,21568,1040,19936,290,37619],
+          "ganho":0.018182053883927,
+          "nome":"Rhythm of Fire",
+          "tipo":"Notable"
+        },{
+          "alvo":49256,
+          "caminho":[30494,11741,39131,47931,32474,55888,49256],
+          "ganho":0.02066206800297,
+          "nome":"Armour and Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":11392,
+          "caminho":[29611,41768,28982,32845,31746,41012,11392],
+          "ganho":0.013246331183282,
+          "nome":"Molten Being",
+          "tipo":"Notable"
+        },{
+          "alvo":58016,
+          "caminho":[43893,55101,58016],
+          "ganho":0.080443262162571,
+          "nome":"All Natural",
+          "tipo":"Notable"
+        },{
+          "alvo":45918,
+          "caminho":[31238,45918],
+          "ganho":0.071093685379065,
+          "nome":"Mind Over Matter",
+          "tipo":"Keystone"
+        },{
+          "alvo":14294,
+          "caminho":[48530,39130,14294],
+          "ganho":0.05242324300059,
+          "nome":"Sacrificial Blood",
+          "tipo":"Notable"
+        },{
+          "alvo":15408,
+          "caminho":[15408],
+          "ganho":0.04926853995493,
+          "nome":"Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":44299,
+          "caminho":[45885,54521,13537,49455,44299],
+          "ganho":0.04517017780144,
+          "nome":"Enhanced Barrier",
+          "tipo":"Notable"
+        },{
+          "alvo":11366,
+          "caminho":[23091,39515,23450,558,11366],
+          "ganho":0.025498189881195,
+          "nome":"Volcanic Skin",
+          "tipo":"Notable"
+        },{
+          "alvo":4739,
+          "caminho":[4739],
+          "ganho":0.018055653091114,
+          "nome":"Spell and Minion Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":18845,
+          "caminho":[18845],
+          "ganho":0.017842022449344,
+          "nome":"Spell and Minion Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":38105,
+          "caminho":[38105],
+          "ganho":0.017522424186453,
+          "nome":"Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":49938,
+          "caminho":[49938],
+          "ganho":0.016559262525094,
+          "nome":"Strength",
+          "tipo":"Normal"
+        },{
+          "alvo":19715,
+          "caminho":[63021,39228,62603,19715],
+          "ganho":0.041560250453744,
+          "nome":"Cremation",
+          "tipo":"Notable"
+        },{
+          "alvo":53123,
+          "caminho":[53123],
+          "ganho":0.052502882811076,
+          "nome":"Shaman",
+          "tipo":"Normal"
+        },{
+          "alvo":5728,
+          "caminho":[14439,5728],
+          "ganho":0.043667840939381,
+          "nome":"Ancient Aegis",
+          "tipo":"Notable"
+        },{
+          "alvo":6006,
+          "caminho":[6006],
+          "ganho":0.047660701742927,
+          "nome":"Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":19355,
+          "caminho":[19355],
+          "ganho":0.046551316265482,
+          "nome":"Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":34006,
+          "caminho":[34006],
+          "ganho":0.044279880928578,
+          "nome":"Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":47753,
+          "caminho":[64819,47753],
+          "ganho":0.040689393153988,
+          "nome":"Fire Penetration",
+          "tipo":"Normal"
+        },{
+          "alvo":28482,
+          "caminho":[51795,53632,28482],
+          "ganho":0.029708556911763,
+          "nome":"Total Incineration",
+          "tipo":"Notable"
+        },{
+          "alvo":65016,
+          "caminho":[29148,6752,7378,65016],
+          "ganho":0.026624321126317,
+          "nome":"Intense Flames",
+          "tipo":"Notable"
+        },{
+          "alvo":8483,
+          "caminho":[3025,38732,17107,11788,14355,8483],
+          "ganho":0.019672891092264,
+          "nome":"Ruin",
+          "tipo":"Notable"
+        },{
+          "alvo":18822,
+          "caminho":[18822],
+          "ganho":0.016689954802565,
+          "nome":"Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":42127,
+          "caminho":[4456,42127],
+          "ganho":0.016654586745279,
+          "nome":"Fire Penetration",
+          "tipo":"Normal"
+        },{
+          "alvo":47759,
+          "caminho":[47759],
+          "ganho":0,
+          "nome":"Whispers of Doom",
+          "pacote":"maldicao",
+          "tipo":"Keystone"
+        }],
+      "ordemAsc":[{
+          "alvo":26085,
+          "caminho":[51142,26085],
+          "ganho":0.094984991484628,
+          "nome":"Necromantic Conduit",
+          "tipo":"Notable"
+        },{
+          "alvo":28431,
+          "caminho":[33141,33570,36696,28431],
+          "ganho":0.069222873585433,
+          "nome":"Eternal Life",
+          "tipo":"Notable"
+        },{
+          "alvo":2877,
+          "caminho":[20772,2877],
+          "ganho":0.023904949153106,
+          "nome":"Blackened Heart",
+          "tipo":"Notable"
+        }],
+      "pacote":"maldicao",
+      "pares":[{
+          "antes":19.018490985938,
+          "depois":19.019563155829,
+          "efeitos":["expFogo"],
+          "ficou":false,
+          "suporte":"Fire Exposure"
+        },{
+          "antes":19.018490985938,
+          "depois":19.072321731369,
+          "efeitos":["prende"],
+          "ficou":false,
+          "suporte":"Pin"
+        },{
+          "antes":19.018490985938,
+          "depois":19.072321731369,
+          "efeitos":["eletrocuta"],
+          "ficou":false,
+          "suporte":"Electrocute"
+        }],
+      "parte":1,
+      "principal":[11672,38732,29432,6006,27491,8483,34006,29148,62677,11248,47753,21568,4739,23091,18822,5728,11366,1040,39037,54521,37974,11788,47759,15885,53123,62436,14543,49256,49512,55888,33254,65016,18845,17107,13537,46819,23450,44872,32474,39228,56216,32845,4456,44299,558,11679,49363,39130,60685,8616,45918,15782,14355,19936,7424,63021,15408,51795,50816,11392,290,59362,14294,11741,58016,3025,43893,37619,29611,4061,1826,44733,19125,6752,48530,31238,7378,14439,5314,64819,41768,62230,46554,53975,38105,29009,44871,31746,1433,30494,57710,45885,55104,42127,55101,53632,9485,46628,19355,49455,3215,49938,19715,28482,28982,47931,39515,36994,62603,39131,48030,41012,2254],
+      "req":{
+        "Dex":5,
+        "Int":157
+      },
+      "semBuffs":{
+        "dps":56716.39254386,
+        "ehp":25973.350777437,
+        "nota":19.076497451815
+      },
+      "statSet":1,
+      "suportes":["Considered Casting","Concentrated Area","Hourglass","Controlled Destruction","Deliberation"],
+      "tags":"AoE, Sustained, Fire, Duration, Repeatable, Storm",
+      "variantes":[],
+      "vida":1961,
+      "vida1":false
     },{
       "arma":"sceptre",
       "ascensao":[33141,33570,36696,28431,58751,39241,51142,26085],
@@ -1641,8 +2030,27 @@
         "Int":37,
         "Str":0
       },
+      "buffs":[{
+          "espirito":0,
+          "gema":"Elemental Weakness",
+          "id":"Metadata/Items/Gems/SkillGemElementalWeakness",
+          "nivel":22,
+          "tags":"AoE, Lightning, Cold, Fire, Duration, Curse, Repeatable"
+        },{
+          "espirito":100,
+          "gema":"Archmage",
+          "id":"Metadata/Items/Gems/SkillGemArchmage",
+          "nivel":58,
+          "tags":"Persistent, Lightning"
+        },{
+          "espirito":60,
+          "gema":"Elemental Conflux",
+          "id":"Metadata/Items/Gems/SkillGemElementalConflux",
+          "nivel":58,
+          "tags":"Persistent, Lightning, Cold, Fire, Duration"
+        }],
       "custoVida":0,
-      "dps":20507.4,
+      "dps":31785.09,
       "ehp":38475.338091155,
       "es":13864,
       "faltaAtributos":0,
@@ -1659,7 +2067,7 @@
           "raw":"Rarity: RARE\nGrilo Secundária\nTasalian Focus\nItem Level: 82\nQuality: 20\nImplicits: 0\n60% increased Spell Damage\n+60 to maximum Energy Shield",
           "slot":"Weapon 2"
         }],
-      "nota":18.374828826337,
+      "nota":18.813023040728,
       "ordem":[{
           "alvo":61403,
           "caminho":[44871,56216,9485,60685,42736,4203,49046,8569,46034,41029,25557,4059,10382,48736,61403],
@@ -1939,6 +2347,11 @@
         "Dex":5,
         "Int":157
       },
+      "semBuffs":{
+        "dps":20507.4,
+        "ehp":38475.338091155,
+        "nota":18.374828826337
+      },
       "suportes":["Considered Casting","Concentrated Area","Controlled Destruction","Extraction","Deliberation"],
       "tags":"AoE, Fire, Duration, Remnant",
       "variantes":[],
@@ -1957,8 +2370,27 @@
         "Int":35,
         "Str":0
       },
-      "custoVida":10,
-      "dps":26525.695,
+      "buffs":[{
+          "espirito":60,
+          "gema":"Elemental Conflux",
+          "id":"Metadata/Items/Gems/SkillGemElementalConflux",
+          "nivel":58,
+          "tags":"Persistent, Lightning, Cold, Fire, Duration"
+        },{
+          "espirito":100,
+          "gema":"Archmage",
+          "id":"Metadata/Items/Gems/SkillGemArchmage",
+          "nivel":58,
+          "tags":"Persistent, Lightning"
+        },{
+          "espirito":0,
+          "gema":"Despair",
+          "id":"Metadata/Items/Gems/SkillGemDespair",
+          "nivel":31,
+          "tags":"AoE, Chaos, Duration, Curse, Repeatable"
+        }],
+      "custoVida":17,
+      "dps":36286.36725,
       "ehp":26331.774530502,
       "es":9064,
       "faltaAtributos":0,
@@ -1975,7 +2407,7 @@
           "raw":"Rarity: RARE\nGrilo Secundária\nTasalian Focus\nItem Level: 82\nQuality: 20\nImplicits: 0\n60% increased Spell Damage\n+60 to maximum Energy Shield",
           "slot":"Weapon 2"
         }],
-      "nota":18.328762561176,
+      "nota":18.642080647798,
       "ordem":[{
           "alvo":4739,
           "caminho":[4739],
@@ -2243,6 +2675,11 @@
         "Dex":5,
         "Int":157
       },
+      "semBuffs":{
+        "dps":26525.695,
+        "ehp":26331.774530502,
+        "nota":18.328762561176
+      },
       "suportes":["Considered Casting","Concentrated Area","Controlled Destruction","Deliberation","Extraction"],
       "tags":"AoE, Fire, Duration, Remnant",
       "variantes":[],
@@ -2263,47 +2700,47 @@
         "valor":0.02932132849989
       }],
     "ungidos":[{
-        "dano":7.8,
+        "dano":9.3,
         "defesa":0,
         "id":11160,
         "linhas":["Gain 21% of Damage as Extra Chaos Damage","53% increased Life Cost of Skills"],
         "nome":"Relinquish Your Life",
-        "valor":0.07552587042882
+        "valor":0.088562335751107
       },{
-        "dano":7.5,
+        "dano":7.6,
         "defesa":0,
         "id":53150,
         "linhas":["15% increased Accuracy Rating","50% increased Damage with Hits against Rare and Unique Enemies"],
         "nome":"Honed Blade",
-        "valor":0.072696709537063
+        "valor":0.073630026156614
       },{
-        "dano":7,
+        "dano":6.7,
         "defesa":0,
         "id":2344,
         "linhas":["Hits have 15% chance to treat Enemy Monster Elemental Resistance values as inverted"],
         "nome":"Dimensional Weakspot",
-        "valor":0.068119162935528
+        "valor":0.064444938044716
       },{
-        "dano":6,
+        "dano":6.1,
         "defesa":0,
         "id":24630,
         "linhas":["80% increased Flammability Magnitude","40% increased Damage with Hits against Ignited Enemies"],
         "nome":"Fulmination",
-        "valor":0.058548294057886
+        "valor":0.059301954831213
       },{
         "dano":5.3,
         "defesa":0,
         "id":8483,
         "linhas":["35% increased Spell Area Damage","Spell Skills have 10% reduced Area of Effect"],
         "nome":"Ruin",
-        "valor":0.051407720055099
+        "valor":0.052073367783713
       }],
     "unicos":{
       "combo":[{
           "base":"Knight Armour",
           "dano":10,
           "defesa":16.8,
-          "dpsTotal":79534.972763307,
+          "dpsTotal":84238.965388158,
           "ehpTotal":31323.337562227,
           "linhas":["375% increased Armour and Evasion","20% chance to Avoid Physical Damage from Hits","20% chance to Avoid Fire Damage from Hits","20% chance to Avoid Cold Damage from Hits","20% chance to Avoid Lightning Damage from Hits","20% chance to Avoid Chaos Damage from Hits","Enemies in your Presence are Intimidated"],
           "nivel":45,
@@ -2313,7 +2750,7 @@
           "base":"Solar Amulet",
           "dano":49.9,
           "defesa":-16.2,
-          "dpsTotal":119230.78617434,
+          "dpsTotal":126236.89302632,
           "ehpTotal":26262.905108104,
           "linhas":["+13 to Spirit","13% increased Rarity of Items found","+3 to Level of all Fire Skills","35% increased Mana Regeneration Rate","Take 100 Fire Damage when you Ignite an Enemy"],
           "nivel":52,
@@ -2323,7 +2760,7 @@
           "base":"Utility Belt",
           "dano":8,
           "defesa":37.8,
-          "dpsTotal":128740.48024589,
+          "dpsTotal":136305.38516447,
           "ehpTotal":36200.447390286,
           "linhas":["Has 2 Charm Slot","20% of Flask Recovery applied Instantly","Legacy of Amethyst","Legacy of Basalt","Legacy of Bismuth","Legacy of Diamond","All Mage's Legacies have 38% increased effect per duplicate Mage's Legacy you have"],
           "nivel":55,
@@ -2331,9 +2768,9 @@
           "slot":"Belt"
         },{
           "base":"Woven Focus",
-          "dano":37.7,
+          "dano":38.2,
           "defesa":-11.1,
-          "dpsTotal":177222.98712179,
+          "dpsTotal":188313.90758882,
           "ehpTotal":32189.651774988,
           "linhas":["60% increased Energy Shield","35% increased Mana Regeneration Rate","20% increased Light Radius","10% increased Spell Damage per 10 Spirit"],
           "nivel":6,
@@ -2350,7 +2787,7 @@
           "slot":"Body Armour"
         },{
           "base":"Woven Focus",
-          "dano":36.2,
+          "dano":36.7,
           "defesa":-8.2,
           "linhas":["60% increased Energy Shield","35% increased Mana Regeneration Rate","20% increased Light Radius","10% increased Spell Damage per 10 Spirit"],
           "nivel":6,
@@ -2366,7 +2803,7 @@
           "slot":"Belt"
         },{
           "base":"Enlightened Robe",
-          "dano":1.1,
+          "dano":1,
           "defesa":17.8,
           "linhas":["30% increased effect of Arcane Surge on you","175% increased Energy Shield","+40 to Spirit","+25 to Intelligence","40% increased Energy Shield Recharge Rate","Current Energy Shield also grants Elemental Damage reduction"],
           "nivel":73,
@@ -2382,7 +2819,7 @@
           "slot":"Amulet"
         },{
           "base":"Lapis Amulet",
-          "dano":1.1,
+          "dano":1,
           "defesa":6.4,
           "linhas":["+13 to Intelligence","+75 to maximum Mana","20% increased Cast Speed","+20% to Block Chance while holding a Focus"],
           "nivel":8,
@@ -2394,10 +2831,11 @@
   },
   "nivel":90,
   "outroCaminho":{
-    "dps":46830.981985368,
+    "dps":71629.547033493,
     "ehp":35755.265917245,
     "es":12814,
     "gema":"Firestorm",
+    "perto":true,
     "vida":1,
     "vida1":true
   },
@@ -2531,23 +2969,29 @@
     "buffs":[{
         "espirito":60,
         "gema":"Elemental Conflux",
-        "nivel":58
+        "id":"Metadata/Items/Gems/SkillGemElementalConflux",
+        "nivel":58,
+        "tags":"Persistent, Lightning, Cold, Fire, Duration"
       },{
         "espirito":100,
         "gema":"Archmage",
-        "nivel":58
+        "id":"Metadata/Items/Gems/SkillGemArchmage",
+        "nivel":58,
+        "tags":"Persistent, Lightning"
       },{
-        "espirito":30,
-        "gema":"Withering Presence",
-        "nivel":10
+        "espirito":0,
+        "gema":"Despair",
+        "id":"Metadata/Items/Gems/SkillGemDespair",
+        "nivel":31,
+        "tags":"AoE, Chaos, Duration, Curse, Repeatable"
       }],
-    "custoVida":9,
+    "custoVida":12,
     "dps":59245.704856459,
-    "dpsComBuffs":72315.742813248,
+    "dpsComBuffs":76580.877625598,
     "ehp":26816.150349795,
     "ehpComBuffs":26816.150349795,
     "es":9300,
-    "espiritoLivre":110,
+    "espiritoLivre":140,
     "faltaAtributos":0,
     "gema":"Firestorm",
     "id":"Metadata/Items/Gems/SkillGemFirestorm",
@@ -3190,6 +3634,11 @@
     "req":{
       "Dex":5,
       "Int":157
+    },
+    "semBuffs":{
+      "dps":59245.704856459,
+      "ehp":26816.150349795,
+      "nota":19.146902963415
     },
     "statSet":1,
     "suportes":["Considered Casting","Concentrated Area","Hourglass","Deliberation","Extraction"],

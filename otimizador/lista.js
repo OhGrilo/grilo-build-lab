@@ -34,4 +34,8 @@ const argumentos = (classe, asc, arma, gema, saida, antes = [], completar = fals
 // A build mais forte da ascensão no endgame, com itens de topo (modo "endgame" do otimizador).
 const arquivoEndgame = (classe, asc) => path.join(DIR, `${classe}-${limpo(ascCalculo(asc))}-_endgame.json`);
 const argumentosEndgame = (classe, asc, saida, resultados) => ['grilo-otimizar.lua', 'endgame', classe, ascCalculo(asc), ETAPA_A, saida, resultados.join('|')];
-module.exports = { ASCENSOES, ARMA_NOME, LUAJIT, POB, ETAPA_A, DIR, ascCalculo, arquivo, argumentos, arquivoEndgame, argumentosEndgame };
+// A vencedora é gravada sem os efeitos ligados (Espírito e maldição) e as finalistas com eles: para comparar, ponha tudo com eles.
+const comEfeitos = v => ({ dps: v.ciclo ? Math.max(v.dps, v.dpsComBuffs || 0) : v.dpsComBuffs || v.dps, ehp: v.ehpComBuffs || v.ehp });
+// Maldição não gasta Espírito nem fica ligada: o jogador lança no inimigo.
+const MALDICOES = new Set(['Elemental Weakness', 'Despair', 'Temporal Chains', 'Enfeeble', 'Vulnerability']);
+module.exports = { comEfeitos, MALDICOES, ASCENSOES, ARMA_NOME, LUAJIT, POB, ETAPA_A, DIR, ascCalculo, arquivo, argumentos, arquivoEndgame, argumentosEndgame };

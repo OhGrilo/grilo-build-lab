@@ -152,8 +152,8 @@
           "raw":"Rarity: RARE\nGrilo Boots\nMail Sabatons\nItem Level: 82\nQuality: 20\nImplicits: 0\n+11 to maximum Life\n+5% to Fire Resistance\n+5% to Lightning Resistance\n12% increased Movement Speed\n+4 to Armour\n+4 to Evasion Rating\n11% increased Armour and Evasion",
           "slot":"Boots"
         },{
-          "base":"Linen Belt",
-          "raw":"Rarity: RARE\nGrilo Belt\nLinen Belt\nItem Level: 82\nQuality: 20\nImplicits: 0\n+13 to maximum Life\n+3% to Chaos Resistance\n+13 to Armour",
+          "base":"Rawhide Belt",
+          "raw":"Rarity: RARE\nGrilo Belt\nRawhide Belt\nItem Level: 82\nQuality: 20\nImplicits: 0\n+13 to maximum Life\n+3% to Chaos Resistance\n+13 to Armour",
           "slot":"Belt"
         },{
           "base":"Sapphire Ring",
@@ -164,8 +164,8 @@
           "raw":"Rarity: RARE\nGrilo Ring 2\nSapphire Ring\nItem Level: 82\nQuality: 20\nImplicits: 0\n+9 to maximum Life\n+5% to Cold Resistance\n+2% to Chaos Resistance",
           "slot":"Ring 2"
         },{
-          "base":"Jade Amulet",
-          "raw":"Rarity: RARE\nGrilo Amulet\nJade Amulet\nItem Level: 82\nQuality: 20\nImplicits: 0\n+9 to maximum Life\n+5% to Lightning Resistance\n+8 to all Attributes",
+          "base":"Amber Amulet",
+          "raw":"Rarity: RARE\nGrilo Amulet\nAmber Amulet\nItem Level: 82\nQuality: 20\nImplicits: 0\n+9 to maximum Life\n+5% to Lightning Resistance\n+8 to all Attributes",
           "slot":"Amulet"
         }],
       "habilidades":[{
@@ -324,8 +324,8 @@
           "raw":"Rarity: RARE\nGrilo Boots\nStacked Sabatons\nItem Level: 82\nQuality: 20\nImplicits: 0\n+32 to maximum Life\n+16% to Fire Resistance\n+16% to Lightning Resistance\n16% increased Movement Speed\n+12 to Armour\n+12 to Evasion Rating\n32% increased Armour and Evasion",
           "slot":"Boots"
         },{
-          "base":"Sinew Belt",
-          "raw":"Rarity: RARE\nGrilo Belt\nSinew Belt\nItem Level: 82\nQuality: 20\nImplicits: 0\n+40 to maximum Life\n+10% to Chaos Resistance\n+40 to Armour",
+          "base":"Invoking Belt",
+          "raw":"Rarity: RARE\nGrilo Belt\nInvoking Belt\nItem Level: 82\nQuality: 20\nImplicits: 0\n+40 to maximum Life\n+10% to Chaos Resistance\n+40 to Armour",
           "slot":"Belt"
         },{
           "base":"Prismatic Ring",
@@ -663,11 +663,15 @@
       "buffs":[{
           "espirito":60,
           "gema":"Elemental Conflux",
-          "nivel":58
+          "id":"Metadata/Items/Gems/SkillGemElementalConflux",
+          "nivel":58,
+          "tags":"Persistent, Lightning, Cold, Fire, Duration"
         },{
           "espirito":30,
           "gema":"Ravenous Swarm",
-          "nivel":10
+          "id":"Metadata/Items/Gems/SkillGemRavenousSwarm",
+          "nivel":10,
+          "tags":"Minion, Persistent, Physical, Chaos, Duration"
         }],
       "custoVida":0,
       "dps":97510.334844118,
@@ -1197,6 +1201,21 @@
             "slot":"Weapon 1"
           }],
         "pontos":[{
+            "dano":-2.9,
+            "defesa":0,
+            "id":42459,
+            "nome":"Attack Speed"
+          },{
+            "abre":{
+              "dano":-3.3,
+              "defesa":-8.7,
+              "pontos":[34566,49874]
+            },
+            "dano":-3.3,
+            "defesa":0,
+            "id":27144,
+            "nome":"Attack Damage"
+          },{
             "dano":0,
             "defesa":-19,
             "id":18262,
@@ -1213,6 +1232,21 @@
             "nome":"Manifold Master"
           },{
             "abre":{
+              "dano":0,
+              "defesa":-19,
+              "pontos":[50042,18262]
+            },
+            "dano":0,
+            "defesa":0,
+            "id":34463,
+            "nome":"Passive Points"
+          },{
+            "dano":0,
+            "defesa":-4.6,
+            "id":1276,
+            "nome":"Armour and Evasion"
+          },{
+            "abre":{
               "dano":-3.3,
               "defesa":-13,
               "pontos":[1276,27144,34566,49874]
@@ -1220,7 +1254,17 @@
             "dano":0,
             "defesa":0,
             "id":30726,
-            "nome":"Blackguard Training"
+            "nome":"Slumborn Cunning"
+          },{
+            "abre":{
+              "dano":-3.3,
+              "defesa":-14.9,
+              "pontos":[30726,1276,27144,34566,49874]
+            },
+            "dano":0,
+            "defesa":-4.6,
+            "id":45394,
+            "nome":"Armour and Evasion"
           },{
             "abre":{
               "dano":0,
@@ -1231,6 +1275,11 @@
             "defesa":0,
             "id":34566,
             "nome":"Traditions of Combat"
+          },{
+            "dano":0,
+            "defesa":-8.7,
+            "id":49874,
+            "nome":"Karui Artefacts"
           },{
             "dano":0,
             "defesa":-4.6,
@@ -1381,31 +1430,55 @@
       },
       "req":{
         "Dex":86,
-        "Int":5,
+        "Int":157,
         "Str":86
+      },
+      "semBuffs":{
+        "dps":97510.334844118,
+        "ehp":39324.367751275,
+        "nota":19.951423968618
       },
       "suportes":["Elemental Penetration","Lightning Attunement","Elemental Armament II","Deliberation","Close Combat II"],
       "tags":"Ammunition, Projectile, AoE, Lightning, Channelling",
       "variantes":{
-        "30726":19496
+        "30726":52303
       },
       "vida":2402,
       "vida1":false
     },{
       "arma":"crossbow",
-      "ascensao":[1276,45394,34463,50042,18262,27144,42459,30726,635],
+      "ascensao":[42459,18262,27144,50042,30726,34463,45394,635,1276],
       "atr":{
         "Dex":221,
         "Int":70,
         "Str":86
       },
       "atributos":{
-        "Dex":32,
+        "Dex":30,
         "Int":6,
-        "Str":7
+        "Str":9
       },
+      "buffs":[{
+          "espirito":60,
+          "gema":"Elemental Conflux",
+          "id":"Metadata/Items/Gems/SkillGemElementalConflux",
+          "nivel":58,
+          "tags":"Persistent, Lightning, Cold, Fire, Duration"
+        },{
+          "espirito":30,
+          "gema":"Ravenous Swarm",
+          "id":"Metadata/Items/Gems/SkillGemRavenousSwarm",
+          "nivel":10,
+          "tags":"Minion, Persistent, Physical, Chaos, Duration"
+        },{
+          "espirito":0,
+          "gema":"Elemental Weakness",
+          "id":"Metadata/Items/Gems/SkillGemElementalWeakness",
+          "nivel":22,
+          "tags":"AoE, Lightning, Cold, Fire, Duration, Curse, Repeatable"
+        }],
       "custoVida":0,
-      "dps":114940.29618855,
+      "dps":136718.71808841,
       "ehp":28021.747365683,
       "es":5376,
       "faltaAtributos":0,
@@ -1417,7 +1490,7 @@
           "raw":"Rarity: RARE\nGrilo Arma\nTrarthan Cannon\nItem Level: 82\nQuality: 20\nImplicits: 0\n160% increased Physical Damage\nAdds 39 to 73 Lightning Damage\n13% increased Attack Speed\n+3 to Level of all Projectile Skills",
           "slot":"Weapon 1"
         }],
-      "nota":19.844794301288,
+      "nota":20.018305748026,
       "ordem":[{
           "alvo":61403,
           "caminho":[59915,7741,42500,59881,28556,16489,10909,48401,61312,21280,28050,60505,65009,29517,32701,21746,43691,24647,56045,11604,17088,16387,51741,57821,31765,59538,47976,14446,61403],
@@ -1463,7 +1536,7 @@
         },{
           "alvo":56453,
           "caminho":[42750,37691,56453],
-          "ganho":0.10605587139896,
+          "ganho":0.10603008804398,
           "nome":"Killer Instinct",
           "tipo":"Notable"
         },{
@@ -1499,25 +1572,25 @@
         },{
           "alvo":44605,
           "caminho":[44605],
-          "ganho":0.077776446108299,
+          "ganho":0.077773957177399,
           "nome":"Guts and Glory",
           "tipo":"Notable"
         },{
           "alvo":327,
           "caminho":[58779,327],
-          "ganho":0.069101392989316,
+          "ganho":0.069101392989317,
           "nome":"Evasion and Energy Shield",
           "tipo":"Normal"
         },{
           "alvo":56493,
           "caminho":[43877,47895,56493],
-          "ganho":0.065407127311258,
+          "ganho":0.065407080407688,
           "nome":"Agile Succession",
           "tipo":"Notable"
         },{
           "alvo":35987,
           "caminho":[35987],
-          "ganho":0.09927501780264,
+          "ganho":0.09927505748735,
           "nome":"Blur",
           "tipo":"Notable"
         },{
@@ -1529,75 +1602,75 @@
         },{
           "alvo":15083,
           "caminho":[46554,62677,11736,18651,63863,8821,55554,22271,15083],
-          "ganho":0.016469753848468,
+          "ganho":0.016879222049594,
           "nome":"Power Conduction",
           "tipo":"Notable"
         },{
           "alvo":17044,
           "caminho":[59362,29009,5314,14543,49512,21560,44405,60878,17044],
-          "ganho":0.013034229437511,
+          "ganho":0.013317014886614,
           "nome":"Cold and Lightning Damage",
           "tipo":"Normal"
         },{
           "alvo":3823,
           "caminho":[46819,8616,57710,56935,60230,10192,3823],
-          "ganho":0.020732207009685,
+          "ganho":0.021003948313192,
           "nome":"Elemental Force",
           "tipo":"Notable"
         },{
           "alvo":55708,
           "caminho":[27785,36293,55708],
-          "ganho":0.078700043377443,
+          "ganho":0.079993172171567,
           "nome":"Electric Amplification",
-          "tipo":"Notable"
-        },{
-          "alvo":50795,
-          "caminho":[33053,4844,58013,50795],
-          "ganho":0.043528116793011,
-          "nome":"Careful Aim",
           "tipo":"Notable"
         },{
           "alvo":28975,
           "caminho":[26905,28975],
-          "ganho":0.041044768810863,
+          "ganho":0.043782348452796,
           "nome":"Pure Power",
           "tipo":"Notable"
         },{
-          "alvo":36931,
-          "caminho":[38676,27910,53938,36931],
-          "ganho":0.033018097043831,
-          "nome":"Concussive Attack",
+          "alvo":50795,
+          "caminho":[33053,4844,58013,50795],
+          "ganho":0.042268631261605,
+          "nome":"Careful Aim",
+          "tipo":"Notable"
+        },{
+          "alvo":7809,
+          "caminho":[25565,17420,18717,60483,7809],
+          "ganho":0.033407657824254,
+          "nome":"Wild Storm",
           "tipo":"Notable"
         },{
           "alvo":27875,
           "caminho":[54176,55463,27875],
-          "ganho":0.1360133044712,
+          "ganho":0.13649623402771,
           "nome":"General Electric",
           "tipo":"Notable"
         },{
           "alvo":30695,
           "caminho":[19808,30695],
-          "ganho":0.034361890211859,
+          "ganho":0.035430847383758,
           "nome":"Vile Wounds",
           "tipo":"Notable"
         },{
           "alvo":28992,
           "caminho":[13783,28992],
-          "ganho":0.041841193901362,
+          "ganho":0.042087091455411,
           "nome":"Honed Instincts",
           "tipo":"Notable"
         },{
           "alvo":37974,
           "caminho":[37974],
-          "ganho":0.031250466239644,
+          "ganho":0.031250466239641,
           "nome":"Energy Shield",
           "tipo":"Normal"
         },{
-          "alvo":25971,
-          "caminho":[50635,25971],
-          "ganho":0.025215114815763,
-          "nome":"Tenfold Attacks",
-          "tipo":"Notable"
+          "alvo":97,
+          "caminho":[97],
+          "ganho":0.022727973008827,
+          "nome":"Attack Speed",
+          "tipo":"Normal"
         },{
           "alvo":56349,
           "caminho":[56349],
@@ -1643,55 +1716,67 @@
           "tipo":"Notable"
         }],
       "pares":[{
-          "antes":19.843499203845,
-          "depois":19.773867077293,
+          "antes":19.827878396473,
+          "depois":19.763156984733,
           "efeitos":["rouba"],
           "ficou":false,
           "suporte":"Life Leech I"
         },{
-          "antes":19.843499203845,
-          "depois":19.753103952945,
+          "antes":19.827878396473,
+          "depois":19.7439506814,
           "efeitos":["maim"],
           "ficou":false,
           "suporte":"Maim"
         },{
-          "antes":19.843499203845,
-          "depois":19.773867077293,
-          "efeitos":["resist"],
+          "antes":19.827878396473,
+          "depois":19.763156984733,
+          "efeitos":["congela"],
           "ficou":false,
-          "suporte":"Enduring Impact I"
+          "suporte":"Freeze"
         }],
       "parte":1,
-      "principal":[10909,55554,42750,42500,33366,27910,58593,10131,34324,15343,58013,62677,61403,38676,47976,55463,26034,28992,14446,16489,12249,61312,37974,4844,56045,48401,14543,54176,50635,49512,21280,56493,37691,12761,36293,8821,32701,46819,17044,60878,59881,42805,30695,722,10944,36931,55708,28050,43691,60505,15775,13783,19355,8616,10192,17367,56935,19808,56453,3823,44405,11736,21560,43877,22271,47895,63863,50755,51741,59362,29009,55193,44605,33053,53938,62841,50795,21746,65009,28975,29517,5314,35987,17088,62230,46554,7741,327,26905,11604,28556,57710,56838,49356,18651,26598,59538,3251,16387,15083,56349,57821,60230,27875,27785,48736,59915,18314,24647,58779,25971,31765,60239],
+      "principal":[10909,55554,17420,42750,57821,56838,58593,56935,50755,58013,27785,61403,42500,47976,10131,22271,26034,14446,10944,34324,61312,37974,36293,56045,28992,48401,14543,12249,59881,49512,21280,54176,37691,12761,7809,8821,32701,46819,17044,16489,47895,42805,60878,722,4844,55708,28050,43691,30695,15775,13783,18717,8616,55463,17367,10192,62677,56453,3823,59538,44405,19808,19355,15343,11736,21560,56493,29517,59362,25565,62841,327,44605,33053,50795,60483,51741,65009,28975,55193,5314,35987,17088,62230,46554,7741,29009,26905,11604,21746,57710,60505,49356,18651,26598,63863,43877,3251,16387,15083,56349,60230,28556,27875,97,48736,59915,18314,24647,58779,33366,31765,60239],
       "req":{
         "Dex":86,
-        "Int":67,
+        "Int":157,
         "Str":86
       },
-      "suportes":["Lightning Attunement","Elemental Penetration","Elemental Armament II","Deliberation","Close Combat II"],
+      "semBuffs":{
+        "dps":113012.3129274,
+        "ehp":28021.747365683,
+        "nota":19.827878396473
+      },
+      "suportes":["Elemental Penetration","Elemental Armament II","Lightning Attunement","Deliberation","Close Combat II"],
       "tags":"Ammunition, Projectile, AoE, Lightning, Channelling",
       "variantes":{
-        "635":19007,
-        "30726":19496
+        "30726":52303,
+        "635":19007
       },
       "vida":1,
       "vida1":true
     },{
       "arma":"crossbow",
-      "ascensao":[13437,49874,34463,34566,42459,27144,50042,30726,45394,1276],
+      "ascensao":[42459,13437,27144,49874,34566,50042,34463,30726,45394,1276],
       "atr":{
         "Dex":86,
         "Int":32,
-        "Str":161
+        "Str":156
       },
       "atributos":{
         "Dex":7,
         "Int":0,
-        "Str":24
+        "Str":23
       },
+      "buffs":[{
+          "espirito":30,
+          "gema":"Ravenous Swarm",
+          "id":"Metadata/Items/Gems/SkillGemRavenousSwarm",
+          "nivel":10,
+          "tags":"Minion, Persistent, Physical, Chaos, Duration"
+        }],
       "custoVida":0,
-      "dps":76485.114685084,
-      "ehp":31941.70251783,
+      "dps":108495.29051274,
+      "ehp":26787.938295106,
       "es":0,
       "faltaAtributos":0,
       "gema":"High Velocity Rounds",
@@ -1702,59 +1787,53 @@
           "raw":"Rarity: RARE\nGrilo Arma\nTrarthan Cannon\nItem Level: 82\nQuality: 20\nImplicits: 0\n160% increased Physical Damage\nAdds 30 to 56 Physical Damage\n13% increased Attack Speed\n+3 to Level of all Projectile Skills",
           "slot":"Weapon 1"
         }],
-      "nota":19.542223720372,
+      "nota":19.751066727445,
       "ordem":[{
           "alvo":59915,
           "caminho":[59915],
-          "ganho":0.068570865375317,
+          "ganho":0.068949506712841,
           "nome":"Attack Damage",
           "tipo":"Normal"
         },{
-          "alvo":35743,
-          "caminho":[7741,42500,59881,54417,49657,58109,59281,1221,35743],
+          "alvo":59281,
+          "caminho":[7741,42500,59881,54417,49657,58109,59281],
           "ganho":0.032396765113015,
-          "nome":"Saqawal's Hide",
-          "tipo":"Notable"
+          "nome":"Armour and Evasion",
+          "tipo":"Normal"
         },{
           "alvo":4716,
           "caminho":[63526,48635,21755,24009,16744,24748,4716],
-          "ganho":0.040008414397294,
+          "ganho":0.040008414397293,
           "nome":"Afterimage",
           "tipo":"Notable"
         },{
-          "alvo":32354,
-          "caminho":[34433,32354],
+          "alvo":6626,
+          "caminho":[34433,32354,6626],
           "ganho":0.061624213433502,
-          "nome":"Defiance",
-          "tipo":"Notable"
+          "nome":"Armour and Evasion",
+          "tipo":"Normal"
         },{
           "alvo":9164,
           "caminho":[28370,14997,47856,32561,51825,9164],
-          "ganho":0.047832504089265,
+          "ganho":0.048079189364765,
           "nome":"Two Handed Damage",
           "tipo":"Normal"
         },{
           "alvo":25513,
           "caminho":[25513],
-          "ganho":0.11784987011692,
+          "ganho":0.11838072049504,
           "nome":"Overwhelm",
           "tipo":"Notable"
         },{
           "alvo":44605,
           "caminho":[44605],
-          "ganho":0.084560482983381,
+          "ganho":0.084718264528028,
           "nome":"Guts and Glory",
-          "tipo":"Notable"
-        },{
-          "alvo":62237,
-          "caminho":[62237],
-          "ganho":0.078265801116804,
-          "nome":"Saqawal's Talon",
           "tipo":"Notable"
         },{
           "alvo":13708,
           "caminho":[13708],
-          "ganho":0.048957553739761,
+          "ganho":0.048233815104105,
           "nome":"Curved Weapon",
           "tipo":"Notable"
         },{
@@ -1782,11 +1861,17 @@
           "nome":"Backup Plan",
           "tipo":"Notable"
         },{
-          "alvo":2843,
-          "caminho":[56978,21274,1019,21438,10998,61396,2843],
+          "alvo":49280,
+          "caminho":[49280],
+          "ganho":0.064489761989169,
+          "nome":"Armour and Evasion",
+          "tipo":"Normal"
+        },{
+          "alvo":61396,
+          "caminho":[56978,21274,1019,21438,10998,61396],
           "ganho":0.046005646064843,
-          "nome":"Tolerant Equipment",
-          "tipo":"Notable"
+          "nome":"Armour and Evasion",
+          "tipo":"Normal"
         },{
           "alvo":61309,
           "caminho":[24963,42169,61309],
@@ -1796,31 +1881,31 @@
         },{
           "alvo":9535,
           "caminho":[32555,9535],
-          "ganho":0.044300878496724,
+          "ganho":0.043967363192522,
           "nome":"Brinerot Ferocity",
           "tipo":"Notable"
         },{
           "alvo":31189,
           "caminho":[64665,51847,33974,31189],
-          "ganho":0.043653783800868,
+          "ganho":0.0437512537633,
           "nome":"Unexpected Finesse",
           "tipo":"Notable"
         },{
           "alvo":9085,
           "caminho":[39298,38814,17118,18923,9085],
-          "ganho":0.035571596472159,
+          "ganho":0.038698619402052,
           "nome":"Crimson Assault",
           "tipo":"Keystone"
         },{
           "alvo":17702,
           "caminho":[24922,34201,20952,17702],
-          "ganho":0.016263011097903,
+          "ganho":0.017472483820104,
           "nome":"Strength",
           "tipo":"Normal"
         },{
           "alvo":51048,
           "caminho":[51048],
-          "ganho":0.039294812401204,
+          "ganho":0.039293280423901,
           "nome":"Strength",
           "tipo":"Normal"
         },{
@@ -1832,134 +1917,152 @@
         },{
           "alvo":9020,
           "caminho":[58814,244,63731,37767,9020],
-          "ganho":0.03189752061742,
+          "ganho":0.031754739349138,
           "nome":"Giantslayer",
           "tipo":"Notable"
         },{
           "alvo":52354,
           "caminho":[52354],
-          "ganho":0.032949518776906,
+          "ganho":0.032971170110883,
           "nome":"Attack Damage",
           "tipo":"Normal"
         },{
           "alvo":41646,
           "caminho":[41646],
-          "ganho":0.028212976108244,
+          "ganho":0.029128677746039,
+          "nome":"Strength",
+          "tipo":"Normal"
+        },{
+          "alvo":61976,
+          "caminho":[61976],
+          "ganho":0.027439037788393,
           "nome":"Strength",
           "tipo":"Normal"
         },{
           "alvo":9736,
           "caminho":[61318,9736],
-          "ganho":0.027119401344127,
+          "ganho":0.027119404985552,
           "nome":"Insulated Treads",
           "tipo":"Notable"
         },{
-          "alvo":45037,
-          "caminho":[45037],
-          "ganho":0.035126577030187,
-          "nome":"Armour and Evasion",
-          "tipo":"Normal"
+          "alvo":62237,
+          "caminho":[1221,62237],
+          "ganho":0.037036418531043,
+          "nome":"Saqawal's Talon",
+          "tipo":"Notable"
         },{
-          "alvo":35359,
-          "caminho":[35359],
-          "ganho":0.023076142124136,
-          "nome":"Physical Damage",
-          "tipo":"Normal"
-        },{
-          "alvo":49379,
-          "caminho":[49379],
-          "ganho":0.022547800496504,
-          "nome":"Physical Damage",
-          "tipo":"Normal"
+          "alvo":35743,
+          "caminho":[35743],
+          "ganho":0.042281260782708,
+          "nome":"Saqawal's Hide",
+          "tipo":"Notable"
         },{
           "alvo":46296,
           "caminho":[27493,19342,46296],
-          "ganho":0.031472584280034,
+          "ganho":0.03269881215295,
           "nome":"Short Shot",
           "tipo":"Notable"
         },{
           "alvo":6596,
           "caminho":[6596],
-          "ganho":0.02985240910246,
+          "ganho":0.029852297542106,
           "nome":"Attack Speed",
           "tipo":"Normal"
         },{
           "alvo":41171,
           "caminho":[41171],
-          "ganho":0.028987014485594,
+          "ganho":0.028986909299988,
           "nome":"Attack Speed",
+          "tipo":"Normal"
+        },{
+          "alvo":50124,
+          "caminho":[50124],
+          "ganho":0.042037634539405,
+          "nome":"Armour and Evasion",
+          "tipo":"Normal"
+        },{
+          "alvo":35359,
+          "caminho":[35359],
+          "ganho":0.027630984220735,
+          "nome":"Physical Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":49379,
+          "caminho":[49379],
+          "ganho":0.026912801271074,
+          "nome":"Physical Damage",
           "tipo":"Normal"
         },{
           "alvo":5191,
           "caminho":[28142,46961,5191],
-          "ganho":0.025212051469619,
+          "ganho":0.025211993467977,
           "nome":"Bond of the Wolf",
           "tipo":"Notable"
         },{
-          "alvo":50124,
-          "caminho":[50124],
-          "ganho":0.03402538809835,
-          "nome":"Armour and Evasion",
-          "tipo":"Normal"
-        },{
           "alvo":16452,
           "caminho":[16452],
-          "ganho":0.030482097144471,
+          "ganho":0.030637124755895,
           "nome":"Physical Damage",
           "tipo":"Normal"
         },{
           "alvo":33613,
           "caminho":[33613],
-          "ganho":0.029538191612811,
+          "ganho":0.029677564486313,
           "nome":"Physical Damage",
           "tipo":"Normal"
         },{
+          "alvo":42981,
+          "caminho":[14091,23993,42981],
+          "ganho":0.025800548481264,
+          "nome":"Cruel Methods",
+          "tipo":"Notable"
+        },{
           "alvo":25619,
           "caminho":[55802,23702,63445,43562,25619],
-          "ganho":0.025749302308927,
+          "ganho":0.025749264235424,
           "nome":"Sand in the Eyes",
           "tipo":"Notable"
         },{
           "alvo":42354,
           "caminho":[3660,42354],
-          "ganho":0.03740893845484,
+          "ganho":0.034877843180723,
           "nome":"Quick Sand",
           "tipo":"Notable"
         },{
           "alvo":3717,
           "caminho":[3717],
-          "ganho":0.026681149630004,
+          "ganho":0.024979482085389,
           "nome":"Crossbow Damage",
           "tipo":"Normal"
         },{
           "alvo":57196,
           "caminho":[57196],
-          "ganho":0.025975909944499,
+          "ganho":0.024329764982042,
           "nome":"Physical Damage",
           "tipo":"Normal"
         },{
           "alvo":19998,
           "caminho":[19998],
-          "ganho":0.025331764962527,
+          "ganho":0.023773380026682,
           "nome":"Crossbow Damage",
           "tipo":"Normal"
         },{
           "alvo":44430,
           "caminho":[44430],
-          "ganho":0.024706777725591,
+          "ganho":0.023222222276289,
           "nome":"Crossbow Damage",
           "tipo":"Normal"
         },{
-          "alvo":51446,
-          "caminho":[2847,54099,23888,29399,51446],
-          "ganho":0.023231657040773,
-          "nome":"Leather Bound Gauntlets",
-          "tipo":"Notable"
+          "alvo":97,
+          "caminho":[97],
+          "ganho":0.019933891087007,
+          "nome":"Attack Speed",
+          "tipo":"Normal"
         },{
-          "alvo":35623,
-          "caminho":[35623],
-          "ganho":0.020982734237904,
-          "nome":"Armour applies to Elemental Damage and Deflection",
+          "alvo":14254,
+          "caminho":[14254],
+          "ganho":0.019544284793792,
+          "nome":"Attack Speed",
           "tipo":"Normal"
         }],
       "ordemAsc":[{
@@ -1971,13 +2074,13 @@
         },{
           "alvo":45394,
           "caminho":[45394],
-          "ganho":0.069021103850886,
+          "ganho":0.06902110385089,
           "nome":"Armour and Evasion",
           "tipo":"Normal"
         },{
           "alvo":49874,
           "caminho":[30726,27144,34566,49874],
-          "ganho":0.078891587886881,
+          "ganho":0.079044873000885,
           "nome":"Karui Artefacts",
           "tipo":"Normal"
         },{
@@ -1989,41 +2092,47 @@
         },{
           "alvo":42459,
           "caminho":[42459],
-          "ganho":0.031039159137435,
+          "ganho":0.030242784550571,
           "nome":"Attack Speed",
           "tipo":"Normal"
         }],
       "pares":[{
-          "antes":19.503325021387,
-          "depois":19.69128312529,
+          "antes":19.300791272359,
+          "depois":19.504618695298,
           "efeitos":["rouba"],
           "ficou":false,
           "suporte":"Life Leech I"
         },{
-          "antes":19.503325021387,
-          "depois":19.673567526442,
+          "antes":19.300791272359,
+          "depois":19.504618695298,
           "efeitos":["maim"],
           "ficou":false,
           "suporte":"Maim"
         },{
-          "antes":19.503325021387,
-          "depois":19.69128312529,
+          "antes":19.300791272359,
+          "depois":19.504618695298,
           "efeitos":["prende"],
           "ficou":false,
           "suporte":"Pin"
         }],
       "parte":1,
-      "principal":[51825,58814,2847,244,49657,25513,16744,63526,9535,2864,21274,1861,7628,24748,42500,61657,31189,65324,63445,21755,51048,4716,25619,21438,17750,47856,56978,1019,1221,19342,38814,5191,28142,34433,18923,43562,24922,9085,51847,62237,59881,54818,46402,9863,54417,45037,53853,56608,3660,32354,28370,9164,44605,37220,37767,9736,42169,27493,61396,14997,48635,63731,50124,10998,61309,6596,46961,35743,58109,51446,17955,24009,57196,49379,34201,658,17118,3191,54099,46296,35623,35359,64665,52354,24736,33974,32555,7741,13708,36170,24963,9020,39298,23888,59281,44430,41646,42354,17702,33613,55802,41171,16452,23702,19998,3717,59915,32561,61318,20952,15182,29399,2843],
+      "principal":[51825,63526,244,49657,25513,16744,23702,27493,33613,21274,1861,7628,24748,42500,23993,31189,65324,63445,47856,51048,5191,25619,21438,28142,39298,61657,56978,1019,2864,48635,38814,61318,34433,18923,41171,43562,6626,51847,62237,42981,59881,17750,46402,9863,35359,56608,44430,32354,28370,20952,53853,19342,37767,9736,42169,9164,61396,14997,37220,63731,10998,14091,6596,50124,46961,35743,58109,17955,9085,24009,57196,49280,34201,658,17118,3191,49379,46296,24922,33974,61976,52354,24736,32555,7741,14254,13708,36170,64665,24963,9020,61309,44605,59281,54417,41646,3717,17702,97,55802,19998,3660,16452,54818,42354,4716,59915,32561,1221,21755,15182,9535,58814],
       "req":{
         "Dex":86,
+        "Int":157,
         "Str":86
+      },
+      "semBuffs":{
+        "dps":84885.387362195,
+        "ehp":26787.938295106,
+        "nota":19.505664487021
       },
       "suportes":["Brutality II","Heft","Deliberation","Close Combat II","Heavy Projectiles II"],
       "tags":"Ammunition, Projectile, Physical, Duration, Payoff",
       "variantes":{
-        "30726":19496
+        "30726":49529
       },
-      "vida":2434,
+      "vida":2423,
       "vida1":false
     },{
       "arma":"crossbow",
@@ -2038,8 +2147,15 @@
         "Int":6,
         "Str":5
       },
+      "buffs":[{
+          "espirito":30,
+          "gema":"Ravenous Swarm",
+          "id":"Metadata/Items/Gems/SkillGemRavenousSwarm",
+          "nivel":10,
+          "tags":"Minion, Persistent, Physical, Chaos, Duration"
+        }],
       "custoVida":0,
-      "dps":63051.940252172,
+      "dps":80983.2555,
       "ehp":31630.661870321,
       "es":5226,
       "faltaAtributos":0,
@@ -2051,7 +2167,7 @@
           "raw":"Rarity: RARE\nGrilo Arma\nTrarthan Cannon\nItem Level: 82\nQuality: 20\nImplicits: 0\n160% increased Physical Damage\nAdds 30 to 56 Physical Damage\n13% increased Attack Speed\n+3 to Level of all Projectile Skills",
           "slot":"Weapon 1"
         }],
-      "nota":19.341261058662,
+      "nota":19.591541122915,
       "ordem":[{
           "alvo":61403,
           "caminho":[59915,7741,42500,59881,28556,16489,10909,48401,61312,21280,28050,60505,65009,29517,32701,21746,43691,24647,56045,11604,17088,16387,51741,57821,31765,59538,47976,14446,61403],
@@ -2347,14 +2463,19 @@
       "principal":[10909,26786,18818,42750,57821,56838,58593,10131,34324,58013,50755,61403,42500,56493,31765,26034,53150,14446,61312,13030,20831,33366,4844,56045,42250,48401,18314,47976,46782,60138,21280,39570,28556,12761,43877,38676,32701,14658,25971,37695,59881,42805,46402,722,27910,56349,53698,35987,43691,16387,15775,16489,36931,37220,17367,45012,18923,56453,11826,59538,20916,51741,60505,41017,17955,52695,26556,55193,7741,17726,44605,33053,29843,37691,29517,21746,65009,62841,17088,50795,53938,64462,62230,47895,61976,11813,327,62624,11604,36298,57230,8510,15343,49356,12253,26598,59657,3251,19355,30456,9085,48568,16484,28050,50635,48736,59915,12249,24647,58779,10944,49461,60239],
       "req":{
         "Dex":86,
-        "Int":67,
+        "Int":157,
         "Str":86
+      },
+      "semBuffs":{
+        "dps":63051.940252172,
+        "ehp":31630.661870321,
+        "nota":19.341261058662
       },
       "suportes":["Brutality II","Heft","Deliberation","Close Combat II","Rapid Attacks II"],
       "tags":"Ammunition, Projectile, Physical, Duration, Payoff",
       "variantes":{
-        "635":19007,
-        "30726":19496
+        "30726":49529,
+        "635":19007
       },
       "vida":1,
       "vida1":true
@@ -2423,7 +2544,7 @@
   },
   "nivel":90,
   "outroCaminho":{
-    "dps":114940.29618855,
+    "dps":136718.71808841,
     "ehp":28021.747365683,
     "es":5376,
     "gema":"Plasma Blast",
@@ -2595,11 +2716,15 @@
     "buffs":[{
         "espirito":60,
         "gema":"Elemental Conflux",
-        "nivel":58
+        "id":"Metadata/Items/Gems/SkillGemElementalConflux",
+        "nivel":58,
+        "tags":"Persistent, Lightning, Cold, Fire, Duration"
       },{
         "espirito":30,
         "gema":"Ravenous Swarm",
-        "nivel":10
+        "id":"Metadata/Items/Gems/SkillGemRavenousSwarm",
+        "nivel":10,
+        "tags":"Minion, Persistent, Physical, Chaos, Duration"
       }],
     "custoVida":0,
     "dps":97510.334844118,
@@ -3358,8 +3483,13 @@
     },
     "req":{
       "Dex":86,
-      "Int":5,
+      "Int":157,
       "Str":86
+    },
+    "semBuffs":{
+      "dps":97510.334844118,
+      "ehp":39324.367751275,
+      "nota":19.951423968618
     },
     "suportes":["Elemental Penetration","Lightning Attunement","Elemental Armament II","Deliberation","Close Combat II"],
     "tags":"Ammunition, Projectile, AoE, Lightning, Channelling",

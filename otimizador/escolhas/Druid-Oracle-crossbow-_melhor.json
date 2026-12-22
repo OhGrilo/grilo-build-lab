@@ -56,7 +56,7 @@
       "tags":"Melee, Slam, AoE, Duration, Payoff"
     }],
   "ascensao":"Oracle",
-  "calculadoEm":"2026-12-21",
+  "calculadoEm":"2026-12-22",
   "classe":"Druid",
   "conjunto2":{
     "melhor":{
@@ -152,20 +152,20 @@
           "raw":"Rarity: RARE\nGrilo Boots\nPadded Leggings\nItem Level: 82\nQuality: 20\nImplicits: 0\n+11 to maximum Life\n+5% to Fire Resistance\n+5% to Lightning Resistance\n12% increased Movement Speed\n+4 to Armour\n+2 to maximum Energy Shield\n11% increased Armour and Energy Shield",
           "slot":"Boots"
         },{
-          "base":"Golden Obi",
-          "raw":"Rarity: RARE\nGrilo Belt\nGolden Obi\nItem Level: 82\nQuality: 20\nImplicits: 0\n+13 to maximum Life\n+3% to Chaos Resistance\n+13 to Armour",
+          "base":"Linen Belt",
+          "raw":"Rarity: RARE\nGrilo Belt\nLinen Belt\nItem Level: 82\nQuality: 20\nImplicits: 0\n+13 to maximum Life\n+3% to Chaos Resistance\n+13 to Armour",
           "slot":"Belt"
         },{
-          "base":"Golden Hoop",
-          "raw":"Rarity: RARE\nGrilo Ring 1\nGolden Hoop\nItem Level: 82\nQuality: 20\nImplicits: 0\n+9 to maximum Life\n+5% to Fire Resistance\n+3% to Chaos Resistance",
+          "base":"Sapphire Ring",
+          "raw":"Rarity: RARE\nGrilo Ring 1\nSapphire Ring\nItem Level: 82\nQuality: 20\nImplicits: 0\n+9 to maximum Life\n+5% to Fire Resistance\n+3% to Chaos Resistance",
           "slot":"Ring 1"
         },{
-          "base":"Golden Hoop",
-          "raw":"Rarity: RARE\nGrilo Ring 2\nGolden Hoop\nItem Level: 82\nQuality: 20\nImplicits: 0\n+9 to maximum Life\n+5% to Cold Resistance\n+2% to Chaos Resistance",
+          "base":"Sapphire Ring",
+          "raw":"Rarity: RARE\nGrilo Ring 2\nSapphire Ring\nItem Level: 82\nQuality: 20\nImplicits: 0\n+9 to maximum Life\n+5% to Cold Resistance\n+2% to Chaos Resistance",
           "slot":"Ring 2"
         },{
-          "base":"Jade Amulet",
-          "raw":"Rarity: RARE\nGrilo Amulet\nJade Amulet\nItem Level: 82\nQuality: 20\nImplicits: 0\n+9 to maximum Life\n+5% to Lightning Resistance\n+8 to all Attributes",
+          "base":"Lapis Amulet",
+          "raw":"Rarity: RARE\nGrilo Amulet\nLapis Amulet\nItem Level: 82\nQuality: 20\nImplicits: 0\n+9 to maximum Life\n+5% to Lightning Resistance\n+8 to all Attributes",
           "slot":"Amulet"
         }],
       "habilidades":[{
@@ -324,8 +324,8 @@
           "raw":"Rarity: RARE\nGrilo Boots\nPelt Leggings\nItem Level: 82\nQuality: 20\nImplicits: 0\n+32 to maximum Life\n+16% to Fire Resistance\n+16% to Lightning Resistance\n16% increased Movement Speed\n+12 to Armour\n+5 to maximum Energy Shield\n32% increased Armour and Energy Shield",
           "slot":"Boots"
         },{
-          "base":"Forking Belt",
-          "raw":"Rarity: RARE\nGrilo Belt\nForking Belt\nItem Level: 82\nQuality: 20\nImplicits: 0\n+40 to maximum Life\n+10% to Chaos Resistance\n+40 to Armour",
+          "base":"Invoking Belt",
+          "raw":"Rarity: RARE\nGrilo Belt\nInvoking Belt\nItem Level: 82\nQuality: 20\nImplicits: 0\n+40 to maximum Life\n+10% to Chaos Resistance\n+40 to Armour",
           "slot":"Belt"
         },{
           "base":"Prismatic Ring",
@@ -663,11 +663,15 @@
       "buffs":[{
           "espirito":60,
           "gema":"Elemental Conflux",
-          "nivel":58
+          "id":"Metadata/Items/Gems/SkillGemElementalConflux",
+          "nivel":58,
+          "tags":"Persistent, Lightning, Cold, Fire, Duration"
         },{
           "espirito":30,
-          "gema":"Ravenous Swarm",
-          "nivel":10
+          "gema":"Scavenged Plating",
+          "id":"Metadata/Items/Gems/SkillGemScavengedPlating",
+          "nivel":10,
+          "tags":"Persistent, Physical, Duration"
         }],
       "custoVida":0,
       "dps":88021.091386778,
@@ -1173,6 +1177,7 @@
       "parte":1,
       "principal":[29432,37609,6006,6416,32597,11087,48581,48552,21081,30494,1546,6898,13537,2955,25745,51672,5728,49537,28800,50216,32474,21213,1502,55308,53123,24338,58651,49256,61977,55101,36994,32764,41129,12777,31290,15580,49357,38856,5777,28950,49153,14328,50084,49938,7777,12940,16596,45923,49455,30896,22873,27491,39710,1433,15969,64318,50104,872,7424,47168,65509,55933,4061,64083,43893,30979,59376,64357,32194,10260,37629,29611,11741,58016,50062,52319,18959,14342,46358,51821,2653,48305,14439,41768,42635,38105,31238,33730,41384,44733,44951,506,28002,61063,10452,5088,25570,45918,55888,63469,44299,12232,61471,31890,38535,31955,47931,50423,44495,49172,39131,38827,1878],
       "prova":{
+        "escolhas":[],
         "itens":[{
             "base":"Absent Amulet",
             "dano":-3.1,
@@ -1229,6 +1234,36 @@
             "slot":"Weapon 1"
           }],
         "pontos":[{
+            "abre":{
+              "dano":0,
+              "defesa":0,
+              "pontos":[5571]
+            },
+            "dano":0,
+            "defesa":0,
+            "id":11335,
+            "nome":"Passive Point"
+          },{
+            "abre":{
+              "dano":-2.9,
+              "defesa":0,
+              "pontos":[55135]
+            },
+            "dano":-0.9,
+            "defesa":0,
+            "id":378,
+            "nome":"Critical Hit Chance"
+          },{
+            "abre":{
+              "dano":0,
+              "defesa":0,
+              "pontos":[4197]
+            },
+            "dano":0,
+            "defesa":0,
+            "id":56505,
+            "nome":"Immobilisation Buildup"
+          },{
             "dano":0,
             "defesa":-2.2,
             "id":34313,
@@ -1244,6 +1279,21 @@
             "id":55135,
             "nome":"Forced Outcome"
           },{
+            "abre":{
+              "dano":-2.9,
+              "defesa":-2.4,
+              "pontos":[34313,378,55135]
+            },
+            "dano":0,
+            "defesa":0,
+            "id":25092,
+            "nome":"Critical Damage Bonus on You"
+          },{
+            "abre":{
+              "dano":-27.4,
+              "defesa":0,
+              "pontos":[53910,37778,49153,12683,11428,49929,54289,17894,18081,11160,37888,49769,3896,16947,56890,39857,45400,6088,34940,16615,64139,57002,7553,3281,50908,14432,26228,27096,12940,20963,479,60014,36408,64239,45422,56466,13468,58197,57079,8723,18972,52115]
+            },
             "dano":0,
             "defesa":0,
             "id":5571,
@@ -1378,8 +1428,13 @@
       },
       "req":{
         "Dex":86,
-        "Int":67,
-        "Str":104
+        "Int":157,
+        "Str":157
+      },
+      "semBuffs":{
+        "dps":88021.091386778,
+        "ehp":26029.629400648,
+        "nota":19.518966442453
       },
       "suportes":["Elemental Penetration","Shock","Lightning Attunement","Elemental Armament II","Deliberation"],
       "tags":"Ammunition, Projectile, AoE, Lightning, Channelling",
@@ -1399,8 +1454,27 @@
         "Int":2,
         "Str":13
       },
+      "buffs":[{
+          "espirito":60,
+          "gema":"Elemental Conflux",
+          "id":"Metadata/Items/Gems/SkillGemElementalConflux",
+          "nivel":58,
+          "tags":"Persistent, Lightning, Cold, Fire, Duration"
+        },{
+          "espirito":0,
+          "gema":"Despair",
+          "id":"Metadata/Items/Gems/SkillGemDespair",
+          "nivel":31,
+          "tags":"AoE, Chaos, Duration, Curse, Repeatable"
+        },{
+          "espirito":30,
+          "gema":"Scavenged Plating",
+          "id":"Metadata/Items/Gems/SkillGemScavengedPlating",
+          "nivel":10,
+          "tags":"Persistent, Physical, Duration"
+        }],
       "custoVida":0,
-      "dps":81298.562815334,
+      "dps":98505.211898942,
       "ehp":30124.348699089,
       "es":7694,
       "faltaAtributos":0,
@@ -1412,7 +1486,7 @@
           "raw":"Rarity: RARE\nGrilo Arma\nTrarthan Cannon\nItem Level: 82\nQuality: 20\nImplicits: 0\n160% increased Physical Damage\nAdds 39 to 73 Lightning Damage\n13% increased Attack Speed\n+3 to Level of all Projectile Skills",
           "slot":"Weapon 1"
         }],
-      "nota":19.556393714736,
+      "nota":19.748372686775,
       "ordem":[{
           "alvo":61403,
           "caminho":[13855,64370,53396,10156,59795,3041,53697,47555,39886,56935,57710,39037,11672,47177,8569,46034,41029,25557,4059,10382,48736,61403],
@@ -1654,14 +1728,315 @@
       "principal":[11672,37609,6416,4059,19203,56935,50755,21081,30494,61403,30896,58651,2955,25745,49153,47177,49537,29763,10382,28800,32474,506,1502,39886,53123,51821,21213,49256,61977,55888,59093,32764,64370,12777,3823,61471,60230,49938,5777,53697,56349,43721,10192,5703,9141,32194,38535,25557,13855,15580,50062,39710,4140,59795,5088,39037,39423,8569,28002,15408,9642,3041,49357,5728,10131,41029,47555,10260,14342,38856,11160,10156,33722,58016,46034,62230,62436,6744,1546,54297,2653,14439,41768,24993,16596,29611,33730,55308,64357,517,23382,11087,57710,13748,47931,31290,14666,53396,3251,19355,12232,3215,31890,42635,28950,48736,11741,4725,49172,39131,48030,38827,2254],
       "req":{
         "Dex":86,
-        "Int":67,
-        "Str":104
+        "Int":157,
+        "Str":157
+      },
+      "semBuffs":{
+        "dps":81298.562815334,
+        "ehp":30124.348699089,
+        "nota":19.556393714736
       },
       "suportes":["Elemental Penetration","Lightning Attunement","Shock","Deliberation","Elemental Armament II"],
       "tags":"Ammunition, Projectile, AoE, Lightning, Channelling",
       "variantes":[],
       "vida":1,
       "vida1":true
+    },{
+      "arma":"crossbow",
+      "ascensao":[11335,378,25092,56505,4197,55135,34313,5571],
+      "atr":{
+        "Dex":87,
+        "Int":69,
+        "Str":166
+      },
+      "atributos":{
+        "Dex":11,
+        "Int":4,
+        "Str":25
+      },
+      "buffs":[{
+          "espirito":60,
+          "gema":"Elemental Conflux",
+          "id":"Metadata/Items/Gems/SkillGemElementalConflux",
+          "nivel":58,
+          "tags":"Persistent, Lightning, Cold, Fire, Duration"
+        },{
+          "espirito":30,
+          "gema":"Scavenged Plating",
+          "id":"Metadata/Items/Gems/SkillGemScavengedPlating",
+          "nivel":10,
+          "tags":"Persistent, Physical, Duration"
+        }],
+      "custoVida":0,
+      "dps":100268.65257346,
+      "ehp":24220.238831097,
+      "es":4292,
+      "faltaAtributos":0,
+      "gema":"Plasma Blast",
+      "id":"Metadata/Items/Gems/SkillGemPlasmaBlast",
+      "itens":[{
+          "base":"Trarthan Cannon",
+          "nivel":65,
+          "raw":"Rarity: RARE\nGrilo Arma\nTrarthan Cannon\nItem Level: 82\nQuality: 20\nImplicits: 0\n160% increased Physical Damage\nAdds 39 to 73 Lightning Damage\n13% increased Attack Speed\n+3 to Level of all Projectile Skills",
+          "slot":"Weapon 1"
+        }],
+      "nota":19.506516966668,
+      "ordem":[{
+          "alvo":62677,
+          "caminho":[13855,64370,53396,10156,59795,3041,53697,47555,39886,56935,57710,8616,46819,14543,5314,29009,59362,62677],
+          "ganho":0,
+          "nome":"Strength",
+          "tipo":"Normal"
+        },{
+          "alvo":3823,
+          "caminho":[60230,10192,3823],
+          "ganho":0.096770302035524,
+          "nome":"Elemental Force",
+          "tipo":"Notable"
+        },{
+          "alvo":28950,
+          "caminho":[28950],
+          "ganho":0.07986861885405,
+          "nome":"Bastion of the Forest",
+          "tipo":"Notable"
+        },{
+          "alvo":62230,
+          "caminho":[46554,50816,37974,62230],
+          "ganho":0.072041940760295,
+          "nome":"Patient Barrier",
+          "tipo":"Notable"
+        },{
+          "alvo":55708,
+          "caminho":[11736,18651,63863,27785,36293,55708],
+          "ganho":0.068855725634692,
+          "nome":"Electric Amplification",
+          "tipo":"Notable"
+        },{
+          "alvo":32597,
+          "caminho":[12777,32597],
+          "ganho":0.063510527582161,
+          "nome":"Armour and Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":54521,
+          "caminho":[45885,54521],
+          "ganho":0.056935535532869,
+          "nome":"Dexterity",
+          "tipo":"Normal"
+        },{
+          "alvo":23382,
+          "caminho":[47168,50104,44495,23382],
+          "ganho":0.023298587627989,
+          "nome":"Dexterity",
+          "tipo":"Normal"
+        },{
+          "alvo":5728,
+          "caminho":[59093,4140,33722,47931,32474,55888,49256,14439,5728],
+          "ganho":0.026257535171871,
+          "nome":"Ancient Aegis",
+          "tipo":"Notable"
+        },{
+          "alvo":39710,
+          "caminho":[39131,11741,30494,39710],
+          "ganho":0.031086133473173,
+          "nome":"Intelligence",
+          "tipo":"Normal"
+        },{
+          "alvo":58016,
+          "caminho":[5088,49537,58016],
+          "ganho":0.099128207955258,
+          "nome":"All Natural",
+          "tipo":"Notable"
+        },{
+          "alvo":45918,
+          "caminho":[48552,31238,45918],
+          "ganho":0.085075152997445,
+          "nome":"Mind Over Matter",
+          "tipo":"Keystone"
+        },{
+          "alvo":18959,
+          "caminho":[10452,1878,14328,18959],
+          "ganho":0.064167432527275,
+          "nome":"Ruinic Helm",
+          "tipo":"Notable"
+        },{
+          "alvo":50062,
+          "caminho":[51821,6416,506,64357,50062],
+          "ganho":0.057773634096547,
+          "nome":"Barrier of Venarius",
+          "tipo":"Notable"
+        },{
+          "alvo":64083,
+          "caminho":[25570,64083],
+          "ganho":0.04366406766361,
+          "nome":"Lightning Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":12940,
+          "caminho":[12940],
+          "ganho":0.050881365338303,
+          "nome":"Cower Before the First Ones",
+          "tipo":"Notable"
+        },{
+          "alvo":14342,
+          "caminho":[14342],
+          "ganho":0.049197929492827,
+          "nome":"Armour and Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":21213,
+          "caminho":[31290,37609,21213],
+          "ganho":0.048501101355729,
+          "nome":"Cirel of Tarth's Light",
+          "tipo":"Notable"
+        },{
+          "alvo":49357,
+          "caminho":[6744,49357],
+          "ganho":0.039129819876392,
+          "nome":"Strength",
+          "tipo":"Normal"
+        },{
+          "alvo":44951,
+          "caminho":[58651,5777,44951],
+          "ganho":0.043531468727779,
+          "nome":"Armour and Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":44299,
+          "caminho":[13537,49455,44299],
+          "ganho":0.07332999186893,
+          "nome":"Enhanced Barrier",
+          "tipo":"Notable"
+        },{
+          "alvo":12232,
+          "caminho":[12232],
+          "ganho":0.04052613685224,
+          "nome":"Channelling Damage and Defences",
+          "tipo":"Normal"
+        },{
+          "alvo":38535,
+          "caminho":[16596,38535],
+          "ganho":0.036379071515398,
+          "nome":"Stormcharged",
+          "tipo":"Notable"
+        },{
+          "alvo":1546,
+          "caminho":[38856,21081,25745,31890,38827,1546],
+          "ganho":0.054676556512635,
+          "nome":"Spiral into Depression",
+          "tipo":"Notable"
+        },{
+          "alvo":1502,
+          "caminho":[11087,42635,1502],
+          "ganho":0.052995496793124,
+          "nome":"Draiocht Cleansing",
+          "tipo":"Notable"
+        },{
+          "alvo":12992,
+          "caminho":[296,12992],
+          "ganho":0.045600374274304,
+          "nome":"Lightning Penetration",
+          "tipo":"Normal"
+        },{
+          "alvo":2344,
+          "caminho":[16485,2344],
+          "ganho":0.048424112127522,
+          "nome":"Dimensional Weakspot",
+          "tipo":"Notable"
+        },{
+          "alvo":49153,
+          "caminho":[49938,15580,61977,61471,49153],
+          "ganho":0.045167454133492,
+          "nome":"Comradery",
+          "tipo":"Notable"
+        },{
+          "alvo":28975,
+          "caminho":[8821,26905,28975],
+          "ganho":0.039582742178252,
+          "nome":"Pure Power",
+          "tipo":"Notable"
+        },{
+          "alvo":31955,
+          "caminho":[65509,41384,51672,31955],
+          "ganho":0.034114668677563,
+          "nome":"Voll's Protection",
+          "tipo":"Notable"
+        },{
+          "alvo":872,
+          "caminho":[872],
+          "ganho":0.052976687010357,
+          "nome":"Channelling Defences",
+          "tipo":"Normal"
+        },{
+          "alvo":47759,
+          "caminho":[47759],
+          "ganho":0,
+          "nome":"Whispers of Doom",
+          "pacote":"maldicao",
+          "tipo":"Keystone"
+        }],
+      "ordemAsc":[{
+          "alvo":34313,
+          "caminho":[25092,34313],
+          "ganho":0.015076543617067,
+          "nome":"The Lesser Harm",
+          "tipo":"Notable"
+        },{
+          "alvo":55135,
+          "caminho":[378,55135],
+          "ganho":0.013611376655721,
+          "nome":"Forced Outcome",
+          "tipo":"Notable"
+        },{
+          "alvo":4197,
+          "caminho":[56505,4197],
+          "ganho":0,
+          "nome":"Converging Paths",
+          "tipo":"Notable"
+        },{
+          "alvo":5571,
+          "caminho":[11335,5571],
+          "ganho":0,
+          "nome":"The Unseen Path",
+          "tipo":"Notable"
+        }],
+      "pacote":"maldicao",
+      "pares":[{
+          "antes":19.279839110803,
+          "depois":19.289148053942,
+          "efeitos":["expRaio"],
+          "ficou":false,
+          "suporte":"Lightning Exposure"
+        },{
+          "antes":19.279839110803,
+          "depois":19.326986945129,
+          "efeitos":["prende"],
+          "ficou":false,
+          "suporte":"Pin"
+        },{
+          "antes":19.279839110803,
+          "depois":19.326986945129,
+          "efeitos":["expFrio"],
+          "ficou":false,
+          "suporte":"Cold Exposure"
+        }],
+      "parte":1,
+      "principal":[11736,37609,6416,32597,59795,47555,53396,48552,21081,30494,1546,23382,13537,12940,25745,49153,5728,49537,49357,54521,32474,21213,47759,10192,64083,47931,14543,49256,61977,55888,28950,64370,12777,8821,3823,60230,31290,5777,53697,49938,14328,44299,49455,39886,55708,16596,38535,872,63863,5088,18651,8616,4140,46819,1878,50104,27785,57710,47168,65509,56935,50816,3041,1502,42635,39710,29009,506,64357,10156,33722,11087,296,58016,11741,6744,14342,12992,31238,28975,15580,5314,14439,37974,62230,46554,2344,51672,41384,26905,59362,18959,10452,50062,51821,45885,25570,45918,36293,62677,13855,12232,61471,31890,59093,31955,38856,16485,44495,58651,39131,38827,44951],
+      "req":{
+        "Dex":86,
+        "Int":157,
+        "Str":157
+      },
+      "semBuffs":{
+        "dps":83188.566878588,
+        "ehp":24220.238831097,
+        "nota":19.319775825919
+      },
+      "suportes":["Lightning Attunement","Shock","Elemental Armament II","Deliberation","Close Combat II"],
+      "tags":"Ammunition, Projectile, AoE, Lightning, Channelling",
+      "variantes":[],
+      "vida":2123,
+      "vida1":false
     },{
       "arma":"crossbow",
       "ascensao":[11335,5571,34313,4197,378,15275,56505,25092],
@@ -1675,8 +2050,27 @@
         "Int":2,
         "Str":11
       },
+      "buffs":[{
+          "espirito":30,
+          "gema":"Scavenged Plating",
+          "id":"Metadata/Items/Gems/SkillGemScavengedPlating",
+          "nivel":10,
+          "tags":"Persistent, Physical, Duration"
+        },{
+          "espirito":30,
+          "gema":"Withering Presence",
+          "id":"Metadata/Items/Gems/SkillGemWitheringPresence",
+          "nivel":10,
+          "tags":"Persistent, Aura, Chaos, Duration"
+        },{
+          "espirito":0,
+          "gema":"Despair",
+          "id":"Metadata/Items/Gems/SkillGemDespair",
+          "nivel":31,
+          "tags":"AoE, Chaos, Duration, Curse, Repeatable"
+        }],
       "custoVida":0,
-      "dps":53868.669517888,
+      "dps":74290.140962479,
       "ehp":29822.718506724,
       "es":7952,
       "faltaAtributos":0,
@@ -1688,7 +2082,7 @@
           "raw":"Rarity: RARE\nGrilo Arma\nTrarthan Cannon\nItem Level: 82\nQuality: 20\nImplicits: 0\n160% increased Physical Damage\nAdds 30 to 56 Physical Damage\n13% increased Attack Speed\n+3 to Level of all Projectile Skills",
           "slot":"Weapon 1"
         }],
-      "nota":19.136770304015,
+      "nota":19.458194413419,
       "ordem":[{
           "alvo":61403,
           "caminho":[13855,64370,53396,10156,59795,3041,53697,47555,39886,56935,57710,39037,11672,47177,8569,46034,41029,25557,4059,10382,48736,61403],
@@ -1948,8 +2342,13 @@
       "principal":[11672,14082,34415,59795,4059,32597,56935,19426,21081,30494,1546,61905,21568,48387,25745,49153,47177,56547,10382,32474,506,6416,8831,5728,41645,51821,517,49256,61977,55888,31955,32764,64370,12777,11741,61471,6088,49357,61403,5777,53697,12778,31890,56349,47931,28446,19162,10131,25557,47555,50062,39886,39710,39037,15408,57710,2254,55422,8569,36408,65509,50084,54640,3041,9642,44951,41384,58651,25337,64357,32859,6744,21809,33722,34143,46034,61811,41029,14342,50184,46069,38856,62230,14439,15114,15443,21213,10156,50755,44452,11248,31290,15580,50574,12189,37609,14666,53396,3251,19355,13855,3215,49938,6490,28950,48736,50423,34990,62436,39131,48030,38827,51672],
       "req":{
         "Dex":86,
-        "Int":67,
-        "Str":104
+        "Int":157,
+        "Str":157
+      },
+      "semBuffs":{
+        "dps":53868.669517888,
+        "ehp":29822.718506724,
+        "nota":19.136770304015
       },
       "suportes":["Brutality II","Heft","Deliberation","Close Combat II","Rapid Attacks II"],
       "tags":"Ammunition, Projectile, Physical, Duration, Payoff",
@@ -1969,8 +2368,27 @@
         "Int":5,
         "Str":12
       },
+      "buffs":[{
+          "espirito":30,
+          "gema":"Scavenged Plating",
+          "id":"Metadata/Items/Gems/SkillGemScavengedPlating",
+          "nivel":10,
+          "tags":"Persistent, Physical, Duration"
+        },{
+          "espirito":30,
+          "gema":"Withering Presence",
+          "id":"Metadata/Items/Gems/SkillGemWitheringPresence",
+          "nivel":10,
+          "tags":"Persistent, Aura, Chaos, Duration"
+        },{
+          "espirito":0,
+          "gema":"Despair",
+          "id":"Metadata/Items/Gems/SkillGemDespair",
+          "nivel":31,
+          "tags":"AoE, Chaos, Duration, Curse, Repeatable"
+        }],
       "custoVida":0,
-      "dps":54054.823545179,
+      "dps":72369.285607213,
       "ehp":25852.219775228,
       "es":4757,
       "faltaAtributos":0,
@@ -1982,7 +2400,7 @@
           "raw":"Rarity: RARE\nGrilo Arma\nTrarthan Cannon\nItem Level: 82\nQuality: 20\nImplicits: 0\n160% increased Physical Damage\nAdds 30 to 56 Physical Damage\n13% increased Attack Speed\n+3 to Level of all Projectile Skills",
           "slot":"Weapon 1"
         }],
-      "nota":19.019084820309,
+      "nota":19.310863333718,
       "ordem":[{
           "alvo":50084,
           "caminho":[50084],
@@ -2242,8 +2660,13 @@
       "principal":[29432,60241,37609,6006,6416,32597,21081,48552,1823,30494,1546,38827,13537,2955,25745,18822,5728,28800,54521,32474,506,6088,37629,53123,36994,12189,49256,61977,55888,47931,32764,28950,12777,11741,12940,15580,49357,28002,5777,49938,56547,14328,55101,61471,44951,32194,45923,65509,1433,50062,21213,39710,27491,55933,1878,50104,40276,7424,47168,21549,59362,4061,10156,43893,30979,18959,6744,50184,64357,32859,41384,29611,33722,44733,55308,61811,15114,14342,31238,32745,34143,48305,14439,58183,38105,41768,46069,46358,44452,52319,10452,58016,21809,51672,36408,45885,25570,45918,50084,19162,44299,49455,38856,31890,31290,31955,51821,50423,44495,58651,39131,6898,49153],
       "req":{
         "Dex":86,
-        "Int":67,
-        "Str":104
+        "Int":157,
+        "Str":157
+      },
+      "semBuffs":{
+        "dps":54054.823545179,
+        "ehp":25852.219775228,
+        "nota":19.019084820309
       },
       "suportes":["Brutality II","Heft","Deliberation","Close Combat II","Rapid Attacks II"],
       "tags":"Ammunition, Projectile, Physical, Duration, Payoff",
@@ -2315,7 +2738,7 @@
   },
   "nivel":90,
   "outroCaminho":{
-    "dps":81298.562815334,
+    "dps":98505.211898942,
     "ehp":30124.348699089,
     "es":7694,
     "gema":"Plasma Blast",
@@ -2488,11 +2911,15 @@
     "buffs":[{
         "espirito":60,
         "gema":"Elemental Conflux",
-        "nivel":58
+        "id":"Metadata/Items/Gems/SkillGemElementalConflux",
+        "nivel":58,
+        "tags":"Persistent, Lightning, Cold, Fire, Duration"
       },{
         "espirito":30,
-        "gema":"Ravenous Swarm",
-        "nivel":10
+        "gema":"Scavenged Plating",
+        "id":"Metadata/Items/Gems/SkillGemScavengedPlating",
+        "nivel":10,
+        "tags":"Persistent, Physical, Duration"
       }],
     "custoVida":0,
     "dps":88021.091386778,
@@ -3249,8 +3676,13 @@
     },
     "req":{
       "Dex":86,
-      "Int":67,
-      "Str":104
+      "Int":157,
+      "Str":157
+    },
+    "semBuffs":{
+      "dps":88021.091386778,
+      "ehp":26029.629400648,
+      "nota":19.518966442453
     },
     "suportes":["Elemental Penetration","Shock","Lightning Attunement","Elemental Armament II","Deliberation"],
     "tags":"Ammunition, Projectile, AoE, Lightning, Channelling",

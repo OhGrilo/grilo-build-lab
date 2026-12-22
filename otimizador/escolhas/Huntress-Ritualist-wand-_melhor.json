@@ -56,7 +56,7 @@
       "tags":"Projectile, AoE, Fire, Duration, Repeatable"
     }],
   "ascensao":"Ritualist",
-  "calculadoEm":"2026-12-21",
+  "calculadoEm":"2026-12-22",
   "classe":"Huntress",
   "conjunto2":{
     "melhor":{
@@ -164,8 +164,8 @@
           "raw":"Rarity: RARE\nGrilo Ring 2\nSapphire Ring\nItem Level: 82\nQuality: 20\nImplicits: 0\n+9 to maximum Life\n+5% to Cold Resistance\n+2% to Chaos Resistance",
           "slot":"Ring 2"
         },{
-          "base":"Jade Amulet",
-          "raw":"Rarity: RARE\nGrilo Amulet\nJade Amulet\nItem Level: 82\nQuality: 20\nImplicits: 0\n+9 to maximum Life\n+5% to Lightning Resistance\n+8 to all Attributes",
+          "base":"Amber Amulet",
+          "raw":"Rarity: RARE\nGrilo Amulet\nAmber Amulet\nItem Level: 82\nQuality: 20\nImplicits: 0\n+9 to maximum Life\n+5% to Lightning Resistance\n+8 to all Attributes",
           "slot":"Amulet"
         }],
       "habilidades":[{
@@ -334,8 +334,8 @@
           "raw":"Rarity: RARE\nGrilo Boots\nLizardscale Boots\nItem Level: 82\nQuality: 20\nImplicits: 0\n+32 to maximum Life\n+16% to Fire Resistance\n+16% to Lightning Resistance\n16% increased Movement Speed\n+24 to Evasion Rating\n32% increased Evasion Rating",
           "slot":"Boots"
         },{
-          "base":"Forking Belt",
-          "raw":"Rarity: RARE\nGrilo Belt\nForking Belt\nItem Level: 82\nQuality: 20\nImplicits: 0\n+40 to maximum Life\n+10% to Chaos Resistance",
+          "base":"Invoking Belt",
+          "raw":"Rarity: RARE\nGrilo Belt\nInvoking Belt\nItem Level: 82\nQuality: 20\nImplicits: 0\n+40 to maximum Life\n+10% to Chaos Resistance",
           "slot":"Belt"
         },{
           "base":"Prismatic Ring",
@@ -668,11 +668,19 @@
       "buffs":[{
           "espirito":60,
           "gema":"Elemental Conflux",
-          "nivel":58
+          "id":"Metadata/Items/Gems/SkillGemElementalConflux",
+          "nivel":58,
+          "tags":"Persistent, Lightning, Cold, Fire, Duration"
+        },{
+          "espirito":0,
+          "gema":"Elemental Weakness",
+          "id":"Metadata/Items/Gems/SkillGemElementalWeakness",
+          "nivel":22,
+          "tags":"AoE, Lightning, Cold, Fire, Duration, Curse, Repeatable"
         }],
       "custoVida":0,
       "dps":34753.4,
-      "dpsComBuffs":41705.4,
+      "dpsComBuffs":47392.5,
       "ehp":36211.062821306,
       "ehpComBuffs":36211.062821306,
       "es":8521,
@@ -972,6 +980,7 @@
       "parte":1,
       "principal":[29432,45319,6006,21336,57821,56838,10131,50755,48552,1040,61403,41012,13537,11366,26034,16460,14446,37619,24647,54521,32474,44495,47976,56045,47931,21568,14543,30494,49256,55101,26135,44872,12761,23450,11741,44299,46819,46628,33254,42805,31746,32845,45918,43893,19936,558,27491,49363,62984,17366,8616,23091,17367,57710,50104,29479,2335,24825,34324,4061,11392,290,14342,43746,56651,59362,34136,63021,29611,41768,58016,44733,15782,13411,51741,48198,62841,5314,31238,19125,34331,17088,62230,46554,53975,47168,29009,29361,11604,62677,19355,59538,55104,45885,19715,1433,15975,3251,16387,49455,56349,5702,55888,38143,28982,48736,39515,12249,62603,39131,39228,31765,11248],
       "prova":{
+        "escolhas":[],
         "itens":[{
             "base":"Absent Amulet",
             "dano":0,
@@ -1034,16 +1043,61 @@
             "slot":"Weapon 2"
           }],
         "pontos":[{
+            "abre":{
+              "dano":0,
+              "defesa":-8,
+              "pontos":[34785,3223,7068]
+            },
+            "dano":0,
+            "defesa":0,
+            "id":42017,
+            "nome":"Reduced Spirit"
+          },{
             "dano":0,
             "defesa":0,
             "id":4891,
             "nome":"Intricate Sigils"
+          },{
+            "abre":{
+              "dano":0,
+              "defesa":-8,
+              "pontos":[7068]
+            },
+            "dano":0,
+            "defesa":-0.2,
+            "id":3223,
+            "nome":"Attributes"
           },{
             "dano":0,
             "defesa":-7.8,
             "id":7068,
             "nome":"Mystic Attunement"
           },{
+            "dano":0,
+            "defesa":0,
+            "id":11776,
+            "nome":"Physical Damage"
+          },{
+            "abre":{
+              "dano":0,
+              "defesa":0,
+              "pontos":[4891]
+            },
+            "dano":0,
+            "defesa":0,
+            "id":60859,
+            "nome":"Charm Charges"
+          },{
+            "dano":0,
+            "defesa":0,
+            "id":22661,
+            "nome":"Movement Speed"
+          },{
+            "abre":{
+              "dano":0,
+              "defesa":-8,
+              "pontos":[3223,7068]
+            },
             "dano":0,
             "defesa":0,
             "id":34785,
@@ -1155,9 +1209,626 @@
         "Dex":67,
         "Int":157
       },
+      "semBuffs":{
+        "dps":34753.4,
+        "ehp":36211.062821306,
+        "nota":18.853779517214
+      },
       "statSet":1,
       "suportes":["Considered Casting","Concentrated Area","Hourglass","Elemental Focus","Controlled Destruction"],
       "tags":"AoE, Sustained, Fire, Duration, Repeatable, Storm",
+      "variantes":[],
+      "vida":1,
+      "vida1":true
+    },{
+      "arma":"wand",
+      "ascensao":[42017,4891,3223,11776,60859,7068,22661,34785],
+      "atr":{
+        "Dex":129,
+        "Int":163,
+        "Str":137
+      },
+      "atributos":{
+        "Dex":13,
+        "Int":20,
+        "Str":19
+      },
+      "buffs":[{
+          "espirito":0,
+          "gema":"Elemental Weakness",
+          "id":"Metadata/Items/Gems/SkillGemElementalWeakness",
+          "nivel":22,
+          "tags":"AoE, Lightning, Cold, Fire, Duration, Curse, Repeatable"
+        },{
+          "espirito":60,
+          "gema":"Elemental Conflux",
+          "id":"Metadata/Items/Gems/SkillGemElementalConflux",
+          "nivel":58,
+          "tags":"Persistent, Lightning, Cold, Fire, Duration"
+        },{
+          "espirito":0,
+          "gema":"Despair",
+          "id":"Metadata/Items/Gems/SkillGemDespair",
+          "nivel":31,
+          "tags":"AoE, Chaos, Duration, Curse, Repeatable"
+        }],
+      "custoVida":0,
+      "dps":39545.907795432,
+      "ehp":28478.488709721,
+      "es":961,
+      "faltaAtributos":0,
+      "gema":"Firestorm",
+      "id":"Metadata/Items/Gems/SkillGemFirestorm",
+      "itens":[{
+          "base":"Dueling Wand",
+          "nivel":61,
+          "raw":"Rarity: RARE\nGrilo Arma\nDueling Wand\nItem Level: 82\nQuality: 20\nImplicits: 0\n+2 to Level of all Spell Skills\n100% increased Spell Damage\n14% increased Cast Speed",
+          "slot":"Weapon 1"
+        },{
+          "base":"Tasalian Focus",
+          "nivel":80,
+          "raw":"Rarity: RARE\nGrilo Secundária\nTasalian Focus\nItem Level: 82\nQuality: 20\nImplicits: 0\n60% increased Spell Damage\n+60 to maximum Energy Shield",
+          "slot":"Weapon 2"
+        }],
+      "nota":18.790794315653,
+      "ordem":[{
+          "alvo":62677,
+          "caminho":[56651,38143,43746,16460,24825,29479,34136,13411,5702,24647,56045,61196,58329,31950,8569,46034,41029,25557,4059,10382,48736,3251,10131,46554,62677],
+          "ganho":0,
+          "nome":"Strength",
+          "tipo":"Normal"
+        },{
+          "alvo":53941,
+          "caminho":[62841,53941],
+          "ganho":0.078389047585818,
+          "nome":"Shimmering",
+          "tipo":"Notable"
+        },{
+          "alvo":21336,
+          "caminho":[48198,15975,62984,21336],
+          "ganho":0.065454111568508,
+          "nome":"Evasion and Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":17367,
+          "caminho":[17367],
+          "ganho":0.068226563234323,
+          "nome":"Evasion and Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":17366,
+          "caminho":[29361,17366],
+          "ganho":0.0572848931927,
+          "nome":"Evasion and Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":51891,
+          "caminho":[61403,14446,47976,49976,62936,51891],
+          "ganho":0.052357316466849,
+          "nome":"Lucidity",
+          "tipo":"Notable"
+        },{
+          "alvo":722,
+          "caminho":[59538,31765,722],
+          "ganho":0.003900680603274,
+          "nome":"Intelligence",
+          "tipo":"Normal"
+        },{
+          "alvo":9405,
+          "caminho":[15775,30808,14267,15671,48773,44776,1841,9405],
+          "ganho":0.021443972704178,
+          "nome":"Evasion",
+          "tipo":"Normal"
+        },{
+          "alvo":3209,
+          "caminho":[59720,3209],
+          "ganho":0.069456668023691,
+          "nome":"Evasion",
+          "tipo":"Normal"
+        },{
+          "alvo":27705,
+          "caminho":[27705],
+          "ganho":0.040130083152865,
+          "nome":"Dexterity",
+          "tipo":"Normal"
+        },{
+          "alvo":14539,
+          "caminho":[14539],
+          "ganho":0.085383384952808,
+          "nome":"Deflection and Evasion",
+          "tipo":"Normal"
+        },{
+          "alvo":51707,
+          "caminho":[38728,51707],
+          "ganho":0.093001282656703,
+          "nome":"Enhanced Reflexes",
+          "tipo":"Notable"
+        },{
+          "alvo":34324,
+          "caminho":[57821,26034,42805,56838,34324],
+          "ganho":0.064375470999271,
+          "nome":"Spectral Ward",
+          "tipo":"Notable"
+        },{
+          "alvo":49356,
+          "caminho":[15343,60239,49356],
+          "ganho":0.087383863260338,
+          "nome":"First Principle of the Hollow",
+          "tipo":"Notable"
+        },{
+          "alvo":60692,
+          "caminho":[55507,22359,60692],
+          "ganho":0.045074733944549,
+          "nome":"Echoing Flames",
+          "tipo":"Notable"
+        },{
+          "alvo":2335,
+          "caminho":[45319,26135,2335],
+          "ganho":0.038130207343431,
+          "nome":"Turn the Clock Forward",
+          "tipo":"Notable"
+        },{
+          "alvo":35564,
+          "caminho":[55041,35564],
+          "ganho":0.033262174206616,
+          "nome":"Turn the Clock Back",
+          "tipo":"Notable"
+        },{
+          "alvo":26556,
+          "caminho":[58692,26556],
+          "ganho":0.024970290066314,
+          "nome":"Deflection and Energy Shield Delay",
+          "tipo":"Normal"
+        },{
+          "alvo":30562,
+          "caminho":[24165,8908,13711,30562],
+          "ganho":0.023013966396988,
+          "nome":"Inner Faith",
+          "tipo":"Notable"
+        },{
+          "alvo":19715,
+          "caminho":[59362,45885,23091,63021,39228,62603,19715],
+          "ganho":0.036307680010126,
+          "nome":"Cremation",
+          "tipo":"Notable"
+        },{
+          "alvo":50104,
+          "caminho":[54521,47168,50104],
+          "ganho":0.010545171303332,
+          "nome":"Dexterity",
+          "tipo":"Normal"
+        },{
+          "alvo":59657,
+          "caminho":[59657],
+          "ganho":0.092404619334832,
+          "nome":"First Teachings of the Keeper",
+          "tipo":"Notable"
+        },{
+          "alvo":49363,
+          "caminho":[44495,48552,31238,1433,15782,46628,49363],
+          "ganho":0.058092989535338,
+          "nome":"Wildsurge Incantation",
+          "tipo":"Keystone"
+        },{
+          "alvo":10029,
+          "caminho":[44872,22949,44783,19277,10029],
+          "ganho":0.020462885541856,
+          "nome":"Repulsion",
+          "tipo":"Notable"
+        },{
+          "alvo":13693,
+          "caminho":[11248,21568,1040,19936,290,37619,34331,13693],
+          "ganho":0.013916381148804,
+          "nome":"Rhythm of Ice",
+          "tipo":"Notable"
+        },{
+          "alvo":37876,
+          "caminho":[37876],
+          "ganho":0.021551784464787,
+          "nome":"Spell Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":45918,
+          "caminho":[45918],
+          "ganho":0.060780957077757,
+          "nome":"Mind Over Matter",
+          "tipo":"Keystone"
+        },{
+          "alvo":47759,
+          "caminho":[47759],
+          "ganho":0,
+          "nome":"Whispers of Doom",
+          "pacote":"maldicao",
+          "tipo":"Keystone"
+        }],
+      "ordemAsc":[{
+          "alvo":7068,
+          "caminho":[42017,34785,3223,7068],
+          "ganho":0.079421502702631,
+          "nome":"Mystic Attunement",
+          "tipo":"Notable"
+        },{
+          "alvo":4891,
+          "caminho":[60859,4891],
+          "ganho":0,
+          "nome":"Intricate Sigils",
+          "tipo":"Notable"
+        },{
+          "alvo":11776,
+          "caminho":[11776],
+          "ganho":0,
+          "nome":"Physical Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":22661,
+          "caminho":[22661],
+          "ganho":0,
+          "nome":"Movement Speed",
+          "tipo":"Normal"
+        }],
+      "pacote":"maldicao",
+      "pares":[{
+          "antes":18.17281495022,
+          "depois":18.425397940383,
+          "efeitos":["expFogo"],
+          "ficou":false,
+          "suporte":"Fire Exposure"
+        },{
+          "antes":18.17281495022,
+          "depois":18.425397940383,
+          "efeitos":["atordoado"],
+          "ficou":false,
+          "suporte":"Concussive Spells"
+        },{
+          "antes":18.17281495022,
+          "depois":18.425397940383,
+          "efeitos":["congela"],
+          "ficou":false,
+          "suporte":"Freeze"
+        }],
+      "parte":1,
+      "principal":[48773,58329,51891,21336,4059,57821,56838,15343,10131,34324,58692,61403,21568,8569,23091,16460,14446,1841,1040,10382,54521,51707,34136,47759,53941,39228,30562,47976,24647,26034,37619,35564,44872,59538,25557,722,38143,59720,63021,9405,61196,26135,3209,11248,46628,15975,1433,44783,49363,62984,17366,60692,15775,17367,49976,50104,29479,47168,24825,45885,14539,48198,290,13411,24165,56651,59362,42805,27705,22949,55041,43746,46034,62936,37876,31238,34331,30808,62841,55507,10029,62677,41029,46554,14267,31950,8908,29361,13693,26556,2335,44776,49356,19936,19277,45918,59657,3251,15782,22359,62603,5702,15671,48552,45319,48736,38728,44495,19715,56045,13711,31765,60239],
+      "req":{
+        "Dex":121,
+        "Int":157
+      },
+      "semBuffs":{
+        "dps":27322.339575546,
+        "ehp":28478.488709721,
+        "nota":18.421048075641
+      },
+      "statSet":1,
+      "suportes":["Considered Casting","Concentrated Area","Extraction","Hourglass","Controlled Destruction"],
+      "tags":"AoE, Sustained, Fire, Duration, Repeatable, Storm",
+      "variantes":[],
+      "vida":2227,
+      "vida1":false
+    },{
+      "arma":"wand",
+      "ascensao":[42017,4891,3223,7068,11776,60859,22661,34785],
+      "atr":{
+        "Dex":68,
+        "Int":269,
+        "Str":49
+      },
+      "atributos":{
+        "Dex":2,
+        "Int":41,
+        "Str":0
+      },
+      "buffs":[{
+          "espirito":30,
+          "gema":"Scavenged Plating",
+          "id":"Metadata/Items/Gems/SkillGemScavengedPlating",
+          "nivel":10,
+          "tags":"Persistent, Physical, Duration"
+        }],
+      "custoVida":0,
+      "dps":25365.536625,
+      "ehp":35959.265972483,
+      "es":8900,
+      "faltaAtributos":0,
+      "gema":"Bone Cage",
+      "id":"Metadata/Items/Gems/SkillGemBoneCage",
+      "itens":[{
+          "base":"Dueling Wand",
+          "nivel":61,
+          "raw":"Rarity: RARE\nGrilo Arma\nDueling Wand\nItem Level: 82\nQuality: 20\nImplicits: 0\n+2 to Level of all Spell Skills\n100% increased Spell Damage\n14% increased Cast Speed",
+          "slot":"Weapon 1"
+        },{
+          "base":"Tasalian Focus",
+          "nivel":80,
+          "raw":"Rarity: RARE\nGrilo Secundária\nTasalian Focus\nItem Level: 82\nQuality: 20\nImplicits: 0\n60% increased Spell Damage\n+60 to maximum Energy Shield",
+          "slot":"Weapon 2"
+        }],
+      "nota":18.568253783916,
+      "ordem":[{
+          "alvo":61403,
+          "caminho":[56651,38143,43746,16460,24825,29479,34136,13411,5702,24647,56045,11604,17088,16387,51741,57821,31765,59538,47976,14446,61403],
+          "ganho":0,
+          "nome":"Strength",
+          "tipo":"Normal"
+        },{
+          "alvo":17367,
+          "caminho":[17367],
+          "ganho":0.21119150045076,
+          "nome":"Evasion and Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":42805,
+          "caminho":[26034,42805],
+          "ganho":0.18266926485998,
+          "nome":"Evasion and Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":12249,
+          "caminho":[12761,12249],
+          "ganho":0.16571125991651,
+          "nome":"Evasion and Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":62984,
+          "caminho":[48198,15975,62984],
+          "ganho":0.14633802196806,
+          "nome":"Mindful Awareness",
+          "tipo":"Notable"
+        },{
+          "alvo":56838,
+          "caminho":[56838],
+          "ganho":0.12709984283662,
+          "nome":"Evasion and Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":21336,
+          "caminho":[21336],
+          "ganho":0.12243469914121,
+          "nome":"Evasion and Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":29361,
+          "caminho":[29361],
+          "ganho":0.11922204457402,
+          "nome":"Evasion and Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":62841,
+          "caminho":[62841],
+          "ganho":0.11585069559937,
+          "nome":"Evasion and Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":17366,
+          "caminho":[17366],
+          "ganho":0.14411065599865,
+          "nome":"Evasion and Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":34324,
+          "caminho":[34324],
+          "ganho":0.09192811326484,
+          "nome":"Spectral Ward",
+          "tipo":"Notable"
+        },{
+          "alvo":62230,
+          "caminho":[48736,3251,10131,50755,19355,62230],
+          "ganho":0.065576258346649,
+          "nome":"Patient Barrier",
+          "tipo":"Notable"
+        },{
+          "alvo":6006,
+          "caminho":[46554,62677,59362,45885,54521,47168,6006],
+          "ganho":0.01154979407942,
+          "nome":"Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":57178,
+          "caminho":[50104,32745,40276,60241,57178],
+          "ganho":0.029396933402307,
+          "nome":"Spell Critical Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":10295,
+          "caminho":[44495,23382,17505,52106,10295],
+          "ganho":0.025380028599472,
+          "nome":"Overzealous",
+          "tipo":"Notable"
+        },{
+          "alvo":47931,
+          "caminho":[59093,4140,33722,47931],
+          "ganho":0.028546550513827,
+          "nome":"Intelligence",
+          "tipo":"Normal"
+        },{
+          "alvo":58183,
+          "caminho":[58183],
+          "ganho":0.11655139600422,
+          "nome":"Ossification",
+          "tipo":"Notable"
+        },{
+          "alvo":44299,
+          "caminho":[38105,44299],
+          "ganho":0.074121534938152,
+          "nome":"Enhanced Barrier",
+          "tipo":"Notable"
+        },{
+          "alvo":60138,
+          "caminho":[57230,52695,60138],
+          "ganho":0.046254208814766,
+          "nome":"Stylebender",
+          "tipo":"Notable"
+        },{
+          "alvo":49220,
+          "caminho":[49220],
+          "ganho":0.042005576254436,
+          "nome":"Flow Like Water",
+          "tipo":"Notable"
+        },{
+          "alvo":14958,
+          "caminho":[61196,13419,14958],
+          "ganho":0.040400942892838,
+          "nome":"Critical Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":17548,
+          "caminho":[17548],
+          "ganho":0.038927751187154,
+          "nome":"Moment of Truth",
+          "tipo":"Notable"
+        },{
+          "alvo":61905,
+          "caminho":[61905],
+          "ganho":0.033602974210037,
+          "nome":"Physical Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":12778,
+          "caminho":[12778],
+          "ganho":0.032547044086112,
+          "nome":"Physical Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":2335,
+          "caminho":[45319,26135,2335],
+          "ganho":0.030597701806821,
+          "nome":"Turn the Clock Forward",
+          "tipo":"Notable"
+        },{
+          "alvo":44223,
+          "caminho":[44223],
+          "ganho":0.027369627837956,
+          "nome":"Critical Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":48565,
+          "caminho":[4725,49593,34493,65328,48565],
+          "ganho":0.027163914886831,
+          "nome":"Bringer of Order",
+          "tipo":"Notable"
+        },{
+          "alvo":17254,
+          "caminho":[51416,26596,17254],
+          "ganho":0.026449288472473,
+          "nome":"Spell Haste",
+          "tipo":"Notable"
+        },{
+          "alvo":13537,
+          "caminho":[13537],
+          "ganho":0.025108742459558,
+          "nome":"Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":37974,
+          "caminho":[37974],
+          "ganho":0.024243424606755,
+          "nome":"Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":35564,
+          "caminho":[55041,35564],
+          "ganho":0.023802232860504,
+          "nome":"Turn the Clock Back",
+          "tipo":"Notable"
+        },{
+          "alvo":49455,
+          "caminho":[49455],
+          "ganho":0.023628549349176,
+          "nome":"Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":45918,
+          "caminho":[48552,31238,45918],
+          "ganho":0.022743432599396,
+          "nome":"Mind Over Matter",
+          "tipo":"Keystone"
+        },{
+          "alvo":34233,
+          "caminho":[32545,34233],
+          "ganho":0.024694679902169,
+          "nome":"Flow State",
+          "tipo":"Notable"
+        },{
+          "alvo":27491,
+          "caminho":[1433,44733,29432,4061,27491],
+          "ganho":0.020611067324786,
+          "nome":"Heavy Buffer",
+          "tipo":"Notable"
+        },{
+          "alvo":32507,
+          "caminho":[36994,7424,11679,61042,37608,57555,52973,12851,32507],
+          "ganho":0.016243866973256,
+          "nome":"Cut to the Bone",
+          "tipo":"Notable"
+        },{
+          "alvo":44372,
+          "caminho":[44372],
+          "ganho":0.023724130084954,
+          "nome":"Spell Damage and Cast Speed",
+          "tipo":"Normal"
+        },{
+          "alvo":56349,
+          "caminho":[56349],
+          "ganho":0,
+          "nome":"Chaos Inoculation",
+          "tipo":"Keystone"
+        }],
+      "ordemAsc":[{
+          "alvo":7068,
+          "caminho":[42017,34785,3223,7068],
+          "ganho":0.095524953902125,
+          "nome":"Mystic Attunement",
+          "tipo":"Notable"
+        },{
+          "alvo":11776,
+          "caminho":[11776],
+          "ganho":0.063224464757569,
+          "nome":"Physical Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":4891,
+          "caminho":[60859,4891],
+          "ganho":0,
+          "nome":"Intricate Sigils",
+          "tipo":"Notable"
+        },{
+          "alvo":22661,
+          "caminho":[22661],
+          "ganho":0,
+          "nome":"Movement Speed",
+          "tipo":"Normal"
+        }],
+      "pares":[{
+          "antes":18.206295242186,
+          "depois":18.274584552083,
+          "efeitos":["congela"],
+          "ficou":false,
+          "suporte":"Freeze"
+        },{
+          "antes":18.206295242186,
+          "depois":18.274584552083,
+          "efeitos":["eletrocuta"],
+          "ficou":false,
+          "suporte":"Electrocute"
+        },{
+          "antes":18.206295242186,
+          "depois":18.274584552083,
+          "efeitos":["atordoado"],
+          "ficou":false,
+          "suporte":"Concussive Spells"
+        }],
+      "parte":1,
+      "principal":[29432,60241,45319,6006,21336,49593,57821,56838,10131,50755,48552,61403,61905,34136,51416,26034,16460,57230,34233,27491,23382,65328,14446,13411,34493,17548,14958,44495,54521,4725,35564,60138,34324,12761,59093,38143,55041,57178,56349,42805,26135,12778,16387,47168,32507,45918,11679,62677,32545,17366,36994,4140,17367,47931,50104,37608,29479,59538,24825,43746,4061,48198,37974,32745,52695,56651,59362,47976,11604,26596,58183,33722,44733,62984,40276,51741,17505,31238,49220,44223,62230,13419,17088,38105,46554,62841,56045,2335,29361,10295,48565,19355,61196,45885,52973,1433,15975,3251,44299,49455,12851,5702,52106,57555,13537,48736,17254,12249,24647,7424,44372,31765,61042],
+      "req":{
+        "Dex":67,
+        "Int":157,
+        "Str":157
+      },
+      "semBuffs":{
+        "dps":19214.871616834,
+        "ehp":35959.265972483,
+        "nota":18.29227700466
+      },
+      "suportes":["Concentrated Area","Pure Brutality","Deliberation","Heft","Considered Casting"],
+      "tags":"AoE, Physical, Duration, Nova, Repeatable, Bone",
       "variantes":[],
       "vida":1,
       "vida1":true
@@ -1174,8 +1845,21 @@
         "Int":24,
         "Str":3
       },
+      "buffs":[{
+          "espirito":60,
+          "gema":"Elemental Conflux",
+          "id":"Metadata/Items/Gems/SkillGemElementalConflux",
+          "nivel":58,
+          "tags":"Persistent, Lightning, Cold, Fire, Duration"
+        },{
+          "espirito":0,
+          "gema":"Despair",
+          "id":"Metadata/Items/Gems/SkillGemDespair",
+          "nivel":31,
+          "tags":"AoE, Chaos, Duration, Curse, Repeatable"
+        }],
       "custoVida":0,
-      "dps":24203.912230861,
+      "dps":29321.183213716,
       "ehp":29820.35760046,
       "es":181,
       "faltaAtributos":0,
@@ -1192,7 +1876,7 @@
           "raw":"Rarity: RARE\nGrilo Secundária\nTasalian Focus\nItem Level: 82\nQuality: 20\nImplicits: 0\n60% increased Spell Damage\n+60 to maximum Energy Shield",
           "slot":"Weapon 2"
         }],
-      "nota":18.336694967325,
+      "nota":18.528483705847,
       "ordem":[{
           "alvo":20831,
           "caminho":[13828,1140,15507,48401,35987,29843,20831],
@@ -1492,6 +2176,11 @@
         "Dex":121,
         "Int":157
       },
+      "semBuffs":{
+        "dps":24203.912230861,
+        "ehp":29820.35760046,
+        "nota":18.336694967325
+      },
       "statSet":1,
       "suportes":["Considered Casting","Concentrated Area","Extraction","Hourglass","Controlled Destruction"],
       "tags":"AoE, Sustained, Fire, Duration, Repeatable, Storm",
@@ -1500,21 +2189,28 @@
       "vida1":false
     },{
       "arma":"wand",
-      "ascensao":[42017,4891,3223,7068,11776,60859,22661,34785],
+      "ascensao":[42017,4891,7068,11776,34785,60859,22661,3223],
       "atr":{
-        "Dex":68,
-        "Int":269,
-        "Str":49
+        "Dex":125,
+        "Int":158,
+        "Str":39
       },
       "atributos":{
-        "Dex":2,
-        "Int":41,
+        "Dex":13,
+        "Int":23,
         "Str":0
       },
+      "buffs":[{
+          "espirito":30,
+          "gema":"Scavenged Plating",
+          "id":"Metadata/Items/Gems/SkillGemScavengedPlating",
+          "nivel":10,
+          "tags":"Persistent, Physical, Duration"
+        }],
       "custoVida":0,
-      "dps":19214.871616834,
-      "ehp":35959.265972483,
-      "es":8900,
+      "dps":15025.323492187,
+      "ehp":26045.801231916,
+      "es":181,
       "faltaAtributos":0,
       "gema":"Bone Cage",
       "id":"Metadata/Items/Gems/SkillGemBoneCage",
@@ -1529,246 +2225,246 @@
           "raw":"Rarity: RARE\nGrilo Secundária\nTasalian Focus\nItem Level: 82\nQuality: 20\nImplicits: 0\n60% increased Spell Damage\n+60 to maximum Energy Shield",
           "slot":"Weapon 2"
         }],
-      "nota":18.29227700466,
+      "nota":17.75167903852,
       "ordem":[{
-          "alvo":61403,
-          "caminho":[56651,38143,43746,16460,24825,29479,34136,13411,5702,24647,56045,11604,17088,16387,51741,57821,31765,59538,47976,14446,61403],
-          "ganho":0,
-          "nome":"Strength",
-          "tipo":"Normal"
-        },{
-          "alvo":17367,
-          "caminho":[17367],
-          "ganho":0.21119150045076,
-          "nome":"Evasion and Energy Shield",
-          "tipo":"Normal"
-        },{
-          "alvo":42805,
-          "caminho":[26034,42805],
-          "ganho":0.18266926485998,
-          "nome":"Evasion and Energy Shield",
-          "tipo":"Normal"
-        },{
-          "alvo":12249,
-          "caminho":[12761,12249],
-          "ganho":0.16571125991651,
-          "nome":"Evasion and Energy Shield",
-          "tipo":"Normal"
-        },{
-          "alvo":62984,
-          "caminho":[48198,15975,62984],
-          "ganho":0.14633802196806,
-          "nome":"Mindful Awareness",
+          "alvo":20831,
+          "caminho":[13828,1140,15507,48401,35987,29843,20831],
+          "ganho":0.042489867449151,
+          "nome":"Catlike Agility",
           "tipo":"Notable"
         },{
-          "alvo":56838,
-          "caminho":[56838],
-          "ganho":0.12709984283662,
-          "nome":"Evasion and Energy Shield",
+          "alvo":9085,
+          "caminho":[10909,16489,48568,26786,42250,16484,18923,9085],
+          "ganho":0.029944423628369,
+          "nome":"Crimson Assault",
+          "tipo":"Keystone"
+        },{
+          "alvo":43431,
+          "caminho":[17118,38814,43431],
+          "ganho":0.085847631981139,
+          "nome":"Deflection",
           "tipo":"Normal"
         },{
-          "alvo":21336,
-          "caminho":[21336],
-          "ganho":0.12243469914121,
-          "nome":"Evasion and Energy Shield",
+          "alvo":32555,
+          "caminho":[32555],
+          "ganho":0.074080577388088,
+          "nome":"Deflection",
           "tipo":"Normal"
         },{
-          "alvo":29361,
-          "caminho":[29361],
-          "ganho":0.11922204457402,
-          "nome":"Evasion and Energy Shield",
+          "alvo":24963,
+          "caminho":[24963],
+          "ganho":0.098377539447995,
+          "nome":"Deflection",
           "tipo":"Normal"
         },{
-          "alvo":62841,
-          "caminho":[62841],
-          "ganho":0.11585069559937,
-          "nome":"Evasion and Energy Shield",
-          "tipo":"Normal"
-        },{
-          "alvo":17366,
-          "caminho":[17366],
-          "ganho":0.14411065599865,
-          "nome":"Evasion and Energy Shield",
-          "tipo":"Normal"
-        },{
-          "alvo":34324,
-          "caminho":[34324],
-          "ganho":0.09192811326484,
-          "nome":"Spectral Ward",
+          "alvo":2843,
+          "caminho":[21274,1019,21438,10998,61396,2843],
+          "ganho":0.036411065690729,
+          "nome":"Tolerant Equipment",
           "tipo":"Notable"
         },{
-          "alvo":62230,
-          "caminho":[48736,3251,10131,50755,19355,62230],
-          "ganho":0.065576258346649,
-          "nome":"Patient Barrier",
+          "alvo":4716,
+          "caminho":[56978,56608,21755,24009,16744,24748,4716],
+          "ganho":0.049088581004009,
+          "nome":"Afterimage",
           "tipo":"Notable"
         },{
-          "alvo":6006,
-          "caminho":[46554,62677,59362,45885,54521,47168,6006],
-          "ganho":0.01154979407942,
-          "nome":"Energy Shield",
+          "alvo":9736,
+          "caminho":[61318,9736],
+          "ganho":0.047924402702712,
+          "nome":"Insulated Treads",
+          "tipo":"Notable"
+        },{
+          "alvo":17955,
+          "caminho":[46402,37220,17955],
+          "ganho":0.10607573748367,
+          "nome":"Careful Consideration",
+          "tipo":"Notable"
+        },{
+          "alvo":32354,
+          "caminho":[34433,32354],
+          "ganho":0.068615994250658,
+          "nome":"Defiance",
+          "tipo":"Notable"
+        },{
+          "alvo":51299,
+          "caminho":[6626,46475,51299],
+          "ganho":0.010131006835364,
+          "nome":"Dexterity",
           "tipo":"Normal"
         },{
-          "alvo":57178,
-          "caminho":[50104,32745,40276,60241,57178],
-          "ganho":0.029396933402307,
-          "nome":"Spell Critical Damage",
-          "tipo":"Normal"
-        },{
-          "alvo":10295,
-          "caminho":[44495,23382,17505,52106,10295],
-          "ganho":0.025380028599472,
-          "nome":"Overzealous",
-          "tipo":"Notable"
-        },{
-          "alvo":47931,
-          "caminho":[59093,4140,33722,47931],
-          "ganho":0.028546550513827,
-          "nome":"Intelligence",
-          "tipo":"Normal"
-        },{
-          "alvo":58183,
-          "caminho":[58183],
-          "ganho":0.11655139600422,
-          "nome":"Ossification",
-          "tipo":"Notable"
-        },{
-          "alvo":44299,
-          "caminho":[38105,44299],
-          "ganho":0.074121534938152,
-          "nome":"Enhanced Barrier",
-          "tipo":"Notable"
-        },{
-          "alvo":60138,
-          "caminho":[57230,52695,60138],
-          "ganho":0.046254208814766,
-          "nome":"Stylebender",
-          "tipo":"Notable"
-        },{
-          "alvo":49220,
-          "caminho":[49220],
-          "ganho":0.042005576254436,
-          "nome":"Flow Like Water",
-          "tipo":"Notable"
-        },{
-          "alvo":14958,
-          "caminho":[61196,13419,14958],
-          "ganho":0.040400942892838,
-          "nome":"Critical Damage",
-          "tipo":"Normal"
-        },{
-          "alvo":17548,
-          "caminho":[17548],
-          "ganho":0.038927751187154,
-          "nome":"Moment of Truth",
-          "tipo":"Notable"
-        },{
-          "alvo":61905,
-          "caminho":[61905],
-          "ganho":0.033602974210037,
+          "alvo":976,
+          "caminho":[35265,31903,37258,28304,21762,32314,34291,976],
+          "ganho":0.016466547376832,
           "nome":"Physical Damage",
           "tipo":"Normal"
         },{
-          "alvo":12778,
-          "caminho":[12778],
-          "ganho":0.032547044086112,
+          "alvo":36298,
+          "caminho":[61976,36298],
+          "ganho":0.039586833171452,
+          "nome":"Ailment Effect",
+          "tipo":"Normal"
+        },{
+          "alvo":48889,
+          "caminho":[7526,49993,40632,48889],
+          "ganho":0.041729929927045,
+          "nome":"Deflection",
+          "tipo":"Normal"
+        },{
+          "alvo":3893,
+          "caminho":[64434,3893],
+          "ganho":0.043402077096847,
+          "nome":"Evasion",
+          "tipo":"Normal"
+        },{
+          "alvo":2200,
+          "caminho":[2200],
+          "ganho":0.030249828429383,
+          "nome":"Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":35689,
+          "caminho":[35689],
+          "ganho":0.029234505528656,
+          "nome":"Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":24736,
+          "caminho":[37612,13279,61657,45808,35623,24736],
+          "ganho":0.028034917470325,
+          "nome":"Knight of Chitus",
+          "tipo":"Notable"
+        },{
+          "alvo":9863,
+          "caminho":[3191,9863],
+          "ganho":0.031700933986613,
+          "nome":"Knight of Izaro",
+          "tipo":"Notable"
+        },{
+          "alvo":14394,
+          "caminho":[14340,58109,59281,14394],
+          "ganho":0.027243859150548,
+          "nome":"Armour and Evasion",
+          "tipo":"Normal"
+        },{
+          "alvo":35743,
+          "caminho":[35743],
+          "ganho":0.025028940207164,
+          "nome":"Saqawal's Hide",
+          "tipo":"Notable"
+        },{
+          "alvo":65322,
+          "caminho":[15182,65322],
+          "ganho":0.023331411344673,
+          "nome":"Bleeding Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":33613,
+          "caminho":[33613],
+          "ganho":0.034077222657277,
           "nome":"Physical Damage",
           "tipo":"Normal"
         },{
-          "alvo":2335,
-          "caminho":[45319,26135,2335],
-          "ganho":0.030597701806821,
-          "nome":"Turn the Clock Forward",
+          "alvo":62237,
+          "caminho":[1221,62237],
+          "ganho":0.022343147452094,
+          "nome":"Saqawal's Talon",
           "tipo":"Notable"
         },{
-          "alvo":44223,
-          "caminho":[44223],
-          "ganho":0.027369627837956,
+          "alvo":26319,
+          "caminho":[26319],
+          "ganho":0.022110321068165,
           "nome":"Critical Damage",
           "tipo":"Normal"
         },{
-          "alvo":48565,
-          "caminho":[4725,49593,34493,65328,48565],
-          "ganho":0.027163914886831,
-          "nome":"Bringer of Order",
-          "tipo":"Notable"
-        },{
-          "alvo":17254,
-          "caminho":[51416,26596,17254],
-          "ganho":0.026449288472473,
-          "nome":"Spell Haste",
-          "tipo":"Notable"
-        },{
-          "alvo":13537,
-          "caminho":[13537],
-          "ganho":0.025108742459558,
-          "nome":"Energy Shield",
+          "alvo":30990,
+          "caminho":[30990],
+          "ganho":0.02163825547899,
+          "nome":"Critical Hit Damage",
           "tipo":"Normal"
         },{
-          "alvo":37974,
-          "caminho":[37974],
-          "ganho":0.024243424606755,
-          "nome":"Energy Shield",
+          "alvo":16452,
+          "caminho":[24922,34201,20952,35359,49379,16452],
+          "ganho":0.013103230703757,
+          "nome":"Physical Damage",
           "tipo":"Normal"
         },{
-          "alvo":35564,
-          "caminho":[55041,35564],
-          "ganho":0.023802232860504,
-          "nome":"Turn the Clock Back",
+          "alvo":56488,
+          "caminho":[56488],
+          "ganho":0.05065409875089,
+          "nome":"Glancing Deflection",
           "tipo":"Notable"
         },{
-          "alvo":49455,
-          "caminho":[49455],
-          "ganho":0.023628549349176,
-          "nome":"Energy Shield",
+          "alvo":20779,
+          "caminho":[20779],
+          "ganho":0.038786512411697,
+          "nome":"Deflection",
           "tipo":"Normal"
         },{
-          "alvo":45918,
-          "caminho":[48552,31238,45918],
-          "ganho":0.022743432599396,
-          "nome":"Mind Over Matter",
-          "tipo":"Keystone"
-        },{
-          "alvo":34233,
-          "caminho":[32545,34233],
-          "ganho":0.024694679902169,
-          "nome":"Flow State",
-          "tipo":"Notable"
-        },{
-          "alvo":27491,
-          "caminho":[1433,44733,29432,4061,27491],
-          "ganho":0.020611067324786,
-          "nome":"Heavy Buffer",
-          "tipo":"Notable"
-        },{
-          "alvo":32507,
-          "caminho":[36994,7424,11679,61042,37608,57555,52973,12851,32507],
-          "ganho":0.016243866973256,
-          "nome":"Cut to the Bone",
-          "tipo":"Notable"
-        },{
-          "alvo":44372,
-          "caminho":[44372],
-          "ganho":0.023724130084954,
-          "nome":"Spell Damage and Cast Speed",
+          "alvo":42169,
+          "caminho":[42169],
+          "ganho":0.02625107877326,
+          "nome":"Deflection",
           "tipo":"Normal"
         },{
-          "alvo":56349,
-          "caminho":[56349],
-          "ganho":0,
-          "nome":"Chaos Inoculation",
-          "tipo":"Keystone"
+          "alvo":17750,
+          "caminho":[17750],
+          "ganho":0.024463182362481,
+          "nome":"Armour applies to Elemental Damage and Deflection",
+          "tipo":"Normal"
+        },{
+          "alvo":56999,
+          "caminho":[44014,11855,30829,56999],
+          "ganho":0.018615471770234,
+          "nome":"Locked On",
+          "tipo":"Notable"
+        },{
+          "alvo":56714,
+          "caminho":[17702,51048,43843,17417,3652,56714],
+          "ganho":0.01578371190866,
+          "nome":"Swift Flight",
+          "tipo":"Notable"
+        },{
+          "alvo":56016,
+          "caminho":[58814,12465,30040,56016],
+          "ganho":0.015944332518467,
+          "nome":"Passthrough Rounds",
+          "tipo":"Notable"
+        },{
+          "alvo":33946,
+          "caminho":[33946],
+          "ganho":0.02044721465106,
+          "nome":"Critical Hit Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":9020,
+          "caminho":[244,63731,37767,9020],
+          "ganho":0.01778978222892,
+          "nome":"Giantslayer",
+          "tipo":"Notable"
+        },{
+          "alvo":60085,
+          "caminho":[38463,60085],
+          "ganho":0.011313098828076,
+          "nome":"Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":26830,
+          "caminho":[26830],
+          "ganho":0.010540278305118,
+          "nome":"Armour Break Effect",
+          "tipo":"Normal"
         }],
       "ordemAsc":[{
           "alvo":7068,
           "caminho":[42017,34785,3223,7068],
-          "ganho":0.095524953902125,
+          "ganho":0.079291421362794,
           "nome":"Mystic Attunement",
           "tipo":"Notable"
         },{
           "alvo":11776,
           "caminho":[11776],
-          "ganho":0.063224464757569,
+          "ganho":0.063224464757571,
           "nome":"Physical Damage",
           "tipo":"Normal"
         },{
@@ -1785,335 +2481,35 @@
           "tipo":"Normal"
         }],
       "pares":[{
-          "antes":18.206295242186,
-          "depois":18.274584552083,
+          "antes":17.302451023042,
+          "depois":17.452182708068,
           "efeitos":["congela"],
           "ficou":false,
           "suporte":"Freeze"
         },{
-          "antes":18.206295242186,
-          "depois":18.274584552083,
+          "antes":17.302451023042,
+          "depois":17.452182708068,
+          "efeitos":["resist"],
+          "ficou":false,
+          "suporte":"Enduring Impact I"
+        },{
+          "antes":17.302451023042,
+          "depois":17.452182708068,
           "efeitos":["eletrocuta"],
           "ficou":false,
           "suporte":"Electrocute"
-        },{
-          "antes":18.206295242186,
-          "depois":18.274584552083,
-          "efeitos":["atordoado"],
-          "ficou":false,
-          "suporte":"Concussive Spells"
         }],
       "parte":1,
-      "principal":[29432,60241,45319,6006,21336,49593,57821,56838,10131,50755,48552,61403,61905,34136,51416,26034,16460,57230,34233,27491,23382,65328,14446,13411,34493,17548,14958,44495,54521,4725,35564,60138,34324,12761,59093,38143,55041,57178,56349,42805,26135,12778,16387,47168,32507,45918,11679,62677,32545,17366,36994,4140,17367,47931,50104,37608,29479,59538,24825,43746,4061,48198,37974,32745,52695,56651,59362,47976,11604,26596,58183,33722,44733,62984,40276,51741,17505,31238,49220,44223,62230,13419,17088,38105,46554,62841,56045,2335,29361,10295,48565,19355,61196,45885,52973,1433,15975,3251,44299,49455,12851,5702,52106,57555,13537,48736,17254,12249,24647,7424,44372,31765,61042],
-      "req":{
-        "Dex":67,
-        "Int":157,
-        "Str":10
-      },
-      "suportes":["Concentrated Area","Pure Brutality","Deliberation","Heft","Considered Casting"],
-      "tags":"AoE, Physical, Duration, Nova, Repeatable, Bone",
-      "variantes":[],
-      "vida":1,
-      "vida1":true
-    },{
-      "arma":"wand",
-      "ascensao":[42017,7068,4891,11776,60859,22661,34785,3223],
-      "atr":{
-        "Dex":125,
-        "Int":132,
-        "Str":39
-      },
-      "atributos":{
-        "Dex":13,
-        "Int":18,
-        "Str":0
-      },
-      "custoVida":0,
-      "dps":8186.2929000524,
-      "ehp":30882.140678797,
-      "es":181,
-      "faltaAtributos":25,
-      "gema":"Bone Cage",
-      "id":"Metadata/Items/Gems/SkillGemBoneCage",
-      "itens":[{
-          "base":"Dueling Wand",
-          "nivel":61,
-          "raw":"Rarity: RARE\nGrilo Arma\nDueling Wand\nItem Level: 82\nQuality: 20\nImplicits: 0\n+2 to Level of all Spell Skills\n100% increased Spell Damage\n14% increased Cast Speed",
-          "slot":"Weapon 1"
-        },{
-          "base":"Tasalian Focus",
-          "nivel":80,
-          "raw":"Rarity: RARE\nGrilo Secundária\nTasalian Focus\nItem Level: 82\nQuality: 20\nImplicits: 0\n60% increased Spell Damage\n+60 to maximum Energy Shield",
-          "slot":"Weapon 2"
-        }],
-      "nota":17.280711148883,
-      "ordem":[{
-          "alvo":48585,
-          "caminho":[13828,1140,15507,48401,35987,29843,20831,48585],
-          "ganho":0.042489879518252,
-          "nome":"Evasion and Reduced Movement Penalty",
-          "tipo":"Normal"
-        },{
-          "alvo":9085,
-          "caminho":[10909,16489,48568,26786,42250,16484,18923,9085],
-          "ganho":0.029944423628369,
-          "nome":"Crimson Assault",
-          "tipo":"Keystone"
-        },{
-          "alvo":2843,
-          "caminho":[17118,38814,21274,1019,21438,10998,61396,2843],
-          "ganho":0.037514963080605,
-          "nome":"Tolerant Equipment",
-          "tipo":"Notable"
-        },{
-          "alvo":4716,
-          "caminho":[56978,56608,21755,24009,16744,24748,4716],
-          "ganho":0.049088600959374,
-          "nome":"Afterimage",
-          "tipo":"Notable"
-        },{
-          "alvo":32555,
-          "caminho":[24963,32555],
-          "ganho":0.048861531229723,
-          "nome":"Deflection",
-          "tipo":"Normal"
-        },{
-          "alvo":17955,
-          "caminho":[46402,37220,17955],
-          "ganho":0.13348325938024,
-          "nome":"Careful Consideration",
-          "tipo":"Notable"
-        },{
-          "alvo":42169,
-          "caminho":[42169],
-          "ganho":0.079830987585959,
-          "nome":"Deflection",
-          "tipo":"Normal"
-        },{
-          "alvo":39570,
-          "caminho":[39570],
-          "ganho":0.078567430858672,
-          "nome":"Critical Bleeding Damage",
-          "tipo":"Normal"
-        },{
-          "alvo":43431,
-          "caminho":[43431],
-          "ganho":0.064371640701459,
-          "nome":"Deflection",
-          "tipo":"Normal"
-        },{
-          "alvo":50342,
-          "caminho":[50342],
-          "ganho":0.066006144203136,
-          "nome":"Evasion",
-          "tipo":"Normal"
-        },{
-          "alvo":20779,
-          "caminho":[20779],
-          "ganho":0.057145301522233,
-          "nome":"Deflection",
-          "tipo":"Normal"
-        },{
-          "alvo":9736,
-          "caminho":[61318,9736],
-          "ganho":0.043734498577068,
-          "nome":"Insulated Treads",
-          "tipo":"Notable"
-        },{
-          "alvo":6626,
-          "caminho":[34433,32354,6626],
-          "ganho":0.050549137296288,
-          "nome":"Armour and Evasion",
-          "tipo":"Normal"
-        },{
-          "alvo":40918,
-          "caminho":[61976,36298,40918],
-          "ganho":0.042240160731576,
-          "nome":"Ailment Effect and Duration",
-          "tipo":"Normal"
-        },{
-          "alvo":48889,
-          "caminho":[7526,49993,40632,48889],
-          "ganho":0.043955006525618,
-          "nome":"Deflection",
-          "tipo":"Normal"
-        },{
-          "alvo":3893,
-          "caminho":[28038,3893],
-          "ganho":0.04342339065577,
-          "nome":"Evasion",
-          "tipo":"Normal"
-        },{
-          "alvo":13030,
-          "caminho":[8510,13030],
-          "ganho":0.036220150229026,
-          "nome":"Faster Ailments",
-          "tipo":"Normal"
-        },{
-          "alvo":2200,
-          "caminho":[2200],
-          "ganho":0.033896732469447,
-          "nome":"Damage",
-          "tipo":"Normal"
-        },{
-          "alvo":35689,
-          "caminho":[35689],
-          "ganho":0.032786041372571,
-          "nome":"Damage",
-          "tipo":"Normal"
-        },{
-          "alvo":62237,
-          "caminho":[14340,58109,59281,1221,62237],
-          "ganho":0.024253250532438,
-          "nome":"Saqawal's Talon",
-          "tipo":"Notable"
-        },{
-          "alvo":35743,
-          "caminho":[35743],
-          "ganho":0.079913638316189,
-          "nome":"Saqawal's Hide",
-          "tipo":"Notable"
-        },{
-          "alvo":53647,
-          "caminho":[54282,52125,2847,54099,23888,7390,17150,53647],
-          "ganho":0.026045264401219,
-          "nome":"Armour and Evasion",
-          "tipo":"Normal"
-        },{
-          "alvo":26648,
-          "caminho":[26648],
-          "ganho":0.031313582706101,
-          "nome":"Deflection",
-          "tipo":"Normal"
-        },{
-          "alvo":42354,
-          "caminho":[55802,23702,57196,3660,42354],
-          "ganho":0.026533089951266,
-          "nome":"Quick Sand",
-          "tipo":"Notable"
-        },{
-          "alvo":58718,
-          "caminho":[15182,65322,58718],
-          "ganho":0.023309819895359,
-          "nome":"Bleeding Damage",
-          "tipo":"Normal"
-        },{
-          "alvo":33613,
-          "caminho":[33613],
-          "ganho":0.033331043961404,
-          "nome":"Physical Damage",
-          "tipo":"Normal"
-        },{
-          "alvo":26319,
-          "caminho":[26319],
-          "ganho":0.022094062468234,
-          "nome":"Critical Damage",
-          "tipo":"Normal"
-        },{
-          "alvo":56016,
-          "caminho":[58814,12465,30040,56016],
-          "ganho":0.020921004443386,
-          "nome":"Passthrough Rounds",
-          "tipo":"Notable"
-        },{
-          "alvo":56714,
-          "caminho":[51048,43843,17417,3652,56714],
-          "ganho":0.020941932087902,
-          "nome":"Swift Flight",
-          "tipo":"Notable"
-        },{
-          "alvo":54746,
-          "caminho":[17702,27262,49110,54746],
-          "ganho":0.021205405154474,
-          "nome":"Ailment Chance and Effect",
-          "tipo":"Normal"
-        },{
-          "alvo":33946,
-          "caminho":[33946],
-          "ganho":0.021037427519722,
-          "nome":"Critical Hit Damage",
-          "tipo":"Normal"
-        },{
-          "alvo":61309,
-          "caminho":[61309],
-          "ganho":0.026908888956807,
-          "nome":"Redblade Discipline",
-          "tipo":"Notable"
-        },{
-          "alvo":16452,
-          "caminho":[20952,35359,49379,16452],
-          "ganho":0.022210836933584,
-          "nome":"Physical Damage",
-          "tipo":"Normal"
-        },{
-          "alvo":42103,
-          "caminho":[38463,22329,32891,331,42103],
-          "ganho":0.02122070035707,
-          "nome":"Enduring Deflection",
-          "tipo":"Notable"
-        },{
-          "alvo":60085,
-          "caminho":[60085],
-          "ganho":0.023323662699589,
-          "nome":"Damage",
-          "tipo":"Normal"
-        },{
-          "alvo":56488,
-          "caminho":[56488],
-          "ganho":0.022788279550454,
-          "nome":"Glancing Deflection",
-          "tipo":"Notable"
-        },{
-          "alvo":30990,
-          "caminho":[30990],
-          "ganho":0.020502765073665,
-          "nome":"Critical Hit Damage",
-          "tipo":"Normal"
-        },{
-          "alvo":58526,
-          "caminho":[58526],
-          "ganho":0.017496506295785,
-          "nome":"Deflection",
-          "tipo":"Normal"
-        },{
-          "alvo":26830,
-          "caminho":[26830],
-          "ganho":0.013768875047948,
-          "nome":"Armour Break Effect",
-          "tipo":"Normal"
-        }],
-      "ordemAsc":[{
-          "alvo":7068,
-          "caminho":[42017,34785,3223,7068],
-          "ganho":0.079584355712176,
-          "nome":"Mystic Attunement",
-          "tipo":"Notable"
-        },{
-          "alvo":11776,
-          "caminho":[11776],
-          "ganho":0.063224464757567,
-          "nome":"Physical Damage",
-          "tipo":"Normal"
-        },{
-          "alvo":4891,
-          "caminho":[60859,4891],
-          "ganho":0,
-          "nome":"Intricate Sigils",
-          "tipo":"Notable"
-        },{
-          "alvo":22661,
-          "caminho":[22661],
-          "ganho":0,
-          "nome":"Movement Speed",
-          "tipo":"Normal"
-        }],
-      "pares":[],
-      "parte":1,
-      "principal":[1140,58814,26786,2843,28038,16489,23702,26830,21274,58526,24748,6626,56488,60085,4716,39570,50342,51048,13828,20831,21438,32891,331,54746,42250,48401,1019,49993,20952,56016,7526,61318,34433,18923,38463,15182,27262,48568,10909,26319,56714,43431,56978,16484,46402,35987,33613,32354,62237,42103,37220,17702,9736,42169,58718,61396,12465,3893,65322,16744,40918,10998,20779,35359,14340,35743,58109,15507,48889,24009,57196,61309,13030,29843,17150,17955,49379,7390,52125,49110,26648,53647,32555,35689,17118,61976,1221,8510,43843,54099,36298,24963,40632,23888,59281,2847,3660,42354,30040,56608,55802,9085,16452,30990,3652,17417,22329,38814,2200,21755,54282,33946,48585],
+      "principal":[1140,58814,26786,2843,244,37258,16489,56714,21274,56999,45808,24748,4716,21755,56016,26319,16744,61657,51048,13828,21438,17417,56978,35987,42250,48401,1019,49993,16484,38814,7526,61318,34433,18923,38463,26830,56608,48568,62237,65322,64434,17750,43431,28304,17702,46402,11855,3652,33613,32354,46475,20831,37220,37767,9736,42169,14340,61396,24922,3893,976,58109,10998,20779,37612,24963,35743,60085,56488,35359,24009,34291,35265,29843,34201,17118,3191,49379,32555,10909,35623,24736,31903,17955,35689,61976,15507,63731,21762,43843,48889,36298,51299,9020,40632,13279,59281,30829,9863,12465,30040,20952,9085,16452,30990,1221,14394,6626,2200,44014,15182,32314,33946],
       "req":{
         "Dex":121,
         "Int":157,
-        "Str":5
+        "Str":157
+      },
+      "semBuffs":{
+        "dps":11136.382380782,
+        "ehp":26045.801231916,
+        "nota":17.452182708068
       },
       "suportes":["Brutality II","Concentrated Area","Deliberation","Unleash","Considered Casting"],
       "tags":"AoE, Physical, Duration, Nova, Repeatable, Bone",
@@ -2128,47 +2524,47 @@
     },
     "joias":[],
     "ungidos":[{
-        "dano":14.4,
-        "defesa":0,
-        "id":53294,
-        "linhas":["15% increased Fire Damage","10% increased Ignite Magnitude","Damage Penetrates 10% Fire Resistance"],
-        "nome":"Burn Away",
-        "valor":0.13458598016641
+        "dano":0,
+        "defesa":12.6,
+        "id":53185,
+        "linhas":["3% increased Evasion Rating per 10 Intelligence","Gain Accuracy Rating equal to your Intelligence","+10 to Intelligence"],
+        "nome":"The Winter Owl",
+        "valor":0.09524478123835
       },{
-        "dano":13.6,
-        "defesa":0,
-        "id":10423,
-        "linhas":["Damage Penetrates 18% Fire Resistance","15% increased duration of Ailments against enemies with Exposure"],
-        "nome":"Exposed to the Inferno",
-        "valor":0.1278304942495
+        "dano":0,
+        "defesa":12.4,
+        "id":17955,
+        "linhas":["30% reduced Evasion Rating if you have been Hit Recently","100% increased Evasion Rating if you haven't been Hit Recently"],
+        "nome":"Careful Consideration",
+        "valor":0.093495461263075
       },{
-        "dano":13.6,
+        "dano":9.1,
         "defesa":0,
-        "id":19391,
-        "linhas":["Damage Penetrates 15% Fire Resistance","+10 to Strength"],
-        "nome":"Sweeping Flame",
-        "valor":0.1278304942495
+        "id":53150,
+        "linhas":["15% increased Accuracy Rating","50% increased Damage with Hits against Rare and Unique Enemies"],
+        "nome":"Honed Blade",
+        "valor":0.087282122896248
       },{
-        "dano":13.6,
+        "dano":7.6,
         "defesa":0,
-        "id":24655,
-        "linhas":["Damage Penetrates 15% Fire Resistance","+10 to Strength"],
-        "nome":"Breath of Fire",
-        "valor":0.1278304942495
+        "id":11160,
+        "linhas":["Gain 21% of Damage as Extra Chaos Damage","53% increased Life Cost of Skills"],
+        "nome":"Relinquish Your Life",
+        "valor":0.073654220516914
       },{
-        "dano":13.6,
+        "dano":6.4,
         "defesa":0,
-        "id":50884,
-        "linhas":["Damage Penetrates 12% Elemental Resistances","8% increased Area of Effect for Attacks"],
-        "nome":"Primal Sundering",
-        "valor":0.1278304942495
+        "id":8483,
+        "linhas":["35% increased Spell Area Damage","Spell Skills have 10% reduced Area of Effect"],
+        "nome":"Ruin",
+        "valor":0.061873082722009
       }],
     "unicos":{
       "combo":[{
           "base":"Knight Armour",
           "dano":10,
           "defesa":18.7,
-          "dpsTotal":45875.94,
+          "dpsTotal":52131.75,
           "ehpTotal":42986.215704072,
           "linhas":["375% increased Armour and Evasion","20% chance to Avoid Physical Damage from Hits","20% chance to Avoid Fire Damage from Hits","20% chance to Avoid Cold Damage from Hits","20% chance to Avoid Lightning Damage from Hits","20% chance to Avoid Chaos Damage from Hits","Enemies in your Presence are Intimidated"],
           "nivel":45,
@@ -2178,7 +2574,7 @@
           "base":"Solar Amulet",
           "dano":50.2,
           "defesa":-25.7,
-          "dpsTotal":68907.08,
+          "dpsTotal":78303.5,
           "ehpTotal":31937.567579874,
           "linhas":["+13 to Spirit","13% increased Rarity of Items found","+3 to Level of all Fire Skills","35% increased Mana Regeneration Rate","Take 100 Fire Damage when you Ignite an Enemy"],
           "nivel":52,
@@ -2188,7 +2584,7 @@
           "base":"Utility Belt",
           "dano":0,
           "defesa":29,
-          "dpsTotal":68907.08,
+          "dpsTotal":78303.5,
           "ehpTotal":41211.567150568,
           "linhas":["Has 2 Charm Slot","20% of Flask Recovery applied Instantly","Legacy of Amethyst","Legacy of Basalt","Legacy of Bismuth","Legacy of Diamond","All Mage's Legacies have 38% increased effect per duplicate Mage's Legacy you have"],
           "nivel":55,
@@ -2198,7 +2594,7 @@
           "base":"Jade Tiara",
           "dano":14.6,
           "defesa":-10.3,
-          "dpsTotal":78964.6,
+          "dpsTotal":89732.5,
           "ehpTotal":36972.96962687,
           "linhas":["+113 to maximum Energy Shield","80% increased Spell Damage","+90 to maximum Mana","15% reduced Cast Speed","Take 63% of Mana Costs you pay for Skills as Physical Damage"],
           "nivel":50,
@@ -2223,7 +2619,7 @@
           "slot":"Amulet"
         },{
           "base":"Adorned Coat",
-          "dano":5.4,
+          "dano":7.8,
           "defesa":13.9,
           "linhas":["You are Immune to Bleeding","125% increased Evasion Rating","Gain 15% of Damage as Extra Cold Damage","+35 to Dexterity","25% increased Freeze Duration on Enemies","Evasion Rating is doubled if you have not been Hit Recently"],
           "nivel":73,
@@ -2243,11 +2639,11 @@
   },
   "nivel":90,
   "outroCaminho":{
-    "dps":24203.912230861,
-    "ehp":29820.35760046,
-    "es":181,
+    "dps":39545.907795432,
+    "ehp":28478.488709721,
+    "es":961,
     "gema":"Firestorm",
-    "vida":2076,
+    "vida":2227,
     "vida1":false
   },
   "pontos":113,
@@ -2329,12 +2725,12 @@
       "gema":"Comet"
     },{
       "arma":"wand",
-      "dps":1880.9144969356,
-      "gema":"Fireball"
+      "dps":1993.86,
+      "gema":"Essence Drain"
     },{
       "arma":"wand",
-      "dps":1850.8966666667,
-      "gema":"Tornado"
+      "dps":1880.9144969356,
+      "gema":"Fireball"
     }],
   "vencedor":{
     "arma":"wand",
@@ -2352,11 +2748,19 @@
     "buffs":[{
         "espirito":60,
         "gema":"Elemental Conflux",
-        "nivel":58
+        "id":"Metadata/Items/Gems/SkillGemElementalConflux",
+        "nivel":58,
+        "tags":"Persistent, Lightning, Cold, Fire, Duration"
+      },{
+        "espirito":0,
+        "gema":"Elemental Weakness",
+        "id":"Metadata/Items/Gems/SkillGemElementalWeakness",
+        "nivel":22,
+        "tags":"AoE, Lightning, Cold, Fire, Duration, Curse, Repeatable"
       }],
     "custoVida":0,
     "dps":34753.4,
-    "dpsComBuffs":41705.4,
+    "dpsComBuffs":47392.5,
     "ehp":36211.062821306,
     "ehpComBuffs":36211.062821306,
     "es":8521,
@@ -2884,6 +3288,11 @@
     "req":{
       "Dex":67,
       "Int":157
+    },
+    "semBuffs":{
+      "dps":34753.4,
+      "ehp":36211.062821306,
+      "nota":18.853779517214
     },
     "statSet":1,
     "suportes":["Considered Casting","Concentrated Area","Hourglass","Elemental Focus","Controlled Destruction"],

@@ -56,11 +56,12 @@
       "tags":"Melee, AoE, Physical, Duration"
     }],
   "ascensao":"Infernalist",
-  "calculadoEm":"2026-12-21",
+  "calculadoEm":"2026-12-22",
   "classe":"Witch",
   "conjunto2":{
     "dps":119941.93055065,
     "ehp":21788.752266566,
+    "escolhas":[],
     "itens":[{
         "base":"Warmonger Bow",
         "nivel":77,
@@ -244,12 +245,12 @@
           "raw":"Rarity: RARE\nGrilo Belt\nGolden Obi\nItem Level: 82\nQuality: 20\nImplicits: 0\n+13 to maximum Life\n+3% to Chaos Resistance",
           "slot":"Belt"
         },{
-          "base":"Golden Hoop",
-          "raw":"Rarity: RARE\nGrilo Ring 1\nGolden Hoop\nItem Level: 82\nQuality: 20\nImplicits: 0\n+9 to maximum Life\n+5% to Fire Resistance\n+3% to Chaos Resistance",
+          "base":"Sapphire Ring",
+          "raw":"Rarity: RARE\nGrilo Ring 1\nSapphire Ring\nItem Level: 82\nQuality: 20\nImplicits: 0\n+9 to maximum Life\n+5% to Fire Resistance\n+3% to Chaos Resistance",
           "slot":"Ring 1"
         },{
-          "base":"Golden Hoop",
-          "raw":"Rarity: RARE\nGrilo Ring 2\nGolden Hoop\nItem Level: 82\nQuality: 20\nImplicits: 0\n+9 to maximum Life\n+5% to Cold Resistance\n+2% to Chaos Resistance",
+          "base":"Sapphire Ring",
+          "raw":"Rarity: RARE\nGrilo Ring 2\nSapphire Ring\nItem Level: 82\nQuality: 20\nImplicits: 0\n+9 to maximum Life\n+5% to Cold Resistance\n+2% to Chaos Resistance",
           "slot":"Ring 2"
         },{
           "base":"Lapis Amulet",
@@ -655,7 +656,7 @@
       "ascensao":[18348,13174,7793,46016,24039,23880,19482,8854],
       "atr":{
         "Dex":97,
-        "Int":111,
+        "Int":122,
         "Str":117
       },
       "atributos":{
@@ -663,27 +664,37 @@
         "Int":10,
         "Str":13
       },
+      "atributosItens":[{
+          "linha":"+10 to Intelligence",
+          "slot":"Ring 1"
+        }],
       "buffs":[{
           "espirito":30,
           "gema":"Ravenous Swarm",
-          "nivel":10
+          "id":"Metadata/Items/Gems/SkillGemRavenousSwarm",
+          "nivel":10,
+          "tags":"Minion, Persistent, Physical, Chaos, Duration"
         },{
           "espirito":30,
           "gema":"Magma Barrier",
-          "nivel":10
+          "id":"Metadata/Items/Gems/SkillGemMagmaBarrier",
+          "nivel":10,
+          "tags":"Attack, Persistent, Trigger, Melee, AoE, Fire"
         },{
           "espirito":30,
           "gema":"Charge Regulation",
-          "nivel":58
+          "id":"Metadata/Items/Gems/SkillGemChargeRegulation",
+          "nivel":58,
+          "tags":"Persistent"
         }],
       "custoVida":0,
       "dps":41418.020944351,
       "dpsComBuffs":56103.819688296,
       "ehp":28044.903223257,
       "ehpComBuffs":36163.567458415,
-      "es":7354,
+      "es":8825,
       "espiritoLivre":10,
-      "faltaAtributos":10,
+      "faltaAtributos":0,
       "gema":"Sword Slash",
       "id":"Metadata/Items/Gems/SkillGemPlayerDefault1HSword",
       "itens":[{
@@ -1010,6 +1021,7 @@
       "parte":1,
       "principal":[11672,30555,10733,27910,58593,56935,32183,34006,60239,38676,6715,12253,38025,34233,7294,10944,33463,42857,31286,41877,4552,53150,56045,9485,61196,517,50635,33866,51335,37691,12761,4203,42750,57230,15975,60230,35696,24958,1990,56216,116,28272,12249,8975,49996,30839,58362,37026,53960,35671,25851,17367,45012,39037,33366,42379,26556,15408,42118,3597,41017,11504,17088,41372,2408,55193,31172,49220,9050,39881,1826,35173,1599,40333,39307,53938,9642,62841,17215,7576,14725,64462,51968,43102,30197,52695,2254,44871,11604,36931,17668,57710,42736,49356,27513,26598,62984,59657,10364,16387,3215,42998,60685,14658,29306,60138,16705,18314,62436,21336,48030,25971,24178],
       "prova":{
+        "escolhas":[],
         "itens":[{
             "base":"Absent Amulet",
             "dano":-3.7,
@@ -1050,7 +1062,7 @@
             "base":"Biostatic Ring",
             "dano":0,
             "defesa":-25.9,
-            "linhas":["+70 to maximum Life","+35% to Fire Resistance","+20% to Chaos Resistance"],
+            "linhas":["+70 to maximum Life","+35% to Fire Resistance","+20% to Chaos Resistance","+10 to Intelligence"],
             "slot":"Ring 1"
           },{
             "base":"Biostatic Ring",
@@ -1082,10 +1094,50 @@
             "id":13174,
             "nome":"Vassal of K'Tash"
           },{
+            "abre":{
+              "dano":0,
+              "defesa":-13.1,
+              "pontos":[18348,19482,8854,46016,24039]
+            },
+            "dano":0,
+            "defesa":-1,
+            "id":7793,
+            "nome":"Life"
+          },{
+            "abre":{
+              "dano":0,
+              "defesa":-6.2,
+              "pontos":[24039]
+            },
+            "dano":0,
+            "defesa":-1,
+            "id":46016,
+            "nome":"Life"
+          },{
             "dano":0,
             "defesa":-5.4,
             "id":24039,
             "nome":"Beidat's Hand"
+          },{
+            "abre":{
+              "dano":0,
+              "defesa":0,
+              "pontos":[13174]
+            },
+            "dano":0,
+            "defesa":0,
+            "id":23880,
+            "nome":"Minion Damage"
+          },{
+            "dano":0,
+            "defesa":-1,
+            "id":19482,
+            "nome":"Life"
+          },{
+            "dano":0,
+            "defesa":-1,
+            "id":8854,
+            "nome":"Life"
           },{
             "dano":-2.7,
             "defesa":0,
@@ -1211,8 +1263,13 @@
       },
       "req":{
         "Dex":94,
-        "Int":121,
-        "Str":115
+        "Int":157,
+        "Str":157
+      },
+      "semBuffs":{
+        "dps":41418.020944351,
+        "ehp":28044.903223257,
+        "nota":18.824773775512
       },
       "statSet":1,
       "suportes":["Pure Brutality","Heft","Close Combat II","Rapid Attacks II","Rage III"],
@@ -1233,10 +1290,29 @@
         "Int":12,
         "Str":15
       },
+      "buffs":[{
+          "espirito":30,
+          "gema":"Ravenous Swarm",
+          "id":"Metadata/Items/Gems/SkillGemRavenousSwarm",
+          "nivel":10,
+          "tags":"Minion, Persistent, Physical, Chaos, Duration"
+        },{
+          "espirito":30,
+          "gema":"Magma Barrier",
+          "id":"Metadata/Items/Gems/SkillGemMagmaBarrier",
+          "nivel":10,
+          "tags":"Attack, Persistent, Trigger, Melee, AoE, Fire"
+        },{
+          "espirito":30,
+          "gema":"Charge Regulation",
+          "id":"Metadata/Items/Gems/SkillGemChargeRegulation",
+          "nivel":58,
+          "tags":"Persistent"
+        }],
       "custoVida":0,
-      "dps":25333.951231947,
-      "ehp":47584.941233689,
-      "es":9740,
+      "dps":34789.712037978,
+      "ehp":59007.539784881,
+      "es":11688,
       "faltaAtributos":0,
       "gema":"Sword Slash",
       "id":"Metadata/Items/Gems/SkillGemPlayerDefault1HSword",
@@ -1251,7 +1327,7 @@
           "raw":"Rarity: RARE\nGrilo Secundária\nTawhoan Tower Shield\nItem Level: 82\nQuality: 20\nImplicits: 0\n+80 to maximum Life",
           "slot":"Weapon 2"
         }],
-      "nota":18.756174308469,
+      "nota":19.245455698304,
       "ordem":[{
           "alvo":61403,
           "caminho":[44871,56216,9485,60685,42736,4203,49046,8569,46034,41029,25557,4059,10382,48736,61403],
@@ -1559,8 +1635,13 @@
       "principal":[14082,60241,53960,6006,4059,27910,10131,19426,48552,46384,62677,61403,61905,13537,34233,5728,38105,10382,54521,23382,3027,56045,34493,50755,64240,54228,6490,55888,30555,2254,40276,54982,4203,41645,12778,20874,57178,30141,61196,14328,21336,37974,44299,38345,60685,25557,32545,15408,36931,4140,32474,1878,50104,47263,18448,47168,29098,53123,10452,56216,33722,32549,14725,18746,4725,59362,44871,33402,29611,9642,54964,46034,49220,49593,14342,58183,31238,32745,23078,440,14439,62230,46554,41768,15443,60064,49046,53938,48565,41029,50574,42736,65328,45885,14666,45918,9485,3251,19355,49455,56349,62984,47931,59093,28982,48736,49256,44495,8831,34006,6133,38676,8569],
       "req":{
         "Dex":94,
-        "Int":121,
-        "Str":115
+        "Int":157,
+        "Str":157
+      },
+      "semBuffs":{
+        "dps":25333.951231947,
+        "ehp":47584.941233689,
+        "nota":18.756174308469
       },
       "statSet":1,
       "suportes":["Brutality II","Heft","Close Combat II","Rapid Attacks II","Rage III"],
@@ -1573,7 +1654,7 @@
       "ascensao":[18348,13174,8854,7793,46016,24039,23880,19482],
       "atr":{
         "Dex":97,
-        "Int":110,
+        "Int":121,
         "Str":117
       },
       "atributos":{
@@ -1581,18 +1662,28 @@
         "Int":11,
         "Str":13
       },
+      "atributosItens":[{
+          "linha":"+11 to Intelligence",
+          "slot":"Ring 1"
+        }],
       "buffs":[{
           "espirito":30,
           "gema":"Ravenous Swarm",
-          "nivel":10
+          "id":"Metadata/Items/Gems/SkillGemRavenousSwarm",
+          "nivel":10,
+          "tags":"Minion, Persistent, Physical, Chaos, Duration"
         },{
           "espirito":30,
           "gema":"Magma Barrier",
-          "nivel":10
+          "id":"Metadata/Items/Gems/SkillGemMagmaBarrier",
+          "nivel":10,
+          "tags":"Attack, Persistent, Trigger, Melee, AoE, Fire"
         },{
           "espirito":30,
           "gema":"Charge Regulation",
-          "nivel":58
+          "id":"Metadata/Items/Gems/SkillGemChargeRegulation",
+          "nivel":58,
+          "tags":"Persistent"
         }],
       "ciclo":{
         "ajudam":[],
@@ -1627,12 +1718,9 @@
       },
       "custoVida":0,
       "dps":40856.018879974,
-      "dpsComBuffs":62129.827114445,
-      "ehp":26124.899035732,
-      "ehpComBuffs":33919.005702736,
-      "es":6762,
-      "espiritoLivre":10,
-      "faltaAtributos":11,
+      "ehp":33919.005702736,
+      "es":8114,
+      "faltaAtributos":0,
       "gema":"Sandblast",
       "id":"Metadata/Items/Gems/SkillGemSandblast",
       "itens":[{
@@ -1646,141 +1734,7 @@
           "raw":"Rarity: RARE\nGrilo Secundária\nTawhoan Tower Shield\nItem Level: 82\nQuality: 20\nImplicits: 0\n+80 to maximum Life",
           "slot":"Weapon 2"
         }],
-      "ligacoes":{
-        "estados":[{
-            "cria":[{
-                "id":49356,
-                "nome":"First Principle of the Hollow",
-                "tipo":"ponto"
-              },{
-                "id":55193,
-                "nome":"Subterfuge Mask",
-                "tipo":"ponto"
-              },{
-                "id":62984,
-                "nome":"Mindful Awareness",
-                "tipo":"ponto"
-              }],
-            "forca":1,
-            "id":"evasao",
-            "nome":"Evasion",
-            "porque":"a evasão vira desvio, armadura ou Spirit",
-            "recurso":true,
-            "usa":[{
-                "id":26556,
-                "nome":"Deflection and Energy Shield Delay",
-                "tipo":"ponto"
-              },{
-                "id":59657,
-                "nome":"First Teachings of the Keeper",
-                "tipo":"ponto"
-              }]
-          }],
-        "pares":[{
-            "a":{
-              "id":59657,
-              "nome":"First Teachings of the Keeper",
-              "tipo":"ponto"
-            },
-            "b":{
-              "id":18348,
-              "nome":"Altered Flesh",
-              "tipo":"ascensao"
-            },
-            "forca":5.1
-          },{
-            "a":{
-              "id":59657,
-              "nome":"First Teachings of the Keeper",
-              "tipo":"ponto"
-            },
-            "b":{
-              "id":62984,
-              "nome":"Mindful Awareness",
-              "tipo":"ponto"
-            },
-            "forca":2.4
-          },{
-            "a":{
-              "id":55193,
-              "nome":"Subterfuge Mask",
-              "tipo":"ponto"
-            },
-            "b":{
-              "id":49356,
-              "nome":"First Principle of the Hollow",
-              "tipo":"ponto"
-            },
-            "forca":2.1
-          },{
-            "a":{
-              "id":62984,
-              "nome":"Mindful Awareness",
-              "tipo":"ponto"
-            },
-            "b":{
-              "id":18348,
-              "nome":"Altered Flesh",
-              "tipo":"ascensao"
-            },
-            "forca":2
-          },{
-            "a":{
-              "id":59657,
-              "nome":"First Teachings of the Keeper",
-              "tipo":"ponto"
-            },
-            "b":{
-              "id":9642,
-              "nome":"Dampening Shield",
-              "tipo":"ponto"
-            },
-            "forca":1.9
-          },{
-            "a":{
-              "id":55193,
-              "nome":"Subterfuge Mask",
-              "tipo":"ponto"
-            },
-            "b":{
-              "id":62984,
-              "nome":"Mindful Awareness",
-              "tipo":"ponto"
-            },
-            "forca":1.7
-          },{
-            "a":{
-              "id":9642,
-              "nome":"Dampening Shield",
-              "tipo":"ponto"
-            },
-            "b":{
-              "id":18348,
-              "nome":"Altered Flesh",
-              "tipo":"ascensao"
-            },
-            "forca":1.6
-          },{
-            "a":{
-              "id":59657,
-              "nome":"First Teachings of the Keeper",
-              "tipo":"ponto"
-            },
-            "b":{
-              "id":2254,
-              "nome":"Pure Energy",
-              "tipo":"ponto"
-            },
-            "forca":1.5
-          }]
-      },
-      "melhoriaLinhagem":{
-        "dps":15797.03714754,
-        "ganho":49,
-        "gema":"Zerphi's Infamy",
-        "substitui":"Rage III"
-      },
-      "nota":18.754379827557,
+      "nota":18.963242112759,
       "ordem":[{
           "alvo":2254,
           "caminho":[44871,56216,9485,60685,2254],
@@ -2042,8 +1996,13 @@
       "principal":[11672,30555,33366,27910,58593,56935,32183,34006,24178,38676,42750,38025,53150,36576,7294,25971,33463,1990,42118,12249,21336,14658,56045,9485,6330,517,50635,51335,62984,12761,24786,12253,53960,41877,60230,35696,15975,58362,4203,26598,28272,24287,37026,3431,42736,43082,32545,57710,49996,25851,62438,17367,45012,39037,10733,8975,26556,15408,15207,56216,41017,39881,1826,31286,51968,17088,5305,39307,9642,24958,35173,1599,40333,53938,25055,62841,49220,55193,17215,2408,34015,3597,43102,42379,64462,52695,44871,11604,29306,17668,41580,18055,49356,27513,16705,10944,60685,36931,16387,34233,3215,42998,61196,59657,4378,60138,4552,18314,62436,54984,48030,2254,60239],
       "req":{
         "Dex":94,
-        "Int":121,
-        "Str":115
+        "Int":157,
+        "Str":157
+      },
+      "semBuffs":{
+        "dps":10568.729254233,
+        "ehp":26124.899035732,
+        "nota":17.40229538521
       },
       "statSet":1,
       "suportes":["Pure Brutality","Heft","Close Combat II","Rapid Attacks II","Rage III"],
@@ -2056,7 +2015,7 @@
       "ascensao":[18348,13174,7793,46016,8854,24039,23880,19482],
       "atr":{
         "Dex":97,
-        "Int":111,
+        "Int":122,
         "Str":117
       },
       "atributos":{
@@ -2064,6 +2023,23 @@
         "Int":10,
         "Str":13
       },
+      "atributosItens":[{
+          "linha":"+10 to Intelligence",
+          "slot":"Ring 1"
+        }],
+      "buffs":[{
+          "espirito":30,
+          "gema":"Ravenous Swarm",
+          "id":"Metadata/Items/Gems/SkillGemRavenousSwarm",
+          "nivel":10,
+          "tags":"Minion, Persistent, Physical, Chaos, Duration"
+        },{
+          "espirito":30,
+          "gema":"Magma Barrier",
+          "id":"Metadata/Items/Gems/SkillGemMagmaBarrier",
+          "nivel":10,
+          "tags":"Attack, Persistent, Trigger, Melee, AoE, Fire"
+        }],
       "ciclo":{
         "ajudam":[{
             "ganho":6,
@@ -2135,9 +2111,9 @@
       },
       "custoVida":0,
       "dps":30428.208354263,
-      "ehp":28044.903223257,
+      "ehp":30818.620550367,
       "es":7354,
-      "faltaAtributos":10,
+      "faltaAtributos":0,
       "gema":"Eviscerate",
       "id":"Metadata/Items/Gems/SkillGemSwordEviscerate",
       "itens":[{
@@ -2151,7 +2127,7 @@
           "raw":"Rarity: RARE\nGrilo Secundária\nTawhoan Tower Shield\nItem Level: 82\nQuality: 20\nImplicits: 0\n+80 to maximum Life",
           "slot":"Weapon 2"
         }],
-      "nota":18.516436505357,
+      "nota":18.591883664847,
       "ordem":[{
           "alvo":2254,
           "caminho":[44871,56216,9485,60685,2254],
@@ -2455,8 +2431,13 @@
       "principal":[11672,30555,10733,27910,58593,56935,10364,34006,24178,38676,21336,25971,12253,30839,57230,10944,4552,1990,42118,41877,12249,14658,56045,29306,33866,517,50635,34233,62984,37691,12761,8975,7294,9485,25851,60230,35696,16705,52695,56216,116,28272,58362,17668,2254,37026,60685,35671,36931,7576,17367,38025,39037,61196,30197,26556,15408,32183,51968,41017,11504,17088,41372,6715,1826,31172,17215,9642,24958,35173,1599,40333,9050,53938,45012,62841,49220,55193,39881,39307,64462,3597,43102,42379,15975,14725,44871,11604,53960,49996,57710,42736,49356,27513,26598,42857,59657,31286,16387,42750,3215,42998,33463,4203,51335,60138,2408,18314,62436,33366,48030,53150,60239],
       "req":{
         "Dex":94,
-        "Int":121,
-        "Str":115
+        "Int":157,
+        "Str":157
+      },
+      "semBuffs":{
+        "dps":54263.632892412,
+        "ehp":28044.903223257,
+        "nota":19.094906243877
       },
       "suportes":["Pure Brutality","Heft","Close Combat II","Rapid Attacks II","Physical Mastery"],
       "tags":"Sword, Melee, Strike, AoE, Physical, Conditional",
@@ -2476,10 +2457,29 @@
         "Int":18,
         "Str":15
       },
+      "buffs":[{
+          "espirito":30,
+          "gema":"Ravenous Swarm",
+          "id":"Metadata/Items/Gems/SkillGemRavenousSwarm",
+          "nivel":10,
+          "tags":"Minion, Persistent, Physical, Chaos, Duration"
+        },{
+          "espirito":30,
+          "gema":"Magma Barrier",
+          "id":"Metadata/Items/Gems/SkillGemMagmaBarrier",
+          "nivel":10,
+          "tags":"Attack, Persistent, Trigger, Melee, AoE, Fire"
+        },{
+          "espirito":30,
+          "gema":"Charge Regulation",
+          "id":"Metadata/Items/Gems/SkillGemChargeRegulation",
+          "nivel":58,
+          "tags":"Persistent"
+        }],
       "custoVida":0,
-      "dps":10513.122769408,
-      "ehp":54618.233062981,
-      "es":11333,
+      "dps":14550.444078947,
+      "ehp":63682.148401535,
+      "es":13599,
       "faltaAtributos":0,
       "gema":"Skewer",
       "id":"Metadata/Items/Gems/SkillGemSkewer",
@@ -2494,7 +2494,7 @@
           "raw":"Rarity: RARE\nGrilo Secundária\nTawhoan Tower Shield\nItem Level: 82\nQuality: 20\nImplicits: 0\n+80 to maximum Life",
           "slot":"Weapon 2"
         }],
-      "nota":17.986987740952,
+      "nota":18.434785725307,
       "ordem":[{
           "alvo":61403,
           "caminho":[44871,56216,9485,60685,42736,4203,49046,8569,46034,41029,25557,4059,10382,48736,61403],
@@ -2778,8 +2778,13 @@
       "principal":[11672,14082,60241,6006,4059,56935,19426,48552,3027,62677,61403,61905,13537,27491,5728,10131,58362,10382,54228,32474,6133,47177,53123,8831,64240,44495,6490,40276,23078,54982,34493,49256,12778,41645,60230,54521,57178,56349,51335,4203,2254,44299,50755,60685,45918,25557,20874,62230,8569,4140,38345,57710,50104,47263,18746,18448,47168,15408,65328,4061,44871,30141,32549,15443,41768,54964,59362,38105,33402,29611,9642,33722,44733,46034,40783,47931,4725,31238,32745,49593,440,14439,58183,51968,46554,41029,60064,49046,56216,48565,10452,50574,42736,37974,45885,14666,1433,9485,3251,19355,49455,3215,34006,55888,59093,28982,48736,23382,36994,62436,29432,48030,46384],
       "req":{
         "Dex":94,
-        "Int":121,
-        "Str":115
+        "Int":157,
+        "Str":157
+      },
+      "semBuffs":{
+        "dps":10513.122769408,
+        "ehp":54618.233062981,
+        "nota":17.986987740952
       },
       "suportes":["Pure Brutality","Heft","Close Combat II","Heightened Accuracy I","Culling Strike I"],
       "tags":"Sword, Melee, Strike, Physical, Travel",
@@ -2791,7 +2796,7 @@
       "ascensao":[18348,46016,8854,24039,23880,24135,19482,7793],
       "atr":{
         "Dex":97,
-        "Int":90,
+        "Int":123,
         "Str":117
       },
       "atributos":{
@@ -2799,11 +2804,34 @@
         "Int":7,
         "Str":17
       },
+      "atributosItens":[{
+          "linha":"+31 to Intelligence",
+          "slot":"Ring 1"
+        }],
+      "buffs":[{
+          "espirito":30,
+          "gema":"Ravenous Swarm",
+          "id":"Metadata/Items/Gems/SkillGemRavenousSwarm",
+          "nivel":10,
+          "tags":"Minion, Persistent, Physical, Chaos, Duration"
+        },{
+          "espirito":30,
+          "gema":"Magma Barrier",
+          "id":"Metadata/Items/Gems/SkillGemMagmaBarrier",
+          "nivel":10,
+          "tags":"Attack, Persistent, Trigger, Melee, AoE, Fire"
+        },{
+          "espirito":30,
+          "gema":"Charge Regulation",
+          "id":"Metadata/Items/Gems/SkillGemChargeRegulation",
+          "nivel":58,
+          "tags":"Persistent"
+        }],
       "custoVida":0,
-      "dps":11511.542711715,
-      "ehp":46543.634815093,
-      "es":8928,
-      "faltaAtributos":31,
+      "dps":15380.427631579,
+      "ehp":56987.265724942,
+      "es":10713,
+      "faltaAtributos":0,
       "gema":"Skewer",
       "id":"Metadata/Items/Gems/SkillGemSkewer",
       "itens":[{
@@ -2817,7 +2845,7 @@
           "raw":"Rarity: RARE\nGrilo Secundária\nTawhoan Tower Shield\nItem Level: 82\nQuality: 20\nImplicits: 0\n+80 to maximum Life",
           "slot":"Weapon 2"
         }],
-      "nota":17.949726006325,
+      "nota":18.401396591571,
       "ordem":[{
           "alvo":2254,
           "caminho":[44871,56216,9485,60685,2254],
@@ -3133,13 +3161,339 @@
       "principal":[11672,1144,60241,48387,61835,49593,56935,19426,48552,1823,11248,2254,13537,27491,6133,47177,62376,62436,36994,49512,32474,65328,47931,15885,34493,5728,14543,517,49256,4725,55101,58362,44872,40276,43588,8569,42070,6006,46819,15782,46628,71,56216,9485,45918,15408,116,11679,34187,23382,6356,57710,8616,4140,6715,18746,50104,48030,7424,47168,29098,4061,1826,43893,32549,41372,58016,23078,27900,33402,38105,9642,33722,54964,46034,20848,14342,32745,31238,51968,440,14439,58183,15443,51335,60230,54640,29432,44871,34415,48565,50510,50574,10681,58125,1433,60685,7128,44299,49455,3215,22270,34006,59093,55888,34840,16721,44495,27581,46384,55422,29148,39037],
       "req":{
         "Dex":94,
-        "Int":121,
-        "Str":115
+        "Int":157,
+        "Str":157
+      },
+      "semBuffs":{
+        "dps":11511.542711715,
+        "ehp":46831.625206686,
+        "nota":17.954660677651
       },
       "suportes":["Pure Brutality","Heft","Close Combat II","Culling Strike I","Physical Mastery"],
       "tags":"Sword, Melee, Strike, Physical, Travel",
       "variantes":[],
       "vida":2345,
+      "vida1":false
+    },{
+      "arma":"sword1",
+      "ascensao":[18348,18158,63484,46016,8854,24039,19482,7793],
+      "atr":{
+        "Dex":97,
+        "Int":125,
+        "Str":122
+      },
+      "atributos":{
+        "Dex":12,
+        "Int":14,
+        "Str":18
+      },
+      "buffs":[{
+          "espirito":30,
+          "gema":"Ravenous Swarm",
+          "id":"Metadata/Items/Gems/SkillGemRavenousSwarm",
+          "nivel":10,
+          "tags":"Minion, Persistent, Physical, Chaos, Duration"
+        },{
+          "espirito":30,
+          "gema":"Magma Barrier",
+          "id":"Metadata/Items/Gems/SkillGemMagmaBarrier",
+          "nivel":10,
+          "tags":"Attack, Persistent, Trigger, Melee, AoE, Fire"
+        },{
+          "espirito":30,
+          "gema":"Charge Regulation",
+          "id":"Metadata/Items/Gems/SkillGemChargeRegulation",
+          "nivel":58,
+          "tags":"Persistent"
+        }],
+      "custoVida":0,
+      "dps":13644.791291824,
+      "ehp":35462.254533045,
+      "es":6814,
+      "faltaAtributos":0,
+      "gema":"Flash Grenade",
+      "id":"Metadata/Items/Gems/SkillGemFlashGrenade",
+      "itens":[{
+          "base":"Machete",
+          "nivel":75,
+          "raw":"Rarity: RARE\nGrilo Arma\nMachete\nItem Level: 82\nQuality: 20\nImplicits: 0\n160% increased Physical Damage\nAdds 30 to 56 Physical Damage\n13% increased Attack Speed\n+3 to Level of all Melee Skills",
+          "slot":"Weapon 1"
+        },{
+          "base":"Tawhoan Tower Shield",
+          "nivel":80,
+          "raw":"Rarity: RARE\nGrilo Secundária\nTawhoan Tower Shield\nItem Level: 82\nQuality: 20\nImplicits: 0\n+80 to maximum Life",
+          "slot":"Weapon 2"
+        }],
+      "nota":17.902188307455,
+      "ordem":[{
+          "alvo":33420,
+          "caminho":[44871,56216,9485,60685,42736,4203,30555,53960,8975,61196,56045,24647,43691,21746,32701,29517,65009,60505,28050,21280,30047,18882,26786,42250,16484,18923,17118,38814,39298,21274,56978,33420],
+          "ganho":0,
+          "nome":"Trarthan Ingenuity",
+          "pacote":"granadeiro",
+          "tipo":"Keystone"
+        },{
+          "alvo":2254,
+          "caminho":[2254],
+          "ganho":0.19036960999386,
+          "nome":"Pure Energy",
+          "tipo":"Notable"
+        },{
+          "alvo":38459,
+          "caminho":[61373,5988,38459],
+          "ganho":0.10064341838581,
+          "nome":"Disorientation",
+          "tipo":"Notable"
+        },{
+          "alvo":15408,
+          "caminho":[15408],
+          "ganho":0.060828324370197,
+          "nome":"Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":9642,
+          "caminho":[14666,9642],
+          "ganho":0.076721220754653,
+          "nome":"Dampening Shield",
+          "tipo":"Notable"
+        },{
+          "alvo":62841,
+          "caminho":[62841],
+          "ganho":0.062320579153718,
+          "nome":"Evasion and Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":55193,
+          "caminho":[26598,33366,10944,55193],
+          "ganho":0.061175568972228,
+          "nome":"Subterfuge Mask",
+          "tipo":"Notable"
+        },{
+          "alvo":49356,
+          "caminho":[14658,12253,32183,49996,33463,58593,18314,60239,49356],
+          "ganho":0.036887725631292,
+          "nome":"First Principle of the Hollow",
+          "tipo":"Notable"
+        },{
+          "alvo":53150,
+          "caminho":[41017,45012,64462,53150],
+          "ganho":0.065419966624773,
+          "nome":"Honed Blade",
+          "tipo":"Notable"
+        },{
+          "alvo":62984,
+          "caminho":[49220,21336,62984],
+          "ganho":0.061778894852375,
+          "nome":"Mindful Awareness",
+          "tipo":"Notable"
+        },{
+          "alvo":59657,
+          "caminho":[26556,59657],
+          "ganho":0.058690190943091,
+          "nome":"First Teachings of the Keeper",
+          "tipo":"Notable"
+        },{
+          "alvo":12761,
+          "caminho":[17367,12761],
+          "ganho":0.057009174500148,
+          "nome":"Evasion and Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":56806,
+          "caminho":[20504,11980,52836,56806],
+          "ganho":0.037760373412631,
+          "nome":"Swift Blocking",
+          "tipo":"Notable"
+        },{
+          "alvo":18831,
+          "caminho":[18831],
+          "ganho":0.039676208530976,
+          "nome":"Block",
+          "tipo":"Normal"
+        },{
+          "alvo":36298,
+          "caminho":[61976,36298],
+          "ganho":0.036029724259563,
+          "nome":"Ailment Effect",
+          "tipo":"Normal"
+        },{
+          "alvo":18115,
+          "caminho":[18115],
+          "ganho":0.025263551624192,
+          "nome":"Grenade Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":31286,
+          "caminho":[31286],
+          "ganho":0.024007553419295,
+          "nome":"Physical Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":1599,
+          "caminho":[1599],
+          "ganho":0.023445620931096,
+          "nome":"Physical Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":39881,
+          "caminho":[35173,39881],
+          "ganho":0.034525799012458,
+          "nome":"Staggering Palm",
+          "tipo":"Notable"
+        },{
+          "alvo":48429,
+          "caminho":[56608,21755,52274,21077,354,48429],
+          "ganho":0.045581167385982,
+          "nome":"Grenade Cooldown Recovery Rate",
+          "tipo":"Normal"
+        },{
+          "alvo":2847,
+          "caminho":[54282,52125,2847],
+          "ganho":0.015010236899837,
+          "nome":"Dexterity",
+          "tipo":"Normal"
+        },{
+          "alvo":12249,
+          "caminho":[12249],
+          "ganho":0.041457747684319,
+          "nome":"Evasion and Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":34006,
+          "caminho":[34006],
+          "ganho":0.069408957201166,
+          "nome":"Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":65468,
+          "caminho":[55802,3717,35653,65468],
+          "ganho":0.045138706730715,
+          "nome":"Repeating Explosives",
+          "tipo":"Notable"
+        },{
+          "alvo":36931,
+          "caminho":[38676,27910,53938,36931],
+          "ganho":0.042106570256694,
+          "nome":"Concussive Attack",
+          "tipo":"Notable"
+        },{
+          "alvo":44330,
+          "caminho":[61281,9217,16538,44330],
+          "ganho":0.03608593362334,
+          "nome":"Coated Arms",
+          "tipo":"Notable"
+        },{
+          "alvo":27513,
+          "caminho":[7294,39307,37026,27513],
+          "ganho":0.033324969610686,
+          "nome":"Material Solidification",
+          "tipo":"Notable"
+        },{
+          "alvo":20916,
+          "caminho":[46782,53698,20916],
+          "ganho":0.029497225159804,
+          "nome":"Blinding Strike",
+          "tipo":"Notable"
+        },{
+          "alvo":15975,
+          "caminho":[15975],
+          "ganho":0.02890151205208,
+          "nome":"Evasion and Energy Shield",
+          "tipo":"Normal"
+        },{
+          "alvo":46296,
+          "caminho":[27493,19342,46296],
+          "ganho":0.02709650617278,
+          "nome":"Short Shot",
+          "tipo":"Notable"
+        },{
+          "alvo":48856,
+          "caminho":[48856],
+          "ganho":0.023153126034849,
+          "nome":"Grenade Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":64851,
+          "caminho":[49545,64851],
+          "ganho":0.023032503982733,
+          "nome":"Flashy Parrying",
+          "tipo":"Notable"
+        }],
+      "ordemAsc":[{
+          "alvo":18348,
+          "caminho":[7793,18348],
+          "ganho":0.061203117787752,
+          "nome":"Altered Flesh",
+          "tipo":"Notable"
+        },{
+          "alvo":63484,
+          "caminho":[63484],
+          "ganho":0.032082403066994,
+          "nome":"Cooldown Recovery Rate",
+          "tipo":"Normal"
+        },{
+          "alvo":24039,
+          "caminho":[46016,24039],
+          "ganho":0.03021809996952,
+          "nome":"Beidat's Hand",
+          "tipo":"Notable"
+        },{
+          "alvo":8854,
+          "caminho":[8854],
+          "ganho":0.0090959506313766,
+          "nome":"Life",
+          "tipo":"Normal"
+        },{
+          "alvo":19482,
+          "caminho":[19482],
+          "ganho":0.0084274581465635,
+          "nome":"Life",
+          "tipo":"Normal"
+        },{
+          "alvo":18158,
+          "caminho":[18158],
+          "ganho":0,
+          "nome":"Surrender to Beidat",
+          "tipo":"Notable"
+        }],
+      "pacote":"granadeiro",
+      "pares":[{
+          "antes":17.163548737696,
+          "depois":17.397754095817,
+          "efeitos":["rouba"],
+          "ficou":false,
+          "suporte":"Life Leech I"
+        },{
+          "antes":17.163548737696,
+          "depois":17.328687967895,
+          "efeitos":["maim"],
+          "ficou":false,
+          "suporte":"Maim"
+        },{
+          "antes":17.163548737696,
+          "depois":17.397754095817,
+          "efeitos":["congela"],
+          "ficou":false,
+          "suporte":"Freeze"
+        }],
+      "parte":1,
+      "principal":[8975,26786,53960,2847,33366,60505,354,33463,30047,21274,38676,21336,58593,53150,7294,10944,35653,20504,12253,61281,27493,46782,56045,42250,56978,38459,32183,21280,18314,49545,18923,30555,34006,38814,32701,14658,11980,33420,60685,4203,65468,52836,55802,28050,43691,18831,62984,12761,48429,36931,52274,17367,45012,2254,56806,44330,26556,15408,9642,26598,41017,56608,49356,18882,52125,16538,9485,36298,19342,39881,62841,61373,1599,35173,17118,21746,65009,39307,46296,29517,18115,53938,64462,55193,61976,59657,49220,44871,5988,48856,49996,27910,42736,20916,27513,14666,39298,15975,61196,56216,53698,3717,31286,16484,64851,37026,9217,12249,24647,21755,54282,21077,60239],
+      "req":{
+        "Dex":94,
+        "Int":157,
+        "Str":157
+      },
+      "semBuffs":{
+        "dps":10221.812700348,
+        "ehp":26481.460139937,
+        "nota":17.379767370249
+      },
+      "suportes":["Concentrated Area","Pure Brutality","Cooldown Recovery II","Deliberation","Heft"],
+      "tags":"Projectile, AoE, Grenade",
+      "variantes":{
+        "18158":60556
+      },
+      "vida":2480,
       "vida1":false
     }],
   "interacoes":{
@@ -3213,9 +3567,9 @@
   },
   "nivel":90,
   "outroCaminho":{
-    "dps":25333.951231947,
-    "ehp":47584.941233689,
-    "es":9740,
+    "dps":34789.712037978,
+    "ehp":59007.539784881,
+    "es":11688,
     "gema":"Sword Slash",
     "vida":1,
     "vida1":true
@@ -3374,7 +3728,7 @@
     "ascensao":[18348,13174,7793,46016,24039,23880,19482,8854],
     "atr":{
       "Dex":97,
-      "Int":111,
+      "Int":122,
       "Str":117
     },
     "atributos":{
@@ -3382,27 +3736,37 @@
       "Int":10,
       "Str":13
     },
+    "atributosItens":[{
+        "linha":"+10 to Intelligence",
+        "slot":"Ring 1"
+      }],
     "buffs":[{
         "espirito":30,
         "gema":"Ravenous Swarm",
-        "nivel":10
+        "id":"Metadata/Items/Gems/SkillGemRavenousSwarm",
+        "nivel":10,
+        "tags":"Minion, Persistent, Physical, Chaos, Duration"
       },{
         "espirito":30,
         "gema":"Magma Barrier",
-        "nivel":10
+        "id":"Metadata/Items/Gems/SkillGemMagmaBarrier",
+        "nivel":10,
+        "tags":"Attack, Persistent, Trigger, Melee, AoE, Fire"
       },{
         "espirito":30,
         "gema":"Charge Regulation",
-        "nivel":58
+        "id":"Metadata/Items/Gems/SkillGemChargeRegulation",
+        "nivel":58,
+        "tags":"Persistent"
       }],
     "custoVida":0,
     "dps":41418.020944351,
     "dpsComBuffs":56103.819688296,
     "ehp":28044.903223257,
     "ehpComBuffs":36163.567458415,
-    "es":7354,
+    "es":8825,
     "espiritoLivre":10,
-    "faltaAtributos":10,
+    "faltaAtributos":0,
     "gema":"Sword Slash",
     "id":"Metadata/Items/Gems/SkillGemPlayerDefault1HSword",
     "itens":[{
@@ -3770,7 +4134,7 @@
           "base":"Biostatic Ring",
           "dano":0,
           "defesa":-25.9,
-          "linhas":["+70 to maximum Life","+35% to Fire Resistance","+20% to Chaos Resistance"],
+          "linhas":["+70 to maximum Life","+35% to Fire Resistance","+20% to Chaos Resistance","+10 to Intelligence"],
           "slot":"Ring 1"
         },{
           "base":"Biostatic Ring",
@@ -3971,8 +4335,13 @@
     },
     "req":{
       "Dex":94,
-      "Int":121,
-      "Str":115
+      "Int":157,
+      "Str":157
+    },
+    "semBuffs":{
+      "dps":41418.020944351,
+      "ehp":28044.903223257,
+      "nota":18.824773775512
     },
     "statSet":1,
     "suportes":["Pure Brutality","Heft","Close Combat II","Rapid Attacks II","Rage III"],

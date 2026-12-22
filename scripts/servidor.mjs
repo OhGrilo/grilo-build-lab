@@ -25,7 +25,7 @@ const SEGURANCA = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-
 const require = createRequire(import.meta.url);
 const L = require('../otimizador/lista.js'), { noDaClasse } = require('../motor/rota.js');
 const { montar, gemasDoApp } = require('../otimizador/montar-guias.js');
-const MAX_JUNTOS = 2, MAX_FILA = 10, LIMITE_MS = 20 * 60 * 1000;
+const MAX_JUNTOS = 2, MAX_FILA = 10, LIMITE_MS = 20 * 60 * 1000, LIMITE_BUILD_MS = 60 * 60 * 1000; // build nova: uns 17 minutos num PC bom, bem mais num lento
 const pares = new Set(JSON.parse(readFileSync(L.ETAPA_A, 'utf8')).resultados.filter(e => e.dps > 0).map(e => e.arma + '|' + e.gema));
 const tarefas = new Map(); // arquivo de saída -> { estado, inicio, erro }
 const fila = []; let rodando = 0;
@@ -58,7 +58,7 @@ function andar() {
     }
     let fim = false;
     const proc = spawn(L.LUAJIT, args(tmp), { cwd: L.POB, stdio: 'ignore', windowsHide: true });
-    const limite = setTimeout(() => proc.kill(), LIMITE_MS);
+    const limite = setTimeout(() => proc.kill(), LIMITE_BUILD_MS);
     const segundo = junto ? junto.rodar() : null; // o mesmo pedido pelo caminho da vida 1, ao mesmo tempo
     const acabar = async ok => {
       if (fim) return; fim = true; clearTimeout(limite); rodando--;
