@@ -45,7 +45,7 @@ async function lerGuia(p) {
   if (!res && p.gema !== '*') { const m = await ler(L.arquivo(p.classe, p.asc, p.arma, '*')); if (m && m.vencedor && m.vencedor.gema === p.gema) res = m; }
   if (!res) return null;
   if (res.erro || !res.vencedor) return { erro: res.erro || 'Nenhuma build calculada.' };
-  return { guia: montar({ ...res, ascensao: p.asc, endgame: await ler(L.arquivoEndgame(p.classe, p.asc)) }, gemasDoApp()) };
+  return { guia: montar({ ...res, ascensao: p.asc, endgame: L.lerEndgame(p.classe, p.asc) }, gemasDoApp()) };
 }
 function andar() {
   while (rodando < MAX_JUNTOS && fila.length) {

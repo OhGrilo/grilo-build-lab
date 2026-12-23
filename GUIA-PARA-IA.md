@@ -88,7 +88,7 @@ Depois de mudar `servidor.mjs`, `ninja.mjs` ou `montar-guias.js`, reinicie o ser
 
 ## Como o motor decide
 
-- A nota de cada escolha soma dano e vida efetiva: `ln(dps+1) + 0,8·ln(ehp+1) + 1,2·ln(min(ehp, meta)/meta)`. A meta é 25 mil no nível 90.
+- A nota de cada escolha soma dano e vida efetiva: `ln(dps+1) + 0,8·ln(min(ehp, 4·meta)+1) + 0,2·ln(max(1, ehp/(4·meta))) + 1,2·ln(min(ehp, meta)/meta)`, menos o que falta de atributo. A meta é 25 mil no nível 90, e acima de 100 mil a vida efetiva quase não conta mais.
 - A busca pega um ponto por vez e também testa pacotes: quem cria um efeito junto com quem aproveita.
 - Depois refaz a ascensão sabendo da árvore e troca os pontos que renderam pouco.
 - O segundo conjunto de armas só é sugerido se render 10% a mais.
@@ -97,7 +97,10 @@ Depois de mudar `servidor.mjs`, `ninja.mjs` ou `montar-guias.js`, reinicie o ser
 
 ## Armadilhas que já custaram caro
 
-1. Se a mesma habilidade ganha em quase toda ascensão, desconfie do cálculo antes de aceitar.
+1. Se a mesma habilidade ganha em quase toda ascensão, investigue. Pode ser conta errada nossa, falha do Path of Building ou desequilíbrio do próprio jogo. Não é erro por si só: se for do jogo, o resultado fica e o app explica por quê. Nunca troque uma habilidade só para parecer variado. O `testes/testar-habilidades.js` mostra isso como aviso, não como falha.
+   - Já aconteceu: o motor gravava a parte da habilidade só em `statSet.index`, e o Path of Building lê pelo id do efeito. Todas as habilidades contavam apenas a parte 1. Use sempre `GRILO_PARTE`.
+   - `pob/grilo-partes.lua` diz quais partes acertam o mesmo chefe e quantas vezes. As frequências do começo do arquivo são estimativas.
+   - Toda habilidade está na disputa ou tem motivo em `otimizador/fora.json` (`luajit grilo-otimizar.lua fora ../otimizador/fora.json`).
 2. Use `CombinedDPS`. `TotalDPS` infla habilidades canalizadas.
 3. Deixe de fora habilidade de item único, que depende de cadáver ou que exige juntar Glory ou Combo.
 4. Só conte um estado (Shock, Blind, Rage, cargas) se algo na build o cria de verdade.
@@ -111,10 +114,34 @@ Depois de mudar `servidor.mjs`, `ninja.mjs` ou `montar-guias.js`, reinicie o ser
 12. Depois de começar um cálculo em massa, procure "erro" nos primeiros `otimizador/log-*`.
 13. Teste personagens importados de várias classes, não só de uma.
 
+- **Etiqueta "Trigger" não quer dizer que a habilidade dispara sozinha** (2026-12-22). Viper Strike e Blade of Night têm a etiqueta porque o golpe dispara outra coisa junto. `DISPARO.serve` em `pob/grilo-otimizar.lua` decide pelos tipos internos: fica de fora o que é `Triggered`/`InbuiltTrigger`, grito e o que não tem `Hit` no próprio uso.
+- **Dano de um golpe não é dano por segundo.** O jogo marca várias habilidades (Sunder, Worldcutter, Viper Strike...) com `base_skill_show_average_damage_instead_of_dps`, e o `CombinedDPS` delas vinha por golpe. `pob/Modules/CalcOffence.lua` desliga essa marca no que você mesmo usa. Armadilha sai uma por recarga (`DISPARO.dano`), e as de um por alvo contam no máximo um uso por segundo (`DISPARO.UM_POR_ALVO`).
+- **Summon Squire (Knight):** o Path of Building não simula o escudeiro. A aba "Escudeiro" (`abaEscudeiro` em `app/app.js`) explica sem número, e "Melhorar"/"Mudar" avisam quando o personagem usa a habilidade. Não invente dano para ele.
+- Mudou a medida de várias habilidades? `luajit grilo-otimizar.lua etapaA <saída> Refazer 0/12` refaz só as afetadas, em partes; junte o resultado em `otimizador/etapaA.json`.
+
+### Contas do Path of Building que inflavam ou zeravam dano (0.3.2)
+
+Tudo isto está escrito dentro de `pob/`. Se trocar a cópia do Path of Building, leve junto e rode `testes/testar-habilidades.js` e `testes/testar-ligacoes.js`.
+
+- **Tempestade e chuva só batem enquanto duram** (`GriloNoAr` em `CalcOffence.lua`). O Path of Building contava sem parar. Com Hourglass (10 s de recarga) e Wildsurge Incantation (75% menos duração), a Firestorm ganhava em todas as ascensões com wand e sceptre.
+- **Hourglass vale para a Flicker Strike.** `FlickerStrikeBypassCD` vinha ligado, herança do PoE 1.
+- **Cargas cheias só com fonte que as mantém** (`carga` em `grilo-ligar.lua`). Combat Frenzy, Lingering Illusion e Magma Barrier dão uma carga de vez em quando. Quem consome a carga nunca a tem cheia.
+- **Enfeeble vale contra chefe** (`act_int.lua`). O Path of Building dava zero.
+- **Rage só conta com fonte de verdade**, e a quantidade depende da frequência dos golpes.
+- **Comparação justa:** toda finalista é medida com os próprios buffs. Quem gasta recurso (Eviscerate, Tempest Bell) recebe os mesmos buffs no ciclo inteiro (`ciclo.ganho`).
+- **Canalizar conta o tempo de carregar e soltar** (`DISPARO.CANAL`, Snipe, Plasma Blast).
+- **Um salto de dano de repente é suspeito.** Abra a conta com `luajit grilo-otimizar.lua abrir <classe> <asc> <arquivo>` antes de aceitar.
+- **Repetição que é do jogo:** a Flameblast perdeu a recarga no patch 1.0.0 e rende quase o dobro das rivais antes de qualquer item. Ela repete em várias ascensões com staff, e a conta foi conferida à mão.
+- `rodar-armas.js` só refaz os arquivos `_melhor`. As builds com habilidade escolhida pelo nome precisam ser refeitas à parte.
+
 ## Limites conhecidos
 
 - Os números são estimativas contra chefe, com itens modelo. As builds não foram testadas dentro do jogo.
-- Rain of Arrows vence em todas as builds de arco, com dano otimista: o cálculo supõe o máximo de acertos no mesmo alvo.
+- **Chuvas (Rain of Arrows, Firestorm, Icestorm):** o Path of Building supõe que todo impacto acerta o chefe. O app corrige em `pob/Modules/CalcOffence.lua` (procure "Grilo"): chance = (raio do impacto + raio do chefe)² ÷ (raio da chuva)², com chefe de raio 5. É uma média com impacto sorteado por igual na área. A Thunderstorm fica fora, porque o texto dela diz que mira um alvo.
+- **Tempo que o Path of Building não conta:** Oil Barrage (350% a mais de tempo de ataque, com os projéteis em sequência no mesmo alvo) e Ember Fusillade (espera a duração antes de disparar). A correção está no mesmo arquivo. Ao trocar a versão do Path of Building, leve esses trechos junto e refaça `etapaA.json`.
+- **Refazer `etapaA.json`:** `luajit grilo-otimizar.lua etapaA ../otimizador/x.json "^[A-C]"`, dividido por letra inicial. Use caminho relativo: com caminho inteiro, o nome do registro passa do limite do Windows e o programa sai sem avisar.
+- **Únicos no endgame:** `itensTopo` monta o melhor raro de cada espaço e depois os únicos disputam em duas voltas (`melhorUnico`). As linhas que o Path of Building não lê vão para o guia em `naoLidas`.
+- **O mesmo único muda de um exemplar para outro** (Mageblood, Morior Invictus, Grip of Kulemak): `pob/grilo-unicos.lua` testa as versões na build, fica com a melhor e devolve em `busca` as linhas que a build aproveita, com o valor mínimo. Vale para o guia, o endgame e o "Melhorar". A busca do mercado (`filtrosDoUnico` no `app/app.js`) nunca vai só pelo nome quando há `busca`. Teste: `node testes/testar-unicos.js`.
 - O dano de lacaios é de um lacaio só.
 - Os dados são do patch 1.0.0C, de dezembro de 2026. Depois de um patch, siga "Atualizar a cada patch" no `LEIA-ME.md`.
 

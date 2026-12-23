@@ -91,7 +91,7 @@ local function modeloArma(it, s, L, valor)
   for _, m in ipairs(it.implicitModLines or {}) do if m.extra or m.line:find("Grants Skill") or m.line:find("Impale") then return it end end
   local l = {}
   for chave, b in pairs(data.itemBases) do local nome = b.name or chave
-    if b.type == it.base.type and b.subType == it.base.subType and b.weapon and not b.hidden and nome ~= it.baseName and not nome:find("^Runeforged") and (b.req and b.req.level or 0) <= L and not (b.implicit and (b.implicit:find("Grants Skill") or b.implicit:find("Impale"))) then
+    if b.type == it.base.type and b.subType == it.base.subType and b.weapon and not b.hidden and nome ~= it.baseName and not nome:find("^Runeforged") and (b.req and b.req.level or 0) <= L and not (b.implicit and (b.implicit:find("Grants Skill") or b.implicit:find("Impale") or b.implicit:find("Cannot ", 1, true))) then
       l[#l + 1] = { nome = nome, b = b, d = ((b.weapon.PhysicalMin or 0) + (b.weapon.PhysicalMax or 0)) * (b.weapon.AttackRateBase or 1) }
     end
   end

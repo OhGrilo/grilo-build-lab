@@ -15113,8 +15113,8 @@ skills["PerfectStrikePlayer"] = {
 		[40] = { attackSpeedMultiplier = -70, baseMultiplier = 9.1, levelRequirement = 90, cost = { ManaPerMinute = 9806, }, },
 	},
 			preDamageFunc = function(activeSkill, output)
-				activeSkill.skillData.hitTimeMultiplier = activeSkill.skillData.channelPercentOfAttackTime
-				activeSkill.skillData.channelTimeMultiplier = activeSkill.skillData.channelPercentOfAttackTime
+				activeSkill.skillData.hitTimeMultiplier = 1.35 -- Grilo: tempo de ataque até a soltura perfeita, mais a soltura (35%)
+				activeSkill.skillData.channelTimeMultiplier = 1.35 -- Grilo: tempo de ataque até a soltura perfeita, mais a soltura (35%)
 			end,
 	statSets = {
 		[1] = {

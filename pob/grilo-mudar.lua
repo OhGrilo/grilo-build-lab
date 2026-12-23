@@ -337,7 +337,8 @@ function M.mudar(arq, pedido, saida)
   if tinhaCI or querCI then X.vida1(true) end
   local trocados = {}                     -- slot -> ficha do que entra
   local original = {} for _, s in ipairs(SLOTS) do original[s] = itemNoSlot(s) end
-  local function fichaItem(it) return it and { nome = it.title or it.name, base = it.baseName, raridade = it.rarity, tipo = it.type, sub = it.base and it.base.subType, linhas = X.linhasDoItem(it) } or nil end
+  local function medirEm(s) return function(i) return nota(calcular({ repSlotName = s, repItem = i })) end end
+  local function fichaItem(it, s) return it and { busca = s and it.rarity == "UNIQUE" and X.unicos.pede(it, medirEm(s), 0.4) or nil, nome = it.title or it.name, base = it.baseName, raridade = it.rarity, tipo = it.type, sub = it.base and it.base.subType, linhas = X.linhasDoItem(it) } or nil end
   local function etapa(nome) local x = resumo(nil) x.nome = nome res.etapas[#res.etapas + 1] = x log("etapa", nome, floor(x.dps), floor(x.ehp)) end
 
   if not mesmaGema then -- estados que a habilidade antiga causava não valem para a nova
@@ -554,7 +555,7 @@ function M.mudar(arq, pedido, saida)
     local preco = precos[(item.title or "") .. "|" .. (item.baseName or "")] or precos[item.title or ""]
     local slots = ESP[item.type] or {}
     if w1 and item.type == w1.type then slots = concede(item) and { "Weapon 1" } or {} elseif w2 and item.type == w2.type then slots = { "Weapon 2" } end
-    if item.base and req <= L and preco and not tenho[item.title or ""] and not (mesmaGema and daKeystone(item)) then for _, s in ipairs(slots) do cands[#cands + 1] = { slot = s, item = item, tipo = "unico", preco = preco, nivel = req } end end
+    if item.base and req <= L and preco and not tenho[item.title or ""] and not (mesmaGema and daKeystone(item)) then for _, s in ipairs(slots) do cands[#cands + 1] = { slot = s, item = X.unicos.versao(item, medirEm(s)), tipo = "unico", preco = preco, nivel = req } end end
   end
   table.sort(cands, function(a, b) if a.slot ~= b.slot then return a.slot < b.slot end return (a.item.title or a.item.name) < (b.item.title or b.item.name) end)
   res.itensTestados = #cands
@@ -617,7 +618,7 @@ function M.mudar(arq, pedido, saida)
   local visto = {}
   for _, m in ipairs(depois) do
     local n = m.c.item.title or m.c.item.name
-    if not visto[n] and #res.depois < 6 then visto[n] = true local f = fichaItem(m.c.item) f.slot = m.c.slot f.preco = m.c.preco f.dano = m.dano f.defesa = m.defesa res.depois[#res.depois + 1] = f end
+    if not visto[n] and #res.depois < 6 then visto[n] = true local f = fichaItem(m.c.item, m.c.slot) f.slot = m.c.slot f.preco = m.c.preco f.dano = m.dano f.defesa = m.defesa res.depois[#res.depois + 1] = f end
   end
 
   do -- os nós "Atributo" cobrem de novo o que os itens e as gemas pedem
@@ -702,7 +703,7 @@ function M.mudar(arq, pedido, saida)
     for _, m in ipairs(l) do
       if m.c.tipo == "raro" or m.v > topo + 0.01 then
         if m.c.tipo ~= "raro" then topo = m.v end
-        t[#t + 1] = { item = fichaItem(m.c.item), tipo = m.c.tipo, preco = m.c.preco, nivel = m.c.nivel, dano = m.dano, defesa = m.defesa, valor = r1(100 * m.v) }
+        t[#t + 1] = { item = fichaItem(m.c.item, s), tipo = m.c.tipo, preco = m.c.preco, nivel = m.c.nivel, dano = m.dano, defesa = m.defesa, valor = r1(100 * m.v) }
       end
     end
     if #t > 0 then res.opcoes[#res.opcoes + 1] = { slot = s, lista = t } end
@@ -722,7 +723,7 @@ function M.mudar(arq, pedido, saida)
     local t = trocados[s]
     if t or original[s] then
       local f = { slot = s, antes = fichaItem(original[s]), acao = t and "trocar" or "manter" }
-      if t then f.depois = fichaItem(t.item) f.tipo = t.tipo f.preco = t.preco f.nivel = t.nivel f.dano = t.dano f.defesa = t.defesa f.ordem = t.ordem end
+      if t then f.depois = fichaItem(t.item, t.tipo == "unico" and s) f.tipo = t.tipo f.preco = t.preco f.nivel = t.nivel f.dano = t.dano f.defesa = t.defesa f.ordem = t.ordem end
       res.itens[#res.itens + 1] = f
     end
   end
@@ -853,7 +854,7 @@ function M.secundaria(pedido, res, c)
       for i = 1, 2 do if dele[i] then build.itemsTab.slots["Weapon " .. i]:SetSelItemId(dele[i].id) end end
       e.sua = true
     else
-      local l = X.itensArma(e.arma, c.L, X.elementoTags(e.tags)) or {}
+      local l = X.itensArma(e.arma, c.L, X.elementoTags(e.tags), e.gema) or {}
       for _, it in ipairs(l) do if it.raw:find("%d+%% increased Physical Damage") then local n = tonumber(it.raw:match("%+(%d+) to Level of all")) it.raw = c.ajustar(it.raw, 0.75, n and max(1, n - 1)) end end
       X.equipar(l)
     end

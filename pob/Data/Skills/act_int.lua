@@ -6960,8 +6960,8 @@ skills["EnfeeblePlayer"] = {
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "enfeeble",
 			statMap = {
-				["base_skill_buff_damage_+%_final_to_apply"] = {
-					mod("Damage", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Curse" }, { type = "Condition", var = "Unique", neg = true }),
+				["base_skill_buff_damage_+%_final_to_apply"] = { -- desde a 0.3.0 o mesmo valor vale para chefes (PoE2DB); o Path of Building ainda dava zero contra eles
+					mod("Damage", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Curse" }),
 				},
 				["base_skill_buff_damage_+%_final_vs_unique_to_apply"] = {
 					mod("Damage", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Curse" }, { type = "Condition", var = "Unique" }),
@@ -11034,8 +11034,8 @@ skills["GatheringStormPlayer"] = {
 		[40] = { additionalAttackTime = 0.8, baseMultiplier = 15.79, levelRequirement = 90, cost = { ManaPerMinute = 12487, }, },
 	},
 			preDamageFunc = function(activeSkill, output)
-				activeSkill.skillData.hitTimeMultiplier = activeSkill.skillData.channelPercentOfAttackTime
-				activeSkill.skillData.channelTimeMultiplier = activeSkill.skillData.channelPercentOfAttackTime
+				activeSkill.skillData.hitTimeMultiplier = 1.85 -- Grilo: tempo de ataque até a soltura perfeita, mais a soltura (85%)
+				activeSkill.skillData.channelTimeMultiplier = 1.85 -- Grilo: tempo de ataque até a soltura perfeita, mais a soltura (85%)
 			end,
 	statSets = {
 		[1] = {

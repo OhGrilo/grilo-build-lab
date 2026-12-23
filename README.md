@@ -53,7 +53,7 @@ A tela inicial tem quatro caminhos:
 2. Diga em que nível você está, ou clique em **Vou começar agora**.
 3. Siga a aba **Agora**: ela mostra o próximo ponto, as gemas e os itens daquele momento.
 
-As outras abas mostram o passo a passo completo, a árvore desenhada, os itens e os conflitos. A aba **Endgame** mostra a build mais forte da ascensão para depois da campanha (a árvore se redistribui pagando ouro), o que mudar para chegar nela e a ordem de troca das peças, do econômico ao máximo, sem olhar o preço. Se a combinação ainda não foi calculada, clique em **Montar esta build** e espere de 10 a 20 minutos. Depois ela fica guardada.
+As outras abas mostram o passo a passo completo, a árvore desenhada, os itens e os conflitos. A aba **Endgame** está fora da 0.3.2 enquanto é recalculada e volta na próxima versão: ela mostra a build mais forte da ascensão para depois da campanha (a árvore se redistribui pagando ouro), o que mudar para chegar nela e a ordem de troca das peças, do econômico ao máximo, sem olhar o preço. Se a combinação ainda não foi calculada, clique em **Montar esta build** e espere de 10 a 20 minutos. Depois ela fica guardada.
 
 ### Mudar minha build
 
@@ -103,7 +103,7 @@ O app não compra nada nem entra na sua conta: quem decide é você.
 - **Os números são estimativas** contra chefe. Use para comparar opções, não como o dano exato do jogo.
 - **As builds prontas não foram testadas dentro do jogo.**
 - **Impale é uma estimativa própria**, porque o Path of Building não calcula. Outros efeitos que ele não entende aparecem na lista "coisas que o cálculo não mede".
-- **Algumas habilidades de área aparecem com dano acima do real**, como Rain of Arrows, Firestorm e Oil Barrage. A correção vem na próxima versão.
+- **Alguns números são estimativas nossas**, porque o Path of Building não calcula: Impale, lacaios e a frequência de efeitos que dependem de condição.
 - **O dano de lacaios** conta um lacaio só.
 - **Os dados são do patch 1.0.0C**, de dezembro de 2026. Depois de um patch, precisam ser atualizados.
 

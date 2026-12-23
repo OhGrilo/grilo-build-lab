@@ -8,11 +8,12 @@ for i, c in ipairs(casos) do
   local gema = { enabled = true, nameSpec = "Teste", gemData = { name = "Teste", tagString = c.tags or (c.magia and "Spell") or "Attack, Melee", gemType = "Attack", grantedEffect = { description = c.desc or "" } } }
   local grupo = { enabled = true, gemList = { gema } }
   for _, s in ipairs(c.suportes or {}) do grupo.gemList[#grupo.gemList + 1] = { enabled = true, nameSpec = s, gemData = { name = s, grantedEffect = { support = true } } } end
+  local grupos = { grupo } for _, g in ipairs(c.outras or {}) do grupos[#grupos + 1] = { enabled = true, gemList = { { enabled = true, nameSpec = g.nome, gemData = { name = g.nome, tagString = "Buff", gemType = "Buff", grantedEffect = { description = g.desc } } } } } end
   local slots, itens = { ["Weapon 1"] = { selItemId = 1 } }, { { base = { type = c.arma or "Dagger" } } }
   for s, l in pairs(c.itens or {}) do itens[#itens + 1] = item(l) slots[s] = { selItemId = #itens } end
   local nos = {} for k, l in ipairs(c.pontos or {}) do nos[k] = { id = k, dn = "P" .. k, type = "Notable", sd = { l } } end
   local o = { Speed = 1.5, CritChance = 5 } for k, v in pairs(c.saida or {}) do o[k] = v end
-  build = { skillsTab = { socketGroupList = { grupo } }, mainSocketGroup = 1, itemsTab = { slots = slots, items = itens }, spec = { allocNodes = nos, nodes = nos }, calcsTab = { mainOutput = o } }
+  build = { skillsTab = { socketGroupList = grupos }, mainSocketGroup = 1, itemsTab = { slots = slots, items = itens }, spec = { allocNodes = nos, nodes = nos }, calcsTab = { mainOutput = o } }
   local M = assert(loadfile("grilo-ligar.lua"))({ log = function() end, grupo = function() return grupo end, dps = function() return 0 end })
   M.lerAlocados()
   local rem = c.tira and {} for _, k in ipairs(c.tira or {}) do rem[nos[k]] = true end

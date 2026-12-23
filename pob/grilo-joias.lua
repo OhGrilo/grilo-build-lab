@@ -51,7 +51,7 @@ return function(c)
   local tenho = {} for _, it in pairs(build.itemsTab.items) do tenho[it.title or ""] = true end
   for _, u in pairs(main.uniqueDB.list) do
     local p = c.precos[(u.title or "") .. "|" .. (u.baseName or "")] or c.precos[u.title or ""]
-    if u.type == "Jewel" and p and p <= c.porItem and not tenho[u.title or ""] and not c.daKeystone(u) then cands[#cands + 1] = { item = u, tipo = "unico", preco = p } end
+    if u.type == "Jewel" and p and p <= c.porItem and not tenho[u.title or ""] and not c.daKeystone(u) then cands[#cands + 1] = { item = encaixes[1] and X.unicos.versao(u, function(i) return nota(calcular({ repSlotName = encaixes[1].slot, repItem = i })) end) or u, tipo = "unico", preco = p } end
   end
   table.sort(cands, function(a, b) return (a.item.title or "") .. (a.item.baseName or "") < (b.item.title or "") .. (b.item.baseName or "") end)
   -- começa pelo encaixe cuja joia menos ajuda
@@ -72,7 +72,7 @@ return function(c)
       local i = new("Item"):Item(melhor.k.item:BuildRaw()) i:BuildModList()
       build.itemsTab:AddItem(i, true) e.sl:SetSelItemId(i.id) build.itemsTab:PopulateSlots() X.reconstruir()
       if melhor.k.tipo == "unico" then usado[melhor.k.item.title] = true end
-      res.joias[#res.joias + 1] = { slot = e.slot, no = e.id, antes = e.item and c.fichaItem(e.item) or nil, depois = c.fichaItem(i), tipo = melhor.k.tipo, preco = melhor.k.preco, dano = melhor.dano, defesa = melhor.defesa }
+      res.joias[#res.joias + 1] = { slot = e.slot, no = e.id, antes = e.item and c.fichaItem(e.item) or nil, depois = c.fichaItem(i, melhor.k.tipo == "unico" and e.slot), tipo = melhor.k.tipo, preco = melhor.k.preco, dano = melhor.dano, defesa = melhor.defesa }
       X.log("joia", e.id, melhor.k.item.title or "", melhor.dano, melhor.defesa)
     end
   end

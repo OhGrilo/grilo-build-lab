@@ -131,12 +131,21 @@ function montarConjunto2(c2, v) {
     soI, soII, comuns: [...nosII].filter(id => nosI.has(id)),
     itens: (c2.itens || []).map((it, i) => ({ slot: i ? 'Mão secundária' : 'Arma', o_que: `${it.base}. Procure: ${textoMods(it.raw)}.` })) };
 }
+// Terceiro conjunto (só a Master at Arms com Manifold Master): algo que fica batendo sozinho enquanto a arma principal continua.
+function montarConjunto3(c3) {
+  if (!c3) return null;
+  const nome = t => ARMA_NOME[t.arma] || t.arma, m = c3.melhor;
+  const base = { vale: !!(c3.vale && m), testadas: (Array.isArray(c3.testadas) ? c3.testadas : []).map(t => ({ gema: t.gema, arma: nome(t), dps: Math.round(t.dps), ganho: Math.round(100 * t.ganho / Math.max(1, c3.referencia)), atributosOk: t.atributosOk !== false })) };
+  if (!base.vale) return base;
+  return { ...base, gema: m.gema, arma: nome(m), suportes: Array.isArray(m.suportes) ? m.suportes : [], dps: Math.round(m.dps), dura: Math.round(m.dura), ganho: Math.round(100 * m.ganho / Math.max(1, c3.referencia)), como: comoUsar(m.gema, m.tags, 'area'),
+    itens: (Array.isArray(m.itens) ? m.itens : []).map((it, i) => ({ slot: i ? 'Mão secundária' : 'Arma', o_que: `${it.base}. Procure: ${textoMods(it.raw)}.` })) };
+}
 const SLOT_PT = { Helmet: 'Capacete', 'Body Armour': 'Peitoral', Gloves: 'Luvas', Boots: 'Botas', Amulet: 'Amuleto', 'Ring 1': 'Anel', 'Ring 2': 'Segundo anel', Belt: 'Cinto', 'Weapon 1': 'Arma', 'Weapon 2': 'Mão secundária' };
 function montarInteracoes(x) {
   if (!x) return null;
   const lista = v => Array.isArray(v) ? v : [];
   const u = x.unicos || {};
-  const item = i => ({ nome: i.nome, base: i.base, espaco: SLOT_PT[i.slot] || i.slot || '', nivel: i.nivel, dano: i.dano, defesa: i.defesa, linhas: lista(i.linhas), ...(i.dpsTotal ? { dpsTotal: Math.round(i.dpsTotal), ehpTotal: Math.round(i.ehpTotal) } : {}) });
+  const item = i => ({ nome: i.nome, base: i.base, espaco: SLOT_PT[i.slot] || i.slot || '', nivel: i.nivel, dano: i.dano, defesa: i.defesa, linhas: lista(i.linhas), busca: lista(i.busca), ...(i.dpsTotal ? { dpsTotal: Math.round(i.dpsTotal), ehpTotal: Math.round(i.ehpTotal) } : {}) });
   return { testados: u.testados || 0, combo: lista(u.combo).map(item), porEspaco: lista(u.porSlot).map(item),
     ungidos: lista(x.ungidos).filter(i => i.valor > 0.01).map(i => ({ nome: i.nome, linhas: lista(i.linhas), dano: i.dano, defesa: i.defesa })),
     joias: lista(x.joias).map(item), encaixe: x.encaixe || null };
@@ -182,13 +191,13 @@ function montarEndgame(eg, v, nosClasse) {
   const nomesAsc = (a, b) => [...a].filter(id => !b.has(id) && nosClasse[id]).map(id => nosClasse[id].n);
   const SLOT = { 'Weapon 1': 'Arma', 'Weapon 2': { gigante: 'Segunda arma', arqueiro: 'Varinha', selvagem: 'Cetro' }[w.pacote] || 'Mão secundária', Helmet: 'Capacete', 'Body Armour': 'Peitoral', Gloves: 'Luvas', Boots: 'Botas', Amulet: 'Amuleto', 'Ring 1': 'Anel', 'Ring 2': 'Segundo anel', Belt: 'Cinto' };
   return {
-    mesma, gema: w.gema, arma: nomeArma(w), suportes: w.suportes || [],
+    mesma, gema: w.gema, arma: nomeArma(w), suportes: w.suportes || [], linhagem: eg.linhagem && Array.isArray(eg.linhagem.trocas) ? { trocas: eg.linhagem.trocas, dano: Math.round(100 * (eg.linhagem.dps / Math.max(1, eg.linhagem.antes.dps) - 1)) } : null,
     dps: Math.round(w.topo.dps), ehp: Math.round(w.topo.ehp),
     esta: esta ? { dps: Math.round(esta.dps), ehp: Math.round(esta.ehp) } : null,
     tirar: mesma ? [] : dif(pv, pw), por: mesma ? [] : dif(pw, pv),
     pontosMudam: mesma ? 0 : (v.principal || []).map(String).filter(id => !new Set((w.principal || []).map(String)).has(id)).length,
     ascTirar: mesma ? [] : nomesAsc(av, aw), ascPor: mesma ? [] : nomesAsc(aw, av),
-    escada: ((eg.escada || {}).passos || []).map(x => ({ slot: SLOT[x.slot] || x.slot, slotEn: x.slot, base: x.base, tipo: x.tipo || null, sub: x.sub || null, linhas: x.linhas || [], dano: x.dano, defesa: x.defesa })),
+    escada: ((eg.escada || {}).passos || []).map(x => ({ slot: SLOT[x.slot] || x.slot, slotEn: x.slot, base: x.base, tipo: x.tipo || null, sub: x.sub || null, unico: x.unico || null, busca: Array.isArray(x.busca) ? x.busca : [], naoLidas: Array.isArray(x.naoLidas) ? x.naoLidas : [], linhas: Array.isArray(x.linhas) ? x.linhas : [], dano: x.dano, defesa: x.defesa })),
     ranking: (eg.candidatas || []).slice(0, 6).map(f => ({ gema: f.gema, arma: nomeArma(f), dps: Math.round(f.dps), ehp: Math.round(f.ehp) })),
     calculadoEm: eg.calculadoEm
   };
@@ -402,16 +411,16 @@ function montar(res, G) {
   const armaTipos = [...new Set([...usadas].map(n => G[n] && G[n].arma).filter(Boolean))];
   return {
     id: `calc-${classe}-${ascensao}-${v.arma}-${v.gema}`.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
-    armaId: v.arma, gema: v.gema, conjunto2, endgame: montarEndgame(res.endgame, v, nosClasse), atributos: v.atributos || null, itensUnicos: montarInteracoes(res.interacoes), prioridades: (Array.isArray(res.prioridades) ? res.prioridades : []).filter(p => !MEC.foraDaArvore(p.linha, arvoreSoma)).map(p => ({ nome: p.nome, onde: p.onde, linha: p.linha, dano: p.dano, defesa: p.defesa })),
+    armaId: v.arma, gema: v.gema, conjunto2, conjunto3: montarConjunto3(res.conjunto3), endgame: montarEndgame(res.endgame, v, nosClasse), atributos: v.atributos || null, itensUnicos: montarInteracoes(res.interacoes), prioridades: (Array.isArray(res.prioridades) ? res.prioridades : []).filter(p => !MEC.foraDaArvore(p.linha, arvoreSoma)).map(p => ({ nome: p.nome, onde: p.onde, linha: p.linha, dano: p.dano, defesa: p.defesa })),
     classe, ascensao, ascensaoId: ascInfo.id,
     nome: `${v.gema} · ${armaNome}`,
     status: 'calculado', gerado: true, patch: '1.0 (Path of Building 0.26.0)', revisadoEm: res.calculadoEm,
-    resumo: `${v.gema} com ${armaNome[0].toLowerCase() + armaNome.slice(1)}. No nível 90 chega a ${fmt(v.dps)} de dano por segundo contra chefe e ${fmt(v.ehp)} de vida efetiva, com itens raros comuns.${v.vida1 ? ` Joga com 1 de vida (Chaos Inoculation): a defesa é o escudo de energia, ${fmt(v.es)}.` : ''}`,
+    resumo: `${v.gema} com ${armaNome[0].toLowerCase() + armaNome.slice(1)}. No nível 90 chega a ${fmt(L.comEfeitos(v).dps)} de dano por segundo contra chefe e ${fmt(L.comEfeitos(v).ehp)} de vida efetiva, com itens raros comuns e os efeitos de Espírito ligados.${v.vida1 ? ` Joga com 1 de vida (Chaos Inoculation): a defesa é o escudo de energia, ${fmt(v.es)}.` : ''}`,
     arma: armaNome, armaTipos,
     necessidades: {}, arvoreSoma,
     explica: EXPLICA.build(v, nosClasse, { classe, ascensao, armaNome, buffs: (fases.at(-1) || { habilidades: [] }).habilidades.filter(h => h.papel === 'Buff de Espírito' || h.papel === 'Maldição').map(h => h.gema), itens: [...((res.fases.at(-1) || {}).itens || []), ...((res.fases.at(-1) || {}).armadura || [])], opcao: id => { const o = opcaoDoNo(v, id), e = o && OPCOES_NO[id][v.variantes[id]]; return o ? { nome: o, linhas: e.n && o === e.n ? e.s : [] } : null; }, descricao: n => G[n] && G[n].descricao ? `Texto do jogo: ${G[n].descricao}` : null }),
     calculo: {
-      dps: Math.round(v.dps), ehp: Math.round(v.ehp), vida: Math.round(v.vida || 0), escudo: Math.round(v.es || 0), vida1: v.vida1 ? explicarVida1(v, ascensao, res.outroCaminho) : null,
+      dps: Math.round(L.comEfeitos(v).dps), ehp: Math.round(L.comEfeitos(v).ehp), vida: Math.round(v.vida || 0), escudo: Math.round(v.es || 0), vida1: v.vida1 ? explicarVida1(v, ascensao, res.outroCaminho) : null,
       semVida1: v.vida1 ? null : res.outroCaminho ? { gema: res.outroCaminho.gema, dps: Math.round(res.outroCaminho.dps), ehp: Math.round(res.outroCaminho.ehp), perto: !!res.outroCaminho.perto, esta: { dps: Math.round(L.comEfeitos(v).dps), ehp: Math.round(L.comEfeitos(v).ehp) } } : res.vida1Custa ? 'custo' : null, pontos: res.pontos, nivel: res.nivel,
       finais: res.finais.map((f, i) => { const n = i ? f : L.comEfeitos(v); return { gema: f.gema, vida1: !!f.vida1, pacote: f.pacote || null, arma: nomeComPacote(f), dps: Math.round(n.dps), ehp: Math.round(n.ehp) }; }),
       triagem: res.triagem.map(f => ({ gema: f.gema, arma: ARMA_NOME[f.arma] || f.arma, dps: Math.round(f.dps) })),
@@ -432,12 +441,13 @@ const lerJson = a => { try { return JSON.parse(fs.readFileSync(a, 'utf8')); } ca
 function main() {
   const extras = gemasExtras(), G = gemasDoApp(), guias = [], melhores = {};
   for (const [classe, asc] of ASCENSOES) {
-    const porArma = Object.keys(ARMA_NOME).map(arma => lerJson(arquivo(classe, asc, arma, '*'))).filter(r => r && r.vencedor).sort((a, b) => b.vencedor.nota - a.vencedor.nota);
+    const porArma = Object.keys(ARMA_NOME).map(arma => lerJson(arquivo(classe, asc, arma, '*'))).filter(r => r && r.vencedor).sort((a, b) => L.comNota(b.vencedor) - L.comNota(a.vencedor));
     let res = porArma[0];
     if (!res) res = lerJson(path.join(__dirname, 'resultados', `${classe}-${ascCalculo(asc).replace(/[^A-Za-z]/g, '')}.json`));
     if (!res || !res.vencedor) { console.log('sem resultado', classe, asc); continue; }
-    if (porArma.length) melhores[classe + '/' + asc] = porArma.map(r => ({ arma: r.vencedor.arma, gema: r.vencedor.gema, dps: Math.round(r.vencedor.dps), ehp: Math.round(r.vencedor.ehp) }));
-    const g = montar({ ...res, ascensao: asc, endgame: lerJson(L.arquivoEndgame(classe, asc)) }, G);
+    if (porArma.length) melhores[classe + '/' + asc] = porArma.map(r => ({ arma: r.vencedor.arma, gema: r.vencedor.gema, dps: Math.round(L.comEfeitos(r.vencedor).dps), ehp: Math.round(L.comEfeitos(r.vencedor).ehp) }));
+    const eg = L.lerEndgame(classe, asc); if (!eg) console.log('sem endgame atual:', classe, asc);
+    const g = montar({ ...res, ascensao: asc, endgame: eg }, G);
     if (!g) { console.log('ascensão fora da árvore do app', classe, asc); continue; }
     if (asc === 'Abyssal Lich') g.fases[0].dicas = (g.fases[0].dicas || []).concat('Nos dados da árvore 1.0 a Abyssal Lich usa os mesmos nós de ascensão da Lich; este guia foi calculado com eles.');
     guias.push(g);

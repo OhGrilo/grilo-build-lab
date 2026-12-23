@@ -1,5 +1,5 @@
 // Calcula a melhor build de cada arma em cada ascensão e monta os guias.
-// Uso: node otimizador/rodar-armas.js [--refazer] [--completar] [--antes=pasta] [--paralelo=14] [--so-endgame] [Ascensão ...]
+// Uso: node otimizador/rodar-armas.js [--refazer] [--completar] [--antes=pasta] [--paralelo=14] [--so-endgame] [--armas=bow,staff] [Ascensão ...]
 // Depois das armas, calcula o endgame de cada ascensão: a build mais forte entre todas as já calculadas, com itens de topo.
 // A build que já existe sempre entra na disputa. --completar refaz só o que falta nela; --antes põe também as de outra pasta.
 'use strict';
@@ -11,10 +11,13 @@ const completar = args.includes('--completar'), refazer = completar || args.incl
 const pasta = (args.find(a => a.startsWith('--antes=')) || '').slice(8);
 const paralelo = Number((args.find(a => a.startsWith('--paralelo=')) || '').split('=')[1]) || Math.max(1, Math.floor(os.cpus().length * 0.45));
 const so = args.filter(a => !a.startsWith('--')), soEndgame = args.includes('--so-endgame');
+const soArmas = (args.find(a => a.startsWith('--armas=')) || '').slice(8).split(',').filter(Boolean);
+const desde = Number((args.find(a => a.startsWith('--desde=')) || '').slice(8)) || 0; // para retomar uma leva interrompida
 fs.mkdirSync(DIR, { recursive: true });
 const fila = [];
 for (const arma of Object.keys(ARMA_NOME)) for (const [c, a] of ASCENSOES) {
-  if (a === 'Abyssal Lich' || (so.length && !so.includes(a))) continue;
+  if (a === 'Abyssal Lich' || (so.length && !so.includes(a)) || (soArmas.length && !soArmas.includes(arma))) continue;
+  if (desde && fs.existsSync(arquivo(c, a, arma, '*')) && fs.statSync(arquivo(c, a, arma, '*')).mtimeMs > desde) continue; // já refeita nesta leva
   if (!soEndgame && (refazer || !fs.existsSync(arquivo(c, a, arma, '*')))) fila.push([c, a, arma]);
 }
 console.log('combinações na fila:', fila.length, 'ao mesmo tempo:', paralelo);

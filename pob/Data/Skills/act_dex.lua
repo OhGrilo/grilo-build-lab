@@ -7278,8 +7278,8 @@ skills["SnipePlayer"] = {
 		[40] = { attackSpeedMultiplier = -55, baseMultiplier = 8.28, levelRequirement = 90, cost = { ManaPerMinute = 13866, }, },
 	},
 			preDamageFunc = function(activeSkill, output)
-				activeSkill.skillData.hitTimeMultiplier = activeSkill.skillData.channelPercentOfAttackTime
-				activeSkill.skillData.channelTimeMultiplier = activeSkill.skillData.channelPercentOfAttackTime
+				activeSkill.skillData.hitTimeMultiplier = 1.33 -- Grilo: tempo de ataque até a soltura perfeita, mais a soltura (133% com a animação reduzida a 25%)
+				activeSkill.skillData.channelTimeMultiplier = 1.33 -- Grilo: tempo de ataque até a soltura perfeita, mais a soltura (133% com a animação reduzida a 25%)
 			end,
 	statSets = {
 		[1] = {

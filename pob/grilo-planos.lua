@@ -198,7 +198,7 @@ return function(c)
     feitos[plano.id] = feito
     local p = { depois = c.resumo(nil), gasto = 0, raros = 0, itens = {} }
     for _, s in ipairs(c.SLOTS) do local m = feito[s] if m then
-      local f = { slot = s, tipo = m.tipo, preco = m.preco, nivel = m.nivel, dano = m.dano, defesa = m.defesa, ordem = m.ordem, quase = m.quase or nil, facil = m.facil or nil, item = c.fichaItem(m.copia) }
+      local f = { slot = s, tipo = m.tipo, preco = m.preco, nivel = m.nivel, dano = m.dano, defesa = m.defesa, ordem = m.ordem, quase = m.quase or nil, facil = m.facil or nil, item = c.fichaItem(m.copia, m.tipo == "unico" and s) }
       if m.tipo == "unico" then p.gasto = p.gasto + m.preco f.varia = m.item.hasAltVariant and true or nil else
         p.raros = p.raros + 1
         f.linhas, f.total = F.paraBusca(modelos[s] or c.original[s], m.copia, m.l)

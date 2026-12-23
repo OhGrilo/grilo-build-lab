@@ -11,7 +11,7 @@
   const COR_ARVORE = '#f2c14e';
   const CORES_CONJ = { I: '#ff5a4a', II: '#5fd36a', III: '#4f9dff' };
   const FOCOS = [['mapas', 'Mais mapas'], ['equilibrado', 'Equilibrado'], ['chefes', 'Mais chefes']];
-  const ABAS = [['agora', 'Agora'], ['explica', 'Como funciona'], ['passos', 'Passo a passo'], ['arvore', 'Árvore'], ['conjuntos', 'Alternativa de armas'], ['equip', 'Itens'], ['endgame', 'Endgame'], ['set2', 'Set secundário'], ['conflitos', 'Conflitos'], ['calculo', 'Como foi calculado']];
+  const ABAS = [['agora', 'Agora'], ['explica', 'Como funciona'], ['escudeiro', 'Escudeiro'], ['passos', 'Passo a passo'], ['arvore', 'Árvore'], ['conjuntos', 'Alternativa de armas'], ['equip', 'Itens'], ['endgame', 'Endgame'], ['set2', 'Set secundário'], ['conflitos', 'Conflitos'], ['calculo', 'Como foi calculado']];
 
   // Os três caminhos do app. "zero" monta uma build; os outros dois partem de um personagem lido.
   const MODOS = {
@@ -377,8 +377,18 @@
     return h('ul', {}, [...q].sort((a, b) => b[1].forte - a[1].forte).map(([nome, g]) => h('li', {}, g.forte ? h('b', {}, nome) : nome, g.n > 1 ? ' ×' + g.n : '')));
   }
 
+  // Terceiro conjunto de armas: só existe com o Manifold Master, da Master at Arms.
+  function painelSet3(guia) {
+    const c = guia.conjunto3, n = v => Math.round(v).toLocaleString('pt-BR');
+    if (!c) return null;
+    const regra = 'O Manifold Master dá um terceiro conjunto de armas e uma maestria grátis em cada conjunto.';
+    if (!c.vale) return h('section', { class: 'painel' }, h('h2', {}, 'Terceiro conjunto de armas'), h('p', {}, `${regra} ${c.testadas.length ? `O app testou ${c.testadas.length} opções que ficam batendo sozinhas (totem, efígie, orbe) e nenhuma somou 10% ao dano da ${guia.gema}. Deixe o terceiro conjunto livre para o que você preferir.` : 'Nenhuma opção que fica batendo sozinha serve nesta build.'}`));
+    return h('section', { class: 'painel' }, h('h2', {}, `Terceiro conjunto: ${c.arma} com ${c.gema}`), h('p', {}, `${regra} Coloque ${c.gema}, volte para ${guia.gema} e coloque de novo a cada ${c.dura} segundos: soma ${n(c.dps)} de dano por segundo, ${c.ganho}% a mais contra chefes, já descontado o tempo de colocar.`),
+      blocoGema({ gema: c.gema, papel: 'Bate sozinha', suportes: c.suportes, como: c.como }, 90), h('ul', {}, c.itens.map(i => h('li', {}, h('b', {}, i.slot + ': '), i.o_que))));
+  }
   // Set secundário: se compensa, com o quê e que pontos mudam.
-  function abaSet2(guia) {
+  function abaSet2(guia) { return [...set2(guia), painelSet3(guia)]; }
+  function set2(guia) {
     const c = guia.conjunto2, n = v => Math.round(v).toLocaleString('pt-BR');
     const tabela = c.testadas.length ? h('section', { class: 'painel' }, h('h2', {}, 'O que foi testado'), h('table', { class: 'tabela' }, h('thead', {}, h('tr', {}, ['Arma', 'Habilidade de área', 'Dano/s'].map(t => h('th', {}, t)))),
       h('tbody', {}, c.testadas.map(t => h('tr', {}, h('td', {}, t.arma), h('td', {}, t.gema), h('td', {}, n(t.dps) + (t.atributosOk ? '' : ' (faltam atributos)'))))))) : null;
@@ -445,8 +455,20 @@
     return [h('small', {}, 'A busca aceita um pouco menos que isso, para achar anúncios:'), h('ul', { class: 'linhas' }, pede.base ? h('li', {}, `Base ${pede.base}`) : null, certas.map(c => h('li', {}, c)), pede.reqMax ? h('li', {}, `arma que peça no máximo ${pede.reqMax.Str} de Força e ${pede.reqMax.Dex} de Destreza no anúncio (a sua árvore triplica)`) : null, n > x.quantas ? h('li', {}, `pelo menos ${x.quantas} destas: ${x.outras.map(o => o.txt).join(' · ')}`) : null),
       h('p', {}, h('small', {}, 'Gostou de um anúncio? Copie o item e cole em "Achou uma peça?", no começo desta aba, para ver o ganho exato antes de comprar.'))];
   }
+  // Único: o nome não basta. A versão que serve à build (quando o item tem mais de uma) é sempre pedida; os valores que mais pesam nela, só na busca normal.
+  const doUnico = (i, ampla) => lista(i.busca).filter(b => b.id && (b.versao || !ampla && (typeof b.min === 'number' || typeof b.max === 'number')));
+  function filtrosDoUnico(i, ampla) {
+    return doUnico(i, ampla).map(b => ({ id: b.id, ...(!ampla && (typeof b.min === 'number' || typeof b.max === 'number') ? { value: typeof b.min === 'number' ? { min: b.min } : { max: b.max } } : {}) }));
+  }
+  function textoUnico(i) {
+    const l = doUnico(i, false), sem = lista(i.busca).filter(b => !b.id);
+    if (!l.length && !sem.length) return null;
+    const diz = b => b.linha + (b.vezes > 1 ? ` (${b.vezes} vezes no mesmo item; o mercado não filtra a repetição, confira no anúncio)` : '') + (typeof b.min === 'number' ? ' ou mais' : typeof b.max === 'number' ? ' ou menos' : '');
+    return h('div', {}, h('small', {}, l.some(b => b.versao) ? 'Este item muda de um para outro. A busca pede o que ajuda esta build:' : 'Os valores deste item variam. A busca pede o que mais ajuda esta build:'), h('ul', { class: 'linhas' }, l.map(b => h('li', {}, diz(b)))),
+      sem.length ? h('small', {}, `Confira no anúncio, porque o mercado não filtra: ${sem.map(diz).join('; ')}.`) : null);
+  }
   function buscaMercado(i, slot, raro, maximo, moeda, ampla, arma) {
-    const filtros = { trade_filters: { filters: { price: tetoPreco(maximo, moeda, ampla) } }, req_filters: { filters: { lvl: { max: meu && meu.classe === estado.classe ? meu.nivel : perfil().nivel } } } };
+    const filtros = { trade_filters: { filters: { price: tetoPreco(maximo, moeda, ampla) } }, req_filters: { filters: { lvl: { max: i.nivelBusca || (meu && meu.classe === estado.classe ? meu.nivel : perfil().nivel) } } } };
     const q = { status: { option: 'securable' }, stats: [{ type: 'and', filters: [] }], filters: filtros };
     const pede = i.procura; // "quero trocar esta peça": o mínimo que supera a de hoje, já medido na build
     if (pede && !raro) { filtros.misc_filters = { filters: { identified: { option: 'true' } } }; return { ...q, name: i.nome, type: i.base, stats: [{ type: 'and', filters: ampla ? [] : lista(pede.linhas).map(l => ({ id: l.id, value: { min: l.min } })) }] }; }
@@ -461,7 +483,7 @@
       if (x.outras.length) q.stats.push({ type: 'count', value: { min: x.quantas }, filters: x.outras.map(f) });
       return q;
     }
-    if (!raro) { filtros.misc_filters = { filters: { identified: { option: 'true' } } }; return { ...q, name: i.nome, type: i.base }; }
+    if (!raro) { filtros.misc_filters = { filters: { identified: { option: 'true' } } }; return { ...q, name: i.nome, type: i.base, stats: [{ type: 'and', filters: filtrosDoUnico(i, ampla) }] }; }
     const cat = i.tipo === 'Staff' && i.sub === 'Warstaff' ? 'weapon.warstaff' : CATEGORIA[slot] || CATEGORIA_TIPO[i.tipo], todos = atributosDaBusca(i, slot, ampla ? 0.7 : 0.9);
     filtros.type_filters = { filters: { rarity: { option: 'rare' }, ...(cat ? { category: { option: cat } } : {}) } };
     if (arma) { // arma de ataque: o que vale é o dano por segundo dela e os níveis em habilidades, não cada linha
@@ -497,7 +519,7 @@
     const valor = h('input', { type: 'number', min: 1, step: 1, inputmode: 'numeric', value: g ? g.v : item.valorInicial ? item.valorInicial : barato ? Math.max(1, Math.ceil(preco * precos.cambio.chaos * 1.2)) : Math.max(arma && !preco && arma.hoje && item.raridade && item.nome !== 'Grilo Arma' ? 50 : raro ? 10 : 1, Math.ceil((preco || 0) * 1.2)), 'aria-label': 'Valor máximo' });
     const moeda = h('select', { 'aria-label': 'Moeda' }, Object.entries(MOEDAS).map(([id, n]) => h('option', { value: id, selected: (g ? g.m : barato ? 'chaos' : 'divine') === id }, n)));
     const ir = h('a', { class: 'botao', target: '_blank', rel: 'noopener noreferrer' }, 'Buscar ↗'), aviso = h('small', {});
-    const mais = h('a', { target: '_blank', rel: 'noopener noreferrer' }, !raro && item.procura ? 'Veio vazio? Buscar com qualquer valor e em qualquer moeda ↗' : !raro || arma && arma.ampla.dps === arma.normal.dps && arma.ampla.niveis === arma.normal.niveis ? 'Veio vazio? Buscar em qualquer moeda ↗' : arma ? `Veio vazio? Buscar com ${arma.ampla.dps} de dano ${arma.ampla.niveis ? `e +${arma.ampla.niveis} de nível` : 'e sem exigir nível'}, em qualquer moeda ↗` : 'Veio vazio? Buscar com menos exigência e em qualquer moeda ↗');
+    const mais = h('a', { target: '_blank', rel: 'noopener noreferrer' }, !raro && (item.procura || doUnico(item, false).some(b => typeof b.min === 'number' || typeof b.max === 'number')) ? 'Veio vazio? Buscar com qualquer valor e em qualquer moeda ↗' : !raro || arma && arma.ampla.dps === arma.normal.dps && arma.ampla.niveis === arma.normal.niveis ? 'Veio vazio? Buscar em qualquer moeda ↗' : arma ? `Veio vazio? Buscar com ${arma.ampla.dps} de dano ${arma.ampla.niveis ? `e +${arma.ampla.niveis} de nível` : 'e sem exigir nível'}, em qualquer moeda ↗` : 'Veio vazio? Buscar com menos exigência e em qualquer moeda ↗');
     const abrir = e => abrirNoNavegador(e, aviso);
     ir.addEventListener('click', abrir); if (mais) mais.addEventListener('click', abrir);
     let vez = 0;
@@ -512,7 +534,9 @@
     const mudou = () => { const n = Math.round(Number(valor.value)); if (n >= 1 && n <= 1e6) { estado.invest[guardar] = { v: n, m: moeda.value }; salvar(); } montar(); if (qual) qual.mostrar(); };
     const qual = estado.modo === 'melhorar' && meu && location.protocol !== 'file:' ? qualComprar(slot, item, raro, guardar, () => ({ valor: Math.round(Number(valor.value)), moeda: moeda.value }), () => { const n = Math.round(Number(valor.value)); return { consulta: buscaMercado(item, slot, raro, n, moeda.value, false, arma), ampla: buscaMercado(item, slot, raro, n, moeda.value, true, arma) }; }) : null;
     valor.addEventListener('input', mudou); moeda.addEventListener('change', mudou); montar();
-    return h('div', { class: 'buscar' }, h('span', {}, 'Até'), valor, moeda, ir, mais ? h('small', {}, mais) : null, aviso, qual ? qual.el : null);
+    const pedeUnico = !raro && !item.procura ? textoUnico(item) : null;
+    const linha = h('div', { class: 'buscar' }, h('span', {}, 'Até'), valor, moeda, ir, mais ? h('small', {}, mais) : null, aviso, qual ? qual.el : null);
+    return pedeUnico ? h('div', {}, pedeUnico, linha) : linha;
   }
   // Qual anúncio comprar: a pessoa cola a página de resultados e o app mede todos na build dela. O resultado fica guardado enquanto a sugestão for a mesma.
   const caixasQual = new Map();
@@ -901,6 +925,7 @@
   // Endgame: a campanha segue o caminho fácil; depois a árvore se redistribui pagando ouro. Esta aba mostra a build mais forte
   // da ascensão com itens de topo (sem olhar o preço), o que mudar para chegar nela e a ordem de troca das peças.
   function abaEndgame(guia) {
+    buscarPrecos();
     const e = guia.endgame, num = v => Math.round(v || 0).toLocaleString('pt-BR');
     const lista = (t, l) => l.length ? [h('h3', {}, t), h('ul', {}, l.map(x => h('li', {}, x)))] : [];
     return [
@@ -909,7 +934,7 @@
           ? h('p', {}, `Esta já é a build mais forte da ${guia.ascensao} no endgame. Termine a campanha com ela e, depois, troque as peças na ordem abaixo até chegar em ${num(e.dps)} de dano por segundo e ${num(e.ehp)} de vida efetiva.`)
           : h('p', {}, `Termine a campanha com esta build: ela é a mais fácil de levar até o fim. No endgame, a mais forte da ${guia.ascensao} é `, h('b', {}, `${e.gema} com ${e.arma.charAt(0).toLowerCase() + e.arma.slice(1)}`),
             `: ${num(e.dps)} de dano por segundo e ${num(e.ehp)} de vida efetiva com os melhores itens${e.esta ? ` (esta build, com os mesmos itens, chega a ${num(e.esta.dps)} e ${num(e.esta.ehp)})` : ''}. A árvore se redistribui pagando ouro, ponto por ponto: não precisa de personagem novo.`),
-        h('p', {}, h('small', {}, 'Os números são do Path of Building com o melhor raro possível em cada peça. O preço não conta: a ordem de troca abaixo deixa você subir aos poucos, começando pelo que mais rende.'))),
+        h('p', {}, h('small', {}, 'Os números são do Path of Building com a melhor peça possível em cada espaço, rara ou única, e os atributos no máximo. O preço não conta: a ordem de troca abaixo deixa você subir aos poucos, começando pelo que mais rende.'))),
       e.mesma ? null : h('section', { class: 'painel' }, h('h2', {}, 'O que mudar no endgame'),
         h('p', {}, `Arma: ${e.arma}. Habilidade principal: ${e.gema}${e.suportes.length ? `, com ${e.suportes.join(', ')}` : ''}.`),
         ...lista('Pontos da árvore para tirar', e.tirar), ...lista('Pontos da árvore para pôr', e.por),
@@ -917,9 +942,12 @@
         h('p', {}, h('small', {}, `Ao todo mudam ${e.pontosMudam} pontos da árvore, contando os pequenos do caminho. Redistribua com o ouro do personagem, num dos NPCs que reembolsam pontos.`))),
       e.escada.length ? h('section', { class: 'painel' }, h('h2', {}, 'Do econômico ao máximo'),
         h('p', {}, 'Troque uma peça por vez, nesta ordem: cada uma é a que mais sobe a build naquele momento. Os números são o total ganho até ali.'),
-        h('ol', {}, e.escada.map(x => h('li', {}, h('b', {}, x.slot), ` (${x.base}): `, x.linhas.join('; '), '. ', h('small', {}, `Até aqui: ${x.dano >= 0 ? '+' : ''}${fmt(x.dano)}% de dano, ${x.defesa >= 0 ? '+' : ''}${fmt(x.defesa)}% de vida efetiva.`),
+        h('ol', {}, e.escada.map(x => h('li', {}, h('b', {}, x.slot), x.unico ? [': ', h('b', {}, x.unico), ` (item único, ${x.base}): `] : ` (item raro, ${x.base}): `, x.linhas.join('; '), '. ',
+          x.naoLidas.length ? h('small', {}, `O cálculo não conta esta parte do item, leia antes de comprar: ${x.naoLidas.join('; ')}. `) : null, h('small', {}, `Até aqui: ${x.dano >= 0 ? '+' : ''}${fmt(x.dano)}% de dano, ${x.defesa >= 0 ? '+' : ''}${fmt(x.defesa)}% de vida efetiva.`),
           // A busca pede as três primeiras linhas (as que mais renderam, na ordem em que a conta as escolheu): a peça inteira no máximo não existe à venda.
-          buscarItem(x.slotEn, { nome: x.base, base: x.base, tipo: x.tipo, sub: x.sub, linhas: x.linhas.slice(0, 3) }, true, 0, null, 'endgame-' + x.slotEn))))) : null,
+          x.unico ? buscarItem(x.slotEn, { nome: x.unico, base: x.base, linhas: x.linhas, busca: x.busca, nivelBusca: 90, valorInicial: precoDe({ nome: x.unico }) === null ? 500 : 0 }, false, precoDe({ nome: x.unico }) || 0, null, 'endgame-' + x.slotEn)
+            : buscarItem(x.slotEn, { nome: x.base, base: x.base, tipo: x.tipo, sub: x.sub, linhas: x.linhas.slice(0, 3), nivelBusca: 90 }, true, 0, null, 'endgame-' + x.slotEn))))) : null,
+      e.linhagem ? h('section', { class: 'painel' }, h('h2', {}, 'Suportes de linhagem'), h('p', {}, `Por último, troque estes suportes de ${e.gema}. São raros e caros, e só cabe um de cada. Juntos somam ${e.linhagem.dano}% de dano.`), h('ul', {}, e.linhagem.trocas.map(t => h('li', {}, h('b', {}, t.entra), ' no lugar de ', t.sai)))) : null,
       e.ranking.length ? h('section', { class: 'painel' }, h('h2', {}, 'As mais fortes desta ascensão no endgame'),
         h('table', { class: 'tabela' }, h('thead', {}, h('tr', {}, ['Habilidade', 'Arma', 'Dano/s', 'Vida efetiva'].map(t => h('th', {}, t)))),
           h('tbody', {}, e.ranking.map(r => h('tr', {}, [r.gema, r.arma, num(r.dps), num(r.ehp)].map(t => h('td', {}, t))))))) : null
@@ -1020,6 +1048,28 @@
       h('section', { class: 'painel' }, h('h2', {}, 'Interações da build'),
         (guia.interacoes || []).map(it => h('div', { class: 'achado' }, etiqueta(it.status === 'testar' ? 'testar' : it.tipo === 'sinergia' ? 'ok' : 'aviso', it.status === 'testar' ? 'Testar no jogo' : NOME_NIVEL[it.tipo]), ' ', h('b', {}, it.titulo), h('p', {}, it.texto), h('div', {}, (it.fontes || []).map(u => [linkExterno(u, 'Fonte ↗'), ' '])))))
     ];
+  }
+
+  // Summon Squire, da Knight: outro jeito de jogar. Regras do PoE2DB (texto da habilidade); sem número de dano, porque o Path of Building não simula o escudeiro.
+  function abaEscudeiro() {
+    const li = (t, x) => h('li', {}, h('b', {}, t + ' '), x), en = t => h('small', { lang: 'en' }, t);
+    return [
+      h('section', { class: 'painel destaque' }, h('h2', {}, 'Outro jeito de jogar de Knight: o escudeiro luta por você'),
+        h('p', { class: 'grande' }, 'Você chama um companheiro com ', h('b', {}, 'Summon Squire'), ', dá armas e habilidades para ele e monta a sua build para deixá-lo mais forte.'),
+        h('p', {}, etiqueta('aviso', 'Dano não calculado'), ' O Path of Building ainda não simula o escudeiro. Por isso ele não entra na disputa de melhor build, e aqui não há número de dano.')),
+      h('section', { class: 'painel' }, h('h2', {}, 'Como montar'), h('ol', { class: 'combo' },
+        li('Pegue o ponto Esteemed Mentor.', 'Fica na ascensão Knight e custa 2 pontos: Companion Damage, que dá 15% de dano aumentado aos companheiros, e depois Esteemed Mentor, que libera o Summon Squire.'),
+        li('Equipe o escudeiro.', 'Os itens dele entram no painel de habilidades do jogo. A arma tem de ser de combate corpo a corpo, e talismã não vale. Habilidades que vêm nos itens dele não funcionam.'),
+        li('Encaixe habilidades nele.', 'Só valem ataques corpo a corpo, gritos de guerra e marcas. Todas precisam servir na arma que ele segura.'),
+        li('Use habilidades diferentes.', 'Ele causa 20% mais dano para cada habilidade diferente que usou nos últimos 8 segundos. Duas ou três que se ajudam valem mais que uma só.'),
+        li('Confira os atributos dele.', 'Cada gema encaixada dá 25 do atributo que ela pede, ou o dobro se pedir um só. Subir o nível do Summon Squire dá mais. Ele fica sempre um nível abaixo de você.'))),
+      h('section', { class: 'painel' }, h('h2', {}, 'Exemplo de habilidades com adaga'), h('ul', {},
+        li('Viper Strike:', 'envenena o alvo.'), li("Viper's Bite:", 'transforma esse veneno em um mais forte. Se o alvo estiver muito envenenado, chama uma serpente que bate duas vezes.'), li('Shroud:', 'cega os inimigos por perto e conta como a terceira habilidade diferente.'))),
+      h('section', { class: 'painel' }, h('h2', {}, 'O que procurar nos seus itens'), h('p', {}, 'Os seus bônus de ataque não passam para ele. Procure linhas que falam de aliados, lacaios ou companheiros:'), h('ul', {},
+        li('Aliados na sua presença:', ['dano, crítico e velocidade de ataque, comuns em cetro. ', en('Allies in your Presence…')]), li('Lacaios:', ['dano e crítico. ', en('Minions deal… · Minions have…')]), li('Companheiros:', en('Companions deal… · Companions in your Presence…')),
+        li('Área de presença:', ['ele precisa estar dentro dela para receber os bônus. ', en('increased Presence Area of Effect')])), h('p', {}, 'Estandartes e maldições também ajudam, porque valem para ele.')),
+      h('section', { class: 'painel' }, h('h2', {}, 'Se ele cair'), h('p', {}, 'Ele revive sozinho depois de um tempo. Também sofre 80% menos dano e tem 30% a mais em todas as resistências elementais. Vida máxima aumentada vira resistência a dano para ele.')),
+      h('p', {}, h('small', {}, 'Regras do texto da habilidade no PoE2DB. As outras abas deste guia são da build calculada, que não usa o escudeiro.'))];
   }
 
   // A build explicada para quem nunca jogou: como a luta acontece e o que cada peça faz, por que está ali e o que se perde sem ela.
@@ -1168,8 +1218,8 @@
   const armaConhecida = () => !!meu && Object.hasOwn(OPC.armas, meu.arma);
   function outraArma() { const p = perfil(); return armaConhecida() && !!p.arma && p.arma !== meu.arma; }
   function querSecundaria() { return outraArma() && ['mapas', 'chefe'].includes(perfil().estilo); }
-  const TIPO_GEMA = { bow: /\bBow/, crossbow: /Crossbow/, spear: /Spear/, quarterstaff: /Quarterstaff/, dagger: /Dagger/, sword1: /One Hand Sword/, sword2: /Two Hand Sword/, mace1: /One Hand Mace/, mace2: /Two Hand Mace/, talisman: /(?:^|, )Talisman/ };
-  const TIPO_NO = { bow: /\bBows?\b/, crossbow: /Crossbows?/, spear: /Spears?/, quarterstaff: /Quarterstaves|Quarterstaff/, dagger: /Daggers?/, sword1: /Swords?/, sword2: /Swords?/, mace1: /Maces?/, mace2: /Maces?/, talisman: /Talisman|Shapeshift/ };
+  const TIPO_GEMA = { bow: /\bBow/, crossbow: /Crossbow/, spear: /Spear/, quarterstaff: /Quarterstaff/, dagger: /Dagger/, sword1: /One Hand Sword/, sword1d: /One Hand Sword/, mace1d: /One Hand Mace/, sword2: /Two Hand Sword/, mace1: /One Hand Mace/, mace2: /Two Hand Mace/, talisman: /(?:^|, )Talisman/ };
+  const TIPO_NO = { bow: /\bBows?\b/, crossbow: /Crossbows?/, spear: /Spears?/, quarterstaff: /Quarterstaves|Quarterstaff/, dagger: /Daggers?/, sword1: /Swords?/, sword1d: /Swords?/, mace1d: /Maces?/, sword2: /Swords?/, mace1: /Maces?/, mace2: /Maces?/, talisman: /Talisman|Shapeshift/ };
   const noDe = id => Rota.noDaClasse(A, id, A.classes.find(c => c.nome === meu.classe));
   const nomesMec = linhas => Mecanicas.ler(linhas).map(x => x.nome.toLowerCase());
   const juntar = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' e ' + l[l.length - 1];
@@ -1275,7 +1325,13 @@
     return [h('div', { class: 'mapa' }, canvas, dica), h('div', { class: 'legenda' }, h('span', {}, h('i', { class: 'cor-fica' }), 'Fica'), h('span', {}, h('i', { class: 'cor-entra' }), 'Pegar'), h('span', {}, h('i', { class: 'cor-sai' }), 'Tirar'), h('span', {}, 'Arraste para mover e use a roda do mouse para aproximar.'))];
   }
 
+  // O dano do Squire não existe no Path of Building: sem este aviso, a pessoa trocaria as peças que fortalecem quem mata.
+  const temEscudeiro = () => !!meu && lista(meu.habilidades).some(x => x.gema === 'Summon Squire');
   function telaLida() {
+    if (!temEscudeiro()) return telaLidaBase();
+    return [h('section', { class: 'painel destaque' }, h('p', {}, etiqueta('erro', 'Não siga as trocas de dano'), ' Esta build usa o ', h('b', {}, 'Summon Squire'), ' (escudeiro), e o cálculo não mede o dano dele. Se é ele quem mata, o dano mostrado aqui está errado, e uma troca sugerida pode tirar justamente a peça que o fortalece. Use só para conferir resistências e vida.')), telaLidaBase()];
+  }
+  function telaLidaBase() {
     const m = alvoMudanca(), hp = habPrincipal(meu), p = perfil(), melhorar = estado.modo === 'melhorar';
     const abas = ABAS_LIDO[estado.modo];
     if (!hp) return [h('section', { class: 'painel destaque' }, h('h1', {}, 'Não achei uma habilidade de dano nesta build'), h('p', {}, 'Confira no Path of Building se a habilidade principal está ligada e importe de novo.'))];
@@ -1876,16 +1932,16 @@
     garantirBuild();
     const guia = guiaAtual(), p = perfil();
     const acD = guia ? analiseConjuntos(guia, p) : null;
-    const abasVisiveis = ABAS.filter(([id]) => guia && (id !== 'conjuntos' || (acD && acD.alternativaVence)) && (id !== 'calculo' || (guia && guia.calculo)) && (id !== 'explica' || guia.explica) && (id !== 'set2' || (guia && guia.conjunto2)) && (id !== 'endgame' || (guia && guia.endgame)));
+    const abasVisiveis = ABAS.filter(([id]) => guia && (id !== 'conjuntos' || (acD && acD.alternativaVence)) && (id !== 'calculo' || (guia && guia.calculo)) && (id !== 'explica' || guia.explica) && (id !== 'escudeiro' || guia.ascensao === 'Knight') && (id !== 'set2' || (guia && guia.conjunto2)) && (id !== 'endgame' || (guia && guia.endgame)));
     if (guia && !abasVisiveis.some(([id]) => id === estado.aba)) estado.aba = 'agora';
     let n = 0;
     if (guia) n = achadosDoGuia(guia, p).filter(a => a.faseIdx === faseDoNivel(guia, p.nivel) && (a.nivel === 'erro' || a.nivel === 'aviso')).length;
     $('abas').replaceChildren(...abasVisiveis.map(([id, nome]) => h('button', { role: 'tab', 'aria-selected': estado.aba === id ? 'true' : 'false', onclick: () => irPara(id) }, nome, id === 'conflitos' && n ? h('span', { class: 'conta' }, n) : null)),
       guia ? botaoPdf(() => ({ titulo: [`${guia.classe} ${guia.ascensao}`, guia.gema, (OPC.armas[p.arma || guia.armaId] || {}).nome].filter(Boolean).join(' · '),
-        abas: abasVisiveis.map(([id, nome]) => [nome, () => ({ agora: abaAgora, explica: abaExplica, passos: abaPassos, arvore: abaArvore, conjuntos: abaConjuntos, equip: abaEquip, endgame: abaEndgame, set2: abaSet2, conflitos: abaConflitos, calculo: abaCalculo }[id](guia, p))]) })) : null);
+        abas: abasVisiveis.map(([id, nome]) => [nome, () => ({ agora: abaAgora, explica: abaExplica, escudeiro: abaEscudeiro, passos: abaPassos, arvore: abaArvore, conjuntos: abaConjuntos, equip: abaEquip, endgame: abaEndgame, set2: abaSet2, conflitos: abaConflitos, calculo: abaCalculo }[id](guia, p))]) })) : '');
     let corpo;
     try {
-      corpo = !guia ? (p.arma ? telaCalculo() : semGuia()) : { agora: abaAgora, explica: abaExplica, passos: abaPassos, arvore: abaArvore, conjuntos: abaConjuntos, equip: abaEquip, endgame: abaEndgame, set2: abaSet2, conflitos: abaConflitos, calculo: abaCalculo }[estado.aba](guia, p);
+      corpo = !guia ? (p.arma ? telaCalculo() : semGuia()) : { agora: abaAgora, explica: abaExplica, escudeiro: abaEscudeiro, passos: abaPassos, arvore: abaArvore, conjuntos: abaConjuntos, equip: abaEquip, endgame: abaEndgame, set2: abaSet2, conflitos: abaConflitos, calculo: abaCalculo }[estado.aba](guia, p);
     } catch (err) { corpo = telaErro(err); }
     $('conteudo').replaceChildren(...[corpo].flat(Infinity).filter(Boolean));
     rodape();

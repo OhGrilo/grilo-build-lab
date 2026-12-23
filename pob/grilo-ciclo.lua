@@ -43,7 +43,13 @@ local function nivel20(g) local l = g.grantedEffect.levels return l[20] or l[#l]
 local function temTipo(g, n) local s = SkillType[n] return s and g.grantedEffect.skillTypes and g.grantedEffect.skillTypes[s] and true or false end
 
 -- O que a habilidade exige para sair. nil: sai sem juntar nada.
+local exige0
 function M.exige(g)
+  local e = exige0(g)
+  if e then e.continua = g.gemType == "Buff" or g.name == "Sandblast" or g.name == "Nightmare" end
+  return e
+end
+function exige0(g)
   if not g or g.grantedEffect.support or not (g.tagString or ""):find("Conditional") then return nil end
   local s = stats(g)
   local function duracao(n)
@@ -128,12 +134,17 @@ end
 ---------------------------------------------------------------- a volta completa
 local function conta(e, d, vel, f, r, ocupado)
   local n = e.recurso ~= "glory" and e.recurso ~= "combo" and e.cheio or e.minimo
-  local usa = (e.usos and e.usos * n or 1) / max(0.05, vel)
+  local golpes = e.usos and e.usos * n or 1
+  -- Eviscerate: durante os golpes a velocidade é 480% maior e cada golpe causa 5% a mais que o anterior. O Path of Building ignora as duas linhas.
+  local rapido = 1 + (tonumber(e.s["eviscerate_attack_speed_+%_final_while_flickering"]) or 0) / 100
+  local cresce = 1 + (tonumber(e.s["skill_kill_zone_damage_+%_final_per_flicker"]) or 0) / 100 * (golpes - 1) / 2
+  local usa = golpes / max(0.05, vel * rapido)
   local junta = n / r
-  local volta, dura = junta + usa, e.dura(n)
+  -- Só dura quem fica ligado (o disco do Sandblast, os buffs de arma, o Nightmare). Nas outras o dano já é o total de cada uso: um martelo não cai sem parar.
+  local volta, dura = junta + usa, e.continua and e.dura(n) or nil
   local livre = f * max(0, 1 - ocupado)
   local v
-  local dela = dura and d * min(1, dura / volta) or d * usa / volta -- a parte da habilidade principal; o resto é da que junta
+  local dela = dura and d * min(1, dura / volta) or d * usa * rapido * cresce / volta -- a parte da habilidade principal; o resto é da que junta
   v = dela + livre * junta / volta
   return { dela = dela, precisa = n, junta = junta, usa = usa, segundos = volta, dura = dura, dps = v }
 end
@@ -142,7 +153,7 @@ function M.fator(g, d, outra)
   local e = M.exige(g) if not e or d <= 0 then return 1 end
   e.cheio = 3
   local r = e.recurso == "combo" and 1.5 or e.recurso == "glory" and e.minimo / 10 or 0.35
-  return conta(e, d, e.usos and 6 or 1, outra or 0, r, 0).dps / d
+  return conta(e, d, e.usos and 3 or 1, outra or 0, r, 0).dps / d
 end
 -- Pontos que dão o recurso e podem ser pegos: viram uma build à parte, com o ponto garantido desde o começo.
 function M.pontos(g, asc)
@@ -159,7 +170,11 @@ function M.pontos(g, asc)
 end
 
 -- Mede a habilidade de verdade na build pronta v. A lista A tem as habilidades da mesma arma, para achar a que junta o recurso.
-function M.medir(classe, asc, v, A)
+function M.espirito(c) -- Espírito que as gemas que dão o recurso ocupam
+  local t = 0 for _, f in ipairs(c.fontes or {}) do if f.naBuild and f.tipo == "gema" and (f.porSegundo or 0) > 0 then t = t + (f.espirito or 0) end end
+  return t
+end
+function M.medir(classe, asc, v, A, topo) -- topo: { itens, extras } no endgame, para quem junta a carga vestir o mesmo que a principal
   local g = data.gems[v.id]
   local e = M.exige(g) if not e then return nil end
   local o = X.calcular(nil)
@@ -171,7 +186,7 @@ function M.medir(classe, asc, v, A)
   local sets, gi = g.grantedEffect.statSets or {}, X.grupo().gemList[1]
   if e.en and #sets >= 2 and (g.grantedEffect.description or ""):find("[Ff]or each " .. e.en .. " Charge consumed, an? ") then
     local antes, m = gi.statSet, {}
-    for i = 1, 2 do gi.statSet = { index = i } gi.statSetCalcs = { index = i } m[i] = X.dps(X.calcular(nil)) end
+    for i = 1, 2 do GRILO_PARTE(gi, i) m[i] = X.dps(X.calcular(nil)) end
     gi.statSet, gi.statSetCalcs = antes, antes
     if m[1] > 0 and m[2] > 0 then d = m[1] + e.cheio * m[2] partes = e.cheio end
   end
@@ -186,7 +201,8 @@ function M.medir(classe, asc, v, A)
   for _, x in ipairs(cands) do
     local ok, erro = pcall(function()
       X.montarComNos(classe, asc, nos, v.arma, v.tags, v.gema, v.variantes)
-      X.montarGrupo(data.gems[x.id], 20, {}) X.melhorParte()
+      if topo and topo.itens then X.equipar(topo.itens) end
+      X.montarGrupo(data.gems[x.id], 20, {}, topo and topo.extras and topo.extras()) X.melhorParte()
       local sup = X.suportesGulosos(4, nil, usados)
       -- a habilidade que junta também pode abrir uma fonte: se nada na build prende, congela ou eletrocuta, põe um suporte que faça isso
       local function tem(etq)

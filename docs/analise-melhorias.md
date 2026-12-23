@@ -11,31 +11,40 @@ Data: 22 de dezembro de 2026. Versão analisada: 0.3 (patch 1.0 do jogo, Path of
 
 ## 2. Onde a ferramenta ainda perde do jogador experiente
 
-Base: recálculo completo de 22 de dezembro, com 338 combinações de ascensão e arma e a build de endgame das 26 ascensões.
+Base: recálculo completo de 23 de dezembro (versão 0.3.2), com 390 combinações de ascensão e arma.
 
-**O achado mais importante: o app quase não diferencia as ascensões.** Em cada arma, a mesma habilidade ganha em quase todas elas:
+**A mesma habilidade ainda repete em algumas armas.** Na versão 0.3.1 a repetição vinha quase toda de conta errada. Hoje está assim:
 
-| Arma | Habilidade que ganha | Em quantas das 26 ascensões |
-|---|---|---|
-| Arco | Rain of Arrows | 26 |
-| Maça de uma mão | Sunder | 26 |
-| Cetro | Firestorm | 26 |
-| Cajado | Firestorm | 26 |
-| Varinha | Firestorm | 26 |
-| Talismã | Oil Barrage | 26 |
-| Adagas | Dagger Stab | 25 |
-| Besta | Plasma Blast | 24 |
+| Arma | Habilidade que mais ganha | Em quantas das 26 ascensões | Habilidades diferentes que ganham |
+|---|---|---|---|
+| Arco | Snipe | 26 | 1 |
+| Besta | Plasma Blast | 18 | 4 |
+| Lança | Explosive Spear | 14 | 5 |
+| Bastão de combate | Tempest Bell | 11 | 4 |
+| Adagas | Viper Strike | 17 | 4 |
+| Duas espadas | Skewer | 22 | 2 |
+| Duas maças | Rolling Slam | 15 | 3 |
+| Espada de uma mão | Sword Slash | 18 | 2 |
+| Espada de duas mãos | Worldcutter | 14 | 4 |
+| Maça de uma mão | Rolling Slam | 20 | 3 |
+| Maça de duas mãos | Supercharged Slam | 18 | 3 |
+| Talismã | Oil Barrage | 24 | 3 |
+| Cajado | Flameblast | 25 | 2 |
+| Varinha | Flameblast | 24 | 2 |
+| Cetro | Skeletal Brute | 13 | 4 |
 
-Na lista de campanha, arco com Rain of Arrows é a primeira opção até para Knight e Blood Mage. No endgame, Firestorm ganha em 10 das 26 ascensões. Isso não é retrato do jogo. Para Rain of Arrows já se sabe a causa: o cálculo supõe o máximo de acertos no mesmo alvo. Firestorm, também de área com vários impactos, é o próximo suspeito, ainda não conferido. Enquanto isso não for corrigido, a comparação dentro da mesma habilidade é confiável, e a comparação entre habilidades diferentes é só um indício.
+A Flameblast foi investigada: o patch 1.0.0 tirou a recarga dela, e a conta feita à mão confere. Repetição é aviso para investigar, não erro. Entre todas as armas, a melhor build de cada ascensão já varia bastante.
+
+**O endgame ainda não foi recalculado com as contas novas.** Por isso a aba saiu da 0.3.2. Os números abaixo são da conta antiga.
 
 **O salto do endgame.** Na mediana das 26 ascensões, a build de endgame tem 4,2 vezes o dano e 3 vezes a vida efetiva da build de campanha. Em 23 delas o app sugere trocar de arma ou habilidade. São itens raros com os melhores atributos no máximo, peças quase impossíveis de achar: é o teto, não o que a pessoa terá na primeira semana.
 
 Os outros pontos:
 
-1. **Itens únicos e joias únicas no endgame.** A escada só usa raros. Mageblood, Astramentis, Prism of Belief, suportes de linhagem: o app lista alguns em "Itens e joias", mas eles não entram na disputa do endgame. É a maior fonte de dano que falta.
+1. **Joias únicas no endgame.** Os itens únicos já disputam cada peça com o melhor raro. As joias únicas ainda aparecem só em "Itens e joias", medidas uma a uma.
 2. **O que o Path of Building não vê.** Impale sai zerado, projéteis que acertam o mesmo alvo contam como um, granadas que gastam carga de frasco não têm espera medida, suportes com condição (Combo, Rage) mostram o golpe e não a volta. Quando a mecânica da build depende disso, a nota engana.
 3. **Busca gulosa.** A árvore é montada um ponto por vez. Os pares e os pacotes corrigem os casos conhecidos, mas um conjunto de três ou mais pontos que só rende junto ainda pode ficar de fora.
-4. **Só duas finalistas por arma.** A triagem leva ao fim as duas melhores habilidades da arma. Uma habilidade que só brilha com a árvore certa pode ser descartada na triagem, que usa a árvore da ascensão nua.
+4. **Finalistas por arma.** Doze habilidades são testadas com a ascensão inteira e metade da árvore. As duas ou três melhores fazem a conta completa. Uma que só renda com a árvore inteira ainda pode ficar de fora.
 5. **Nota única.** A nota soma dano e vida efetiva com pesos fixos. Para mapa, chefe ou conteúdo de alto nível os pesos deveriam ser outros; hoje a aba de conjuntos tem um foco, o resto não.
 
 ## 3. Problemas de produto
@@ -51,7 +60,7 @@ Os outros pontos:
 ### Curto prazo
 
 0. **Corrigir a contagem de acertos das habilidades de área.** Medir quantos projéteis ou impactos acertam de fato um chefe parado, habilidade por habilidade, começando por Rain of Arrows, Firestorm, Plasma Blast, Sunder e Oil Barrage. Depois, refazer a triagem. É o que mais muda a qualidade das sugestões, e vem antes de qualquer função nova.
-1. **Únicos na escada do endgame.** Para cada peça, testar também os únicos que a base aceita (o Path of Building já tem a lista), e deixar o único entrar quando a nota sobe. Mostrar o preço do poe.ninja ao lado, sem deixar o preço decidir.
+1. **Joias únicas no endgame.** Pôr as joias únicas na mesma disputa das outras peças, contando os pontos para chegar ao encaixe.
 3. **Tradução das linhas de item.** O dicionário PoE2DB já existe no sentido português → inglês (para colar itens). Virar ao contrário e mostrar as duas línguas na sugestão.
 4. **Cálculo novo mais rápido.** Mostrar primeiro um resultado parcial, sem os pacotes de keystone, e completar depois.
 

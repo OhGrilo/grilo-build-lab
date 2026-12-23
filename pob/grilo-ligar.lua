@@ -45,11 +45,11 @@ local ESTADOS = {
   { id = "expRaio", nome = "Exposure de raio", cfg = { conditionEnemyLightningExposure = true }, sup = { "Lightning Exposure" }, no = { "in your Presence have Exposure" }, usa = { "Exposure" }, porque = "a resistência do alvo cai" },
   { id = "rage", nome = "Rage", cfg = { multiplierRage = 20 }, corpo = true, sup = { "Rage I", "Rage II", "Rage III" }, hab = { "[Gg]enerates? Rage", "[Gg]rants? Rage", "[Gg]ain Rage" },
     usa = { "Rage also grants", "aximum Rage", "Rage loss", "loss of Rage" }, porque = "cada golpe junta Rage, e Rage aumenta o dano de ataque" },
-  { id = "poder", nome = "Power Charges", cfg = { usePowerCharges = true, conditionGainedPowerChargeRecently = true }, hab = { "[Gg]ener.-Power Charge", "[Gg]rant.-Power Charge", "[Gg]ain.-Power Charge" },
+  { id = "poder", nome = "Power Charges", carga = "Power", cfg = { usePowerCharges = true, conditionGainedPowerChargeRecently = true }, hab = { "[Gg]ener.-Power Charge", "[Gg]rant.-Power Charge", "[Gg]ain.-Power Charge" },
     usa = { "Power Charge" }, porque = "ganha e gasta cargas de poder" },
-  { id = "frenesi", nome = "Frenzy Charges", cfg = { useFrenzyCharges = true, conditionGainedFrenzyChargeRecently = true }, hab = { "[Gg]ener.-Frenzy Charge", "[Gg]rant.-Frenzy Charge", "[Gg]ain.-Frenzy Charge" },
+  { id = "frenesi", nome = "Frenzy Charges", carga = "Frenzy", cfg = { useFrenzyCharges = true, conditionGainedFrenzyChargeRecently = true }, hab = { "[Gg]ener.-Frenzy Charge", "[Gg]rant.-Frenzy Charge", "[Gg]ain.-Frenzy Charge" },
     usa = { "Frenzy Charge" }, porque = "ganha e gasta cargas de frenesi" },
-  { id = "resist", nome = "Endurance Charges", cfg = { useEnduranceCharges = true }, sup = { "Enduring Impact I", "Enduring Impact II" }, hab = { "[Gg]ener.-Endurance Charge", "[Gg]rant.-Endurance Charge", "[Gg]ain.-Endurance Charge" },
+  { id = "resist", nome = "Endurance Charges", carga = "Endurance", cfg = { useEnduranceCharges = true }, sup = { "Enduring Impact I", "Enduring Impact II" }, hab = { "[Gg]ener.-Endurance Charge", "[Gg]rant.-Endurance Charge", "[Gg]ain.-Endurance Charge" },
     usa = { "Endurance Charge" }, porque = "ganha e gasta cargas de resistência" },
   { id = "critico", nome = "Crítico constante", cfg = { conditionCritRecently = true }, ligaEu = { "CritInPast8Sec" }, saida = function(o)
       local x = o.MainHand and o.MainHand.CritChance and o.MainHand or o
@@ -178,10 +178,12 @@ local function fontesFixas()
       if e.tag and c.tags:find(e.tag) then q = { tipo = "habilidade", nome = c.gema } end
       if e.corpo and q and not (c.ataque and c.corpo) then q = nil end
     end
-    if not q then for _, o in ipairs(c.outras) do
+    -- Cargas: Combat Frenzy, Lingering Illusion e Magma Barrier dão uma de vez em quando (congelar, a ilusão ser destruída, bloquear). Não mantêm as cargas cheias.
+    if not q and not e.carga then for _, o in ipairs(c.outras) do
       if (e.gemaTag and o.tags:find(e.gemaTag)) or (not e.corpo and acha(o.desc, e.hab)) then q = { tipo = "habilidade", nome = o.nome } break end
     end end
     if not q and e.serve and e.serve(c) then q = e.outra and { tipo = "outra", nome = e.outra } or { tipo = "habilidade", nome = c.gema } end
+    if e.carga and c.desc:find("[Cc]onsum[^%.]-" .. e.carga .. " Charge") then q = nil end -- quem gasta a carga não luta com ela cheia
     f[e.id] = q
   end
   cacheFontes = { a = a, b = build.itemsTab, f = f, c = c }
@@ -266,9 +268,37 @@ local function ritmo(q, o)
   if not o then return 0, 0 end
   local h = o.MainHand and (o.MainHand.HitSpeed or o.MainHand.Speed) and o.MainHand or o
   local v = (h.HitSpeed or h.Speed or o.Speed or 1)
+  local rec = DISPARO and DISPARO.recarga and DISPARO.recarga() if rec and rec > 0 then v = min(v, 1 / rec) end -- armadilha: uma por recarga, por mais rápido que se arremesse
   local p = q.x.chance and min(1, (q.n or 0) / 100) or 1
   if q.x.critico then p = p * min(100, h.CritChance or o.CritChance or 0) / 100 end
   return v, p
+end
+-- Rage (https://poe2db.tw/us/Rage): só um golpe a cada 0,5 s junta; depois de 4 s sem ganhar, some 5 por segundo. Só conta como cheia
+-- quando alguma fonte acontece ao menos a cada 4 s e todas juntas dão 1 por segundo (20 de Rage em até 20 s) além do que os suportes gastam.
+function M.juntarRage(z, f, o)
+  local l, n = f.linha or "", f.n or 1
+  if l:find("Regenerate") then z.r = z.r + (l:find("maximum Rage") and 30 * n / 100 or n) z.v = 1 return end
+  local v, p = ritmo(f, o)
+  if l:find("Ignites") and o then local h = o.MainHand and o.MainHand.IgniteChanceOnHit and o.MainHand or o p = p * min(100, h.IgniteChanceOnHit or 100) / 100 end
+  local vezes = min(2, v * p)
+  z.r, z.v = z.r + vezes * n, max(z.v, vezes)
+end
+-- Rageforged gasta 10 de Rage por uso (o II não gasta em 30% dos usos): quem não repõe isso não tem nem o bônus nem a Rage cheia.
+local function gastoDeRage(c, o)
+  local k = c.sup["Rageforged II"] and 7 or c.sup["Rageforged I"] and 10 or 0
+  if k == 0 or not o then return k end
+  local h = o.MainHand and o.MainHand.Speed and o.MainHand or o
+  local u = h.Speed or o.Speed or 1
+  local rec = DISPARO and DISPARO.recarga and DISPARO.recarga() if rec and rec > 0 then u = min(u, 1 / rec) end
+  return k * u
+end
+function M.rageCheia(z, c, o) return z.v >= 0.25 and z.r >= 1 + gastoDeRage(c, o) end
+local RAGE_SUP = { ["Rage I"] = 3, ["Rage II"] = 5, ["Rage III"] = 5 }
+local function rageDaFonte(q, c, o) -- fonte fixa: suporte ou a própria habilidade, um tanto por golpe
+  if not o then return true end
+  if q.tipo == "habilidade" and q.nome ~= c.gema then return gastoDeRage(c, o) == 0 end
+  local v = min(2, (ritmo({ x = {} }, o)))
+  return M.rageCheia({ v = v, r = v * (RAGE_SUP[q.nome] or 3) }, c, o)
 end
 -- acrescenta a firme/rajada o que as fontes criam, seguindo a corrente até o fim (envenena -> aleija -> ...). falha[id]: chance de NÃO ter o efeito nos últimos 4 s
 local function seguirCorrente(fontes, c, o, firme, rajada)
@@ -284,7 +314,10 @@ local function seguirCorrente(fontes, c, o, firme, rajada)
         if x.seUm then local um, r = false, false for _, s in ipairs(x.seUm) do if firme[s] then um = true elseif rajada[s] then r = true end end if not um then if r then ins = true else ok = false end end end
         if ok then
           local certo = not x.chance and not x.critico
-          if ins then if certo and not rajada[x.id] then rajada[x.id] = true de[x.id] = q mudou = true end
+          if x.id == "rage" then -- Rage some sozinha: ter uma fonte não basta, ela precisa juntar mais rápido do que se perde
+            local z = falha.rage or { f = 1, r = 0, v = 0 } falha.rage = z
+            if not ins then M.juntarRage(z, q.f, o) z.q = z.q or q end
+          elseif ins then if certo and not rajada[x.id] then rajada[x.id] = true de[x.id] = q mudou = true end
           elseif certo then firme[x.id] = true de[x.id] = q mudou = true
           else
             local v, p = ritmo(q.f, o)
@@ -296,7 +329,7 @@ local function seguirCorrente(fontes, c, o, firme, rajada)
       end
     end
     -- carga dura 15 s: com uma a cada 5 s a build fica no máximo; os outros efeitos duram uns 4 s
-    for id, z in pairs(falha) do if not firme[id] and (GASTA[id] and z.r >= 0.2 or not GASTA[id] and 1 - z.f >= 0.7) then firme[id] = true de[id] = z.q mudou = true end end
+    for id, z in pairs(falha) do if not firme[id] and (id == "rage" and M.rageCheia(z, c, o) or GASTA[id] and z.r >= 0.2 or id ~= "rage" and not GASTA[id] and 1 - z.f >= 0.7) then firme[id] = true de[id] = z.q mudou = true end end
   until not mudou
   if next(trocas) then -- Resonance: uma carga vira outra, não soma
     local antes, vira = {}, {}
@@ -322,6 +355,7 @@ local function estadosDe(o, override)
   for _, e in ipairs(ESTADOS) do
     local on = f[e.id] ~= nil or (cria[e.id] and not c.lacaio and not c.anula[e.id] and (not e.corpo or (c.ataque and c.corpo)))
     if not on and e.saida and o and not c.lacaio and not c.anula[e.id] and e.saida(o) then on = true end
+    if on and e.id == "rage" and f.rage and not rageDaFonte(f.rage, c, o) then on = false end -- golpe lento demais, ou suporte que gasta mais do que se ganha
     if on then if e.rajada then rajada[e.id] = true else firme[e.id] = true end end
   end
   local de = seguirCorrente(fontes, c, o, firme, rajada)

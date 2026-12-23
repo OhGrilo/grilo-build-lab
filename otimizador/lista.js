@@ -12,6 +12,7 @@ const ASCENSOES = [
 ];
 const ARMA_NOME = {
   bow: 'Arco e aljava', crossbow: 'Besta', spear: 'Lança e broquel', quarterstaff: 'Bastão de combate (quarterstaff)', dagger: 'Duas adagas',
+  sword1d: 'Duas espadas de uma mão', mace1d: 'Duas maças de uma mão',
   sword1: 'Espada de uma mão e escudo', sword2: 'Espada de duas mãos', mace1: 'Maça de uma mão e escudo', mace2: 'Maça de duas mãos',
   talisman: 'Talismã', staff: 'Cajado', wand: 'Varinha e foco', sceptre: 'Cetro e foco'
 };
@@ -38,4 +39,13 @@ const argumentosEndgame = (classe, asc, saida, resultados) => ['grilo-otimizar.l
 const comEfeitos = v => ({ dps: v.ciclo ? Math.max(v.dps, v.dpsComBuffs || 0) : v.dpsComBuffs || v.dps, ehp: v.ehpComBuffs || v.ehp });
 // Maldição não gasta Espírito nem fica ligada: o jogador lança no inimigo.
 const MALDICOES = new Set(['Elemental Weakness', 'Despair', 'Temporal Chains', 'Enfeeble', 'Vulnerability']);
-module.exports = { comEfeitos, MALDICOES, ASCENSOES, ARMA_NOME, LUAJIT, POB, ETAPA_A, DIR, ascCalculo, arquivo, argumentos, arquivoEndgame, argumentosEndgame };
+// A mesma nota do otimizador no nível 90. comNota: a nota da build com os efeitos de Espírito e a maldição, para comparar armas na mesma régua.
+const notaDe = o => Math.log(o.dps + 1) + 0.8 * Math.log(Math.min(o.ehp, 100000) + 1) + 0.2 * Math.log(Math.max(1, o.ehp / 100000)) + 1.2 * Math.log(Math.min(o.ehp, 26000) / 26000);
+const comNota = v => v.nota + notaDe(comEfeitos(v)) - notaDe(v);
+// Endgame calculado antes das builds por arma está com números velhos: não entra em guia nenhum até ser refeito (node otimizador/rodar-armas.js --so-endgame).
+function lerEndgame(classe, asc) {
+  const ler = f => { try { return JSON.parse(require('fs').readFileSync(f, 'utf8')); } catch { return null; } };
+  const eg = ler(arquivoEndgame(classe, asc)); if (!eg) return null;
+  return Object.keys(ARMA_NOME).some(w => String((ler(arquivo(classe, asc, w, '*')) || {}).calculadoEm || '') > String(eg.calculadoEm)) ? null : eg;
+}
+module.exports = { lerEndgame, comEfeitos, notaDe, comNota, MALDICOES, ASCENSOES, ARMA_NOME, LUAJIT, POB, ETAPA_A, DIR, ascCalculo, arquivo, argumentos, arquivoEndgame, argumentosEndgame };

@@ -3061,6 +3061,16 @@ return function(mod, flag, skill)
 ["channelled_skill_damage_+%"] = {
 	mod("Damage", "INC", nil, 0, 0, { type = "SkillType", skillType = SkillType.Channel }),
 },
+-- Grilo: nomes que o jogo mudou e esta cópia não conhecia (iguais aos da versão atual do Path of Building)
+["active_skill_damage_+%_final_vs_unique_enemies"] = {
+	mod("Damage", "MORE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Unique" }),
+},
+["support_stronger_ignites_hit_damage_+%_final"] = {
+	mod("Damage", "MORE", nil, ModFlag.Hit),
+},
+["support_stronger_ignites_ignite_effect_+%_final"] = {
+	mod("AilmentMagnitude", "MORE", nil, 0, KeywordFlag.Ignite),
+},
 ["channel_end_duration_as_%_of_attack_time"] = {
 	skill("channelPercentOfAttackTime", nil),
 	div = 100,

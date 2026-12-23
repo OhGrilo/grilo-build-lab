@@ -885,6 +885,15 @@ function calcs.offence(env, actor, activeSkill)
 			skillData[value.key] = value.value
 		end
 	end
+	-- Grilo: várias habilidades que você mesmo usa (Sunder, Worldcutter, Viper Strike...) vêm marcadas para mostrar o dano de um golpe, não por segundo.
+	-- Para comparar habilidades vale o dano por segundo. O que dispara sozinho fica como está, porque o ritmo dele não é o da arma.
+	do local st = activeSkill.skillTypes or {}
+		if skillData.showAverage and not (st[SkillType.Triggered] or st[SkillType.InbuiltTrigger] or skillFlags.trap or skillFlags.mine) then
+			skillData.showAverage = false
+			skillFlags.showAverage = false
+			skillFlags.notAverage = true
+		end
+	end
 
 	-- Add addition stat bonuses
 	if skillModList:Flag(nil, "TransfigurationOfBody") then
@@ -3300,6 +3309,15 @@ function calcs.offence(env, actor, activeSkill)
 
 		end
 		if skillData.hitTimeOverride and not skillData.triggeredOnDeath or skillData.maxHitRatePerEnemy then
+			-- Grilo: chuva (Rain of Arrows, Firestorm, Icestorm...): cada impacto cai num ponto sorteado da área grande e só acerta em volta dele.
+			-- A chance de pegar o chefe é (raio do impacto + raio do chefe)^2 / (raio da chuva)^2; o Path of Building supõe que todos acertam.
+			local griloR1, griloR2 = globalOutput.AreaOfEffectRadius or 0, globalOutput.AreaOfEffectRadiusSecondary or 0
+			if skillData.maxHitRatePerEnemy and (skillData.griloHitBruto or skillData.hitTimeOverride) and griloR1 > 0 and griloR2 > 0 and activeSkill.activeEffect.grantedEffect.name ~= "Thunderstorm" then
+				skillData.griloHitBruto = skillData.griloHitBruto or skillData.hitTimeOverride
+				local griloChefe = 5 -- chefe grande, pela tabela do próprio Path of Building (enemySizePreset "Large")
+				globalOutput.GriloChanceImpacto = m_min(1, ((m_min(griloR1, griloR2) + griloChefe) / m_max(griloR1, griloR2)) ^ 2)
+				skillData.hitTimeOverride = skillData.griloHitBruto / globalOutput.GriloChanceImpacto
+			end
 			--checks if skill has a max hit rate per enemy and adjust hitTimeOverride
 			if skillData.maxHitRatePerEnemy and not skillData.hitTimeOverride then
 				skillData.hitTimeOverride = skillData.maxHitRatePerEnemy
@@ -3307,7 +3325,14 @@ function calcs.offence(env, actor, activeSkill)
 				skillData.hitTimeOverride = skillData.maxHitRatePerEnemy
 			end
 			output.HitTime = skillData.hitTimeOverride
-			output.HitSpeed = 1 / output.HitTime
+			-- Grilo: tempestade ou chuva usada na mão só bate enquanto dura. Com recarga maior que a duração (Hourglass), o resto do tempo não há dano;
+			-- o Path of Building conta os impactos sem parar. Sem duração escrita (Rain of Arrows), ela dura o número de flechas vezes o intervalo entre elas.
+			if skillFlags.selfCast or skillFlags.attack and not skillData.triggered then
+				local griloDura = globalOutput.Duration or skillData.griloHitBruto and (globalOutput.ProjectileCount or 0) * skillData.griloHitBruto or 0
+				local griloCiclo = m_max(globalOutput.Cooldown or output.Cooldown or 0, output.Time or 0)
+				globalOutput.GriloNoAr = griloDura > 0 and griloCiclo > griloDura and griloDura / griloCiclo or 1
+			end
+			output.HitSpeed = (globalOutput.GriloNoAr or 1) / output.HitTime
 			--Brands always have hitTimeOverride
 			if skillFlags.brand and not skillModList:Flag(nil, "UnlimitedBrandDuration") then
 				output.BrandTicks = m_floor(output.Duration * output.HitSpeed)
@@ -3416,7 +3441,7 @@ function calcs.offence(env, actor, activeSkill)
 		end
 		if skillData.hitTimeOverride and not skillData.triggeredOnDeath then
 			output.HitTime = skillData.hitTimeOverride
-			output.HitSpeed = 1 / output.HitTime
+			output.HitSpeed = (globalOutput.GriloNoAr or 1) / output.HitTime
 		elseif skillData.timeOverride and not skillData.triggeredOnDeath then
 			output.Time = skillData.timeOverride
 		elseif skillData.hitTimeMultiplier and output.Time and not skillData.triggeredOnDeath then
@@ -4234,6 +4259,19 @@ function calcs.offence(env, actor, activeSkill)
 		output.ScaledDamageEffect = output.ScaledDamageEffect * (1 + output.DoubleDamageEffect + output.TripleDamageEffect)
 
 		output.DpsMultiplier = ( skillData.dpsMultiplier or 1 ) * calcLib.mod(skillModList, skillCfg, "DPS")
+		do -- Grilo: tempo que o texto da habilidade cobra e o Path of Building não conta
+			local griloNome, griloVel = activeSkill.activeEffect.grantedEffect.name, output.Speed or globalOutput.Speed or 0
+			if griloNome == "Oil Barrage" and (globalOutput.ProjectileCount or 0) > 0 then
+				-- o uso demora 350% a mais e solta os projéteis em sequência, todos no mesmo alvo; cada projétil além dos 3 da gema leva mais um tempo de uso
+				local n = globalOutput.ProjectileCount
+				output.DpsMultiplier = output.DpsMultiplier * n / (4.5 + m_max(0, n - 3))
+			elseif griloNome == "Ember Fusillade" and griloVel > 0 then
+				-- as brasas só disparam depois da duração sem conjurar de novo; cada brasa disparada dá 5% a mais às seguintes
+				local n = m_max(1, skillModList:Sum("BASE", skillCfg, "GriloMaxBrasas") > 0 and skillModList:Sum("BASE", skillCfg, "GriloMaxBrasas") or 10)
+				local conjurar = n / griloVel
+				output.DpsMultiplier = output.DpsMultiplier * conjurar / (conjurar + (globalOutput.Duration or 1.3)) * (1 + 0.05 * (n - 1) / 2)
+			end
+		end
 		-- Triggered skills that keep hitting for their duration overlap instead of replacing each other
 		if skillData.triggerOverlapsDuration and skillData.triggerRate and globalOutput.Duration then
 			globalOutput.TriggerOverlaps = skillData.triggerRate * globalOutput.Duration
@@ -5626,7 +5664,8 @@ function calcs.offence(env, actor, activeSkill)
 					ailmentStacks = ailmentStacks * globalOutput[ailment .. "Duration"] / m_max(output.Cooldown, (output.HitTime or output.Time))
 				elseif (globalOutput.HitSpeed or globalOutput.Speed) > 0 then
 					-- assume skills with no cast, attack, or cooldown time are single cast
-					ailmentStacks = ailmentStacks * globalOutput[ailment .. "Duration"] * (globalOutput.HitSpeed or globalOutput.Speed)
+					local griloRitmo = GRILO_RITMO and GRILO_RITMO(activeSkill.activeEffect.grantedEffect.name, globalOutput) -- Grilo: quem canaliza antes de soltar acerta uma vez por canalização, não uma por tempo de uso
+					ailmentStacks = ailmentStacks * globalOutput[ailment .. "Duration"] * (griloRitmo or globalOutput.HitSpeed or globalOutput.Speed)
 				end
 
 				local activeTotems = env.modDB:Override(nil, "TotemsSummoned") or (skillModList:Sum("BASE", skillCfg, "ActiveTotemLimit", "ActiveBallistaLimit") * calcLib.mod(skillModList, skillCfg, "ActiveTotemLimit"))

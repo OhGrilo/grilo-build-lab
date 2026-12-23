@@ -6,7 +6,7 @@ const Rota = require(R('motor/rota.js')), C = require(R('motor/conflitos.js')), 
 let ok = 0, falhas = 0;
 const teste = (n, c, x) => { if (c) ok++; else { falhas++; if (falhas <= 80) console.log('FALHOU:', n, x || ''); } };
 let builds = 0;
-const notaDe = o => Math.log(o.dps + 1) + 0.8 * Math.log(o.ehp + 1) + 1.2 * Math.log(Math.min(o.ehp, 26000) / 26000); // a mesma conta do otimizador no nível 90
+const notaDe = L.notaDe;
 require(R('dados/icones.js')); const ICONES = window.ICONES;
 for (const f of fs.readdirSync(L.DIR).filter(x => x.endsWith('.json') && !x.includes('_endgame'))) {
   const res = JSON.parse(fs.readFileSync(path.join(L.DIR, f), 'utf8'));
@@ -15,10 +15,18 @@ for (const f of fs.readdirSync(L.DIR).filter(x => x.endsWith('.json') && !x.incl
   const g = montar(res, G), v = res.vencedor;
   teste(f + ': arma pedida', v.arma === res.escolha.arma);
   teste(f + ': habilidade pedida', res.escolha.gema === '*' || v.gema === res.escolha.gema);
+  for (const x of [v, ...(res.finais || []).filter(x => x.dps > 100)]) if (!x.ciclo) teste(f + ': ' + x.gema + ' tem suportes', (x.suportes || []).length >= 3, x.suportes); // habilidade da ascensão já saiu sem nenhum
   if (res.escolha.gema === '*') { // a melhor é mesmo a melhor, e as que gastam recurso não tomam a vaga das comuns
     const m = res.finais.filter(x => !x.vida1).sort((a, b) => b.nota - a.nota)[0], comuns = new Set(res.finais.filter(x => !x.ciclo && !x.vida1).map(x => x.gema));
-    teste(f + ': fica com a melhor nota', !m || notaDe(L.comEfeitos(v)) >= m.nota - 0.03, m && [notaDe(L.comEfeitos(v)), m.nota].join()); // 0,03: os efeitos são escolhidos de novo no fim, com pequena diferença
+    teste(f + ': fica com a melhor nota', !m || L.comNota(v) >= m.nota - 0.03, m && [L.comNota(v), m.nota].join()); // 0,03: os efeitos são escolhidos de novo no fim, com pequena diferença
     teste(f + ': duas habilidades comuns até o fim', comuns.size >= 2 || res.triagem.length < 3, [...comuns].join());
+  }
+  for (const x of res.finais || []) if (x.ciclo && !x.ciclo.semFonte) teste(f + ': ' + x.gema + ' disputou com os mesmos buffs das rivais', x.ciclo.ganho >= 1, x.ciclo.ganho);
+  { // regra do jogo: a Trarthan Cannon "Cannot load or fire Ammunition"; só vale para granada
+    const canhao = its => (its || []).some(i => /Trarthan Cannon/.test(i.raw || i.base || '')), granada = x => /Grenade/.test(x.tags || (G[x.gema] || {}).tags || x.gema || '');
+    for (const x of [v, ...(res.finais || []), ...[res.conjunto2, res.conjunto3].map(c => c && c.melhor && { ...c.melhor, itens: c.itens || c.melhor.itens })]) if (x && canhao(x.itens)) teste(f + ': arma que dispara ' + x.gema, granada(x), 'Trarthan Cannon');
+    for (const x of [v, ...(res.finais || [])]) if (x.arma === 'spear' && !x.vida1) { const a = (x.itens || []).find(i => i.slot === 'Weapon 1'), m = a && /Level of all (Melee|Projectile) Skills/.exec(a.raw || ''), tg = x.tags || '';
+      if (m && tg) teste(f + ': níveis da lança para ' + x.gema, m[1] === (/Projectile/.test(tg) && !/Melee/.test(tg) ? 'Projectile' : 'Melee'), m[1]); }
   }
   teste(f + ': dano e vida efetiva positivos', v.dps > 0 && v.ehp > 1000, [v.dps, v.ehp].join());
   teste(f + ': pontos dentro do limite', v.principal.length <= 113 + 1, v.principal.length);
@@ -85,6 +93,7 @@ for (const f of fs.readdirSync(L.DIR).filter(x => x.endsWith('.json') && !x.incl
     for (const g of (v.prova && v.prova.escolhas) || []) { const n = o => Math.log(1 + o.dano / 100) + Math.log(1 + o.defesa / 100), eu = g.opcoes.find(o => o.id === g.fica); teste(f + ': escolha comparada com as outras', eu && g.opcoes.every(o => !(o.dano > eu.dano + 0.1 && o.defesa > eu.defesa + 0.1)), JSON.stringify(g)); }
   }
   teste(f + ': explicação sem texto quebrado', x && !/undefined|NaN|\[object|Infinity/.test(JSON.stringify(x)));
+  teste(f + ': nenhum efeito ligado que só funciona com outra gema encaixada', !(Array.isArray(v.buffs) ? v.buffs : []).some(b => /Meta/.test(b.tags)));
   teste(f + ': toda gema com explicação em português', !pecas.some(q => q.faz.some(l => /^Texto do jogo|^Muda como|^Efeito permanente que/.test(l))), pecas.filter(q => /^Texto do jogo|^Muda como|^Efeito permanente que/.test(q.faz[0])).map(q => q.nome).join());
 }
 console.log(`${builds} builds, ${ok} ok, ${falhas} falhas`);

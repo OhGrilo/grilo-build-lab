@@ -1,0 +1,68 @@
+# PQP: tudo o que foi pedido e como está
+
+Conferido em 22 de dezembro de 2026, relendo as mensagens desde 18 de dezembro. Atualizado em 23 de dezembro, na versão 0.3.2.
+
+## FALTANDO
+
+| # | O que você pediu | Como está |
+|---|---|---|
+| 4 | Itens únicos disputando o endgame (22/12) | Código pronto. Falta rodar o endgame, que ficou para depois da live de 23/12. A aba saiu da 0.3.2 porque usava as contas antigas. |
+| 10 | Buscar no mercado o item único que melhora a build (19/12 e 22/12) | Fase 2, depois da parte de dano. A busca de troca de peça pede só itens raros, e a coluna de custo-benefício corta todo único acima de 3 divines. |
+
+## PELA METADE
+
+| # | O que você pediu | O que funciona | O que falta |
+|---|---|---|---|
+| 6 | Entender as interações de cada ascensão | Árvore e ascensão primeiro, itens depois, com os pontos que mudam regra | A mesma habilidade ainda repete em algumas armas. A Flameblast foi investigada e é do jogo. Faltam investigar a fundo Snipe, Skewer, Rolling Slam e Oil Barrage. |
+| 8 | Summon Squire da Knight | Aba que explica como jogar | Sem número de dano: o Path of Building não simula o Squire. |
+| 11 | Tudo em português | Telas, explicações e peça colada em português | As linhas dos itens sugeridos ainda aparecem em inglês. |
+| 12 | Mais rápido | As combinações prontas abrem na hora | Uma combinação nova leva de 10 a 20 minutos. |
+
+## PRONTO
+
+**Feito na 0.3.2 (23/12)**
+- Itens 1, 2, 3, 5, 7 e 9: todas as combinações recalculadas, com lacaios, duas armas de uma mão, segundo e terceiro conjuntos e habilidades que estavam escondidas.
+- Dano corrigido em cada habilidade, com teste que bloqueia a publicação se o erro voltar.
+
+**Começar do zero**
+- Classe, ascensão, arma e habilidade à escolha, ou "a melhor para esta ascensão".
+- Do nível 1 ao endgame, em fases: árvore, itens, habilidades, suportes e como jogar.
+- Pontos que as missões dão, contados.
+- Campanha fácil e depois troca para a build de endgame, pagando com ouro.
+- Usar a árvore de outra classe quando compensa.
+- Cores da árvore iguais às do jogo.
+- Explicação simples de cada ponto, com o que se perde sem ele.
+
+**Mudar ou melhorar a build**
+- Três caminhos separados na tela inicial, mais "Quanto vale meu item".
+- Link do poe.ninja, com a classe fixa.
+- Como está, como fica mudando e como fica só melhorando a atual.
+- Botão único de melhorar, com custo-benefício e alto investimento.
+- Troca de uma peça só, com o valor e a moeda que você escolher.
+- Aviso de atributo antes de trocar peça que segura a build, como o Astramentis.
+- Atributo que a build não usa, como mana, não conta a favor da peça.
+
+**Mercado**
+- Busca preenchida com os atributos sugeridos.
+- "Achar a melhor para mim", que diz qual é a peça e o vendedor.
+- Peça colada em português.
+
+**App**
+- Imagens das gemas e das peças.
+- PDF direto na pasta Downloads, sem impressora.
+- Guia em PDF para quem baixa, com segurança e avisos.
+- Nome PQP, GitHub público e publicação automática.
+- Skills da árvore, dos itens e dos personagens.
+
+## O que não dá para prometer
+
+- O Path of Building não calcula Squire e Impale. Nesses casos o app tem que avisar, não inventar número.
+- As builds prontas não foram testadas dentro do jogo.
+- Preço exato de item raro não existe. O app mostra anúncios parecidos.
+- Consultar o mercado por programa não é autorizado pela Grinding Gear Games e pode parar de funcionar.
+
+## Ordem que falta
+
+1. Rodar o endgame.
+2. Mercado: busca dos únicos.
+3. Depois, itens 11 e 12.

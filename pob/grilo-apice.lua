@@ -178,7 +178,7 @@ return function(q)
     for _, s in ipairs(SLOTS) do local e = est[s] if e then
       if e.tipo ~= "hoje" then
         local it = build.itemsTab.items[build.itemsTab.slots[s].selItemId]
-        local f = { slot = s, tipo = e.tipo, preco = e.preco, nivel = e.nivel, quase = e.quase or nil, item = c.fichaItem(it) }
+        local f = { slot = s, tipo = e.tipo, preco = e.preco, nivel = e.nivel, quase = e.quase or nil, item = c.fichaItem(it, e.tipo == "unico" and s) }
         local oh = calcular({ repSlotName = s, repItem = c.original[s] })
         f.dano, f.defesa = r1(100 * (dps(o) / max(dps(oh), 1) - 1)), r1(100 * (ehp(o) / max(ehp(oh), 1) - 1))
         if e.tipo == "unico" then p.gasto = p.gasto + e.preco f.varia = e.item.hasAltVariant and true or nil else

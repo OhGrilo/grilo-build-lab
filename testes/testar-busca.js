@@ -30,13 +30,20 @@ const rodar = c => new Promise(fim => {
   fs.mkdirSync(DIR, { recursive: true });
   await Promise.all([...CASOS, ...CORRENTES].map(rodar));
   for (const c of CORRENTES) {
-    const [, , , gema, , dela] = c, res = fs.existsSync(arq(c)) ? JSON.parse(fs.readFileSync(arq(c), 'utf8')) : null, v = res && res.vencedor;
+    const [, , , gema] = c, res = fs.existsSync(arq(c)) ? JSON.parse(fs.readFileSync(arq(c), 'utf8')) : null, v = res && res.vencedor;
     teste(gema + ': calculou', v, res && res.erro); if (!v) continue;
     teste(gema + ': testou pares de suporte e árvore', lst(v.pares).length > 0 && lst(v.pares).every(p => p.suporte && lst(p.efeitos).length), JSON.stringify(v.pares));
-    const es = lst(v.ligacoes && v.ligacoes.estados), e = es.find(x => x.id === dela.efeito);
-    teste(`${gema}: achou a corrente ${dela.condicao} -> ${dela.efeito}`, e && lst(e.cria).some(q => lst(q.precisa).includes(dela.condicao)), JSON.stringify(es.map(x => [x.id, x.cria])));
-    const g = montar(res, gemasDoApp()), x = g.explica && g.explica.correntes.find(q => q.id === dela.efeito);
-    teste(gema + ': a explicação mostra a corrente', x && /só porque/.test(x.quem) && x.titulo, JSON.stringify(x));
+  }
+  { // a corrente mais forte muda quando a conta muda (a Oil Barrage perdeu a de Ignite -> Rage quando a Rage passou a exigir fonte de verdade): vale para todas as builds prontas
+    let achou = 0; const mudas = [];
+    for (const f of fs.readdirSync(L.DIR).filter(x => x.endsWith('_melhor.json'))) {
+      const res = JSON.parse(fs.readFileSync(path.join(L.DIR, f), 'utf8')), es = lst(res.vencedor.ligacoes && res.vencedor.ligacoes.estados).filter(e => lst(e.cria).some(q => lst(q.precisa).length));
+      if (!es.length) continue;
+      const g = montar(res, gemasDoApp());
+      for (const e of es) { achou++; const x = g.explica && g.explica.correntes.find(q => q.id === e.id); if (!(x && /só porque/.test(x.quem) && x.titulo)) mudas.push(f + ' ' + e.id); }
+    }
+    teste('as builds usam correntes em que uma peça depende de outra', achou > 0, achou);
+    teste('toda corrente aparece na explicação', !mudas.length, mudas.slice(0, 8).join('; '));
   }
   for (const c of CASOS) {
     const [classe, asc, , gema, tipo] = c, res = fs.existsSync(arq(c)) ? JSON.parse(fs.readFileSync(arq(c), 'utf8')) : null;
@@ -71,7 +78,11 @@ const rodar = c => new Promise(fim => {
   }
   { // Eviscerate no Master at Arms: o caso que mostrou o erro
     const r = fs.existsSync(arq(CASOS[0])) ? JSON.parse(fs.readFileSync(arq(CASOS[0]), 'utf8')) : null, v = r && r.vencedor;
-    if (v && v.ciclo) teste('Eviscerate: o dano todo fica abaixo do "sem parar"', v.dps < k0(v), [v.dps, k0(v)]);
+    if (v && v.ciclo) { // o "sem parar" é o número cru do Path of Building; no jogo os golpes dela são 480% mais rápidos e cada um bate 5% mais que o anterior, e a conta soma isso
+      const golpes = 3 * v.ciclo.precisa, teto = k0(v) * 5.8 * (1 + 0.05 * (golpes - 1) / 2);
+      teste('Eviscerate: o dano todo fica bem abaixo do teto sem gastar cargas', v.dps < 0.5 * teto, [v.dps, teto]);
+      teste('Eviscerate: a volta é a soma das duas partes', Math.abs(v.ciclo.dela + v.ciclo.enquanto.dps * v.ciclo.junta / v.ciclo.segundos - v.dps) < 0.25 * v.dps, [v.ciclo.dela, v.dps]);
+    }
     if (v && v.ciclo) teste('Eviscerate: Frenzied Slicing só conta ao matar', !lst(v.ciclo.fontes).some(f => f.nome === 'Frenzied Slicing' && f.porSegundo > 0));
   }
   { // cada ponto aparece com o nome e o efeito da classe: os mesmos que o Path of Building usou

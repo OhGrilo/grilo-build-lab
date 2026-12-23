@@ -295,6 +295,7 @@ function calcs.doActorLifeManaSpiritReservation(actor)
 				end
 				if values.reservedFlat ~= 0 then
 					activeSkill.skillData[name.."ReservedBase"] = values.reservedFlat
+					if name == "Spirit" and activeSkill == actor.mainSkill then output.GriloCustoEspirito = values.reservedFlat end -- Grilo: quanto custa um lacaio da habilidade principal
 					actor["reserved_"..name.."Base"] = actor["reserved_"..name.."Base"] + values.reservedFlat
 					if breakdown then
 						t_insert(breakdown[name.."Reserved"].reservations, {
