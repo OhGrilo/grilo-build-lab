@@ -140,7 +140,7 @@ function montarConjunto3(c3) {
   return { ...base, gema: m.gema, arma: nome(m), suportes: Array.isArray(m.suportes) ? m.suportes : [], dps: Math.round(m.dps), dura: Math.round(m.dura), ganho: Math.round(100 * m.ganho / Math.max(1, c3.referencia)), como: comoUsar(m.gema, m.tags, 'area'),
     itens: (Array.isArray(m.itens) ? m.itens : []).map((it, i) => ({ slot: i ? 'Mão secundária' : 'Arma', o_que: `${it.base}. Procure: ${textoMods(it.raw)}.` })) };
 }
-const SLOT_PT = { Helmet: 'Capacete', 'Body Armour': 'Peitoral', Gloves: 'Luvas', Boots: 'Botas', Amulet: 'Amuleto', 'Ring 1': 'Anel', 'Ring 2': 'Segundo anel', Belt: 'Cinto', 'Weapon 1': 'Arma', 'Weapon 2': 'Mão secundária' };
+const SLOT_PT = { Helmet: 'Capacete', 'Body Armour': 'Peitoral', Gloves: 'Luvas', Boots: 'Botas', Amulet: 'Amuleto', 'Ring 1': 'Anel', 'Ring 2': 'Segundo anel', 'Ring 3': 'Terceiro anel (Unfurled Finger)', Belt: 'Cinto', 'Weapon 1': 'Arma', 'Weapon 2': 'Mão secundária' };
 function montarInteracoes(x) {
   if (!x) return null;
   const lista = v => Array.isArray(v) ? v : [];
@@ -176,7 +176,7 @@ function explicarVida1(v, ascensao, outro) {
 // a build mais forte da ascensão com itens de topo (sem olhar o preço), o que mudar para chegar nela e a escada de troca
 // de peças, da que mais rende para a que menos rende. Vem de otimizador/escolhas/<classe>-<ascensão>-_endgame.json.
 // Nome da arma com o pacote de regra, para listas: o mesmo texto que o guia usa.
-const SUFIXO_PACOTE = { gigante: n => `${n} em cada mão (Giant's Blood)`, arqueiro: n => `${n.replace(' e aljava', '')} e varinha (Arcane Archery)`, selvagem: n => `${n} e cetro (Lord of the Wilds)`,
+const SUFIXO_PACOTE = { gigante: n => `${n} em cada mão (Giant's Blood)`, arqueiro: n => `${n.replace(' e aljava', '')} e varinha (Arcane Archery)`, selvagem: n => `${n} e cetro (Lord of the Wilds)`, instrumentos: n => `${n} e foco (Instruments of Power)`,
   granadeiro: n => `${n} com granadas (Trarthan Ingenuity)`, palma: () => 'Mãos vazias, como bastão (Hollow Palm Technique)', parceria: n => `${n} com dois companheiros (Trusted Kinship)`, maldicao: n => `${n} com duas maldições (Whispers of Doom)` };
 const nomeComPacote = f => { const n = ARMA_NOME[f.arma] || f.arma; return SUFIXO_PACOTE[f.pacote] ? SUFIXO_PACOTE[f.pacote](n) : n; };
 function montarEndgame(eg, v, nosClasse) {
@@ -189,7 +189,7 @@ function montarEndgame(eg, v, nosClasse) {
   const dif = (a, b) => [...a].filter(id => !b.has(id)).map(id => nosClasse[id].n);
   const pv = grandes(v.principal), pw = grandes(w.principal), av = new Set((v.ascensao || []).map(String)), aw = new Set((w.ascensao || []).map(String));
   const nomesAsc = (a, b) => [...a].filter(id => !b.has(id) && nosClasse[id]).map(id => nosClasse[id].n);
-  const SLOT = { 'Weapon 1': 'Arma', 'Weapon 2': { gigante: 'Segunda arma', arqueiro: 'Varinha', selvagem: 'Cetro' }[w.pacote] || 'Mão secundária', Helmet: 'Capacete', 'Body Armour': 'Peitoral', Gloves: 'Luvas', Boots: 'Botas', Amulet: 'Amuleto', 'Ring 1': 'Anel', 'Ring 2': 'Segundo anel', Belt: 'Cinto' };
+  const SLOT = { 'Weapon 1': 'Arma', 'Weapon 2': { gigante: 'Segunda arma', arqueiro: 'Varinha', selvagem: 'Cetro', instrumentos: 'Foco' }[w.pacote] || 'Mão secundária', Helmet: 'Capacete', 'Body Armour': 'Peitoral', Gloves: 'Luvas', Boots: 'Botas', Amulet: 'Amuleto', 'Ring 1': 'Anel', 'Ring 2': 'Segundo anel', 'Ring 3': 'Terceiro anel (Unfurled Finger)', Belt: 'Cinto' };
   return {
     mesma, gema: w.gema, arma: nomeArma(w), suportes: w.suportes || [], linhagem: eg.linhagem && Array.isArray(eg.linhagem.trocas) ? { trocas: eg.linhagem.trocas, dano: Math.round(100 * (eg.linhagem.dps / Math.max(1, eg.linhagem.antes.dps) - 1)) } : null,
     dps: Math.round(w.topo.dps), ehp: Math.round(w.topo.ehp),
@@ -202,8 +202,27 @@ function montarEndgame(eg, v, nosClasse) {
     calculadoEm: eg.calculadoEm
   };
 }
+// O modelo de arma traz sempre "+N em habilidades de ...". Se nenhuma habilidade da build é daquele tipo, a linha não faz nada: sai, para ninguém pagar por ela.
+function linhaServe(linha, tags) {
+  if (/to Level of all Melee Skills/.test(linha)) return /Melee/.test(tags);
+  if (/to Level of all Projectile Skills/.test(linha)) return /Projectile/.test(tags);
+  if (/to Level of all Minion Skills|^Minions deal \d+% increased Damage/.test(linha)) return /Minion|Companion|Undead/.test(tags);
+  return true;
+}
+function tirarLinhasInuteis(res) {
+  const lst = x => Array.isArray(x) ? x : [], v = res.vencedor, fixas = [...lst(v.buffs), v.ciclo && v.ciclo.enquanto].map(x => x && x.tags || '');
+  const limpa = (itens, donas) => {
+    const tags = [...donas.map(d => d && d.tags || ''), ...fixas].join(', ');
+    for (const it of lst(itens)) { if (it.raw) it.raw = it.raw.split('\n').filter(l => linhaServe(l, tags)).join('\n'); if (Array.isArray(it.linhas)) it.linhas = it.linhas.filter(l => linhaServe(l, tags)); }
+  };
+  limpa(v.itens, [v]); limpa(v.prova && v.prova.itens, [v]); limpa(v.itensTopo, [v]);
+  for (const f of lst(res.fases)) limpa(f.itens, lst(f.habilidades));
+  if (res.conjunto2) limpa(res.conjunto2.itens, [res.conjunto2.melhor]);
+  if (res.conjunto3 && res.conjunto3.melhor) limpa(res.conjunto3.melhor.itens, [res.conjunto3.melhor]);
+}
 function montar(res, G) {
   if (!res || !res.vencedor || !res.fases) return null; // um arquivo _endgame.json não é guia por si
+  tirarLinhasInuteis(res);
   const { classe, ascensao } = res;
   const cls = A.classes.find(c => c.nome === classe);
   const ascInfo = cls && cls.ascensoes.find(a => a.nome === ascensao);
@@ -232,9 +251,16 @@ function montar(res, G) {
       arma: n => `${n} e cetro (Lord of the Wilds)`, mao2: 'Cetro (Lord of the Wilds)',
       dicas: [
         'Lord of the Wilds, linha 1: você equipa um cetro raro (não pode ser único) junto com o talismã. O cetro dá Espírito e bônus de lacaio.',
-        'Lord of the Wilds, linha 2: o seu Espírito cai pela metade. O que o cetro dá precisa compensar essa metade: por isso o cetro tem de ter "+N de Espírito".',
+        'Lord of the Wilds, linha 2: o seu Espírito cai pela metade. O que o cetro dá precisa compensar essa metade: por isso procure cetro com "% increased Spirit".',
         'Lord of the Wilds, linha 3: as reservas de habilidades que não são de lacaio rendem metade. Os buffs desta build foram escolhidos já com essa conta.',
         'Pegue o Lord of the Wilds por último, com o cetro na mão: antes dele, jogue só com o talismã.'
+      ]
+    },
+    instrumentos: {
+      arma: n => `${n} e foco (Instruments of Power)`, mao2: 'Foco (Instruments of Power)',
+      dicas: [
+        'Instruments of Power, linha 1: você equipa um foco junto com o cajado. É um ponto da ascensão Disciple of Varashta: sem ele, o cajado ocupa as duas mãos.',
+        'Instruments of Power, linha 2: os bônus do foco valem pela metade. O cálculo já conta assim.'
       ]
     },
     granadeiro: {
@@ -285,7 +311,7 @@ function montar(res, G) {
   // Habilidade que gasta um recurso: quem junta e quem fornece entram junto com ela.
   const ciclo = v.ciclo && !v.ciclo.semFonte ? v.ciclo : null, fontes = ciclo ? (Array.isArray(ciclo.fontes) ? ciclo.fontes : []).filter(f => f.tipo === 'gema' && f.porSegundo > 0) : [];
   const buffs = fontes.filter(f => f.espirito).map(f => ({ gema: f.nome, espirito: f.espirito, nivel: f.nivel || 1, calculado: true, fonte: true }))
-    .concat((v.buffs || []).filter(b => !fontes.some(f => f.nome === b.gema)).map(b => ({ gema: b.gema, espirito: b.espirito, nivel: b.nivel, calculado: true })));
+    .concat((v.buffs || []).filter(b => !fontes.some(f => f.nome === b.gema)).map(b => ({ gema: b.gema, espirito: b.espirito, nivel: b.nivel, nivelGema: b.nivelGema, calculado: true })));
   if (!buffs.length) {
     const sugeridos = [HERALD[el]];
     if (serve.includes('Evasion')) sugeridos.push('Wind Dancer');
@@ -311,7 +337,7 @@ function montar(res, G) {
   // Passivas por fase: a ordem do cálculo, cortada pelos pontos de cada fase.
   const acum = [], acumAsc = [];
   let t = 0; for (const p of v.ordem) { t += p.caminho.length; acum.push(t); }
-  t = 0; for (const p of v.ordemAsc) { t += p.caminho.length - (GRATIS.has(String(p.alvo)) ? 1 : 0); acumAsc.push(t); }
+  t = 0; for (const p of v.ordemAsc) { t += p.caminho.filter(x => !GRATIS.has(String(x))).length; acumAsc.push(t); }
   let antes = 0, antesAsc = 0; const jaAsc = new Set();
   const fases = res.fases.map((fz, i) => {
     const ultima = i === res.fases.length - 1;
@@ -322,8 +348,8 @@ function montar(res, G) {
     });
     const ascensaoFase = [];
     v.ordemAsc.forEach((p, k) => {
-      const gratis = GRATIS.has(String(p.alvo));
-      if (!jaAsc.has(k) && acumAsc[k] <= fz.pontosAsc && (fz.pontosAsc > 0)) { jaAsc.add(k); ascensaoFase.push({ id: p.alvo, nome: p.nome, ...(gratis ? { gratis: true } : {}),
+      const gratis = GRATIS.has(String(p.alvo)), livres = (v.ascensao || []).map(String).filter(x => GRATIS.has(x) && x !== String(p.alvo));
+      if (!jaAsc.has(k) && acumAsc[k] <= fz.pontosAsc && (fz.pontosAsc > 0)) { jaAsc.add(k); ascensaoFase.push({ id: p.alvo, caminho: p.caminho.map(String), nome: p.nome, ...(gratis ? { gratis: true } : {}), ...(livres.length ? { livres } : {}),
         motivo: (gratis ? 'Gratuito (não gasta ponto de ascensão). ' : '') + (p.ganho > 0 ? `Escolhido pelo cálculo (+${pct(p.ganho)}% por ponto).` : 'Caminho para os nós seguintes.') }); }
     });
     const ganhouAsc = fz.pontosAsc > antesAsc;
@@ -357,8 +383,10 @@ function montar(res, G) {
     let esp = espiritoNoNivel(fz.niveis[1]), usado = 0;
     const buffsFase = [];
     for (const b of buffs) if (b.nivel <= fz.niveis[1] && usado + b.espirito <= esp) { usado += b.espirito; buffsFase.push(b); }
-    for (const b of buffsFase) habilidades.push(L.MALDICOES.has(b.gema) ? { gema: b.gema, papel: 'Maldição', suportes: [], como: 'Lance no chefe no começo da luta e de novo quando ela acabar. O dano com ela só vale enquanto o inimigo está amaldiçoado.' } : { gema: b.gema, papel: 'Buff de Espírito', suportes: [],
-      como: b.fonte ? 'Deixe ligado: é daqui que vem parte das cargas que a habilidade principal gasta.' : b.calculado ? 'O cálculo mostrou ganho com este buff ligado.' : `Sugerido pela regra (${b.gema.startsWith('Herald') ? 'combina com o dano de ' + PT_TAG[el] : 'combina com a defesa da build'}); o Path of Building não mede o ganho dele: confira no jogo.` });
+    // Nível da gema: o que entrou na conta na última fase; antes disso, até onde os atributos da pessoa deixarem.
+    const ateOnde = b => !b.nivelGema ? '' : ultima ? (b.nivelGema < 20 ? ` Deixe esta gema no nível ${b.nivelGema}: é o máximo que os atributos desta build permitem, e o cálculo já usou esse nível.` : '') : ' Suba o nível dela só até onde seus atributos permitirem.';
+    for (const b of buffsFase) habilidades.push(L.MALDICOES.has(b.gema) ? { gema: b.gema, papel: 'Maldição', suportes: [], como: 'Lance no chefe no começo da luta e de novo quando ela acabar. O dano com ela só vale enquanto o inimigo está amaldiçoado.' + ateOnde(b) } : { gema: b.gema, papel: 'Buff de Espírito', suportes: [],
+      como: b.fonte ? 'Deixe ligado: é daqui que vem parte das cargas que a habilidade principal gasta.' : b.calculado ? 'O cálculo mostrou ganho com este buff ligado.' + ateOnde(b) : `Sugerido pela regra (${b.gema.startsWith('Herald') ? 'combina com o dano de ' + PT_TAG[el] : 'combina com a defesa da build'}); o Path of Building não mede o ganho dele: confira no jogo.` });
 
     const arma = (fz.itens || [])[0];
     const itens = [];
@@ -370,13 +398,20 @@ function montar(res, G) {
     const dicas = [];
     if (ganhouAsc) dicas.push(`Faça a próxima Provação de Ascensão (Sekhemas ou Caos) para chegar a ${fz.pontosAsc} pontos de ascensão.`);
     if (principal && principal.nivelGema) dicas.push(`Gema principal no nível ${principal.nivelGema} (o máximo liberado neste nível do personagem).`);
-    if (ultima && v.vida1) dicas.push(...explicarVida1(v, ascensao, res.outroCaminho));
+    if (ultima && v.vida1) dicas.push(...explicarVida1(v, ascensao, L.outroCaminho(res)));
     if (ultima && PACOTE) dicas.push(...PACOTE.dicas);
+    if (!ultima && principal && Array.isArray(principal.atributosItens) && principal.atributosItens.length) { // a arma da fase pede mais atributo do que a árvore dá
+      const PT_F = { Strength: 'Força', Dexterity: 'Destreza', Intelligence: 'Inteligência' }, somaF = {};
+      for (const x of principal.atributosItens) { const m = x.linha.match(/^\+(\d+) to (\w+)$/); if (m) somaF[m[2]] = (somaF[m[2]] || 0) + Number(m[1]); }
+      dicas.push(`Para a arma e as gemas desta fase funcionarem, junte ${Object.entries(somaF).map(([k, n]) => `+${n} de ${PT_F[k] || k}`).join(' e ')} nos itens${principal.atributosItens.some(x => x.runa) ? ' (contando runas de atributo nas armaduras)' : ''}. Se não achar, use uma arma de nível mais baixo.`);
+    }
     if (ultima) {
       const at = v.atributos, PT_ATR = { Str: 'Força', Dex: 'Destreza', Int: 'Inteligência' };
       if (at) dicas.push(`Nós "Atributo" do caminho: ${['Str', 'Dex', 'Int'].filter(k => at[k]).map(k => `${at[k]} em ${PT_ATR[k]}`).join(', ')}. Cada um dá +5.${v.faltaAtributos > 0 ? ` Ainda faltam ${Math.ceil(v.faltaAtributos)} pontos de atributo: procure nos itens.` : ' Assim os requisitos das gemas e dos itens fecham.'}`);
       if ((v.atributosItens || []).length) { const PT_A = { Strength: 'Força', Dexterity: 'Destreza', Intelligence: 'Inteligência' };
-        dicas.push(`Os pontos de atributo da árvore não bastam para as armas: o resto vem dos itens. Procure ${v.atributosItens.map(x => `${x.linha.replace(/^\+(\d+) to (\w+)$/, (_, n, a) => `+${n} de ${PT_A[a] || a}`)} em ${(SLOT_PT[x.slot] || x.slot).toLowerCase()}`).join(', ')}. Sem isso a arma fica desligada.`); }
+        const runas = v.atributosItens.filter(x => x.runa), nR = {}; for (const x of runas) nR[x.runa] = (nR[x.runa] || 0) + 1;
+        if (runas.length) dicas.push(`Ainda faltava atributo para fechar os requisitos: encaixe ${Object.entries(nR).map(([n, q]) => `${q} ${n}`).join(' e ')} nas armaduras (+12 cada). Sem isso a arma fica desligada.`);
+        dicas.push(`Os pontos de atributo da árvore não bastam para as armas: o resto vem dos itens. Procure ${v.atributosItens.filter(x => !x.runa).map(x => `${x.linha.replace(/^\+(\d+) to (\w+)$/, (_, n, a) => `+${n} de ${PT_A[a] || a}`)} em ${(SLOT_PT[x.slot] || x.slot).toLowerCase()}`).join(', ')}. Sem isso a arma fica desligada.`); }
       if (v.melhoriaLinhagem) dicas.push(`Melhoria cara: troque ${v.melhoriaLinhagem.substitui} por ${v.melhoriaLinhagem.gema} (suporte de linhagem, raro): +${v.melhoriaLinhagem.ganho}% de dano no cálculo.`);
       if (conjunto2) dicas.push(conjunto2.vale ? `Set secundário: ${conjunto2.arma} com ${conjunto2.gema} para limpar mapas. Veja a aba Set secundário.` : 'Set secundário: o app testou as outras armas e nenhuma rendeu 10% a mais. Use uma arma só.');
       else if (conjunto) dicas.push(`Alternativa calculada: um segundo conjunto de armas com ${conjunto.arma} e ${conjunto.gema} para limpar mapas dá ${fmt(conjunto.dps)} de dano${conjunto.ganho ? ` (+${conjunto.ganho}% sobre a opção de área com a arma principal)` : ''}. Ligue a habilidade a esse conjunto para a troca ser automática.`);
@@ -420,8 +455,8 @@ function montar(res, G) {
     necessidades: {}, arvoreSoma,
     explica: EXPLICA.build(v, nosClasse, { classe, ascensao, armaNome, buffs: (fases.at(-1) || { habilidades: [] }).habilidades.filter(h => h.papel === 'Buff de Espírito' || h.papel === 'Maldição').map(h => h.gema), itens: [...((res.fases.at(-1) || {}).itens || []), ...((res.fases.at(-1) || {}).armadura || [])], opcao: id => { const o = opcaoDoNo(v, id), e = o && OPCOES_NO[id][v.variantes[id]]; return o ? { nome: o, linhas: e.n && o === e.n ? e.s : [] } : null; }, descricao: n => G[n] && G[n].descricao ? `Texto do jogo: ${G[n].descricao}` : null }),
     calculo: {
-      dps: Math.round(L.comEfeitos(v).dps), ehp: Math.round(L.comEfeitos(v).ehp), vida: Math.round(v.vida || 0), escudo: Math.round(v.es || 0), vida1: v.vida1 ? explicarVida1(v, ascensao, res.outroCaminho) : null,
-      semVida1: v.vida1 ? null : res.outroCaminho ? { gema: res.outroCaminho.gema, dps: Math.round(res.outroCaminho.dps), ehp: Math.round(res.outroCaminho.ehp), perto: !!res.outroCaminho.perto, esta: { dps: Math.round(L.comEfeitos(v).dps), ehp: Math.round(L.comEfeitos(v).ehp) } } : res.vida1Custa ? 'custo' : null, pontos: res.pontos, nivel: res.nivel,
+      dps: Math.round(L.comEfeitos(v).dps), ehp: Math.round(L.comEfeitos(v).ehp), vida: Math.round(v.vida || 0), escudo: Math.round(v.es || 0), vida1: v.vida1 ? explicarVida1(v, ascensao, L.outroCaminho(res)) : null,
+      semVida1: v.vida1 ? null : L.outroCaminho(res) ? { gema: L.outroCaminho(res).gema, dps: Math.round(L.outroCaminho(res).dps), ehp: Math.round(L.outroCaminho(res).ehp), perto: !!L.outroCaminho(res).perto, esta: { dps: Math.round(L.comEfeitos(v).dps), ehp: Math.round(L.comEfeitos(v).ehp) } } : res.vida1Custa ? 'custo' : null, pontos: res.pontos, nivel: res.nivel,
       finais: res.finais.map((f, i) => { const n = i ? f : L.comEfeitos(v); return { gema: f.gema, vida1: !!f.vida1, pacote: f.pacote || null, arma: nomeComPacote(f), dps: Math.round(n.dps), ehp: Math.round(n.ehp) }; }),
       triagem: res.triagem.map(f => ({ gema: f.gema, arma: ARMA_NOME[f.arma] || f.arma, dps: Math.round(f.dps) })),
       alternativas: alts.map(a => ({ gema: a.gema, arma: ARMA_NOME[a.arma] || a.arma, dps: Math.round(a.dps), mesmaArma: a.mesmaArma })),
@@ -446,7 +481,7 @@ function main() {
     if (!res) res = lerJson(path.join(__dirname, 'resultados', `${classe}-${ascCalculo(asc).replace(/[^A-Za-z]/g, '')}.json`));
     if (!res || !res.vencedor) { console.log('sem resultado', classe, asc); continue; }
     if (porArma.length) melhores[classe + '/' + asc] = porArma.map(r => ({ arma: r.vencedor.arma, gema: r.vencedor.gema, dps: Math.round(L.comEfeitos(r.vencedor).dps), ehp: Math.round(L.comEfeitos(r.vencedor).ehp) }));
-    const eg = L.lerEndgame(classe, asc); if (!eg) console.log('sem endgame atual:', classe, asc);
+    const cf = L.conferirEndgame(classe, asc), eg = cf.eg; if (!eg) console.log('endgame fechado:', classe, asc + ':', cf.motivo);
     const g = montar({ ...res, ascensao: asc, endgame: eg }, G);
     if (!g) { console.log('ascensão fora da árvore do app', classe, asc); continue; }
     if (asc === 'Abyssal Lich') g.fases[0].dicas = (g.fases[0].dicas || []).concat('Nos dados da árvore 1.0 a Abyssal Lich usa os mesmos nós de ascensão da Lich; este guia foi calculado com eles.');

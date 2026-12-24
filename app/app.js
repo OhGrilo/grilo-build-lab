@@ -57,7 +57,7 @@
 
   // ---------- estado salvo, validado ----------
   const numero = (v, min, max, padrao) => (typeof v === 'number' && Number.isFinite(v) && v >= min && v <= max) ? v : padrao;
-  const ESPACO_PT = { 'Weapon 1': 'Arma', 'Weapon 2': 'Mão secundária', Helmet: 'Capacete', 'Body Armour': 'Peitoral', Gloves: 'Luvas', Boots: 'Botas', Amulet: 'Amuleto', 'Ring 1': 'Anel 1', 'Ring 2': 'Anel 2', Belt: 'Cinto' };
+  const ESPACO_PT = { 'Weapon 1': 'Arma', 'Weapon 2': 'Mão secundária', Helmet: 'Capacete', 'Body Armour': 'Peitoral', Gloves: 'Luvas', Boots: 'Botas', Amulet: 'Amuleto', 'Ring 1': 'Anel 1', 'Ring 2': 'Anel 2', 'Ring 3': 'Anel 3', Belt: 'Cinto' };
   const PERFIL_PADRAO = () => ({ nivel: 1, saldo: 0, pontos: null, espirito: null, ato: null, pontosConjunto: null, foco: 'equilibrado', segundaArma: 'talvez', variante: null, arma: null, gema: '*', estilo: null, tenho: {}, precos: {} });
   function validarPerfil(p) {
     const out = PERFIL_PADRAO();

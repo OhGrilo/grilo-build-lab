@@ -53,7 +53,7 @@ A tela inicial tem quatro caminhos:
 2. Diga em que nível você está, ou clique em **Vou começar agora**.
 3. Siga a aba **Agora**: ela mostra o próximo ponto, as gemas e os itens daquele momento.
 
-As outras abas mostram o passo a passo completo, a árvore desenhada, os itens e os conflitos. A aba **Endgame** está fora da 0.3.2 enquanto é recalculada e volta na próxima versão: ela mostra a build mais forte da ascensão para depois da campanha (a árvore se redistribui pagando ouro), o que mudar para chegar nela e a ordem de troca das peças, do econômico ao máximo, sem olhar o preço. Se a combinação ainda não foi calculada, clique em **Montar esta build** e espere de 10 a 20 minutos. Depois ela fica guardada.
+As outras abas mostram o passo a passo completo, a árvore desenhada, os itens e os conflitos. A aba **Endgame** mostra a build mais forte da ascensão para depois da campanha (a árvore se redistribui pagando ouro), o que mudar para chegar nela e a ordem de troca das peças, do econômico ao máximo, sem olhar o preço. Se a combinação ainda não foi calculada, clique em **Montar esta build** e espere de 10 a 20 minutos. Depois ela fica guardada.
 
 ### Mudar minha build
 

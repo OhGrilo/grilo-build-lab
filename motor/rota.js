@@ -58,10 +58,10 @@
 
   // Monta o plano: para cada alvo em ordem, o caminho mais curto a partir do que já foi pego.
   // Só aceita se cada nó encosta em algo já pego ou no começo liberado pelo Path Seeker ("Path of the ...").
-  function caminhoDado(A, alocados, dado, alvo) {
+  function caminhoDado(A, alocados, dado, alvo, asc) {
     if (!Array.isArray(dado) || !dado.map(String).includes(alvo) || alocados.has(alvo)) return null;
     const falta = new Set(dado.map(String).filter(x => !alocados.has(x))), ordem = [], tem = new Set(alocados);
-    for (const x of falta) if (!A.nos[x] || A.nos[x].a) return null;
+    for (const x of falta) if (!A.nos[x] || (A.nos[x].a || undefined) !== asc) return null;
     for (let mudou = true; mudou && falta.size;) {
       mudou = false;
       for (const x of falta) if (A.nos[x].l.some(o => tem.has(o) || A.nos[o].a && /^Path of the /.test(A.nos[o].n))) { falta.delete(x); tem.add(x); ordem.push(x); mudou = true; }
@@ -118,11 +118,15 @@
     for (const alvo of alvos) {
       const id = (alvo.id != null && A.nos[alvo.id] && A.nos[alvo.id].a === ascensaoId) ? String(alvo.id) : acharPorNome(A, alvo.nome, classe, ascensaoId);
       if (!id) { passos.push({ ...alvo, erro: 'Nó não encontrado nesta ascensão' }); continue; }
-      const p = caminho(A, alocados, id, classe, bloq);
+      // Guia calculado: segue o caminho do cálculo, com ou sem os pontos grátis no meio. Sem ele, procura o mais curto.
+      const gratisNoCaminho = (alvo.livres || []).map(String).filter(x => !alocados.has(x));
+      const p = caminhoDado(A, alocados, alvo.caminho, id, ascensaoId) || (alvo.caminho && caminhoDado(A, alocados, [...new Set([...gratisNoCaminho, ...alvo.caminho.map(String)])], id, ascensaoId)) || caminho(A, alocados, id, classe, bloq);
       if (!p) { passos.push({ ...alvo, erro: 'Sem caminho na ascensão' }); continue; }
       p.forEach(x => alocados.add(x));
       // nó gratuito (Weapon Mastery, Sanguimancy...) ou opção de um nó de escolha: não gasta ponto
-      const custo = alvo.gratis ? Math.max(0, p.length - 1) : p.length;
+      // ele pode ser o alvo ou estar no meio do caminho até outro (alvo.livres)
+      const livres = new Set([...(alvo.livres || []).map(String), ...(alvo.gratis ? [id] : [])]);
+      const custo = p.filter(x => !livres.has(String(x))).length;
       total += custo;
       passos.push({ ...alvo, id, custo, acumulado: total, nos: p.map(x => ({ id: x, ...A.nos[x] })) });
     }

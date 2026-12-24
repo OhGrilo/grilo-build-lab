@@ -449,8 +449,9 @@ function M.mudar(arq, pedido, saida)
       end
     end
     local veta = {} for k in pairs(proibidos) do veta[k] = true end
-    local familia = {} for _, f in ipairs(fixos) do familia[f.gemFamily or f.name] = true end
-    for _, s in ipairs(X.SUPORTES) do if familia[s.gemFamily or s.name] then veta[s.name] = true end end
+    local familia = {} local function partes(g, f) for x in (g.gemFamily or g.name):gmatch("[^,]+") do if f(x:match("^%s*(.-)%s*$")) then return true end end return false end
+    for _, f in ipairs(fixos) do partes(f, function(x) familia[x] = true end) end
+    for _, s in ipairs(X.SUPORTES) do if partes(s, function(x) return familia[x] end) then veta[s.name] = true end end
     local s = X.suportesGulosos(nSup - #fixos, L, veta)
     for _, f in ipairs(fixos) do s[#s + 1] = f end
     montar(s)

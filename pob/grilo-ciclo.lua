@@ -30,16 +30,19 @@ end
 local function quemDa(etq) local t = {} for _, i in ipairs(catalogo().quemDa[etq] or {}) do t[#t + 1] = cat.pecas[i + 1] end return t end
 local function daPeca(p, etq) for _, l in ipairs(p and p.linhas or {}) do for _, d in ipairs(l.da or {}) do if d == etq then return l end end end end
 
-local function stats(g)
-  local t = {}
+-- Nível em que cada gema entra na volta: o que os atributos da build permitem (M.medir preenche). Sem isso a carga vinha de gema 20 que a build não usa.
+local FICHA
+local function nivelDe(g) if not FICHA then return 20 end return X.nivelLegal(g, FICHA) end
+local function stats(g, fixo) -- fixo: a principal entra sempre no nível 20
+  local t, n = {}, fixo or nivelDe(g) or 1
   for _, s in ipairs(g.grantedEffect.statSets or {}) do
     for _, c in ipairs(s.constantStats or {}) do if t[c[1]] == nil then t[c[1]] = c[2] end end
-    local lv = s.levels and (s.levels[20] or s.levels[#s.levels]) or {}
+    local lv = s.levels and (s.levels[n] or s.levels[#s.levels]) or {}
     for i, n in ipairs(s.stats or {}) do if t[n] == nil then t[n] = tonumber(lv[i]) or true end end
   end
   return t
 end
-local function nivel20(g) local l = g.grantedEffect.levels return l[20] or l[#l] or {} end
+local function nivel20(g) local l = g.grantedEffect.levels return l[nivelDe(g) or 1] or l[#l] or {} end
 local function temTipo(g, n) local s = SkillType[n] return s and g.grantedEffect.skillTypes and g.grantedEffect.skillTypes[s] and true or false end
 
 -- O que a habilidade exige para sair. nil: sai sem juntar nada.
@@ -51,7 +54,7 @@ function M.exige(g)
 end
 function exige0(g)
   if not g or g.grantedEffect.support or not (g.tagString or ""):find("Conditional") then return nil end
-  local s = stats(g)
+  local s = stats(g, 20)
   local function duracao(n)
     if s.base_skill_effect_duration then return s.base_skill_effect_duration / 1000 end
     for k, v in pairs(s) do if tostring(k):find("buff_duration_per_stack_ms") then return v * n / 1000 end end
@@ -178,6 +181,7 @@ function M.medir(classe, asc, v, A, topo) -- topo: { itens, extras } no endgame,
   local g = data.gems[v.id]
   local e = M.exige(g) if not e then return nil end
   local o = X.calcular(nil)
+  FICHA = { Str = o.Str, Dex = o.Dex, Int = o.Int }
   local mh = o.MainHand and o.MainHand.Speed and o.MainHand or o
   local d, vel = X.dps(o), mh.Speed or o.Speed or 1
   local partes
@@ -202,7 +206,7 @@ function M.medir(classe, asc, v, A, topo) -- topo: { itens, extras } no endgame,
     local ok, erro = pcall(function()
       X.montarComNos(classe, asc, nos, v.arma, v.tags, v.gema, v.variantes)
       if topo and topo.itens then X.equipar(topo.itens) end
-      X.montarGrupo(data.gems[x.id], 20, {}, topo and topo.extras and topo.extras()) X.melhorParte()
+      X.montarGrupo(data.gems[x.id], assert(nivelDe(data.gems[x.id]), "sem atributo para " .. x.gema), {}, topo and topo.extras and topo.extras()) X.melhorParte()
       local sup = X.suportesGulosos(4, nil, usados)
       -- a habilidade que junta também pode abrir uma fonte: se nada na build prende, congela ou eletrocuta, põe um suporte que faça isso
       local function tem(etq)
@@ -250,9 +254,10 @@ function M.medir(classe, asc, v, A, topo) -- topo: { itens, extras } no endgame,
             local req = s and s.weaponRequirements and X.armasDaGema(s)
             local serve = s and not req
             for _, w in ipairs(req or {}) do if w == v.arma then serve = true end end
+            if serve and not nivelDe(s) then serve = false end
             if serve and p.nome ~= v.gema and p.nome ~= x.gema and X.permitidaSemGema(s) then
               local a, b, est, oc = daGema(s, c, l.texto)
-              fontes[#fontes + 1] = { nome = p.nome, tipo = "gema", porSegundo = a or 0, quando = b or "não sei medir o ritmo", estimado = est, ocupa = oc or 0, espirito = nivel20(s).spiritReservationFlat, nivel = X.nivelDoTier(s), texto = l.texto, naBuild = (a or 0) > 0 }
+              fontes[#fontes + 1] = { nome = p.nome, tipo = "gema", porSegundo = a or 0, quando = b or "não sei medir o ritmo", estimado = est, ocupa = oc or 0, espirito = nivel20(s).spiritReservationFlat, nivel = X.nivelDoTier(s), nivelGema = nivelDe(s), texto = l.texto, naBuild = (a or 0) > 0 }
             end
           elseif p.tipo == "suporte" then
             for _, n in ipairs(v.suportes) do if n == p.nome then local a, b = doTexto(l.texto, c) fontes[#fontes + 1] = { nome = n, tipo = "suporte", porSegundo = a or 0, quando = b or "não sei medir o ritmo", naBuild = true, texto = l.texto } end end
@@ -268,7 +273,7 @@ function M.medir(classe, asc, v, A, topo) -- topo: { itens, extras } no endgame,
         local nomes = {} for _, s in ipairs(sup) do nomes[#nomes + 1] = s.name end
         table.sort(fontes, function(a, b) if a.porSegundo ~= b.porSegundo then return a.porSegundo > b.porSegundo end return a.nome < b.nome end)
         k.sozinha = X.dps(q) k.partes = partes k.fontes, k.porSegundo, k.semParar, k.recurso, k.nome = fontes, r, d, e.recurso, e.nome
-        k.enquanto = { gema = x.gema, id = x.id, tags = x.tags, suportes = nomes, dps = X.dps(q), porSegundo = c.acertos }
+        k.enquanto = { gema = x.gema, id = x.id, nivelGema = nivelDe(data.gems[x.id]), tags = x.tags, suportes = nomes, dps = X.dps(q), porSegundo = c.acertos }
         -- quanto cada fonte vale: a mesma volta sem ela
         for _, f in ipairs(fontes) do if f.porSegundo > 0 then
           local r2 = r - f.porSegundo

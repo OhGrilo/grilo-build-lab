@@ -13,11 +13,15 @@ for (const f of fs.readdirSync(L.DIR).filter(x => x.endsWith('.json') && !x.incl
   teste(f + ': tem resultado', res.vencedor, res.erro); if (!res.vencedor) continue;
   builds++;
   const g = montar(res, G), v = res.vencedor;
+  { // linha de nível que nenhuma habilidade da build aproveita não pode aparecer na arma
+    const tg = [v.tags, ...(Array.isArray(v.buffs) ? v.buffs : []).map(b => b.tags), v.ciclo && v.ciclo.enquanto && v.ciclo.enquanto.tags].join(' '), raws = (Array.isArray(v.itens) ? v.itens : []).map(i => i.raw || '').join('\n');
+    teste(f + ': arma sem linha de nível inútil', !(/all Melee Skills/.test(raws) && !/Melee/.test(tg)) && !(/all Projectile Skills/.test(raws) && !/Projectile/.test(tg)) && !(/all Minion Skills/.test(raws) && !/Minion|Companion|Undead/.test(tg)));
+  }
   teste(f + ': arma pedida', v.arma === res.escolha.arma);
   teste(f + ': habilidade pedida', res.escolha.gema === '*' || v.gema === res.escolha.gema);
   for (const x of [v, ...(res.finais || []).filter(x => x.dps > 100)]) if (!x.ciclo) teste(f + ': ' + x.gema + ' tem suportes', (x.suportes || []).length >= 3, x.suportes); // habilidade da ascensão já saiu sem nenhum
   if (res.escolha.gema === '*') { // a melhor é mesmo a melhor, e as que gastam recurso não tomam a vaga das comuns
-    const m = res.finais.filter(x => !x.vida1).sort((a, b) => b.nota - a.nota)[0], comuns = new Set(res.finais.filter(x => !x.ciclo && !x.vida1).map(x => x.gema));
+    const m = res.finais.filter(x => !x.vida1 && !L.falta(x)).sort((a, b) => b.nota - a.nota)[0], comuns = new Set(res.finais.filter(x => !x.ciclo && !x.vida1).map(x => x.gema));
     teste(f + ': fica com a melhor nota', !m || L.comNota(v) >= m.nota - 0.03, m && [L.comNota(v), m.nota].join()); // 0,03: os efeitos são escolhidos de novo no fim, com pequena diferença
     teste(f + ': duas habilidades comuns até o fim', comuns.size >= 2 || res.triagem.length < 3, [...comuns].join());
   }
@@ -41,6 +45,8 @@ for (const f of fs.readdirSync(L.DIR).filter(x => x.endsWith('.json') && !x.incl
   }
   const pa = Rota.planejarAscensao(A, g.classe, g.ascensaoId, g.fases.flatMap((x, i) => x.ascensao.map(p => ({ ...p, fase: i }))));
   teste(f + ': ascensão até 8', pa.total <= 8 && pa.passos.every(p => !p.erro), pa.total);
+  teste(f + ': o guia mostra todos os pontos de ascensão', v.ascensao.every(id => pa.alocados.has(String(id))), v.ascensao.filter(id => !pa.alocados.has(String(id))).map(id => (A.nos[id] || {}).n).join());
+  teste(f + ': não oferece caminho com atributo faltando', !g.calculo.semVida1 || !L.falta((res.finais || []).find(x => x.vida1 && res.outroCaminho && Math.abs(x.dps - res.outroCaminho.dps) < 1) || {}));
   teste(f + ': última fase usa a habilidade', g.fases.at(-1).habilidades[0].gema === v.gema);
   teste(f + ': tem habilidade usável no nível 1', g.fases[0].habilidades.some(h => !['Buff de Espírito', 'Maldição'].includes(h.papel) && (G[h.gema].nivelLiberado || 1) === 1), g.fases[0].habilidades.map(h => h.gema).join());
   for (const fz of g.fases) {
@@ -59,7 +65,7 @@ for (const f of fs.readdirSync(L.DIR).filter(x => x.endsWith('.json') && !x.incl
   }
   teste(f + ': maldição não aparece como efeito de Espírito', g.fases.every(z => z.habilidades.every(h => !(L.MALDICOES.has(h.gema) && h.papel === 'Buff de Espírito'))));
   const c2 = g.conjunto2;
-  if (v.vida1) teste(f + ': vida 1 só com folga', !res.outroCaminho || (L.comEfeitos(v).dps >= res.outroCaminho.dps && L.comEfeitos(v).ehp >= res.outroCaminho.ehp));
+  if (v.vida1) teste(f + ': vida 1 só com folga', !L.outroCaminho(res) || (L.comEfeitos(v).dps >= res.outroCaminho.dps && L.comEfeitos(v).ehp >= res.outroCaminho.ehp));
   teste(f + ': set secundário avaliado', (c2 && typeof c2.vale === 'boolean') || (f.startsWith('Witch-BloodMage') && v.vida1));
   if (c2 && c2.vale) {
     teste(f + ': set secundário usa outra arma', c2.arma !== g.arma);

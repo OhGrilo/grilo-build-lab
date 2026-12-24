@@ -158,7 +158,7 @@
   ];
 
   const lst = x => Array.isArray(x) ? x : [];
-  const SLOT = { Helmet: 'Capacete', 'Body Armour': 'Peitoral', Gloves: 'Luvas', Boots: 'Botas', Amulet: 'Amuleto', 'Ring 1': 'Anel 1', 'Ring 2': 'Anel 2', Belt: 'Cinto', 'Weapon 1': 'Arma', 'Weapon 2': 'Mão secundária' };
+  const SLOT = { Helmet: 'Capacete', 'Body Armour': 'Peitoral', Gloves: 'Luvas', Boots: 'Botas', Amulet: 'Amuleto', 'Ring 1': 'Anel 1', 'Ring 2': 'Anel 2', 'Ring 3': 'Anel 3', Belt: 'Cinto', 'Weapon 1': 'Arma', 'Weapon 2': 'Mão secundária' };
   const num = n => Math.round(n || 0).toLocaleString('pt-BR'), pc = n => String(Math.round(Math.abs(n) * 10) / 10).replace('.', ','), seg = n => { const x = n < 10 ? Math.round(n * 10) / 10 : Math.round(n); return `${String(x).replace('.', ',')} segundo${x === 1 ? '' : 's'}`; };
   function tipoDe(tags) {
     const t = tags || '', el = ['Fire', 'Cold', 'Lightning', 'Chaos', 'Physical'].find(e => t.includes(e));

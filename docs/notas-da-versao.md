@@ -1,10 +1,31 @@
-## O que mudou na 0.3.2
+## O que mudou na 0.3.3
 
-- **Todas as builds foram recalculadas:** 26 ascensões, com 15 opções de arma cada.
-- **Entraram na disputa:** lacaios, duas espadas ou duas maças de uma mão, e habilidades que estavam escondidas, como Viper Strike.
-- **Contas corrigidas:** habilidades com várias partes, tempestades que contavam sem parar, cargas e Rage sem fonte, Enfeeble contra chefes e a recarga da Hourglass.
-- **Comparação justa:** armas e habilidades são comparadas com os próprios buffs ligados.
-- **A aba Endgame saiu por enquanto.** Ela usava as contas antigas e volta na próxima versão, recalculada.
+**Tudo foi recalculado:** as 26 ascensões, com 15 opções de arma cada, e o endgame de todas.
+
+### A aba Endgame voltou
+- Mostra a build mais forte de cada ascensão com os melhores itens, incluindo únicos, e a ordem de troca das peças.
+- Só aparece se foi calculada com o mesmo motor, o mesmo patch e as mesmas builds que estão no app. Se algo não bater, ela fica fechada e diz o motivo.
+
+### Contas corrigidas
+- **Atributos:** a 0.3.2 dizia que não faltava nada em 285 builds que pediam mais Força, Destreza ou Inteligência do que tinham. Agora a conta inclui equipamento, gemas, buffs e conjuntos de armas, e nenhuma build pede o que não tem.
+- **Varinha e cajado:** estavam subestimados. O dano subiu 48% e 43% na mediana.
+- **Efeitos sem fonte:** bônus que dependem de veneno, congelamento e parecidos só contam quando a build consegue criar o efeito.
+- **Itens de referência:** saíram combinações de atributos que não existem no jogo.
+- No geral, o dano mediano ficou igual e a defesa caiu 4%.
+
+### Guia corrigido
+- Pontos grátis de ascensão, como o Sanguimancy da Blood Mage, não são mais cobrados em nenhum caminho.
+- Na Ritualist, o passo a passo mostrava um ponto diferente do calculado.
+- O app não oferece mais um "outro caminho" que pede atributo que falta.
+
+### Testes
+São 18 conjuntos, todos passando. Só a conferência das builds e dos guias faz 67.776 verificações. O relatório completo está em [relatorio-auditoria-0.3.2.md](https://github.com/OhGrilo/grilo-build-lab/blob/main/docs/relatorio-auditoria-0.3.2.md).
+
+### O que ainda não está pronto
+- **Flameblast vence o endgame em 25 das 26 ascensões.** Conferimos com os números do jogo: ela é mesmo a mais forte na conta. Se quiser outra, escolha a arma e a habilidade.
+- Os números do endgame são o teto: chefe parado e peças quase impossíveis de achar.
+- Summon Squire e Impale não são calculados. Joias únicas ainda não disputam o endgame.
+- A busca de itens únicos no mercado ainda vai ser melhorada.
 
 O **PQP (Poe que Pariu)** é o novo nome do Grilo Build Lab.
 

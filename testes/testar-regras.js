@@ -22,6 +22,22 @@ for (const [id, n] of Object.entries(A.nos)) {
 teste('a árvore tem keystones que mudam regra', regras.length >= 5);
 for (const [id, nome] of regras) teste(`${nome}: muda regra e precisa de pacote no otimizador`, comPacote.has(id) || FALTA[nome]);
 teste("Giant's Blood tem pacote (duas armas de duas mãos)", regras.some(([id, n]) => n === "Giant's Blood" && comPacote.has(id)));
+// Pontos de ascensão e notáveis também mudam regra (cajado com foco, terceiro anel). Cada um precisa de pacote, de um tratamento próprio
+// no otimizador (o id ou o nome aparece no código) ou de um motivo escrito aqui.
+const REGRA2 = /\bYou can (wield|equip)\b|\bCan Socket\b|\bRing Slot\b|\bCan have up to\b/i;
+const SABIDO = {
+  'Crystalline Phylactery': 'o Path of Building não calcula a joia do Phylactery (linha vazia no ModParser)',
+  "Prospero's Blade": 'as moedas dependem de pactos que caem de chefes; não há peça para simular',
+  'The Natural Order': 'fera única domada: o Path of Building não tem a lista delas'
+};
+const TRATADO = { 'Unfurled Finger': /slot = "Ring 3"/ };
+const nomes2 = new Set();
+for (const [id, n] of Object.entries(A.nos)) if (!(n.f & 2) && n.n && !nomes2.has(n.n) && (n.s || []).some(l => REGRA2.test(l))) {
+  nomes2.add(n.n);
+  teste(`${n.n} (${id}): ponto que muda o que dá para equipar, sem pacote nem motivo`, comPacote.has(Number(id)) || SABIDO[n.n] || (TRATADO[n.n] && TRATADO[n.n].test(lua)));
+}
+teste('Instruments of Power e Unfurled Finger foram vistos', nomes2.has('Instruments of Power') && nomes2.has('Unfurled Finger'));
+console.log('pontos comuns e de ascensão que mudam regra:', [...nomes2].join(', '));
 teste('a lista do que falta não tem keystone que já ganhou pacote', !regras.some(([id, n]) => FALTA[n] && comPacote.has(id)));
 console.log(`${ok} ok, ${falhas} falhas. Keystones que mudam regra: ${regras.length}; com pacote: ${regras.filter(([id]) => comPacote.has(id)).map(x => x[1]).join(', ')}; faltam: ${Object.keys(FALTA).join(', ')}`);
 if (falhas) process.exitCode = 1;

@@ -86,6 +86,7 @@ M.ESTADOS, M.RECURSOS = ESTADOS, RECURSOS
 local POR_ID = {} for _, e in ipairs(ESTADOS) do POR_ID[e.id] = e end
 
 local function acha(texto, lista) for _, p in ipairs(lista or {}) do if texto:find(p) then return true end end return false end
+local criaPeloTexto = assert(loadfile("grilo-fontes.lua"))()
 local cachePapel = {}
 -- Quem cria cada efeito, com que chance e sob qual condição: vem do catálogo do jogo (scripts/gerar-ligacoes.mjs), não de lista feita à mão.
 local LIG do local f = assert(io.open("../dados/ligacoes.json", "rb")) LIG = require("dkjson").decode(f:read("*a")) f:close() end
@@ -163,6 +164,29 @@ local function assinatura()
 end
 -- suporte que aproveita um estado mas impede a própria habilidade de criá-lo: só serve se outra habilidade criar
 local ANULA = { ["Exploit Weakness"] = "quebra", ["Armour Implosion"] = "quebra", ["Haemocrystals"] = "sangra", ["Blood Reave"] = "sangra", ["Bloodlust"] = "sangra", ["Bleed IV"] = "sangra", ["Immolate"] = "queima", ["Flame Pillar"] = "queima", ["Innocence's Ambition"] = "queima", ["Blindside"] = "cega" }
+-- Efeito que os dados do jogo proíbem à própria habilidade ou a um suporte dela ("never_freeze", "unable to inflict Elemental Ailments").
+-- Muito dano de frio não basta: Glacial Cascade nunca congela, e com Elemental Focus nada congela nem deixa lento.
+local BANDEIRA = { CannotFreeze = "congela", CannotChill = "frio", CannotShock = "choque", CannotIgnite = "queima", CannotElectrocute = "eletrocuta" }
+function M.proibidos()
+  local r, gr = {}, G.grupo()
+  for _, g in ipairs(gr and gr.gemList or {}) do
+    local ge = g.gemData and g.gemData.grantedEffect
+    if ge and g.enabled ~= false then
+      local n, vezes = 0, {}
+      for _, set in ipairs(ge.statSets or {}) do
+        n = n + 1
+        local ja = {}
+        local function ve(st)
+          for _, m in ipairs(type(st) == "string" and data.skillStatMap[st] or {}) do local id = type(m) == "table" and BANDEIRA[m.name or ""] if id and not ja[id] then ja[id] = true vezes[id] = (vezes[id] or 0) + 1 end end
+        end
+        for _, st in ipairs(set.stats or {}) do ve(st) end
+        for _, st in ipairs(set.constantStats or {}) do ve(st[1]) end
+      end
+      for id, v in pairs(vezes) do if v == n then r[id] = true end end -- só quando nenhuma parte da habilidade pode
+    end
+  end
+  return r
+end
 local cacheFontes = {}
 -- quem cria cada estado fora da árvore: suporte, habilidade, outra habilidade do personagem, ou a própria rotação
 local function fontesFixas()
@@ -170,17 +194,18 @@ local function fontesFixas()
   if cacheFontes.a == a and cacheFontes.b == build.itemsTab then return cacheFontes.f, cacheFontes.c end
   local c, f = contexto(), {}
   c.anula = {} for s in pairs(c.sup) do if ANULA[s] then c.anula[ANULA[s]] = true end end
+  for id in pairs(M.proibidos()) do c.anula[id] = true end
   for _, e in ipairs(ESTADOS) do
     local q
     if not c.lacaio and not c.anula[e.id] then
       for _, s in ipairs(e.sup or {}) do if c.sup[s] then q = { tipo = "suporte", nome = s } break end end
-      if not q and acha(c.desc, e.hab) then q = { tipo = "habilidade", nome = c.gema } end
+      if not q and (e.carga and acha(c.desc, e.hab) or not e.carga and criaPeloTexto(c.desc, e.hab)) then q = { tipo = "habilidade", nome = c.gema } end
       if e.tag and c.tags:find(e.tag) then q = { tipo = "habilidade", nome = c.gema } end
       if e.corpo and q and not (c.ataque and c.corpo) then q = nil end
     end
     -- Cargas: Combat Frenzy, Lingering Illusion e Magma Barrier dão uma de vez em quando (congelar, a ilusão ser destruída, bloquear). Não mantêm as cargas cheias.
     if not q and not e.carga then for _, o in ipairs(c.outras) do
-      if (e.gemaTag and o.tags:find(e.gemaTag)) or (not e.corpo and acha(o.desc, e.hab)) then q = { tipo = "habilidade", nome = o.nome } break end
+      if (e.gemaTag and o.tags:find(e.gemaTag)) or (not e.corpo and criaPeloTexto(o.desc, e.hab)) then q = { tipo = "habilidade", nome = o.nome } break end
     end end
     if not q and e.serve and e.serve(c) then q = e.outra and { tipo = "outra", nome = e.outra } or { tipo = "habilidade", nome = c.gema } end
     if e.carga and c.desc:find("[Cc]onsum[^%.]-" .. e.carga .. " Charge") then q = nil end -- quem gasta a carga não luta com ela cheia

@@ -58,6 +58,12 @@ node testes/testar-escolhas.js
 node testes/testar-etiquetas.js
 node testes/testar-ligacoes.js
 node testes/testar-partes.mjs
+node testes/testar-atributos.js
+node testes/testar-fontes.js
+node testes/testar-modelo.js
+node testes/testar-pacotes.js
+node testes/testar-arvore.js
+node testes/testar-validade.js
 node testes/testar-busca.js
 ```
 
@@ -361,7 +367,8 @@ O app é distribuído como pacote de dois cliques: o .zip traz o app, o Node.js 
 2. Se o guia mudou, edite `docs/guia-de-uso.html` e rode `node scripts/gerar-guia-pdf.mjs` (gera `Guia do PQP.pdf` com o Chrome ou o Edge sem janela).
 3. Rode todos os testes.
 4. `node scripts/montar-pacote.mjs` gera `PQP-<versão>.zip` na raiz (fora do Git). Ele leva o que o Git guarda, nunca `otimizador/pers/`.
-5. Envie ao GitHub e crie um Release com a etiqueta `v<versão>` e o .zip anexado. Só a pessoa faz isso, pelo site do GitHub: não use a credencial guardada do Git.
+5. Escreva `docs/notas-da-versao.md`, envie o commit e depois a etiqueta `v<versão>`. O GitHub Actions monta o .zip e cria o Release sozinho. Só com ordem da pessoa.
+6. Antes da etiqueta, confira num clone limpo que a aba Endgame abre: o controle de validade compara os arquivos que vão no pacote.
 
 O rodapé do app avisa versão nova: `/api/versao` (em `scripts/servidor.mjs`) compara `dados/versao.js` com o último Release do GitHub, uma vez a cada 6 horas. Com o repositório privado ou sem internet, não aparece nada.
 
@@ -373,6 +380,18 @@ O rodapé do app avisa versão nova: `/api/versao` (em `scripts/servidor.mjs`) c
 
 **Comparar a vencedora com as finalistas:** em `otimizador/escolhas`, `vencedor.dps/ehp/nota` são sem os efeitos de Espírito e a maldição; `finais` são com eles. Para comparar, use `comEfeitos(v)` de `otimizador/lista.js`. Maldição (`MALDICOES`, no mesmo arquivo) não gasta Espírito nem fica ligada: no guia ela tem papel próprio.
 
+### Atributos: a ficha é uma só (depois da 0.3.2)
+
+O programa distribuía os pontos de atributo, anotava "não falta nada" e só depois ligava maldição e efeitos, sempre com gema de nível 20. Em 289 das 390 builds o resumo dizia zero e a ficha pedia mais (Enfeeble 20 pede 157 de Inteligência). O Path of Building calcula mesmo assim, e no jogo a gema fica desligada.
+
+- **`DISPARO.efeitos`** escolhe maldição e efeitos com cada gema no nível que os atributos permitem (`nivelLegal`), testa mandar os pontos livres para cada atributo e fica com o caminho de maior nota sem requisito em aberto.
+- **`nivel` e `nivelGema` são coisas diferentes:** `nivel` é quando a gema é liberada; `nivelGema` é o nível que entrou na conta. O guia diz à pessoa para parar no segundo.
+- **`DISPARO.ficha`** mede requisito, atributo, Espírito, dano e defesa de uma vez, com tudo ligado. `v.req`, `v.atr` e `v.faltaAtributos` saem dela. Nunca copie um desses campos de um passo anterior.
+- **Ordem para fechar requisito:** pontos da árvore, linha de atributo nos itens, runa de atributo nas armaduras (+12). Se ainda faltar, a build perde a vez para outra que feche; se nenhuma fechar, fica marcada como `pendente`.
+- **Segundo e terceiro conjuntos** usam os mesmos atributos, itens e efeitos da build, sem tolerância (antes passavam com 25 pontos faltando).
+- **`testes/testar-atributos.js`** refaz a conta das gemas direto dos dados do Path of Building. Zerar, apagar ou esconder um campo reprova.
+- `node otimizador/rodar-armas.js --fechar --para=pasta` refaz só esse fechamento, em outra pasta. `PQP_ESCOLHAS=pasta` faz os testes, os guias e o endgame lerem de lá.
+
 **Descrição das habilidades em português:** `dados/gemas-pt.js` (`window.GEMAS_PT`, gerado por `node scripts/gerar-gemas-pt.mjs`, uns 12 minutos) traz o texto oficial de cada habilidade do PoE2DB em português. `descricaoGema(nome)` em `app/app.js` mostra esse texto; o motor (`Mecanicas`, `conflitos.js`) continua lendo o inglês de `dados/gemas*.js`. As que o jogo ainda não traduziu ficam de fora e o app mostra o inglês. Rode de novo a cada patch.
 
 ## Campanha, endgame e a escada de itens
@@ -380,8 +399,10 @@ O rodapé do app avisa versão nova: `/api/versao` (em `scripts/servidor.mjs`) c
 A build sugerida é a mais fácil de levar pela campanha. No endgame a árvore se redistribui pagando ouro, então o guia mostra também a build **mais forte da ascensão**, que pode ser outra arma e outra habilidade:
 
 - `luajit grilo-otimizar.lua endgame <Classe> "<Asc>" etapaA.json <saida> "<arquivo1>|<arquivo2>|..."` lê todas as builds já calculadas da ascensão (vencedoras e finalistas, com pacotes e vida 1), veste cada uma com **itens de topo** (`itensTopo`: o melhor raro possível em cada peça, pelos afixos que a base aceita em `Data/ModItem.lua`, no valor máximo, até 3 prefixos e 3 sufixos escolhidos um a um pela nota) e escolhe a de maior nota com os buffs. Grava `otimizador/escolhas/<Classe>-<Asc>-_endgame.json` com `vencedor`, `candidatas` e a `escada` (uma peça por vez, sempre a que mais sobe a build naquele momento, com o ganho acumulado).
-- `node otimizador/rodar-armas.js` roda o endgame de cada ascensão depois das armas; `--so-endgame` roda só ele (cerca de 1 hora para todas).
+- `node otimizador/rodar-armas.js` roda o endgame de cada ascensão depois das armas; `--so-endgame` roda só ele (cerca de 2 horas e meia para todas com `--paralelo=26`). Cada arquivo de build é uma parte, guardada em `_partes` dentro da pasta de resultados: se parar, rode de novo e ele continua. Ascensão com resultado válido não é refeita; use `--refazer` para forçar.
 - `montar-guias.js` (`montarEndgame`) põe no guia: a build do fim, o que tirar e pôr na árvore e na ascensão (notáveis e keystones; os pontos pequenos contam no total), arma e gemas, a escada e o ranking. O app mostra na aba **Endgame**; o servidor lê o arquivo em `/api/guia`.
+- **Validade** (`otimizador/validade.js`): cada resultado só vale com o motor, o patch e as builds por arma com que foi calculado. O manifesto `_endgame-manifesto.json` é a última coisa gravada de um lote. Guias, servidor e testes usam a mesma função (`conferirEndgame` em `lista.js`); se algo não bate, a aba não aparece e o motivo sai no registro. Datas não servem: dois cálculos do mesmo dia eram iguais para o app.
+- Mexeu em `pob/grilo-otimizar.lua`, `grilo-ciclo.lua`, `grilo-ligar.lua`, `grilo-partes.lua` ou `grilo-unicos.lua`? O endgame inteiro fecha até ser recalculado. É de propósito.
 - O preço não entra na escolha: a escada é o caminho do econômico ao máximo.
 
 ## Keystones que mudam regra: pacotes
@@ -394,5 +415,12 @@ Leia **todas as linhas** de cada keystone. Uma linha como "You can wield Two-Han
 - **Os outros pacotes** (`PACOTES` em `pob/grilo-otimizar.lua`): `arqueiro` (Arcane Archery: arco e varinha no lugar da aljava, bônus da varinha pela metade), `selvagem` (Lord of the Wilds: talismã e cetro raro, metade do Espírito), `granadeiro` (Trarthan Ingenuity: granadas com qualquer arma marcial; o keystone vem cedo porque sem ele a habilidade nem funciona; o gasto de 10 cargas de frasco não é medido), `palma` (Hollow Palm Technique: mãos vazias, ataca como bastão; keystone cedo), `parceria` (Trusted Kinship: dois companheiros; `buffsGulosos` limita companheiros a 1 sem ele) e `maldicao` (Whispers of Doom: uma maldição a mais; as maldições entraram como candidatas de buff em toda build, e o Path of Building respeita o limite). Os dois últimos só são testados na melhor finalista e só quando a build de base já usa companheiro ou maldição (`precisa`).
 - **Buffs dentro da disputa:** `otimizarCandidato` termina com `buffsGulosos(3)`, então a nota de cada finalista já conta buffs e maldições (`semBuffs` guarda os números de antes). Sem isso, pacotes que só valem pelos buffs nunca ganhariam.
 - **`testes/testar-regras.js`** lê todos os keystones e falha se algum que muda regra não tiver pacote nem estiver na lista do que falta (hoje vazia). Para tirar um da lista, ponha o pacote.
+- **Regras de ascensão** contam como regra de equipar: `instrumentos` (cajado com foco, só na Disciple of Varashta) e o terceiro anel da Ritualist (`DISPARO.corpo`). O mesmo teste lê a árvore inteira, não só os keystones.
+- **Ponto do pacote nunca sai da build**: ele entra em `OBRIGA`, `soltarFracos` confere depois de soltar e a build sem ele dá erro. `testes/testar-pacotes.js` confere vencedoras e finalistas.
+- **Item-modelo e peça de topo só têm o que o jogo dá**: `pob/grilo-afixos.lua` lê a tabela do Path of Building, tira a linha que a base não aceita, limita o valor pelo nível e conta prefixos e sufixos. Atributo da Genesis Tree fica fora. `testes/testar-modelo.js` confere. Nunca escreva uma linha de item de memória.
+- **Ligação velha da árvore**: `pob/grilo-arvore.lua` corta na memória o que o Path of Building ainda traz e o jogo corrigiu. `testes/testar-arvore.js` compara todas as ligações com o PoE2DB e confere se cada build é uma árvore ligada.
+- **Quem cria um efeito**: `pob/grilo-fontes.lua` separa a habilidade que cria a condição da que só a consome ou espera por ela. `testes/testar-fontes.js` confere. Gema que gera carga entra no nível que os atributos permitem, não no 20. Muito dano de frio não basta para congelar: `M.proibidos` (grilo-ligar.lua) lê nos dados o que a habilidade ou um suporte proíbe (`never_freeze`, Elemental Focus).
+- **Linha que vale quando algo NÃO acontece** (ex.: "alvo que não está envenenado"): confira se o Path of Building desliga a condição quando a própria build causa o efeito. `pob/grilo-arvore.lua` corrige a do veneno.
+- **Recálculo em separado**: `PQP_ESCOLHAS=recalculo/<nome>` grava em outra pasta; se existir `recalculo/<nome>-etapaA.json`, a triagem vem dele. Mudou item-modelo, refaça a triagem também.
 
 Exemplo medido (Master at Arms, Eviscerate, itens modelo do nível 90): uma espada 26.522 de dano/s e 38.020 de vida efetiva; Giant's Blood com duas espadas 38.085 e 27.356.

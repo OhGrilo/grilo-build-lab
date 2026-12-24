@@ -11,33 +11,31 @@ Data: 22 de dezembro de 2026. Versão analisada: 0.3 (patch 1.0 do jogo, Path of
 
 ## 2. Onde a ferramenta ainda perde do jogador experiente
 
-Base: recálculo completo de 23 de dezembro (versão 0.3.2), com 390 combinações de ascensão e arma.
+Base: recálculo completo de 24 de dezembro (versão 0.3.3), com 390 combinações de ascensão e arma.
 
-**A mesma habilidade ainda repete em algumas armas.** Na versão 0.3.1 a repetição vinha quase toda de conta errada. Hoje está assim:
+**A mesma habilidade ainda repete em algumas armas.** Na versão 0.3.1 a repetição vinha quase toda de conta errada. Hoje, depois das correções, está assim:
 
-| Arma | Habilidade que mais ganha | Em quantas das 26 ascensões | Habilidades diferentes que ganham |
-|---|---|---|---|
-| Arco | Snipe | 26 | 1 |
-| Besta | Plasma Blast | 18 | 4 |
-| Lança | Explosive Spear | 14 | 5 |
-| Bastão de combate | Tempest Bell | 11 | 4 |
-| Adagas | Viper Strike | 17 | 4 |
-| Duas espadas | Skewer | 22 | 2 |
-| Duas maças | Rolling Slam | 15 | 3 |
-| Espada de uma mão | Sword Slash | 18 | 2 |
-| Espada de duas mãos | Worldcutter | 14 | 4 |
-| Maça de uma mão | Rolling Slam | 20 | 3 |
-| Maça de duas mãos | Supercharged Slam | 18 | 3 |
-| Talismã | Oil Barrage | 24 | 3 |
-| Cajado | Flameblast | 25 | 2 |
-| Varinha | Flameblast | 24 | 2 |
-| Cetro | Skeletal Brute | 13 | 4 |
+| Arma | Habilidade que mais ganha | Em quantas das 26 ascensões |
+|---|---|---|
+| Arco | Snipe | 26 |
+| Besta | Plasma Blast | 12 |
+| Lança | Explosive Spear | 14 |
+| Bastão de combate | Tempest Bell | 18 |
+| Adagas | Viper Strike | 21 |
+| Duas espadas | Skewer | 21 |
+| Duas maças | Rolling Slam | 15 |
+| Espada de uma mão | Sword Slash | 16 |
+| Espada de duas mãos | Worldcutter | 12 |
+| Maça de uma mão | Rolling Slam | 22 |
+| Maça de duas mãos | Supercharged Slam | 18 |
+| Talismã | Oil Barrage | 24 |
+| Cajado | Flameblast | 25 |
+| Varinha | Flameblast | 25 |
+| Cetro | Skeletal Brute | 13 |
 
-A Flameblast foi investigada: o patch 1.0.0 tirou a recarga dela, e a conta feita à mão confere. Repetição é aviso para investigar, não erro. Entre todas as armas, a melhor build de cada ascensão já varia bastante.
+A Flameblast foi investigada: o patch 1.0.0 tirou a recarga dela, e a conta feita à mão confere. Snipe, Oil Barrage, Rolling Slam e Skewer também foram conferidas com os números do PoE2DB. Repetição é aviso para investigar, não erro. Entre todas as armas, a melhor build de cada ascensão já varia bastante.
 
-**O endgame ainda não foi recalculado com as contas novas.** Por isso a aba saiu da 0.3.2. Os números abaixo são da conta antiga.
-
-**O salto do endgame.** Na mediana das 26 ascensões, a build de endgame tem 4,2 vezes o dano e 3 vezes a vida efetiva da build de campanha. Em 23 delas o app sugere trocar de arma ou habilidade. São itens raros com os melhores atributos no máximo, peças quase impossíveis de achar: é o teto, não o que a pessoa terá na primeira semana.
+**O salto do endgame.** Recalculado em 24/12 (`docs/relatorio-auditoria-0.3.2.md`, seção 10). Na mediana das 26 ascensões, a build de endgame tem 19,7 vezes o dano e 3,6 vezes a vida efetiva da build de campanha. Em 19 delas o app sugere trocar de arma ou habilidade. São as melhores peças possíveis, raras e únicas, com os atributos no máximo: é o teto, não o que a pessoa terá na primeira semana. Flameblast vence em 25 das 26.
 
 Os outros pontos:
 

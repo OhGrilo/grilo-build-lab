@@ -11,6 +11,8 @@ const linhas = new Set();
 for (const f of readdirSync(R('otimizador/escolhas'))) for (const m of readFileSync(R('otimizador/escolhas/' + f), 'utf8').matchAll(/Implicits: 0\\n([^"]*)"/g)) for (const l of m[1].split('\\n')) if (l) linhas.add(modelo(l));
 // atributos de joia rara: os mesmos que o pob/grilo-joias.lua pode sugerir
 for (const m of readFileSync(R('pob/Data/ModJewel.lua'), 'utf8').matchAll(/affix = "[^"]*", "([^"]+)", statOrder/g)) { const l = modelo(m[1].replace(/\(([\d.]+)-[\d.]+\)/g, '$1')); if (textos.has(l)) linhas.add(l); }
+// dados antigos que o app já sabia buscar e que as builds de agora não usam
+for (const l of ['+# to Spirit', 'Adds # to # Chaos Damage']) linhas.add(modelo(l));
 const saida = {}, sem = [];
 for (const l of [...linhas].sort()) {
   const g = textos.get(l), loc = textos.get(l + ' (local)');

@@ -1,19 +1,19 @@
 # PQP: tudo o que foi pedido e como está
 
-Conferido em 22 de dezembro de 2026, relendo as mensagens desde 18 de dezembro. Atualizado em 23 de dezembro, na versão 0.3.2.
+Conferido em 22 de dezembro de 2026, relendo as mensagens desde 18 de dezembro. Atualizado em 24 de dezembro, na versão 0.3.3.
 
 ## FALTANDO
 
 | # | O que você pediu | Como está |
 |---|---|---|
-| 4 | Itens únicos disputando o endgame (22/12) | Código pronto. Falta rodar o endgame, que ficou para depois da live de 23/12. A aba saiu da 0.3.2 porque usava as contas antigas. |
+| 4 | Itens únicos disputando o endgame (22/12) | Feito na 0.3.3 (24/12), nas 26 ascensões. Joias únicas ainda ficam fora. |
 | 10 | Buscar no mercado o item único que melhora a build (19/12 e 22/12) | Fase 2, depois da parte de dano. A busca de troca de peça pede só itens raros, e a coluna de custo-benefício corta todo único acima de 3 divines. |
 
 ## PELA METADE
 
 | # | O que você pediu | O que funciona | O que falta |
 |---|---|---|---|
-| 6 | Entender as interações de cada ascensão | Árvore e ascensão primeiro, itens depois, com os pontos que mudam regra | A mesma habilidade ainda repete em algumas armas. A Flameblast foi investigada e é do jogo. Faltam investigar a fundo Snipe, Skewer, Rolling Slam e Oil Barrage. |
+| 6 | Entender as interações de cada ascensão | Árvore e ascensão primeiro, itens depois, com os pontos que mudam regra | A mesma habilidade ainda repete em algumas armas. Flameblast, Snipe, Oil Barrage, Rolling Slam e Skewer foram conferidas com os números do jogo: a repetição vem do jogo, não de conta errada. |
 | 8 | Summon Squire da Knight | Aba que explica como jogar | Sem número de dano: o Path of Building não simula o Squire. |
 | 11 | Tudo em português | Telas, explicações e peça colada em português | As linhas dos itens sugeridos ainda aparecem em inglês. |
 | 12 | Mais rápido | As combinações prontas abrem na hora | Uma combinação nova leva de 10 a 20 minutos. |
@@ -54,6 +54,14 @@ Conferido em 22 de dezembro de 2026, relendo as mensagens desde 18 de dezembro. 
 - Nome PQP, GitHub público e publicação automática.
 - Skills da árvore, dos itens e dos personagens.
 
+## Auditoria da 0.3.2 e especialistas (24/12/2026, concluída)
+
+- Relatório dos especialistas: `docs/relatorio-especialistas.md`.
+- Relatório da auditoria: `docs/relatorio-auditoria-0.3.2.md`.
+- Seis defeitos achados com a ajuda deles, corrigidos no motor. As builds e o endgame foram recalculados em `recalculo/novo`.
+- Os 18 conjuntos de testes passaram no resultado novo. Eles acharam três defeitos no guia (ponto grátis, caminho da Ritualist e alternativa inválida), já corrigidos.
+- Resultados postos no app e publicados na 0.3.3, por ordem do dono (24/12).
+
 ## O que não dá para prometer
 
 - O Path of Building não calcula Squire e Impale. Nesses casos o app tem que avisar, não inventar número.
@@ -63,6 +71,5 @@ Conferido em 22 de dezembro de 2026, relendo as mensagens desde 18 de dezembro. 
 
 ## Ordem que falta
 
-1. Rodar o endgame.
-2. Mercado: busca dos únicos.
-3. Depois, itens 11 e 12.
+1. Mercado: busca dos únicos.
+2. Depois, itens 11 e 12.
