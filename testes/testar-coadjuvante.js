@@ -24,6 +24,8 @@ if not M.decisoes then print("estados", "sem lista", "impossivel pendente penden
   local t = { { e = { gema = "A" }, notaP = 17 }, { e = { gema = "P" }, notaP = 16 }, { e = { gema = "Q" } }, { e = { gema = "I" }, notaP = 15 } }
   local d = M.decisoes(t, { comum("C", 19.6) }, { { f = gasta(10, 19.5), por = comum("B", 19.6) } }, { I = "semFonte" })
   print("estados", table.concat({ estado(d, "I"), estado(d, "P"), estado(d, "Q"), estado(d, "A"), estado(d, "C") }, " "), "impossivel pendente pendente avaliada avaliada")
+  -- a campeã é medida de novo sem os efeitos depois de ganhar (19,3): a lista usa a nota da disputa (19,8)
+  local m = M.decisoes({}, { comum("C", 19.3), comum("D", 19.6) }, {}, {}, 19.8) print("mesma regua", m[1].nota .. " " .. m[2].motivo, "19.8 nota menor que a da campeã")
 end`;
 const arq = path.join(require('os').tmpdir(), `pqp-coadjuvante-${process.pid}.lua`); fs.writeFileSync(arq, lua);
 const r = spawnSync(L.LUAJIT, [arq], { cwd: POB, encoding: 'utf8', windowsHide: true }); fs.rmSync(arq);
@@ -35,6 +37,7 @@ teste('a busca usa esta regra', /ciclo\.coadjuvante\(/.test(motor) && !/\(c\.del
 if (process.argv[2]) for (const f of fs.readdirSync(process.argv[2]).filter(f => /_melhor\.json$/.test(f))) {
   const x = JSON.parse(fs.readFileSync(path.join(process.argv[2], f), 'utf8')); if (!x.vencedor) continue; const d = x.decisoes || [], v = L.comNota(x.vencedor);
   teste(f + ': diz o estado de cada candidata', d.length > 0 && d.every(y => ['avaliada', 'pendente', 'impossivel'].includes(y.estado) && y.motivo) && x.triagem.every(t => d.some(y => y.gema === t.gema)));
+  teste(f + ': a campeã aparece com a nota da disputa', d.filter(y => y.motivo === 'campeã').length === 1 && d.every(y => y.estado !== 'avaliada' || y.vida1 || /falta atributo/.test(y.motivo) || y.nota <= d.find(z => z.motivo === 'campeã').nota + 1e-9));
   teste(f + ': nenhuma descartada rende mais que a campeã', d.every(y => !y.cortada || y.nota <= v + 0.03), d.filter(y => y.cortada));
 }
 console.log(`${ok} ok, ${falhas} falhas`); process.exit(falhas ? 1 : 0);

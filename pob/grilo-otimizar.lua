@@ -2473,6 +2473,7 @@ local function porEscolha(classe, asc, arqA, saida, arma, gema, antes, completar
     end
   end
   local outro for _, f in ipairs(finais) do if not outro and (f.vida1 or false) ~= (v.vida1 or false) then outro = { vida1 = f.vida1, gema = f.gema, dps = f.dps, ehp = f.ehp, vida = f.vida, es = f.es, perto = perto } end end
+  local notaDisputa = v.nota -- a nota com que ela ganhou: v.nota é medida de novo sem os efeitos logo abaixo
   montarVencedor(classe, asc, v)
   DISPARO.reserva = v.ciclo and ciclo.espirito(v.ciclo) or 0 -- o Espírito das gemas que dão a carga não pode ser gasto com outro buff
   v.buffs, v.atributos, v.faltaAtributos = DISPARO.efeitos(3, true) v.atributosFim = true DISPARO.reserva = 0
@@ -2496,7 +2497,7 @@ local function porEscolha(classe, asc, arqA, saida, arma, gema, antes, completar
   local fz = fases(classe, asc, v, semGasto, true)
   if v.ciclo then local k = v.ciclo.dps / max(1, v.ciclo.semParar) for _, f in ipairs(fz) do for _, h in ipairs(f.habilidades) do if h.gema == v.gema then h.dps = h.dps * k end end end end
   do local ok, p = pcall(provar, classe, asc, v) if ok then v.prova = p else log("erro prova", p) end VIDA1 = false PACOTE = nil end
-  gravar(saida, { outroCaminho = outro, vida1Custa = custa, classe = classe, ascensao = asc, nivel = NIVEL_FIM, pontos = pontos, vencedor = v, finais = finais, decisoes = ciclo.decisoes(triagem, finais, cortadas, impossiveis), escolha = { arma = arma, gema = gema },
+  gravar(saida, { outroCaminho = outro, vida1Custa = custa, classe = classe, ascensao = asc, nivel = NIVEL_FIM, pontos = pontos, vencedor = v, finais = finais, decisoes = ciclo.decisoes(triagem, finais, cortadas, impossiveis, notaDisputa), escolha = { arma = arma, gema = gema },
     triagem = (function() local t = {} for i = 1, min(12, #triagem) do t[i] = { gema = triagem[i].e.gema, arma = triagem[i].e.arma, dps = triagem[i].dps } end return t end)(),
     alternativas = alternativas, conjunto2 = conjunto2, conjunto3 = conjunto3, interacoes = interacoes, prioridades = prioridades, fases = fz, calculadoEm = os.date("%Y-%m-%d") })
   log("fim escolha", classe, asc, v.gema, v.arma, floor(v.dps), floor(v.ehp))

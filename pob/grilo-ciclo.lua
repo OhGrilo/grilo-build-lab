@@ -183,12 +183,13 @@ function M.coadjuvante(f, finais)
   end
 end
 -- O que aconteceu com cada candidata: "impossivel" (não sai com esta classe e arma), "pendente" (a busca parou antes da conta inteira) ou "avaliada".
-function M.decisoes(triagem, finais, cortadas, impossiveis)
+function M.decisoes(triagem, finais, cortadas, impossiveis, notaCampea) -- notaCampea: a da disputa, na mesma régua das outras
   local l, visto = {}, {}
+  notaCampea = notaCampea or finais[1].nota
   local function poe(x) visto[x.gema] = true l[#l + 1] = x end
   for i, f in ipairs(finais) do if not (f.ciclo and f.ciclo.semFonte) then
-    local por = i == 1 and "campeã" or (f.faltaAtributos or 0) > 0.01 and "falta atributo para usar as peças" or f.nota > finais[1].nota and "nota maior, mas sem folga nos dois lados para recomendar 1 de vida" or "nota menor que a da campeã"
-    poe({ gema = f.gema, pacote = f.pacote, vida1 = f.vida1 or nil, estado = "avaliada", nota = f.nota, motivo = por })
+    local por = i == 1 and "campeã" or (f.faltaAtributos or 0) > 0.01 and "falta atributo para usar as peças" or f.nota > notaCampea and "nota maior, mas sem folga nos dois lados para recomendar 1 de vida" or "nota menor que a da campeã"
+    poe({ gema = f.gema, pacote = f.pacote, vida1 = f.vida1 or nil, estado = "avaliada", nota = i == 1 and notaCampea or f.nota, motivo = por })
   end end
   for _, x in ipairs(cortadas) do poe({ gema = x.f.gema, pacote = x.f.pacote, vida1 = x.f.vida1 or nil, estado = "avaliada", cortada = true, nota = x.f.nota, motivo = x.por.gema .. ", que junta a carga, sozinha rende igual ou mais (nota " .. string.format("%.3f", x.por.nota) .. ")" }) end
   for i, t in ipairs(triagem) do if not visto[t.e.gema] then
