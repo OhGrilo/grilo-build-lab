@@ -68,6 +68,7 @@ node testes/testar-busca.js
 node testes/testar-coadjuvante.js
 node testes/testar-ordem-troca.js
 node testes/testar-travas.js
+node testes/testar-melhorar.js
 ```
 
 O esperado é zero falhas, com 345 builds conferidas no segundo.
