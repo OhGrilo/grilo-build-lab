@@ -685,6 +685,88 @@
       }],
     "vale":false
   },
+  "decisoes":[{
+      "estado":"avaliada",
+      "gema":"Skewer",
+      "motivo":"campeã",
+      "nota":19.606040620605,
+      "pacote":"gigante"
+    },{
+      "estado":"avaliada",
+      "gema":"Worldcutter",
+      "motivo":"nota menor que a da campeã",
+      "nota":19.479406152113
+    },{
+      "estado":"avaliada",
+      "gema":"Bloodied Blade",
+      "motivo":"nota menor que a da campeã",
+      "nota":19.272200760056
+    },{
+      "estado":"avaliada",
+      "gema":"Worldcutter",
+      "motivo":"nota menor que a da campeã",
+      "nota":19.048158905802,
+      "vida1":true
+    },{
+      "estado":"avaliada",
+      "gema":"Worldcutter",
+      "motivo":"nota menor que a da campeã",
+      "nota":18.987478812994,
+      "pacote":"maldicao"
+    },{
+      "estado":"avaliada",
+      "gema":"Worldcutter",
+      "motivo":"nota menor que a da campeã",
+      "nota":18.626082515077,
+      "pacote":"gigante"
+    },{
+      "estado":"avaliada",
+      "gema":"Skewer",
+      "motivo":"nota menor que a da campeã",
+      "nota":18.464393610162
+    },{
+      "estado":"avaliada",
+      "gema":"Skewer",
+      "motivo":"nota menor que a da campeã",
+      "nota":18.39178486339,
+      "vida1":true
+    },{
+      "estado":"pendente",
+      "gema":"Eviscerate",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Sandblast",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Rain of Steel",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Shock and Awe",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Engage",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Sand Scour",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Perforate",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Slicing Winds",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Earthrend",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    }],
   "escolha":{
     "arma":"sword2",
     "gema":"*"
@@ -1205,7 +1287,7 @@
     }],
   "finais":[{
       "arma":"sword2",
-      "ascensao":[42459,27144,49874,45394,1276,34463,50042,18262,30726,34566],
+      "ascensao":[42459,50042,34463,1276,45394,49874,27144,18262,30726,34566],
       "atr":{
         "Dex":109,
         "Int":41,
@@ -1607,6 +1689,12 @@
           "nome":"Two Handed Damage",
           "tipo":"Normal"
         },{
+          "alvo":57292,
+          "caminho":[57292],
+          "ganho":0.023698252407677,
+          "nome":"Two Handed Damage",
+          "tipo":"Normal"
+        },{
           "alvo":37084,
           "caminho":[37084],
           "ganho":0.024293784572876,
@@ -1617,12 +1705,6 @@
           "caminho":[38057],
           "ganho":0.024201421011917,
           "nome":"Armour and Evasion",
-          "tipo":"Normal"
-        },{
-          "alvo":57292,
-          "caminho":[57292],
-          "ganho":0.023698252407677,
-          "nome":"Two Handed Damage",
           "tipo":"Normal"
         },{
           "alvo":59915,
@@ -1843,34 +1925,14 @@
             "nome":"Attack Speed"
           },{
             "abre":{
-              "dano":-12.4,
-              "defesa":-8.8,
-              "pontos":[34566,49874]
+              "dano":0,
+              "defesa":-19,
+              "pontos":[18262]
             },
-            "dano":-3.5,
+            "dano":0,
             "defesa":0,
-            "id":27144,
-            "nome":"Attack Damage"
-          },{
-            "dano":-9.3,
-            "defesa":-8.8,
-            "id":49874,
-            "nome":"Karui Artefacts"
-          },{
-            "abre":{
-              "dano":-12.4,
-              "defesa":-14.6,
-              "pontos":[30726,1276,27144,34566,49874]
-            },
-            "dano":0,
-            "defesa":-2.6,
-            "id":45394,
-            "nome":"Armour and Evasion"
-          },{
-            "dano":0,
-            "defesa":-2.6,
-            "id":1276,
-            "nome":"Armour and Evasion"
+            "id":50042,
+            "nome":"Manifold Master"
           },{
             "abre":{
               "dano":0,
@@ -1882,15 +1944,35 @@
             "id":34463,
             "nome":"Passive Points"
           },{
+            "dano":0,
+            "defesa":-2.6,
+            "id":1276,
+            "nome":"Armour and Evasion"
+          },{
             "abre":{
-              "dano":0,
-              "defesa":-19,
-              "pontos":[18262]
+              "dano":-12.4,
+              "defesa":-14.6,
+              "pontos":[30726,1276,27144,34566,49874]
             },
             "dano":0,
+            "defesa":-2.6,
+            "id":45394,
+            "nome":"Armour and Evasion"
+          },{
+            "dano":-9.3,
+            "defesa":-8.8,
+            "id":49874,
+            "nome":"Karui Artefacts"
+          },{
+            "abre":{
+              "dano":-12.4,
+              "defesa":-8.8,
+              "pontos":[34566,49874]
+            },
+            "dano":-3.5,
             "defesa":0,
-            "id":50042,
-            "nome":"Manifold Master"
+            "id":27144,
+            "nome":"Attack Damage"
           },{
             "dano":0,
             "defesa":-19,
@@ -2064,7 +2146,7 @@
       "vida1":false
     },{
       "arma":"sword2",
-      "ascensao":[42459,27144,18262,49874,30726,45394,34463,50042,1276,34566],
+      "ascensao":[42459,1276,50042,34463,49874,27144,18262,30726,45394,34566],
       "atr":{
         "Dex":90,
         "Int":31,
@@ -2485,7 +2567,7 @@
       "vida1":false
     },{
       "arma":"sword2",
-      "ascensao":[42459,49874,34463,27144,18262,50042,30726,45394,1276,34566],
+      "ascensao":[34463,49874,42459,27144,18262,50042,30726,45394,1276,34566],
       "atr":{
         "Dex":86,
         "Int":32,
@@ -2523,8 +2605,8 @@
           "tags":"Minion, Persistent, Physical, Chaos, Duration"
         }],
       "custoVida":0,
-      "dps":58903.582748091,
-      "ehp":32665.934726446,
+      "dps":60225.410974626,
+      "ehp":30726.648490574,
       "es":0,
       "faltaAtributos":0,
       "gema":"Bloodied Blade",
@@ -2535,7 +2617,7 @@
           "raw":"Rarity: RARE\nGrilo Arma\nGreatsword\nItem Level: 82\nQuality: 20\nImplicits: 0\n160% increased Physical Damage\nAdds 30 to 56 Physical Damage\n13% increased Attack Speed\n+3 to Level of all Melee Skills",
           "slot":"Weapon 1"
         }],
-      "nota":19.298969112073,
+      "nota":19.272200760056,
       "ordem":[{
           "alvo":59915,
           "caminho":[59915],
@@ -2637,12 +2719,6 @@
           "caminho":[32555,9535],
           "ganho":0.084956925991843,
           "nome":"Brinerot Ferocity",
-          "tipo":"Notable"
-        },{
-          "alvo":51850,
-          "caminho":[51850],
-          "ganho":0.08350670592068,
-          "nome":"Path of the Renegade",
           "tipo":"Notable"
         },{
           "alvo":53853,
@@ -2794,6 +2870,12 @@
           "ganho":0.02489800810532,
           "nome":"Prolonged Assault",
           "tipo":"Notable"
+        },{
+          "alvo":2200,
+          "caminho":[2200],
+          "ganho":0.022262839091255,
+          "nome":"Damage",
+          "tipo":"Normal"
         }],
       "ordemAsc":[{
           "alvo":18262,
@@ -2846,16 +2928,16 @@
           "suporte":"Cold Exposure"
         }],
       "parte":1,
-      "principal":[51825,26786,18882,49657,54990,16744,63526,25513,42981,35265,61490,49661,24748,42500,23993,21755,65324,40043,37361,33391,18505,45090,42250,28268,47856,38876,18923,1221,61657,38814,39570,34433,55231,51850,13856,6626,4716,62237,25170,59881,17750,46402,9863,43431,9085,9164,49394,36630,32354,22975,36027,33838,37220,13030,8600,42169,8510,51299,14997,27439,14091,63114,13279,30820,37612,64747,19442,35743,58109,1861,44605,24009,61309,32555,658,17118,3191,23786,14340,35623,31903,29941,7628,24736,17955,61976,7741,54417,36170,36298,24963,50124,18496,9857,59281,46475,41646,53853,51213,28370,48635,40918,16484,18073,16845,46182,59915,32561,1773,61104,49952,9535,56330],
+      "principal":[51825,36630,26786,18882,25513,49657,54990,16744,63526,45090,31903,35265,61309,49661,24748,42500,42981,50124,65324,40043,37361,41646,61104,49952,61657,38876,56330,1221,61490,38814,18505,34433,18923,1773,32561,6626,4716,62237,25170,59881,17750,43431,9863,46182,16845,18073,49394,55231,32354,22975,40918,8600,63114,48635,28370,42169,51213,36027,14997,27439,46475,28268,13279,14091,37612,64747,19442,35743,58109,9857,18496,24009,44605,24963,1861,658,17118,3191,23786,54417,35623,7628,29941,61976,24736,17955,32555,7741,14340,36170,36298,51299,8510,30820,47856,59281,37220,9164,53853,23993,42250,9085,39570,16484,46402,13856,59915,33391,2200,21755,33838,9535,13030],
       "req":{
         "Dex":86,
         "Int":157,
         "Str":157
       },
       "semBuffs":{
-        "dps":57939.035208651,
-        "ehp":27601.379545326,
-        "nota":19.147689689717
+        "dps":59243.410564824,
+        "ehp":26120.106237554,
+        "nota":19.125825865785
       },
       "statSet":2,
       "suportes":["Deep Cuts II","Brutality II","Withering Touch","Heft","Close Combat II"],
@@ -2867,7 +2949,7 @@
       "vida1":false
     },{
       "arma":"sword2",
-      "ascensao":[42459,18262,27144,50042,45394,34463,30726,635,1276],
+      "ascensao":[42459,34463,45394,50042,27144,18262,30726,635,1276],
       "atr":{
         "Dex":211,
         "Int":70,
@@ -3226,7 +3308,7 @@
       "vida1":true
     },{
       "arma":"sword2",
-      "ascensao":[42459,27144,45394,18262,34463,34566,49874,50042,30726,1276],
+      "ascensao":[42459,49874,34566,18262,34463,45394,27144,50042,30726,1276],
       "atr":{
         "Dex":86,
         "Int":32,
@@ -3532,7 +3614,7 @@
       "vida1":false
     },{
       "arma":"sword2",
-      "ascensao":[42459,50042,34463,1276,45394,49874,27144,18262,30726,34566],
+      "ascensao":[42459,27144,49874,45394,1276,34463,50042,18262,30726,34566],
       "atr":{
         "Dex":98,
         "Int":32,
@@ -3790,6 +3872,12 @@
           "nome":"Two Handed Damage",
           "tipo":"Normal"
         },{
+          "alvo":57292,
+          "caminho":[57292],
+          "ganho":0.023801068393105,
+          "nome":"Two Handed Damage",
+          "tipo":"Normal"
+        },{
           "alvo":37084,
           "caminho":[37084],
           "ganho":0.024380125147793,
@@ -3800,12 +3888,6 @@
           "caminho":[38057],
           "ganho":0.024201421011917,
           "nome":"Armour and Evasion",
-          "tipo":"Normal"
-        },{
-          "alvo":57292,
-          "caminho":[57292],
-          "ganho":0.023801068393105,
-          "nome":"Two Handed Damage",
           "tipo":"Normal"
         },{
           "alvo":59915,
@@ -3918,7 +4000,7 @@
       "vida1":false
     },{
       "arma":"sword2",
-      "ascensao":[42459,49874,1276,34463,50042,27144,18262,30726,45394,34566],
+      "ascensao":[42459,50042,34463,1276,49874,27144,18262,30726,45394,34566],
       "atr":{
         "Dex":86,
         "Int":32,
@@ -4084,6 +4166,18 @@
           "nome":"Two Handed Damage",
           "tipo":"Normal"
         },{
+          "alvo":30636,
+          "caminho":[30636],
+          "ganho":0.01912238204055,
+          "nome":"Two Handed Damage",
+          "tipo":"Normal"
+        },{
+          "alvo":57292,
+          "caminho":[57292],
+          "ganho":0.018764346633596,
+          "nome":"Two Handed Damage",
+          "tipo":"Normal"
+        },{
           "alvo":37084,
           "caminho":[37084],
           "ganho":0.032417546311041,
@@ -4198,18 +4292,6 @@
           "nome":"Attack Damage",
           "tipo":"Normal"
         },{
-          "alvo":30636,
-          "caminho":[30636],
-          "ganho":0.01912238204055,
-          "nome":"Two Handed Damage",
-          "tipo":"Normal"
-        },{
-          "alvo":57292,
-          "caminho":[57292],
-          "ganho":0.018764346633596,
-          "nome":"Two Handed Damage",
-          "tipo":"Normal"
-        },{
           "alvo":2843,
           "caminho":[56608,56978,21274,1019,21438,10998,61396,2843],
           "ganho":0.016689625295803,
@@ -4293,7 +4375,7 @@
       "vida1":false
     },{
       "arma":"sword2",
-      "ascensao":[42459,27144,45394,50042,30726,1276,34463,34566,18262,37],
+      "ascensao":[42459,34566,34463,1276,30726,50042,45394,27144,18262,37],
       "atr":{
         "Dex":231,
         "Int":70,
@@ -5087,7 +5169,7 @@
     }],
   "vencedor":{
     "arma":"sword2",
-    "ascensao":[42459,27144,49874,45394,1276,34463,50042,18262,30726,34566],
+    "ascensao":[42459,50042,34463,1276,45394,49874,27144,18262,30726,34566],
     "atr":{
       "Dex":109,
       "Int":41,
@@ -5489,6 +5571,12 @@
         "nome":"Two Handed Damage",
         "tipo":"Normal"
       },{
+        "alvo":57292,
+        "caminho":[57292],
+        "ganho":0.023698252407677,
+        "nome":"Two Handed Damage",
+        "tipo":"Normal"
+      },{
         "alvo":37084,
         "caminho":[37084],
         "ganho":0.024293784572876,
@@ -5499,12 +5587,6 @@
         "caminho":[38057],
         "ganho":0.024201421011917,
         "nome":"Armour and Evasion",
-        "tipo":"Normal"
-      },{
-        "alvo":57292,
-        "caminho":[57292],
-        "ganho":0.023698252407677,
-        "nome":"Two Handed Damage",
         "tipo":"Normal"
       },{
         "alvo":59915,
@@ -5725,34 +5807,14 @@
           "nome":"Attack Speed"
         },{
           "abre":{
-            "dano":-12.4,
-            "defesa":-8.8,
-            "pontos":[34566,49874]
+            "dano":0,
+            "defesa":-19,
+            "pontos":[18262]
           },
-          "dano":-3.5,
+          "dano":0,
           "defesa":0,
-          "id":27144,
-          "nome":"Attack Damage"
-        },{
-          "dano":-9.3,
-          "defesa":-8.8,
-          "id":49874,
-          "nome":"Karui Artefacts"
-        },{
-          "abre":{
-            "dano":-12.4,
-            "defesa":-14.6,
-            "pontos":[30726,1276,27144,34566,49874]
-          },
-          "dano":0,
-          "defesa":-2.6,
-          "id":45394,
-          "nome":"Armour and Evasion"
-        },{
-          "dano":0,
-          "defesa":-2.6,
-          "id":1276,
-          "nome":"Armour and Evasion"
+          "id":50042,
+          "nome":"Manifold Master"
         },{
           "abre":{
             "dano":0,
@@ -5764,15 +5826,35 @@
           "id":34463,
           "nome":"Passive Points"
         },{
+          "dano":0,
+          "defesa":-2.6,
+          "id":1276,
+          "nome":"Armour and Evasion"
+        },{
           "abre":{
-            "dano":0,
-            "defesa":-19,
-            "pontos":[18262]
+            "dano":-12.4,
+            "defesa":-14.6,
+            "pontos":[30726,1276,27144,34566,49874]
           },
           "dano":0,
+          "defesa":-2.6,
+          "id":45394,
+          "nome":"Armour and Evasion"
+        },{
+          "dano":-9.3,
+          "defesa":-8.8,
+          "id":49874,
+          "nome":"Karui Artefacts"
+        },{
+          "abre":{
+            "dano":-12.4,
+            "defesa":-8.8,
+            "pontos":[34566,49874]
+          },
+          "dano":-3.5,
           "defesa":0,
-          "id":50042,
-          "nome":"Manifold Master"
+          "id":27144,
+          "nome":"Attack Damage"
         },{
           "dano":0,
           "defesa":-19,

@@ -348,6 +348,82 @@
       }],
     "vale":false
   },
+  "decisoes":[{
+      "estado":"avaliada",
+      "gema":"Siege Cascade",
+      "motivo":"campeã",
+      "nota":19.69286965602
+    },{
+      "estado":"avaliada",
+      "gema":"Plasma Blast",
+      "motivo":"nota menor que a da campeã",
+      "nota":19.34397822693
+    },{
+      "estado":"avaliada",
+      "gema":"Plasma Blast",
+      "motivo":"nota menor que a da campeã",
+      "nota":18.983747880769,
+      "pacote":"maldicao"
+    },{
+      "estado":"avaliada",
+      "gema":"Siege Cascade",
+      "motivo":"nota menor que a da campeã",
+      "nota":18.885273058908,
+      "vida1":true
+    },{
+      "estado":"avaliada",
+      "gema":"High Velocity Rounds",
+      "motivo":"nota menor que a da campeã",
+      "nota":18.773144869672
+    },{
+      "estado":"avaliada",
+      "gema":"Plasma Blast",
+      "motivo":"nota menor que a da campeã",
+      "nota":18.490555704232,
+      "vida1":true
+    },{
+      "estado":"avaliada",
+      "gema":"High Velocity Rounds",
+      "motivo":"nota menor que a da campeã",
+      "nota":17.83890593238,
+      "vida1":true
+    },{
+      "estado":"pendente",
+      "gema":"Rapid Shot",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Ice Shards",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Armour Piercing Rounds",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Explosive Grenade",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Gas Grenade",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Galvanic Rounds",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Stormblast Bolts",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Flash Grenade",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Hailstorm Rounds",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    }],
   "escolha":{
     "arma":"crossbow",
     "gema":"*"
@@ -867,7 +943,7 @@
     }],
   "finais":[{
       "arma":"crossbow",
-      "ascensao":[44371,46522,32637,30151,44746,4245,54892,54838],
+      "ascensao":[54892,44746,46522,32637,30151,44371,4245,54838],
       "atr":{
         "Dex":90,
         "Int":31,
@@ -1586,10 +1662,25 @@
             "slot":"Weapon 1"
           }],
         "pontos":[{
+            "abre":{
+              "dano":0,
+              "defesa":-27.7,
+              "pontos":[44371,30151,32637]
+            },
             "dano":0,
-            "defesa":-3,
-            "id":44371,
-            "nome":"Polish That Gear"
+            "defesa":-3.5,
+            "id":54892,
+            "nome":"Armour and Evasion"
+          },{
+            "abre":{
+              "dano":0,
+              "defesa":0,
+              "pontos":[4245,54838]
+            },
+            "dano":0,
+            "defesa":0,
+            "id":44746,
+            "nome":"Suppressing Fire"
           },{
             "abre":{
               "dano":0,
@@ -1616,15 +1707,10 @@
             "id":30151,
             "nome":"Armour and Evasion"
           },{
-            "abre":{
-              "dano":0,
-              "defesa":0,
-              "pontos":[4245,54838]
-            },
             "dano":0,
-            "defesa":0,
-            "id":44746,
-            "nome":"Suppressing Fire"
+            "defesa":-3,
+            "id":44371,
+            "nome":"Polish That Gear"
           },{
             "abre":{
               "dano":0,
@@ -1635,16 +1721,6 @@
             "defesa":0,
             "id":4245,
             "nome":"Pin Buildup"
-          },{
-            "abre":{
-              "dano":0,
-              "defesa":-27.7,
-              "pontos":[44371,30151,32637]
-            },
-            "dano":0,
-            "defesa":-3.5,
-            "id":54892,
-            "nome":"Armour and Evasion"
           },{
             "dano":0,
             "defesa":0,
@@ -1831,7 +1907,7 @@
       "vida1":false
     },{
       "arma":"crossbow",
-      "ascensao":[44371,46522,32637,30151,44746,4245,54892,54838],
+      "ascensao":[54892,4245,44746,44371,46522,32637,30151,54838],
       "atr":{
         "Dex":90,
         "Int":31,
@@ -2193,7 +2269,7 @@
       "vida1":false
     },{
       "arma":"crossbow",
-      "ascensao":[54892,44371,46522,32637,30151,54838,44746,4245],
+      "ascensao":[4245,54838,46522,32637,30151,44371,44746,54892],
       "atr":{
         "Dex":86,
         "Int":37,
@@ -2305,6 +2381,12 @@
           "nome":"Armour and Evasion",
           "tipo":"Normal"
         },{
+          "alvo":50239,
+          "caminho":[43431,20779,50239],
+          "ganho":0.070085559366853,
+          "nome":"Mutewind Agility",
+          "tipo":"Notable"
+        },{
           "alvo":51850,
           "caminho":[51850],
           "ganho":0.10928487217019,
@@ -2407,12 +2489,6 @@
           "nome":"Afterimage",
           "tipo":"Notable"
         },{
-          "alvo":50239,
-          "caminho":[43431,20779,50239],
-          "ganho":0.070085559366853,
-          "nome":"Mutewind Agility",
-          "tipo":"Notable"
-        },{
           "alvo":32354,
           "caminho":[34433,32354],
           "ganho":0.056677682744501,
@@ -2496,7 +2572,7 @@
       "vida1":false
     },{
       "arma":"crossbow",
-      "ascensao":[54892,762,46522,44371,54838,30151,44746,4245],
+      "ascensao":[4245,762,46522,54838,44371,30151,44746,54892],
       "atr":{
         "Dex":91,
         "Int":70,
@@ -2822,7 +2898,7 @@
       "vida1":true
     },{
       "arma":"crossbow",
-      "ascensao":[4245,44371,32637,44746,46522,30151,54892,54838],
+      "ascensao":[54892,46522,44746,32637,44371,30151,4245,54838],
       "atr":{
         "Dex":86,
         "Int":32,
@@ -3129,7 +3205,7 @@
       "vida1":false
     },{
       "arma":"crossbow",
-      "ascensao":[4245,46522,762,30151,44371,54838,44746,54892],
+      "ascensao":[54892,54838,762,44371,30151,46522,44746,4245],
       "atr":{
         "Dex":191,
         "Int":70,
@@ -3478,7 +3554,7 @@
       "vida1":true
     },{
       "arma":"crossbow",
-      "ascensao":[54892,762,54838,46522,44371,30151,44746,4245],
+      "ascensao":[4245,44371,54838,46522,762,30151,44746,54892],
       "atr":{
         "Dex":201,
         "Int":67,
@@ -3879,13 +3955,6 @@
         "valor":0.033341363417836
       }],
     "ungidos":[{
-        "dano":21.6,
-        "defesa":0,
-        "id":6088,
-        "linhas":["50% chance to Poison on Hit against Enemies that are not Poisoned","30% increased Magnitude of Poison you inflict on targets that are not Poisoned"],
-        "nome":"First Sting",
-        "valor":0.19553948066553
-      },{
         "dano":9.8,
         "defesa":8.7,
         "id":29306,
@@ -3913,6 +3982,13 @@
         "linhas":["Gain 8% of Damage as Extra Physical Damage","15% increased effect of Fully Broken Armour"],
         "nome":"Material Solidification",
         "valor":0.089281169565169
+      },{
+        "dano":0,
+        "defesa":11.1,
+        "id":9226,
+        "linhas":["10% of Damage is taken from Mana before Life","+15 to Intelligence"],
+        "nome":"Mental Perseverance",
+        "valor":0.084285770878871
       }],
     "unicos":{
       "combo":[{
@@ -4329,7 +4405,7 @@
     }],
   "vencedor":{
     "arma":"crossbow",
-    "ascensao":[44371,46522,32637,30151,44746,4245,54892,54838],
+    "ascensao":[54892,44746,46522,32637,30151,44371,4245,54838],
     "atr":{
       "Dex":90,
       "Int":31,
@@ -5048,10 +5124,25 @@
           "slot":"Weapon 1"
         }],
       "pontos":[{
+          "abre":{
+            "dano":0,
+            "defesa":-27.7,
+            "pontos":[44371,30151,32637]
+          },
           "dano":0,
-          "defesa":-3,
-          "id":44371,
-          "nome":"Polish That Gear"
+          "defesa":-3.5,
+          "id":54892,
+          "nome":"Armour and Evasion"
+        },{
+          "abre":{
+            "dano":0,
+            "defesa":0,
+            "pontos":[4245,54838]
+          },
+          "dano":0,
+          "defesa":0,
+          "id":44746,
+          "nome":"Suppressing Fire"
         },{
           "abre":{
             "dano":0,
@@ -5078,15 +5169,10 @@
           "id":30151,
           "nome":"Armour and Evasion"
         },{
-          "abre":{
-            "dano":0,
-            "defesa":0,
-            "pontos":[4245,54838]
-          },
           "dano":0,
-          "defesa":0,
-          "id":44746,
-          "nome":"Suppressing Fire"
+          "defesa":-3,
+          "id":44371,
+          "nome":"Polish That Gear"
         },{
           "abre":{
             "dano":0,
@@ -5097,16 +5183,6 @@
           "defesa":0,
           "id":4245,
           "nome":"Pin Buildup"
-        },{
-          "abre":{
-            "dano":0,
-            "defesa":-27.7,
-            "pontos":[44371,30151,32637]
-          },
-          "dano":0,
-          "defesa":-3.5,
-          "id":54892,
-          "nome":"Armour and Evasion"
         },{
           "dano":0,
           "defesa":0,

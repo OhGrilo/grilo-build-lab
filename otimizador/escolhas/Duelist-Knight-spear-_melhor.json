@@ -348,6 +348,72 @@
       }],
     "vale":false
   },
+  "decisoes":[{
+      "estado":"avaliada",
+      "gema":"Rapid Assault",
+      "motivo":"campeã",
+      "nota":19.927494166086
+    },{
+      "estado":"avaliada",
+      "gema":"Wind Serpent's Fury",
+      "motivo":"nota menor que a da campeã",
+      "nota":19.555409957072
+    },{
+      "estado":"avaliada",
+      "gema":"Whirling Slash",
+      "motivo":"nota menor que a da campeã",
+      "nota":19.546116670429
+    },{
+      "estado":"avaliada",
+      "gema":"Whirlwind Lance",
+      "motivo":"nota menor que a da campeã",
+      "nota":19.243737170514
+    },{
+      "estado":"avaliada",
+      "gema":"Cull The Weak",
+      "motivo":"nota menor que a da campeã",
+      "nota":19.234619089784
+    },{
+      "estado":"avaliada",
+      "gema":"Whirlwind Lance",
+      "motivo":"nota menor que a da campeã",
+      "nota":18.829801331772,
+      "vida1":true
+    },{
+      "estado":"avaliada",
+      "gema":"Cull The Weak",
+      "motivo":"nota menor que a da campeã",
+      "nota":18.469203193419,
+      "vida1":true
+    },{
+      "estado":"pendente",
+      "gema":"Spear of Solaris",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Blood Hunt",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Explosive Spear",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Disengage",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Spearfield",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Spear Throw",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Glacial Lance",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    }],
   "escolha":{
     "arma":"spear",
     "gema":"*"
@@ -812,7 +878,7 @@
     }],
   "finais":[{
       "arma":"spear",
-      "ascensao":[19198,60949,3731,39210,60122,55891,7040,14460],
+      "ascensao":[19198,60949,14460,60122,39210,3731,55891,7040],
       "atr":{
         "Dex":160,
         "Int":31,
@@ -1660,8 +1726,18 @@
           },{
             "dano":0,
             "defesa":0,
-            "id":3731,
-            "nome":"Banner Duration"
+            "id":14460,
+            "nome":"Oathsworn"
+          },{
+            "abre":{
+              "dano":0,
+              "defesa":-4.2,
+              "pontos":[14460]
+            },
+            "dano":0,
+            "defesa":-4.2,
+            "id":60122,
+            "nome":"Armour and Evasion"
           },{
             "abre":{
               "dano":0,
@@ -1673,15 +1749,10 @@
             "id":39210,
             "nome":"Honourbound"
           },{
-            "abre":{
-              "dano":0,
-              "defesa":-4.2,
-              "pontos":[14460]
-            },
             "dano":0,
-            "defesa":-4.2,
-            "id":60122,
-            "nome":"Armour and Evasion"
+            "defesa":0,
+            "id":3731,
+            "nome":"Banner Duration"
           },{
             "abre":{
               "dano":0,
@@ -1697,11 +1768,6 @@
             "defesa":0,
             "id":7040,
             "nome":"Glorious Entrance"
-          },{
-            "dano":0,
-            "defesa":0,
-            "id":14460,
-            "nome":"Oathsworn"
           },{
             "dano":-10.1,
             "defesa":0,
@@ -1848,7 +1914,7 @@
       "vida1":false
     },{
       "arma":"spear",
-      "ascensao":[19198,14460,3731,60122,39210,55891,7040,60949],
+      "ascensao":[60949,39210,60122,3731,14460,19198,55891,7040],
       "atr":{
         "Dex":160,
         "Int":31,
@@ -2308,7 +2374,7 @@
       "vida1":false
     },{
       "arma":"spear",
-      "ascensao":[19198,14460,60949,3731,39210,60122,55891,7040],
+      "ascensao":[19198,14460,60122,39210,3731,60949,55891,7040],
       "atr":{
         "Dex":161,
         "Int":32,
@@ -2713,7 +2779,7 @@
       "vida1":false
     },{
       "arma":"spear",
-      "ascensao":[19198,14460,60949,60122,3731,39210,55891,7040],
+      "ascensao":[19198,14460,60122,60949,3731,39210,55891,7040],
       "atr":{
         "Dex":161,
         "Int":32,
@@ -2854,6 +2920,12 @@
           "nome":"Redblade Discipline",
           "tipo":"Notable"
         },{
+          "alvo":50239,
+          "caminho":[20779,50239],
+          "ganho":0.026523007347945,
+          "nome":"Mutewind Agility",
+          "tipo":"Notable"
+        },{
           "alvo":51850,
           "caminho":[51850],
           "ganho":0.082464445347757,
@@ -2948,12 +3020,6 @@
           "caminho":[62640,38501,24880,27108],
           "ganho":0.027297976343081,
           "nome":"Mass Hysteria",
-          "tipo":"Notable"
-        },{
-          "alvo":50239,
-          "caminho":[20779,50239],
-          "ganho":0.026523007347945,
-          "nome":"Mutewind Agility",
           "tipo":"Notable"
         },{
           "alvo":2843,
@@ -3080,7 +3146,7 @@
       "vida1":false
     },{
       "arma":"spear",
-      "ascensao":[14460,19198,60949,60122,3731,39210,55891,7040],
+      "ascensao":[14460,3731,60122,60949,19198,39210,55891,7040],
       "atr":{
         "Dex":157,
         "Int":32,
@@ -3509,8 +3575,8 @@
       },
       "semBuffs":{
         "dps":29798.1876686,
-        "ehp":36586.793880506,
-        "nota":18.708212383266
+        "ehp":36949.723815079,
+        "nota":18.71610882486
       },
       "suportes":["Brutality II","Concentrated Area","Heavy Swing","Heft","Close Combat II"],
       "tags":"Melee, Strike, AoE",
@@ -3519,7 +3585,7 @@
       "vida1":false
     },{
       "arma":"spear",
-      "ascensao":[19198,60949,14460,3731,7040,39210,60122,55891],
+      "ascensao":[19198,60949,55891,60122,39210,7040,3731,14460],
       "atr":{
         "Dex":161,
         "Int":67,
@@ -3874,7 +3940,7 @@
       "vida1":true
     },{
       "arma":"spear",
-      "ascensao":[19198,60949,14460,3731,7040,39210,60122,55891],
+      "ascensao":[19198,60949,55891,60122,39210,7040,3731,14460],
       "atr":{
         "Dex":161,
         "Int":67,
@@ -4772,7 +4838,7 @@
     }],
   "vencedor":{
     "arma":"spear",
-    "ascensao":[19198,60949,3731,39210,60122,55891,7040,14460],
+    "ascensao":[19198,60949,14460,60122,39210,3731,55891,7040],
     "atr":{
       "Dex":160,
       "Int":31,
@@ -5620,8 +5686,18 @@
         },{
           "dano":0,
           "defesa":0,
-          "id":3731,
-          "nome":"Banner Duration"
+          "id":14460,
+          "nome":"Oathsworn"
+        },{
+          "abre":{
+            "dano":0,
+            "defesa":-4.2,
+            "pontos":[14460]
+          },
+          "dano":0,
+          "defesa":-4.2,
+          "id":60122,
+          "nome":"Armour and Evasion"
         },{
           "abre":{
             "dano":0,
@@ -5633,15 +5709,10 @@
           "id":39210,
           "nome":"Honourbound"
         },{
-          "abre":{
-            "dano":0,
-            "defesa":-4.2,
-            "pontos":[14460]
-          },
           "dano":0,
-          "defesa":-4.2,
-          "id":60122,
-          "nome":"Armour and Evasion"
+          "defesa":0,
+          "id":3731,
+          "nome":"Banner Duration"
         },{
           "abre":{
             "dano":0,
@@ -5657,11 +5728,6 @@
           "defesa":0,
           "id":7040,
           "nome":"Glorious Entrance"
-        },{
-          "dano":0,
-          "defesa":0,
-          "id":14460,
-          "nome":"Oathsworn"
         },{
           "dano":-10.1,
           "defesa":0,

@@ -383,6 +383,57 @@
       }],
     "vale":false
   },
+  "decisoes":[{
+      "estado":"avaliada",
+      "gema":"Flameblast",
+      "motivo":"campeã",
+      "nota":20.868923672208
+    },{
+      "estado":"avaliada",
+      "gema":"Bonestorm",
+      "motivo":"nota menor que a da campeã",
+      "nota":19.78189763787
+    },{
+      "estado":"pendente",
+      "gema":"Living Bomb",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Comet",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Bone Cage",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Firestorm",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Reap",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Bone Blast",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Essence Drain",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Spark",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Chaos Bolt",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Ball Lightning",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    }],
   "escolha":{
     "arma":"staff",
     "gema":"*"
@@ -768,13 +819,13 @@
       "habilidades":[{
           "arma":"staff",
           "dps":30698.070805602,
-          "ehp":5438.5750726257,
+          "ehp":5584.3000289656,
           "gema":"Flameblast",
           "nivelGema":15,
-          "nota":16.109591404836,
+          "nota":16.162471572467,
           "suportes":["Concentrated Area","Considered Casting","Fire Attunement","Deliberation","Fire Exposure"],
           "tags":"AoE, Fire, Channelling, Nova, Staged",
-          "vida":1661
+          "vida":1649
         }],
       "itens":[{
           "base":"Dark Staff",
@@ -824,10 +875,10 @@
       "habilidades":[{
           "arma":"staff",
           "dps":78100.267102061,
-          "ehp":14741.755320214,
+          "ehp":15001.477129157,
           "gema":"Flameblast",
           "nivelGema":18,
-          "nota":18.562870853962,
+          "nota":18.597799327213,
           "suportes":["Concentrated Area","Considered Casting","Searing Flame III","Fire Attunement","Swift Affliction II"],
           "tags":"AoE, Fire, Channelling, Nova, Staged",
           "vida":1977
@@ -902,7 +953,7 @@
     }],
   "finais":[{
       "arma":"staff",
-      "ascensao":[14429,3084,45248,1442,55582,34882,60287,11641],
+      "ascensao":[11641,60287,3084,14429,45248,1442,55582,34882],
       "atr":{
         "Dex":67,
         "Int":156,
@@ -1366,6 +1417,18 @@
           "nome":"Brinerot Ferocity",
           "tipo":"Notable"
         },{
+          "alvo":61309,
+          "caminho":[42169,61309],
+          "ganho":0.072658265262612,
+          "nome":"Redblade Discipline",
+          "tipo":"Notable"
+        },{
+          "alvo":50239,
+          "caminho":[43431,20779,50239],
+          "ganho":0.061326913712678,
+          "nome":"Mutewind Agility",
+          "tipo":"Notable"
+        },{
           "alvo":51850,
           "caminho":[51850],
           "ganho":0.11264442430936,
@@ -1390,12 +1453,6 @@
           "nome":"Tempered Defences",
           "tipo":"Notable"
         },{
-          "alvo":61309,
-          "caminho":[42169,61309],
-          "ganho":0.072658265262612,
-          "nome":"Redblade Discipline",
-          "tipo":"Notable"
-        },{
           "alvo":4716,
           "caminho":[16744,24748,4716],
           "ganho":0.070093588717311,
@@ -1412,12 +1469,6 @@
           "caminho":[10362,10830,59589],
           "ganho":0.065158943486838,
           "nome":"Heavy Armour",
-          "tipo":"Notable"
-        },{
-          "alvo":50239,
-          "caminho":[43431,20779,50239],
-          "ganho":0.061326913712678,
-          "nome":"Mutewind Agility",
           "tipo":"Notable"
         },{
           "alvo":38779,
@@ -1542,15 +1593,30 @@
             "slot":"Weapon 1"
           }],
         "pontos":[{
-            "dano":-51.3,
+            "abre":{
+              "dano":-63.4,
+              "defesa":0,
+              "pontos":[55582,60287,45248,14429]
+            },
+            "dano":0,
             "defesa":0,
-            "id":14429,
-            "nome":"Advanced Thaumaturgy"
+            "id":11641,
+            "nome":"Essence of Virtue"
+          },{
+            "dano":-24.2,
+            "defesa":0,
+            "id":60287,
+            "nome":"Neurological Implants"
           },{
             "dano":0,
             "defesa":0,
             "id":3084,
             "nome":"Reduced Attribute Requirements"
+          },{
+            "dano":-51.3,
+            "defesa":0,
+            "id":14429,
+            "nome":"Advanced Thaumaturgy"
           },{
             "abre":{
               "dano":-51.6,
@@ -1586,21 +1652,6 @@
             "defesa":0,
             "id":34882,
             "nome":"Skill Gem Quality"
-          },{
-            "dano":-24.2,
-            "defesa":0,
-            "id":60287,
-            "nome":"Neurological Implants"
-          },{
-            "abre":{
-              "dano":-63.4,
-              "defesa":0,
-              "pontos":[55582,60287,45248,14429]
-            },
-            "dano":0,
-            "defesa":0,
-            "id":11641,
-            "nome":"Essence of Virtue"
           },{
             "dano":-18,
             "defesa":0,
@@ -1759,7 +1810,7 @@
       "vida1":false
     },{
       "arma":"staff",
-      "ascensao":[57819,11641,3084,30996,55582,34882,60287,18146],
+      "ascensao":[57819,18146,60287,30996,3084,11641,55582,34882],
       "atr":{
         "Dex":65,
         "Int":146,
@@ -1797,8 +1848,8 @@
           "tags":"AoE, Duration, Curse, Repeatable"
         },{
           "espirito":30,
-          "gema":"Magma Barrier",
-          "id":"Metadata/Items/Gems/SkillGemMagmaBarrier",
+          "gema":"Scavenged Plating",
+          "id":"Metadata/Items/Gems/SkillGemScavengedPlating",
           "nivel":10,
           "nivelGema":12,
           "pede":{
@@ -1806,7 +1857,7 @@
             "Int":0,
             "Str":82
           },
-          "tags":"Attack, Persistent, Trigger, Melee, AoE, Fire"
+          "tags":"Persistent, Physical, Duration"
         }],
       "custoVida":0,
       "dps":76452.303313359,
@@ -2602,7 +2653,7 @@
     }],
   "vencedor":{
     "arma":"staff",
-    "ascensao":[14429,3084,45248,1442,55582,34882,60287,11641],
+    "ascensao":[11641,60287,3084,14429,45248,1442,55582,34882],
     "atr":{
       "Dex":67,
       "Int":156,
@@ -3066,6 +3117,18 @@
         "nome":"Brinerot Ferocity",
         "tipo":"Notable"
       },{
+        "alvo":61309,
+        "caminho":[42169,61309],
+        "ganho":0.072658265262612,
+        "nome":"Redblade Discipline",
+        "tipo":"Notable"
+      },{
+        "alvo":50239,
+        "caminho":[43431,20779,50239],
+        "ganho":0.061326913712678,
+        "nome":"Mutewind Agility",
+        "tipo":"Notable"
+      },{
         "alvo":51850,
         "caminho":[51850],
         "ganho":0.11264442430936,
@@ -3090,12 +3153,6 @@
         "nome":"Tempered Defences",
         "tipo":"Notable"
       },{
-        "alvo":61309,
-        "caminho":[42169,61309],
-        "ganho":0.072658265262612,
-        "nome":"Redblade Discipline",
-        "tipo":"Notable"
-      },{
         "alvo":4716,
         "caminho":[16744,24748,4716],
         "ganho":0.070093588717311,
@@ -3112,12 +3169,6 @@
         "caminho":[10362,10830,59589],
         "ganho":0.065158943486838,
         "nome":"Heavy Armour",
-        "tipo":"Notable"
-      },{
-        "alvo":50239,
-        "caminho":[43431,20779,50239],
-        "ganho":0.061326913712678,
-        "nome":"Mutewind Agility",
         "tipo":"Notable"
       },{
         "alvo":38779,
@@ -3242,15 +3293,30 @@
           "slot":"Weapon 1"
         }],
       "pontos":[{
-          "dano":-51.3,
+          "abre":{
+            "dano":-63.4,
+            "defesa":0,
+            "pontos":[55582,60287,45248,14429]
+          },
+          "dano":0,
           "defesa":0,
-          "id":14429,
-          "nome":"Advanced Thaumaturgy"
+          "id":11641,
+          "nome":"Essence of Virtue"
+        },{
+          "dano":-24.2,
+          "defesa":0,
+          "id":60287,
+          "nome":"Neurological Implants"
         },{
           "dano":0,
           "defesa":0,
           "id":3084,
           "nome":"Reduced Attribute Requirements"
+        },{
+          "dano":-51.3,
+          "defesa":0,
+          "id":14429,
+          "nome":"Advanced Thaumaturgy"
         },{
           "abre":{
             "dano":-51.6,
@@ -3286,21 +3352,6 @@
           "defesa":0,
           "id":34882,
           "nome":"Skill Gem Quality"
-        },{
-          "dano":-24.2,
-          "defesa":0,
-          "id":60287,
-          "nome":"Neurological Implants"
-        },{
-          "abre":{
-            "dano":-63.4,
-            "defesa":0,
-            "pontos":[55582,60287,45248,14429]
-          },
-          "dano":0,
-          "defesa":0,
-          "id":11641,
-          "nome":"Essence of Virtue"
         },{
           "dano":-18,
           "defesa":0,

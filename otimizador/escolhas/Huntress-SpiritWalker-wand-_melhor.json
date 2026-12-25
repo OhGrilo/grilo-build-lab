@@ -383,6 +383,84 @@
       }],
     "vale":false
   },
+  "decisoes":[{
+      "estado":"avaliada",
+      "gema":"Flameblast",
+      "motivo":"campeã",
+      "nota":19.514970966362
+    },{
+      "estado":"avaliada",
+      "gema":"Flameblast",
+      "motivo":"nota menor que a da campeã",
+      "nota":19.350084805944,
+      "vida1":true
+    },{
+      "estado":"avaliada",
+      "gema":"Bonestorm",
+      "motivo":"nota menor que a da campeã",
+      "nota":19.264494809211
+    },{
+      "estado":"avaliada",
+      "gema":"Comet",
+      "motivo":"nota menor que a da campeã",
+      "nota":18.760972415727
+    },{
+      "estado":"avaliada",
+      "gema":"Ember Fusillade",
+      "motivo":"nota menor que a da campeã",
+      "nota":18.507868092897
+    },{
+      "estado":"avaliada",
+      "gema":"Ember Fusillade",
+      "motivo":"nota menor que a da campeã",
+      "nota":18.190777603436,
+      "vida1":true
+    },{
+      "estado":"avaliada",
+      "gema":"Firestorm",
+      "motivo":"nota menor que a da campeã",
+      "nota":18.015932017557
+    },{
+      "estado":"avaliada",
+      "gema":"Firestorm",
+      "motivo":"nota menor que a da campeã",
+      "nota":16.942838723553,
+      "pacote":"maldicao"
+    },{
+      "estado":"avaliada",
+      "gema":"Firestorm",
+      "motivo":"nota menor que a da campeã",
+      "nota":16.708456038068,
+      "vida1":true
+    },{
+      "estado":"pendente",
+      "gema":"Living Bomb",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Bone Blast",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Bone Cage",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Essence Drain",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Reap",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Chaos Bolt",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Ball Lightning",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    }],
   "escolha":{
     "arma":"wand",
     "gema":"*"
@@ -941,7 +1019,7 @@
     }],
   "finais":[{
       "arma":"wand",
-      "ascensao":[37769,62743,4367,46070,62424,41085,21519,765],
+      "ascensao":[765,62743,21519,46070,41085,62424,4367,37769],
       "atr":{
         "Dex":129,
         "Int":158,
@@ -1665,50 +1743,40 @@
             "slot":"Weapon 2"
           }],
         "pontos":[{
-            "abre":{
-              "dano":-9.5,
-              "defesa":0,
-              "pontos":[62743,21519,765]
-            },
-            "dano":-4.8,
+            "dano":0,
             "defesa":0,
-            "id":37769,
-            "nome":"Shared Companion Damage"
+            "id":765,
+            "nome":"The Mórrigan's Balance"
           },{
             "abre":{
               "dano":-4.8,
               "defesa":0,
-              "pontos":[28254,21519,765]
+              "pontos":[21519,765]
             },
             "dano":0,
             "defesa":0,
             "id":62743,
             "nome":"Wild Protector"
           },{
-            "dano":0,
+            "abre":{
+              "dano":-4.8,
+              "defesa":0,
+              "pontos":[765]
+            },
+            "dano":-4.8,
             "defesa":0,
-            "id":4367,
-            "nome":"The Mhacha's Gift"
+            "id":21519,
+            "nome":"Shared Companion Damage"
           },{
             "abre":{
               "dano":0,
               "defesa":0,
-              "pontos":[28254,41085,4367]
+              "pontos":[41085,4367]
             },
             "dano":0,
             "defesa":0,
             "id":46070,
             "nome":"Primal Bounty"
-          },{
-            "abre":{
-              "dano":0,
-              "defesa":0,
-              "pontos":[46070,41085,4367]
-            },
-            "dano":0,
-            "defesa":0,
-            "id":62424,
-            "nome":"Projectile Damage"
           },{
             "abre":{
               "dano":0,
@@ -1721,19 +1789,29 @@
             "nome":"Projectile Damage"
           },{
             "abre":{
-              "dano":-4.8,
+              "dano":0,
               "defesa":0,
-              "pontos":[765]
+              "pontos":[46070,41085,4367]
             },
-            "dano":-4.8,
+            "dano":0,
             "defesa":0,
-            "id":21519,
-            "nome":"Shared Companion Damage"
+            "id":62424,
+            "nome":"Projectile Damage"
           },{
             "dano":0,
             "defesa":0,
-            "id":765,
-            "nome":"The Mórrigan's Balance"
+            "id":4367,
+            "nome":"The Mhacha's Gift"
+          },{
+            "abre":{
+              "dano":-9.5,
+              "defesa":0,
+              "pontos":[62743,21519,765]
+            },
+            "dano":-4.8,
+            "defesa":0,
+            "id":37769,
+            "nome":"Shared Companion Damage"
           },{
             "dano":-6.8,
             "defesa":0,
@@ -1864,8 +1942,8 @@
       },
       "semBuffs":{
         "dps":45123.506140248,
-        "ehp":30595.068865901,
-        "nota":18.980082200317
+        "ehp":30874.353394662,
+        "nota":18.987351567191
       },
       "statSet":1,
       "suportes":["Concentrated Area","Extraction","Considered Casting","Deliberation","Fire Attunement"],
@@ -1875,7 +1953,7 @@
       "vida1":false
     },{
       "arma":"wand",
-      "ascensao":[4367,62743,21519,37769,46070,62424,765,41085],
+      "ascensao":[4367,62424,21519,37769,46070,62743,765,41085],
       "atr":{
         "Dex":70,
         "Int":160,
@@ -2231,7 +2309,7 @@
       "vida1":true
     },{
       "arma":"wand",
-      "ascensao":[37769,62743,46070,62424,765,41085,4367,21519],
+      "ascensao":[4367,62743,41085,62424,765,46070,37769,21519],
       "atr":{
         "Dex":130,
         "Int":157,
@@ -2537,8 +2615,8 @@
       },
       "semBuffs":{
         "dps":39507.22329964,
-        "ehp":30865.87637232,
-        "nota":18.854215254713
+        "ehp":31146.284850532,
+        "nota":18.861449999391
       },
       "statSet":1,
       "suportes":["Extraction","Considered Casting","Brutality II","Deliberation","Heavy Projectiles II"],
@@ -2548,7 +2626,7 @@
       "vida1":false
     },{
       "arma":"wand",
-      "ascensao":[62743,46070,765,37769,21519,41085,62424,4367],
+      "ascensao":[4367,62424,37769,765,46070,62743,21519,41085],
       "atr":{
         "Dex":124,
         "Int":157,
@@ -2870,7 +2948,7 @@
       "vida1":false
     },{
       "arma":"wand",
-      "ascensao":[62743,37769,765,4367,62424,41085,46070,21519],
+      "ascensao":[62743,46070,765,41085,62424,4367,37769,21519],
       "atr":{
         "Dex":130,
         "Int":157,
@@ -3067,6 +3145,18 @@
           "nome":"Ricochet",
           "tipo":"Notable"
         },{
+          "alvo":61309,
+          "caminho":[42169,61309],
+          "ganho":0.034328783215344,
+          "nome":"Redblade Discipline",
+          "tipo":"Notable"
+        },{
+          "alvo":50239,
+          "caminho":[20779,50239],
+          "ganho":0.050402288249096,
+          "nome":"Mutewind Agility",
+          "tipo":"Notable"
+        },{
           "alvo":51850,
           "caminho":[51850],
           "ganho":0.018929475514256,
@@ -3113,18 +3203,6 @@
           "caminho":[28101,43867,10423],
           "ganho":0.054953625003655,
           "nome":"Exposed to the Inferno",
-          "tipo":"Notable"
-        },{
-          "alvo":50239,
-          "caminho":[20779,50239],
-          "ganho":0.050402288249096,
-          "nome":"Mutewind Agility",
-          "tipo":"Notable"
-        },{
-          "alvo":61309,
-          "caminho":[42169,61309],
-          "ganho":0.034328783215344,
-          "nome":"Redblade Discipline",
           "tipo":"Notable"
         },{
           "alvo":5802,
@@ -3198,8 +3276,8 @@
       },
       "semBuffs":{
         "dps":22203.811366613,
-        "ehp":28741.211470213,
-        "nota":18.220961955916
+        "ehp":28998.409685355,
+        "nota":18.228088875071
       },
       "statSet":1,
       "suportes":["Extraction","Deliberation","Controlled Destruction","Fire Attunement","Elemental Penetration"],
@@ -3209,7 +3287,7 @@
       "vida1":false
     },{
       "arma":"wand",
-      "ascensao":[4367,62743,62424,21519,37769,46070,765,41085],
+      "ascensao":[4367,37769,21519,62424,62743,46070,765,41085],
       "atr":{
         "Dex":70,
         "Int":160,
@@ -3582,7 +3660,7 @@
       "vida1":true
     },{
       "arma":"wand",
-      "ascensao":[62743,37769,62424,21519,4367,765,46070,41085],
+      "ascensao":[62743,46070,765,4367,21519,62424,37769,41085],
       "atr":{
         "Dex":125,
         "Int":157,
@@ -3603,18 +3681,6 @@
           "slot":"Body Armour"
         }],
       "buffs":[{
-          "espirito":60,
-          "gema":"Elemental Conflux",
-          "id":"Metadata/Items/Gems/SkillGemElementalConflux",
-          "nivel":58,
-          "nivelGema":20,
-          "pede":{
-            "Dex":0,
-            "Int":157,
-            "Str":0
-          },
-          "tags":"Persistent, Lightning, Cold, Fire, Duration"
-        },{
           "espirito":0,
           "gema":"Elemental Weakness",
           "id":"Metadata/Items/Gems/SkillGemElementalWeakness",
@@ -3626,6 +3692,18 @@
             "Str":0
           },
           "tags":"AoE, Lightning, Cold, Fire, Duration, Curse, Repeatable"
+        },{
+          "espirito":60,
+          "gema":"Elemental Conflux",
+          "id":"Metadata/Items/Gems/SkillGemElementalConflux",
+          "nivel":58,
+          "nivelGema":20,
+          "pede":{
+            "Dex":0,
+            "Int":157,
+            "Str":0
+          },
+          "tags":"Persistent, Lightning, Cold, Fire, Duration"
         },{
           "espirito":30,
           "gema":"Withering Presence",
@@ -3933,8 +4011,8 @@
       },
       "semBuffs":{
         "dps":9994.3331012264,
-        "ehp":31503.804131233,
-        "nota":17.496189833395
+        "ehp":31785.21344288,
+        "nota":17.50330392135
       },
       "statSet":1,
       "suportes":["Extraction","Considered Casting","Concentrated Area","Hourglass","Controlled Destruction"],
@@ -3944,7 +4022,7 @@
       "vida1":false
     },{
       "arma":"wand",
-      "ascensao":[46070,62424,21519,62743,765,37769,41085,4367],
+      "ascensao":[37769,62424,62743,21519,765,46070,41085,4367],
       "atr":{
         "Dex":130,
         "Int":157,
@@ -4279,7 +4357,7 @@
       "vida1":false
     },{
       "arma":"wand",
-      "ascensao":[4367,62424,21519,37769,46070,62743,765,41085],
+      "ascensao":[62743,62424,37769,21519,46070,4367,765,41085],
       "atr":{
         "Dex":70,
         "Int":160,
@@ -4699,13 +4777,6 @@
         "nome":"Lasting Trauma",
         "valor":0.10362326963957
       },{
-        "dano":9.6,
-        "defesa":0,
-        "id":6088,
-        "linhas":["50% chance to Poison on Hit against Enemies that are not Poisoned","30% increased Magnitude of Poison you inflict on targets that are not Poisoned"],
-        "nome":"First Sting",
-        "valor":0.091444871777284
-      },{
         "dano":9.5,
         "defesa":0,
         "id":24630,
@@ -4719,6 +4790,13 @@
         "linhas":["8% increased Cast Speed if you've dealt a Critical Hit Recently","25% increased Spell Damage if you've dealt a Critical Hit Recently"],
         "nome":"Sudden Escalation",
         "valor":0.088638641507103
+      },{
+        "dano":9,
+        "defesa":0,
+        "id":52669,
+        "linhas":["20% increased Fire Damage","15% increased Ignite Magnitude","30% reduced Magnitude of Ignite on you"],
+        "nome":"Flamekeeper",
+        "valor":0.085792713676646
       }],
     "unicos":{
       "combo":[{
@@ -5082,7 +5160,7 @@
     }],
   "vencedor":{
     "arma":"wand",
-    "ascensao":[37769,62743,4367,46070,62424,41085,21519,765],
+    "ascensao":[765,62743,21519,46070,41085,62424,4367,37769],
     "atr":{
       "Dex":129,
       "Int":158,
@@ -5806,50 +5884,40 @@
           "slot":"Weapon 2"
         }],
       "pontos":[{
-          "abre":{
-            "dano":-9.5,
-            "defesa":0,
-            "pontos":[62743,21519,765]
-          },
-          "dano":-4.8,
+          "dano":0,
           "defesa":0,
-          "id":37769,
-          "nome":"Shared Companion Damage"
+          "id":765,
+          "nome":"The Mórrigan's Balance"
         },{
           "abre":{
             "dano":-4.8,
             "defesa":0,
-            "pontos":[28254,21519,765]
+            "pontos":[21519,765]
           },
           "dano":0,
           "defesa":0,
           "id":62743,
           "nome":"Wild Protector"
         },{
-          "dano":0,
+          "abre":{
+            "dano":-4.8,
+            "defesa":0,
+            "pontos":[765]
+          },
+          "dano":-4.8,
           "defesa":0,
-          "id":4367,
-          "nome":"The Mhacha's Gift"
+          "id":21519,
+          "nome":"Shared Companion Damage"
         },{
           "abre":{
             "dano":0,
             "defesa":0,
-            "pontos":[28254,41085,4367]
+            "pontos":[41085,4367]
           },
           "dano":0,
           "defesa":0,
           "id":46070,
           "nome":"Primal Bounty"
-        },{
-          "abre":{
-            "dano":0,
-            "defesa":0,
-            "pontos":[46070,41085,4367]
-          },
-          "dano":0,
-          "defesa":0,
-          "id":62424,
-          "nome":"Projectile Damage"
         },{
           "abre":{
             "dano":0,
@@ -5862,19 +5930,29 @@
           "nome":"Projectile Damage"
         },{
           "abre":{
-            "dano":-4.8,
+            "dano":0,
             "defesa":0,
-            "pontos":[765]
+            "pontos":[46070,41085,4367]
           },
-          "dano":-4.8,
+          "dano":0,
           "defesa":0,
-          "id":21519,
-          "nome":"Shared Companion Damage"
+          "id":62424,
+          "nome":"Projectile Damage"
         },{
           "dano":0,
           "defesa":0,
-          "id":765,
-          "nome":"The Mórrigan's Balance"
+          "id":4367,
+          "nome":"The Mhacha's Gift"
+        },{
+          "abre":{
+            "dano":-9.5,
+            "defesa":0,
+            "pontos":[62743,21519,765]
+          },
+          "dano":-4.8,
+          "defesa":0,
+          "id":37769,
+          "nome":"Shared Companion Damage"
         },{
           "dano":-6.8,
           "defesa":0,
@@ -6005,8 +6083,8 @@
     },
     "semBuffs":{
       "dps":45123.506140248,
-      "ehp":30595.068865901,
-      "nota":18.980082200317
+      "ehp":30874.353394662,
+      "nota":18.987351567191
     },
     "statSet":1,
     "suportes":["Concentrated Area","Extraction","Considered Casting","Deliberation","Fire Attunement"],

@@ -348,6 +348,76 @@
       }],
     "vale":false
   },
+  "decisoes":[{
+      "estado":"avaliada",
+      "gema":"Sword Slash",
+      "motivo":"campeã",
+      "nota":19.265902690452
+    },{
+      "estado":"avaliada",
+      "gema":"Perforate",
+      "motivo":"nota menor que a da campeã",
+      "nota":19.171985338335
+    },{
+      "estado":"avaliada",
+      "gema":"Engage",
+      "motivo":"nota menor que a da campeã",
+      "nota":18.859942652854
+    },{
+      "estado":"avaliada",
+      "gema":"Sword Slash",
+      "motivo":"nota menor que a da campeã",
+      "nota":18.710187506546,
+      "vida1":true
+    },{
+      "estado":"avaliada",
+      "gema":"Sword Slash",
+      "motivo":"nota menor que a da campeã",
+      "nota":18.670477176117,
+      "pacote":"maldicao"
+    },{
+      "estado":"avaliada",
+      "gema":"Perforate",
+      "motivo":"nota menor que a da campeã",
+      "nota":18.547528839712,
+      "vida1":true
+    },{
+      "estado":"pendente",
+      "gema":"Eviscerate",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Sandblast",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Earthrend",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Rain of Steel",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Bloodied Blade",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Slicing Winds",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Skewer",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Sand Scour",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Shield Wall",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    }],
   "escolha":{
     "arma":"sword1",
     "gema":"*"
@@ -632,11 +702,11 @@
         }],
       "habilidades":[{
           "arma":"sword1",
-          "dps":13855.861916991,
-          "ehp":8167.8194636713,
+          "dps":13534.430655445,
+          "ehp":8900.4515167024,
           "gema":"Sword Slash",
           "nivelGema":15,
-          "nota":16.127460201081,
+          "nota":16.275782384867,
           "suportes":["Brutality II","Heft","Rapid Attacks II","Close Combat II","Heightened Accuracy I"],
           "tags":"Sword, Melee, Strike, AoE, Sustained, Duration",
           "vida":1708
@@ -782,7 +852,7 @@
     }],
   "finais":[{
       "arma":"sword1",
-      "ascensao":[38769,23005,25935,49380,36659,58704,10072,18585],
+      "ascensao":[38769,23005,36659,49380,25935,58704,10072,18585],
       "atr":{
         "Dex":101,
         "Int":31,
@@ -1205,6 +1275,12 @@
           "nome":"Shield Block",
           "tipo":"Normal"
         },{
+          "alvo":61309,
+          "caminho":[42169,61309],
+          "ganho":0.11647477932765,
+          "nome":"Redblade Discipline",
+          "tipo":"Notable"
+        },{
           "alvo":51850,
           "caminho":[51850],
           "ganho":0.090958576406305,
@@ -1222,12 +1298,6 @@
           "ganho":0.019441777888652,
           "nome":"Attack Damage and Accuracy",
           "tipo":"Normal"
-        },{
-          "alvo":61309,
-          "caminho":[42169,61309],
-          "ganho":0.11647477932765,
-          "nome":"Redblade Discipline",
-          "tipo":"Notable"
         },{
           "alvo":42354,
           "caminho":[57196,3660,42354],
@@ -1438,15 +1508,10 @@
             "id":23005,
             "nome":"Renly's Training"
           },{
-            "abre":{
-              "dano":-2.8,
-              "defesa":-25.4,
-              "pontos":[23005,10072]
-            },
-            "dano":-0.5,
-            "defesa":-5.7,
-            "id":25935,
-            "nome":"Block Chance"
+            "dano":-6.4,
+            "defesa":0,
+            "id":36659,
+            "nome":"Imploding Impacts"
           },{
             "abre":{
               "dano":-6.4,
@@ -1458,10 +1523,15 @@
             "id":49380,
             "nome":"Armour Break"
           },{
-            "dano":-6.4,
-            "defesa":0,
-            "id":36659,
-            "nome":"Imploding Impacts"
+            "abre":{
+              "dano":-2.8,
+              "defesa":-25.4,
+              "pontos":[23005,10072]
+            },
+            "dano":-0.5,
+            "defesa":-5.7,
+            "id":25935,
+            "nome":"Block Chance"
           },{
             "dano":-29.9,
             "defesa":0,
@@ -1623,7 +1693,7 @@
       "vida1":false
     },{
       "arma":"sword1",
-      "ascensao":[38769,36659,49380,58704,25935,23005,10072,18585],
+      "ascensao":[38769,23005,25935,58704,49380,36659,10072,18585],
       "atr":{
         "Dex":97,
         "Int":32,
@@ -1948,7 +2018,7 @@
       "vida1":false
     },{
       "arma":"sword1",
-      "ascensao":[38769,23005,36659,49380,58704,25935,10072,18585],
+      "ascensao":[38769,25935,36659,49380,58704,23005,10072,18585],
       "atr":{
         "Dex":97,
         "Int":32,
@@ -2131,6 +2201,12 @@
           "nome":"Attack Damage",
           "tipo":"Normal"
         },{
+          "alvo":61309,
+          "caminho":[42169,61309],
+          "ganho":0.11647478873314,
+          "nome":"Redblade Discipline",
+          "tipo":"Notable"
+        },{
           "alvo":51850,
           "caminho":[51850],
           "ganho":0.094420584836719,
@@ -2166,12 +2242,6 @@
           "ganho":0.018922673760881,
           "nome":"Sword Speed",
           "tipo":"Normal"
-        },{
-          "alvo":61309,
-          "caminho":[42169,61309],
-          "ganho":0.11647478873314,
-          "nome":"Redblade Discipline",
-          "tipo":"Notable"
         },{
           "alvo":40292,
           "caminho":[40292],
@@ -2309,7 +2379,7 @@
       "vida1":false
     },{
       "arma":"sword1",
-      "ascensao":[38769,49380,25935,58704,23005,10072,18585,36659],
+      "ascensao":[23005,58704,25935,49380,38769,10072,18585,36659],
       "atr":{
         "Dex":207,
         "Int":70,
@@ -2610,7 +2680,7 @@
       "vida1":true
     },{
       "arma":"sword1",
-      "ascensao":[38769,25935,49380,23005,58704,36659,10072,18585],
+      "ascensao":[38769,36659,58704,23005,49380,25935,10072,18585],
       "atr":{
         "Dex":97,
         "Int":42,
@@ -2871,7 +2941,7 @@
       "vida1":false
     },{
       "arma":"sword1",
-      "ascensao":[38769,23005,25935,36659,49380,58704,10072,18585],
+      "ascensao":[38769,49380,36659,25935,23005,58704,10072,18585],
       "atr":{
         "Dex":217,
         "Int":71,
@@ -3187,13 +3257,6 @@
         "nome":"Chakra of Thought",
         "valor":0.15321116845692
       },{
-        "dano":12,
-        "defesa":0,
-        "id":6088,
-        "linhas":["50% chance to Poison on Hit against Enemies that are not Poisoned","30% increased Magnitude of Poison you inflict on targets that are not Poisoned"],
-        "nome":"First Sting",
-        "valor":0.11351954675183
-      },{
         "dano":10.1,
         "defesa":0,
         "id":11160,
@@ -3214,6 +3277,13 @@
         "linhas":["10% of Damage is taken from Mana before Life","+15 to Intelligence"],
         "nome":"Mental Perseverance",
         "valor":0.084286141014189
+      },{
+        "dano":8.5,
+        "defesa":0,
+        "id":27513,
+        "linhas":["Gain 8% of Damage as Extra Physical Damage","15% increased effect of Fully Broken Armour"],
+        "nome":"Material Solidification",
+        "valor":0.081178393160393
       }],
     "unicos":{
       "combo":[{
@@ -3680,7 +3750,7 @@
     }],
   "vencedor":{
     "arma":"sword1",
-    "ascensao":[38769,23005,25935,49380,36659,58704,10072,18585],
+    "ascensao":[38769,23005,36659,49380,25935,58704,10072,18585],
     "atr":{
       "Dex":101,
       "Int":31,
@@ -4103,6 +4173,12 @@
         "nome":"Shield Block",
         "tipo":"Normal"
       },{
+        "alvo":61309,
+        "caminho":[42169,61309],
+        "ganho":0.11647477932765,
+        "nome":"Redblade Discipline",
+        "tipo":"Notable"
+      },{
         "alvo":51850,
         "caminho":[51850],
         "ganho":0.090958576406305,
@@ -4120,12 +4196,6 @@
         "ganho":0.019441777888652,
         "nome":"Attack Damage and Accuracy",
         "tipo":"Normal"
-      },{
-        "alvo":61309,
-        "caminho":[42169,61309],
-        "ganho":0.11647477932765,
-        "nome":"Redblade Discipline",
-        "tipo":"Notable"
       },{
         "alvo":42354,
         "caminho":[57196,3660,42354],
@@ -4336,15 +4406,10 @@
           "id":23005,
           "nome":"Renly's Training"
         },{
-          "abre":{
-            "dano":-2.8,
-            "defesa":-25.4,
-            "pontos":[23005,10072]
-          },
-          "dano":-0.5,
-          "defesa":-5.7,
-          "id":25935,
-          "nome":"Block Chance"
+          "dano":-6.4,
+          "defesa":0,
+          "id":36659,
+          "nome":"Imploding Impacts"
         },{
           "abre":{
             "dano":-6.4,
@@ -4356,10 +4421,15 @@
           "id":49380,
           "nome":"Armour Break"
         },{
-          "dano":-6.4,
-          "defesa":0,
-          "id":36659,
-          "nome":"Imploding Impacts"
+          "abre":{
+            "dano":-2.8,
+            "defesa":-25.4,
+            "pontos":[23005,10072]
+          },
+          "dano":-0.5,
+          "defesa":-5.7,
+          "id":25935,
+          "nome":"Block Chance"
         },{
           "dano":-29.9,
           "defesa":0,

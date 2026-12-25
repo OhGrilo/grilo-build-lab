@@ -348,6 +348,64 @@
       }],
     "vale":false
   },
+  "decisoes":[{
+      "estado":"avaliada",
+      "gema":"Skewer",
+      "motivo":"campeã",
+      "nota":19.367170733286
+    },{
+      "estado":"avaliada",
+      "gema":"Gladiator's Prowess",
+      "motivo":"nota menor que a da campeã",
+      "nota":19.306988938147
+    },{
+      "estado":"avaliada",
+      "gema":"Skewer",
+      "motivo":"nota menor que a da campeã",
+      "nota":18.752789968873,
+      "vida1":true
+    },{
+      "estado":"avaliada",
+      "gema":"Bloodied Blade",
+      "motivo":"nota menor que a da campeã",
+      "nota":18.22103729302
+    },{
+      "estado":"pendente",
+      "gema":"Sandblast",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Eviscerate",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Shock and Awe",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Rain of Steel",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Slicing Winds",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Sword Slash",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Perforate",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Engage",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Charged Slash",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    }],
   "escolha":{
     "arma":"sword1d",
     "gema":"*"
@@ -872,7 +930,7 @@
     }],
   "finais":[{
       "arma":"sword1d",
-      "ascensao":[39210,60122,55891,3731,14460,60949,15395,7040],
+      "ascensao":[60949,14460,3731,55891,60122,39210,15395,7040],
       "atr":{
         "Dex":95,
         "Int":31,
@@ -1633,13 +1691,33 @@
         "pontos":[{
             "abre":{
               "dano":0,
-              "defesa":-4.5,
-              "pontos":[60122,14460]
+              "defesa":0,
+              "pontos":[7040]
             },
             "dano":0,
             "defesa":0,
-            "id":39210,
-            "nome":"Honourbound"
+            "id":60949,
+            "nome":"Glory Generation"
+          },{
+            "dano":0,
+            "defesa":0,
+            "id":14460,
+            "nome":"Oathsworn"
+          },{
+            "dano":0,
+            "defesa":0,
+            "id":3731,
+            "nome":"Banner Duration"
+          },{
+            "abre":{
+              "dano":0,
+              "defesa":-6.6,
+              "pontos":[39210,60122,14460]
+            },
+            "dano":0,
+            "defesa":-4.5,
+            "id":55891,
+            "nome":"Armour and Evasion"
           },{
             "abre":{
               "dano":0,
@@ -1653,33 +1731,13 @@
           },{
             "abre":{
               "dano":0,
-              "defesa":-6.6,
-              "pontos":[39210,60122,14460]
-            },
-            "dano":0,
-            "defesa":-4.5,
-            "id":55891,
-            "nome":"Armour and Evasion"
-          },{
-            "dano":0,
-            "defesa":0,
-            "id":3731,
-            "nome":"Banner Duration"
-          },{
-            "dano":0,
-            "defesa":0,
-            "id":14460,
-            "nome":"Oathsworn"
-          },{
-            "abre":{
-              "dano":0,
-              "defesa":0,
-              "pontos":[7040]
+              "defesa":-4.5,
+              "pontos":[60122,14460]
             },
             "dano":0,
             "defesa":0,
-            "id":60949,
-            "nome":"Glory Generation"
+            "id":39210,
+            "nome":"Honourbound"
           },{
             "dano":0,
             "defesa":0,
@@ -1840,7 +1898,7 @@
       "vida1":false
     },{
       "arma":"sword1d",
-      "ascensao":[60949,14460,39210,60122,3731,15395,55891,7040],
+      "ascensao":[60949,14460,60122,39210,3731,15395,55891,7040],
       "atr":{
         "Dex":96,
         "Int":32,
@@ -2336,6 +2394,12 @@
           "nome":"Brinerot Ferocity",
           "tipo":"Notable"
         },{
+          "alvo":50239,
+          "caminho":[20779,50239],
+          "ganho":0.041191941439576,
+          "nome":"Mutewind Agility",
+          "tipo":"Notable"
+        },{
           "alvo":51850,
           "caminho":[51850],
           "ganho":0.074357232834114,
@@ -2462,12 +2526,6 @@
           "nome":"Intense Dose",
           "tipo":"Notable"
         },{
-          "alvo":50239,
-          "caminho":[20779,50239],
-          "ganho":0.041191941439576,
-          "nome":"Mutewind Agility",
-          "tipo":"Notable"
-        },{
           "alvo":42981,
           "caminho":[14091,23993,42981],
           "ganho":0.037644286362201,
@@ -2592,7 +2650,7 @@
       "vida1":false
     },{
       "arma":"sword1d",
-      "ascensao":[14460,3731,7040,55891,60949,60122,39210,15395],
+      "ascensao":[39210,60122,60949,55891,7040,3731,14460,15395],
       "atr":{
         "Dex":216,
         "Int":70,
@@ -2952,7 +3010,7 @@
       "vida1":true
     },{
       "arma":"sword1d",
-      "ascensao":[14460,3731,60949,60122,39210,15395,55891,7040],
+      "ascensao":[14460,39210,60122,60949,3731,15395,55891,7040],
       "atr":{
         "Dex":95,
         "Int":31,
@@ -3426,13 +3484,6 @@
         "nome":"Honed Blade",
         "valor":0.11476916184013
       },{
-        "dano":11.1,
-        "defesa":0,
-        "id":6088,
-        "linhas":["50% chance to Poison on Hit against Enemies that are not Poisoned","30% increased Magnitude of Poison you inflict on targets that are not Poisoned"],
-        "nome":"First Sting",
-        "valor":0.10517926515038
-      },{
         "dano":0,
         "defesa":11.1,
         "id":9226,
@@ -3446,6 +3497,13 @@
         "linhas":["Gain 8% of Damage as Extra Physical Damage","15% increased effect of Fully Broken Armour"],
         "nome":"Material Solidification",
         "valor":0.082529151088348
+      },{
+        "dano":8.3,
+        "defesa":0,
+        "id":11160,
+        "linhas":["Gain 21% of Damage as Extra Chaos Damage","53% increased Life Cost of Skills"],
+        "nome":"Relinquish Your Life",
+        "valor":0.079336455271861
       }],
     "unicos":{
       "combo":[{
@@ -3848,7 +3906,7 @@
     }],
   "vencedor":{
     "arma":"sword1d",
-    "ascensao":[39210,60122,55891,3731,14460,60949,15395,7040],
+    "ascensao":[60949,14460,3731,55891,60122,39210,15395,7040],
     "atr":{
       "Dex":95,
       "Int":31,
@@ -4609,13 +4667,33 @@
       "pontos":[{
           "abre":{
             "dano":0,
-            "defesa":-4.5,
-            "pontos":[60122,14460]
+            "defesa":0,
+            "pontos":[7040]
           },
           "dano":0,
           "defesa":0,
-          "id":39210,
-          "nome":"Honourbound"
+          "id":60949,
+          "nome":"Glory Generation"
+        },{
+          "dano":0,
+          "defesa":0,
+          "id":14460,
+          "nome":"Oathsworn"
+        },{
+          "dano":0,
+          "defesa":0,
+          "id":3731,
+          "nome":"Banner Duration"
+        },{
+          "abre":{
+            "dano":0,
+            "defesa":-6.6,
+            "pontos":[39210,60122,14460]
+          },
+          "dano":0,
+          "defesa":-4.5,
+          "id":55891,
+          "nome":"Armour and Evasion"
         },{
           "abre":{
             "dano":0,
@@ -4629,33 +4707,13 @@
         },{
           "abre":{
             "dano":0,
-            "defesa":-6.6,
-            "pontos":[39210,60122,14460]
-          },
-          "dano":0,
-          "defesa":-4.5,
-          "id":55891,
-          "nome":"Armour and Evasion"
-        },{
-          "dano":0,
-          "defesa":0,
-          "id":3731,
-          "nome":"Banner Duration"
-        },{
-          "dano":0,
-          "defesa":0,
-          "id":14460,
-          "nome":"Oathsworn"
-        },{
-          "abre":{
-            "dano":0,
-            "defesa":0,
-            "pontos":[7040]
+            "defesa":-4.5,
+            "pontos":[60122,14460]
           },
           "dano":0,
           "defesa":0,
-          "id":60949,
-          "nome":"Glory Generation"
+          "id":39210,
+          "nome":"Honourbound"
         },{
           "dano":0,
           "defesa":0,

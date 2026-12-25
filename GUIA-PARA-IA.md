@@ -67,6 +67,10 @@ node testes/testar-validade.js
 node testes/testar-busca.js
 node testes/testar-drops.mjs
 node testes/testar-atualizacao.mjs
+node testes/testar-coadjuvante.js
+node testes/testar-ordem-troca.js
+node testes/testar-travas.js
+node testes/testar-melhorar.js
 ```
 
 O esperado é zero falhas, com 345 builds conferidas no segundo.
@@ -141,7 +145,7 @@ Tudo isto está escrito dentro de `pob/`. Se trocar a cópia do Path of Building
 - **Cargas cheias só com fonte que as mantém** (`carga` em `grilo-ligar.lua`). Combat Frenzy, Lingering Illusion e Magma Barrier dão uma carga de vez em quando. Quem consome a carga nunca a tem cheia.
 - **Enfeeble vale contra chefe** (`act_int.lua`). O Path of Building dava zero.
 - **Rage só conta com fonte de verdade**, e a quantidade depende da frequência dos golpes.
-- **Comparação justa:** toda finalista é medida com os próprios buffs. Quem gasta recurso (Eviscerate, Tempest Bell) recebe os mesmos buffs no ciclo inteiro (`ciclo.ganho`).
+- **Comparação justa:** toda finalista é medida com os próprios buffs. Quem gasta recurso (Eviscerate, Tempest Bell) recebe os mesmos buffs no ciclo inteiro (`ciclo.ganho`). No modo livre ela só sai da disputa se a habilidade que junta a carga, sozinha, chegou até o fim e rende igual ou mais (`ciclo.coadjuvante`); nunca por um corte fixo da parte do dano. Cada candidata grava estado e motivo em `decisoes`.
 - **Canalizar conta o tempo de carregar e soltar** (`DISPARO.CANAL`, Snipe, Plasma Blast).
 - **Um salto de dano de repente é suspeito.** Abra a conta com `luajit grilo-otimizar.lua abrir <classe> <asc> <arquivo>` antes de aceitar.
 - **Repetição que é do jogo:** a Flameblast perdeu a recarga no patch 1.0.0 e rende quase o dobro das rivais antes de qualquer item. Ela repete em várias ascensões com staff, e a conta foi conferida à mão.
@@ -431,6 +435,7 @@ Leia **todas as linhas** de cada keystone. Uma linha como "You can wield Two-Han
 - **Item-modelo e peça de topo só têm o que o jogo dá**: `pob/grilo-afixos.lua` lê a tabela do Path of Building, tira a linha que a base não aceita, limita o valor pelo nível e conta prefixos e sufixos. Atributo da Genesis Tree fica fora. `testes/testar-modelo.js` confere. Nunca escreva uma linha de item de memória.
 - **Ligação velha da árvore**: `pob/grilo-arvore.lua` corta na memória o que o Path of Building ainda traz e o jogo corrigiu. `testes/testar-arvore.js` compara todas as ligações com o PoE2DB e confere se cada build é uma árvore ligada.
 - **Quem cria um efeito**: `pob/grilo-fontes.lua` separa a habilidade que cria a condição da que só a consome ou espera por ela. `testes/testar-fontes.js` confere. Gema que gera carga entra no nível que os atributos permitem, não no 20. Muito dano de frio não basta para congelar: `M.proibidos` (grilo-ligar.lua) lê nos dados o que a habilidade ou um suporte proíbe (`never_freeze`, Elemental Focus).
+- **Ponto trancado da árvore** (ex.: Path of the Renegade pede três outros): o Path of Building confere a trava ao pegar, mas não ao tirar pontos. `M.travas` em `pob/grilo-arvore.lua` derruba o trancado e inclui ele na conta de quem o sustenta; `ligarOrdem` põe quem destrava antes na ordem de subida; `jaCalculadas` conserta build antiga e gasta os pontos de novo. `testes/testar-travas.js` confere o motor e todos os resultados.
 - **Linha que vale quando algo NÃO acontece** (ex.: "alvo que não está envenenado"): confira se o Path of Building desliga a condição quando a própria build causa o efeito. `pob/grilo-arvore.lua` corrige a do veneno.
 - **Recálculo em separado**: `PQP_ESCOLHAS=recalculo/<nome>` grava em outra pasta; se existir `recalculo/<nome>-etapaA.json`, a triagem vem dele. Mudou item-modelo, refaça a triagem também.
 
