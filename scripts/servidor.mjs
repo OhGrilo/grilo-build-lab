@@ -13,6 +13,7 @@ import { rodarEmPartes, cabeEmPartes } from './partes.mjs';
 import { buscar as buscarMercado, precosDe, guardarEm as limiteDoMercadoEm } from './mercado.mjs';
 import { lerEntrada, baixarXml, precos, precosDeTudo } from './ninja.mjs';
 import * as drops from './drops.mjs';
+import { criar as criarOfertas } from './ofertas.mjs';
 import { atualizar, lerManifesto, MANIFESTO, REINICIAR } from './atualizar-app.mjs';
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -161,6 +162,7 @@ async function importar(link) {
     return [200, p];
   } finally { importando = false; }
 }
+const ofertas = criarOfertas({ PERS, rodarLua, precos });
 // Peça copiada do jogo ou do mercado: mede na build da pessoa. O texto só vai para o leitor de itens do Path of Building.
 let medindo = false;
 async function medirPeca(q) {
@@ -451,9 +453,14 @@ async function api(req, res, url) {
     const r = await lerJson(v.saida);
     return json(200, r ? { estado: 'pronto', mudanca: r } : situacao(v.saida));
   }
-  if (req.method === 'POST' && (url.pathname === '/api/importar' || url.pathname === '/api/mudar' || url.pathname === '/api/abrir' || url.pathname === '/api/peca' || url.pathname === '/api/anuncios' || url.pathname === '/api/mercado')) {
+  if (req.method === 'POST' && (url.pathname === '/api/importar' || url.pathname === '/api/mudar' || url.pathname === '/api/abrir' || url.pathname === '/api/peca' || url.pathname === '/api/anuncios' || url.pathname === '/api/mercado' || url.pathname === '/api/ofertas' || url.pathname === '/api/oferta')) {
     if (!ORIGENS.has(req.headers.origin) || !/^application\/json\b/.test(req.headers['content-type'] || '')) return json(403, { estado: 'erro', erro: 'Pedido recusado.' });
-    const corpo = await lerCorpo(req, url.pathname === '/api/importar' ? 6e5 : url.pathname === '/api/peca' ? 8000 : url.pathname === '/api/anuncios' ? 4e5 : url.pathname === '/api/mercado' ? 20000 : 2048);
+    const corpo = await lerCorpo(req, url.pathname === '/api/importar' ? 6e5 : url.pathname === '/api/peca' ? 8000 : url.pathname === '/api/anuncios' || url.pathname === '/api/ofertas' ? 4e5 : url.pathname === '/api/mercado' ? 20000 : 2048);
+    if (url.pathname === '/api/ofertas') {
+      const p = typeof corpo.id === 'string' && ID.test(corpo.id) ? await lerPersonagem(corpo.id) : null; if (!p) return json(404, { erro: 'Leia o personagem de novo.' });
+      const [cod, r] = typeof corpo.ver === 'string' ? ofertas.ver(corpo.ver, corpo) : ofertas.pedir(p, corpo); return json(cod, typeof r === 'string' ? { erro: r } : r);
+    }
+    if (url.pathname === '/api/oferta') { const [cod, r] = await ofertas.conferir(String(corpo.trabalho || ''), String(corpo.oferta || '')); return json(cod, typeof r === 'string' ? { erro: r } : r); }
     if (url.pathname === '/api/abrir') return abrirMercado(corpo.link) ? json(200, { ok: true }) : json(400, { erro: 'Link recusado.' });
     if (url.pathname === '/api/importar') { const [cod, r] = await importar(corpo.link); return json(cod, typeof r === 'string' ? { erro: r } : r); }
     if (url.pathname === '/api/peca') { const [cod, r] = await medirPeca(corpo); return json(cod, typeof r === 'string' ? { erro: r } : r); }

@@ -822,6 +822,11 @@ end
 -- quando iguais ao efeito de uma runa (ou de várias iguais somadas), contam como runa, para não somar as da peça de hoje por cima.
 function M.anuncios(arq, pedido, saida)
   pedido = X.ler(pedido)
+  if pedido.ofertas then -- ofertas reais (grilo-ofertas.lua): candidatos ou simular
+    prepararPeca(arq, pedido)
+    local O = assert(loadfile("grilo-ofertas.lua"))(X, { SLOTS = SLOTS, itemNoSlot = itemNoSlot, ignorada = ignorada, resumo = resumo, daKeystone = daKeystone, faltaRes = faltaRes })
+    X.gravar(saida, O[pedido.ofertas == "simular" and "simular" or "candidatos"](pedido)) return
+  end
   local runa = {}
   for _, r in pairs(data.itemMods.Runes) do for _, e in pairs(r) do if type(e) == "table" then for _, l in ipairs(e) do if type(l) == "string" then
     for n = 1, 4 do runa[(l:gsub("%d+%.?%d*", function(v) return tostring(tonumber(v) * n) end))] = true end

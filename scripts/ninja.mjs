@@ -1,6 +1,7 @@
 // Conversa com o poe.ninja: link do personagem -> build em XML, e preços atuais em Divine.
 // Links de build do Path of Building: só os sites da lista SITES_POB. Do link aproveita só o código da build, nunca o endereço inteiro.
 import { inflateSync } from 'node:zlib';
+import { readFileSync } from 'node:fs';
 const BASE = 'https://poe.ninja/poe2/', MAX_CODIGO = 2e6, MAX_XML = 12e6, MAX_PRECOS = 8e6;
 
 const parte = s => { let t; try { t = decodeURIComponent(s); } catch { return null; } return /^[\p{L}\p{N}_#. -]{1,60}$/u.test(t) && !/^\.+$/.test(t) ? t : null; };
@@ -57,6 +58,7 @@ function cambioDe(core) {
   return r && r.exalted > 0 && r.chaos > 0 ? { exalted: Number(r.exalted), chaos: Number(r.chaos) } : null;
 }
 export async function precos(ligaUrl) {
+  if (process.env.PQP_PRECOS_TESTE) return { ...JSON.parse(readFileSync(process.env.PQP_PRECOS_TESTE, 'utf8')), em: Date.now() }; // só os testes
   const g = guardados.get(ligaUrl);
   if (g && Date.now() - g.em < 2 * 3600e3) return g;
   const ligas = JSON.parse(await baixar(BASE + 'api/data/index-state', MAX_PRECOS)).economyLeagues || [];
