@@ -45,6 +45,14 @@
     return out;
   }
 
+  // As linhas da peça de hoje que mantêm a build de pé e que o mercado sabe filtrar. A busca desta posição pede uma peça que também tenha.
+  function essenciais(p, build, custaVida) {
+    const h = p.hoje || {}, fora = lista(build).filter(x => x.slot !== p.slot), out = [], cod = l => (lista(p.codigos).find(c => c.linha === l) || {}).id;
+    const por = (nome, re) => { const l = lista(h.linhas).filter(x => re.test(semDecimal(x))), id = l.map(cod).find(Boolean); if (l.length) out.push({ recurso: nome, id: id || null, linha: l[0] }); };
+    for (const x of elosPerdidos(h.linhas, [], fora, custaVida)) if (!x.sobra.length) por(x.recurso, x.vida ? ROUBO : RECURSOS.find(r => r.nome === x.recurso).da);
+    return out;
+  }
+
   // A tela fala "Joia"; o personagem tem "Jewel 63132". Os dois são o mesmo lugar, para travar e para procurar.
   const incluiLugar = (l, s) => lista(l).some(p => p === s || p === 'Joia' && /^Jewel/.test(s) || s === 'Joia' && /^Jewel/.test(p));
 
@@ -137,6 +145,9 @@
   function avaliarAnuncio(sim, a, hoje, c) {
     if (!sim || sim.erro || !lista(sim.espacos).length) return { ...a, erro: (sim && sim.erro) || 'conta', classe: 'fora', motivos: [sim && sim.erro === 'espaco' ? 'Não cabe em nenhuma posição sua.' : 'Não consegui ler este item.'] };
     const l = sim.espacos.map(e => avaliar(hoje, e, sim.item, c)).sort((x, y) => ORDEM[x.classe] - ORDEM[y.classe] || y.ganho - x.ganho);
+    // Falta só atributo, e a árvore tem ponto de atributo sobrando noutro lado: mede a peça e a troca desses pontos juntas. É um pacote, nunca "equipar agora".
+    for (const x of l) { const e = sim.espacos.find(y => y.slot === x.slot), p = e && e.comArvore; if (x.classe !== 'guardar' || !p || !x.depende.every(d => d.tipo === 'atributo' || d.tipo === 'ordem')) continue;
+      const r = avaliar(hoje, p.fato, sim.item, c); if (r.classe === 'equipar') x.resolve = { quantos: p.quantos, de: ATR[p.de], para: ATR[p.para], dano: r.dano, vida: r.vida, dps: r.dps, ehp: r.ehp }; }
     return { ...a, item: sim.item, ...l[0], outrasPosicoes: l.slice(1).map(x => ({ slot: x.slot, classe: x.classe, dano: x.dano, vida: x.vida })) };
   }
 
@@ -183,13 +194,22 @@
         x.comparada = { extra, mais }; x.valeADiferenca = extra >= extraMinimo;
         x.conselho = extra <= 0 ? 'A opção mais barata já é igual ou melhor: guarde a moeda.' : extra < extraMinimo ? `Rende só ${fmt(extra)} ponto${extra >= 2 ? 's' : ''} a mais que a econômica: guarde a moeda.` : mais > 0 ? `Rende ${fmt(extra)} pontos a mais que a econômica, por ${fmt(mais)} Divine a mais.` : null;
       }
-      const sub = (faixa === 'economica' ? lEco : faixa === 'intermediaria' ? lMed : lMax).find(y => !usados.has(y.id)); x.substituta = sub ? sub.id : null;
+      const media = y => typeof o.media === 'function' ? o.media(y) : null; x.precoEstranho = precoEstranho(x, comPreco, media(x));
+      const reserva = (faixa === 'economica' ? lEco : faixa === 'intermediaria' ? lMed : lMax).filter(y => !usados.has(y.id)), sub = reserva.find(y => (precoEstranho(y, comPreco, media(y)) || {}).tipo !== 'caro'); /* reserva de preço absurdo não ajuda ninguém */ x.substituta = sub ? sub.id : null;
     }
     // Uma oferta levou quase tudo: qual é a compra seguinte, noutra posição? Medida sozinha: a soma das duas não é prometida.
     const ocupa = new Set(Object.values(cartoes).map(x => x.slot)), resto = B > 0 && lEco[0] ? B - Math.min(...Object.values(cartoes).map(x => x.custo)) : Infinity;
     const proxima = Object.keys(cartoes).length && Object.keys(cartoes).length < 3 ? lMax.find(x => !usados.has(x.id) && !ocupa.has(x.slot) && x.custo <= resto) || null : null;
     const unicos = ofertas.filter(x => (x.item || {}).raridade === 'UNIQUE').map(x => { const c = emDivine(x.preco, o.cambio), g = Object.values(cartoes).find(y => y.id === x.id); return { id: x.id, nome: (x.item || {}).nome, slot: x.slot, custo: c, preco: x.preco, dano: x.dano, vida: x.vida, ganho: x.ganho, classe: x.classe, venceu: g ? g.faixas : null, motivo: g ? null : porqueNao(x, c, tetos, cartoes) }; }).sort((a, b) => (b.ganho ?? -1e9) - (a.ganho ?? -1e9));
     return { cartoes, proxima, lacunas, avisos, tetos, origem, orcamento: B, unicos, validas: comPreco.length, semCambio, semPreco, nenhuma: !comPreco.length, manter: !comPreco.length };
+  }
+  // Preço fora do comum: outra oferta rende quase o mesmo por um décimo do preço, ou o único custa muito mais (ou muito menos) que o preço médio dele.
+  function precoEstranho(x, l, media) {
+    const perto = l.filter(y => y.id !== x.id && y.custo > 0 && y.ganho >= 0.9 * x.ganho).sort((a, b) => a.custo - b.custo)[0];
+    if (perto && x.custo >= 10 * perto.custo && x.custo - perto.custo > 1) return { tipo: 'caro', texto: `Custa ${fmt(x.custo / perto.custo)} vezes o preço de outra oferta que rende quase o mesmo (${(perto.item || {}).nome || perto.nome}, ${fmt(perto.custo)} Divine).` };
+    if (media > 0 && x.custo > 5 * media && x.custo - media > 1) return { tipo: 'caro', texto: `O preço médio deste único é ${fmt(media)} Divine. Este exemplar custa ${fmt(x.custo / media)} vezes isso.` };
+    if (media > 1 && x.custo < media / 5) return { tipo: 'barato', texto: `O preço médio deste único é ${fmt(media)} Divine. Barato assim, confira o anúncio e o vendedor antes de contar com ele.` };
+    return null;
   }
   const NOMES = { economica: 'Econômica', intermediaria: 'Intermediária', maximo: 'Máximo desempenho' };
   function porqueNao(x, custo, tetos, cartoes) {
@@ -253,7 +273,9 @@
     if (!o.soUnicos) for (const p of cand.posicoes) {
       const s = /^Jewel/.test(p.slot) ? 'Joia' : p.slot; if (vistos.has(s) || !quer(p.slot) || !lista(p.pesos).length) continue; vistos.add(s);
       const h = p.hoje || {}, warstaff = h.tipo === 'Staff' && h.sub === 'Warstaff', cat = CATEGORIA[s] || (warstaff ? 'weapon.warstaff' : CAT_TIPO[h.tipo]); if (!cat) continue;
-      const dona = raras.find(x => x.cat === cat); if (dona && (!lista(o.posicoes).length || o.posicoes.includes(p.slot) && o.posicoes.includes(dona.slot))) { dona.teto = Math.max(dona.teto, Number.isFinite(p.teto) ? p.teto : 0); continue; }
+      const elos = essenciais(p, cand.pecas, ((cand.hoje || {}).custoVida || 0) > 0), pedeElo = elos.filter(x => x.id), igual = pedeElo.map(x => x.id).join();
+      const dona = raras.find(x => x.cat === cat && x.igual === igual); // duas armas iguais numa busca só, menos quando uma delas sustenta a build
+       if (dona && (!lista(o.posicoes).length || o.posicoes.includes(p.slot) && o.posicoes.includes(dona.slot))) { dona.teto = Math.max(dona.teto, Number.isFinite(p.teto) ? p.teto : 0); continue; }
       const pesos = p.pesos.filter(x => !(p.arma && LOCAL_ARMA.test(x.linha)) && !LOCAL_DEF.test(x.linha)), res = pesos.filter(x => RES_EL.test(x.linha)), outros = pesos.filter(x => !RES_EL.test(x.linha)).slice(0, 6);
       // Arma de ataque: vale o dano por segundo dela e os níveis em habilidades. O site filtra os dois direto.
       const da = p.dpsArma, ataque = Boolean(p.arma && da && p.pesos.some(x => LOCAL_ARMA.test(x.linha) && x.rende > 0.02)), medida = ataque ? (da.fisico * 1.5 >= da.total ? 'pdps' : 'dps') : null, hojeDps = ataque ? (medida === 'pdps' ? da.fisico : da.total) : 0;
@@ -261,7 +283,8 @@
       const chave = outros.find(x => /to Level of all/.test(x.linha)) && ataque ? outros.find(x => /to Level of all/.test(x.linha)) : outros[0] || res[0];
       // Barata: outra porta de entrada, pelo atributo de dano seguinte. Acha a peça forte que a exigência principal esconde.
       const outra = outros.find(x => x !== chave && !seguraBuild(x.linha)) || outros.find(x => x !== chave) || chave;
-      const montar = (teto, faixa) => {
+      const montar = (teto, faixa) => { const r = pedir(teto, faixa); r.consulta.stats[0].filters.push(...pedeElo.map(x => ({ id: x.id }))); if (elos.length) r.mantem = elos.map(x => ({ recurso: x.recurso, filtrado: Boolean(x.id) })); return r; };
+      const pedir = (teto, faixa) => {
         const exige = { maximo: 0.75, intermediaria: 0.6, economica: 0.4 }[faixa], q = base(teto), k = faixa === 'economica' || faixa === 'maximo' && chave && seguraBuild(chave.linha) ? outra : chave; // sem teto: busca o dano; o atributo que faltar vira pacote
         q.filters.type_filters = { filters: { category: { option: cat }, rarity: { option: 'rare' } } };
         if (p.reqMax) q.filters.req_filters.filters = { ...q.filters.req_filters.filters, str: { max: p.reqMax.str }, dex: { max: p.reqMax.dex }, int: { max: p.reqMax.int } }; // arma que você não segura só ocupa lugar na amostra
@@ -276,26 +299,32 @@
         if (res.length && !p.arma && (hojeRes(h) > 0)) q.stats[0].filters.push({ id: 'pseudo.pseudo_total_elemental_resistance', value: { min: Math.max(1, Math.round(hojeRes(h) * exige * 0.8)) } });
         return { consulta: q, ordem: k ? { ['stat.' + k.id]: 'desc' } : { price: 'desc' }, atributo: k && k.linha };
       };
-      raras.push({ slot: s, cat, teto: Number.isFinite(p.teto) ? p.teto : 0.05, montar });
+      raras.push({ slot: s, cat, igual, teto: Number.isFinite(p.teto) ? p.teto : 0.05, montar });
     }
     raras.sort((a, b) => b.teto - a.teto);
     const tetoB = B, tetoE = B ? B * pct / 100 : null, R = (x, faixa, teto) => ({ slot: x.slot, raridade: 'rara', faixa, ...x.montar(teto, faixa) });
     // Únicos: pelo que rendem nesta build, sem corte de preço. Cada faixa tem os seus: o melhor barato não some atrás do melhor caro.
     const un = lista(cand.unicos).filter(u => quer(u.slot) && !u.meu), util = u => u.valor > 0.008 || u.semEfeito && u.valor > -0.12;
-    const bons = un.filter(util), pega = new Map(), U = (l, faixa, n) => { let k = 0; for (const u of l) { if (k >= n) break; const id = u.nome + '|' + u.base; if (pega.has(id)) { pega.get(id).faixas.push(faixa); continue; } k++; pega.set(id, { u, faixas: [faixa] }); } };
+    // linha sorteada que decide tudo e o mercado não filtra (Prism of Belief de habilidade fora da lista do site): quase todo anúncio lido seria de outra versão
+    const cego = u => lista(u.pede).some(x => x.versao && !x.id) && !lista(u.pede).some(x => x.versao && x.id), bons = un.filter(util).sort((a, b) => cego(a) - cego(b)), pega = new Map(), U = (l, faixa, n) => { let k = 0; for (const u of l) { if (k >= n) break; const id = u.nome + '|' + u.base; if (pega.has(id)) { pega.get(id).faixas.push(faixa); continue; } k++; pega.set(id, { u, faixas: [faixa] }); } };
     U(bons.filter(u => u.valor > 0.008), 'maximo', o.soUnicos ? 8 : 4);
     U(bons.filter(u => u.valor > 0.008 && u.preco <= (tetoE ?? 1)), 'economica', o.soUnicos ? 6 : 3); U(bons.filter(u => u.valor > 0.008 && u.preco <= (tetoB ?? 10)), 'intermediaria', o.soUnicos ? 6 : 3);
     U(bons.filter(u => u.semEfeito), 'testar', 2); // pelo mecanismo, mesmo com pouco número
-    const unicas = [...pega.values()].map(({ u, faixas }) => { const q = base(null); q.name = u.nome; q.type = u.base; delete q.filters.req_filters; return { slot: u.slot, raridade: 'unica', faixa: faixas[0], faixas, nome: u.nome, consulta: q, estimado: u.valor }; });
+    const unicas = [...pega.values()].map(({ u, faixas }) => { const q = base(null); q.name = u.nome; q.type = u.base; delete q.filters.req_filters;
+      // Só o exemplar que serve: metade das linhas de versão que a build usa e metade dos valores que ela aproveita. Se não houver nenhum, busca sem o filtro.
+      const f = x => ({ id: x.id, ...(typeof x.min === 'number' ? { value: { min: x.min } } : typeof x.max === 'number' ? { value: { max: x.max } } : {}) }), larga = JSON.parse(JSON.stringify(q)); let filtrou = false;
+      for (const g of [lista(u.pede).filter(x => x.versao && x.id), lista(u.pede).filter(x => !x.versao && x.id)]) if (g.length) { filtrou = true; q.stats.push({ type: 'count', value: { min: Math.ceil(g.length / 2) }, filters: g.map(f) }); }
+      const forte = lista(u.pede).find(x => !x.versao && x.id && typeof x.min === 'number');
+      return { slot: u.slot, raridade: 'unica', faixa: faixas[0], faixas, nome: u.nome, consulta: q, larga: filtrou ? larga : undefined, ordem: faixas[0] === 'maximo' && forte ? { ['stat.' + forte.id]: 'desc' } : undefined, estimado: u.valor, semLinha: cego(u) ? lista(u.pede).filter(x => x.versao && !x.id).map(x => x.linha) : undefined }; });
     // Primeiro compara as posições entre si (uma busca até o seu dinheiro em cada), e dá às que mais limitam a build também a sem teto e a barata.
     const M = x => R(x, 'intermediaria', tetoB ?? 10), X = x => R(x, 'maximo', null), E = x => R(x, 'economica', tetoE ?? 1), [p1, p2, ...outras] = raras;
     const mistas = [p1 && X(p1), p1 && M(p1), p2 && M(p2), p1 && E(p1), p2 && X(p2), ...outras.slice(0, 5).map(M), p2 && E(p2), ...outras.slice(5).map(M), ...outras.map(X), ...outras.map(E)].filter(Boolean);
     // Rodízio: o melhor único de cada faixa vem antes do segundo melhor de qualquer uma. O que rende mais e ainda é barato entra logo.
-    const cabe = { maximo: () => true, economica: u => u.preco <= (tetoE ?? 1), intermediaria: u => u.preco <= (tetoB ?? 10), testar: u => u.testar }, resta = [...pega.values()].map(({ u }, i) => ({ preco: u.preco, valor: u.valor, testar: Boolean(u.semEfeito), q: unicas[i] })).sort((a, b) => b.valor - a.valor), rodizio = [];
+    const cabe = { maximo: () => true, economica: u => u.preco <= (tetoE ?? 1), intermediaria: u => u.preco <= (tetoB ?? 10), testar: u => u.testar }, resta = [...pega.values()].map(({ u }, i) => ({ preco: u.preco, valor: u.valor, testar: Boolean(u.semEfeito), q: unicas[i], cego: cego(u) })).sort((a, b) => a.cego - b.cego || b.valor - a.valor), rodizio = [];
     while (resta.length) for (const f of ['maximo', 'economica', 'intermediaria', 'testar']) { const k = resta.findIndex(cabe[f]); if (k >= 0) rodizio.push(resta.splice(k, 1)[0].q); }
     const fila = []; let iu = 0;
     mistas.forEach((r, i) => { fila.push(r); if (i % 5 !== 4 && i % 5 !== 2 && rodizio[iu]) fila.push(rodizio[iu++]); }); fila.push(...rodizio.slice(iu));
-    return fila;
+    return [...fila.filter(q => !q.semLinha), ...fila.filter(q => q.semLinha)];
   }
   // Cobertura: o que foi lido de verdade, por raridade e faixa.
   function cobertura(feitas, ofertas) {
@@ -305,6 +334,6 @@
     const l = Object.values(t), s = k => l.reduce((n, x) => n + x[k], 0);
     return { linhas: l, achados: s('achados'), lidos: s('lidos'), simulados: s('simulados'), validos: s('validos'), pendentes: s('pendentes'), falhas: s('falhas'), parcial: s('pendentes') + s('falhas') > 0 || s('achados') > s('lidos'), semUnicos: feitas.some(q => q.raridade === 'unica') && feitas.filter(q => q.raridade === 'unica').every(q => q.estado === 'falhou') };
   }
-  const api = { PADRAO, OBJETIVOS, NOMES, emDivine, emChaos, percentil, elosPerdidos, avaliar, avaliarAnuncio, escolher, paresPara, ajudaPara, avaliarPar, consultas, cobertura, semProcurar };
+  const api = { PADRAO, OBJETIVOS, NOMES, emDivine, emChaos, percentil, elosPerdidos, essenciais, precoEstranho, avaliar, avaliarAnuncio, escolher, paresPara, ajudaPara, avaliarPar, consultas, cobertura, semProcurar };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else raiz.Ofertas = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -494,7 +494,7 @@ function main() {
     if (!res) res = lerJson(path.join(__dirname, 'resultados', `${classe}-${ascCalculo(asc).replace(/[^A-Za-z]/g, '')}.json`));
     if (!res || !res.vencedor) { console.log('sem resultado', classe, asc); continue; }
     if (porArma.length) melhores[classe + '/' + asc] = porArma.map(r => ({ arma: r.vencedor.arma, gema: r.vencedor.gema, dps: Math.round(L.comEfeitos(r.vencedor).dps), ehp: Math.round(L.comEfeitos(r.vencedor).ehp) }));
-    const ob = OBJ.escolher(porArma); if (ob) objetivos[classe + '/' + asc] = Object.fromEntries(Object.entries(ob).map(([k, y]) => [k, y && { arma: y.arma, nomeArma: nomeComPacote(y), gema: y.gema, vida1: y.vida1 || undefined, dps: y.dps, ehp: y.ehp, campea: y.campea || undefined }]));
+    const ob = OBJ.escolher(porArma); if (ob) objetivos[classe + '/' + asc] = Object.fromEntries(Object.entries(ob).map(([k, y]) => [k, y && { arma: y.arma, nomeArma: nomeComPacote(y), gema: y.gema, vida1: y.vida1 || undefined, dps: k === 'rajada' ? y.em10 : y.dps, ehp: y.ehp, campea: y.campea || undefined }]));
     const cf = L.conferirEndgame(classe, asc), eg = cf.eg; if (!eg) console.log('endgame fechado:', classe, asc + ':', cf.motivo);
     if (eg) eg.migracao = require('./migrar.js').lerMigracao(classe, asc); // só para a build do guia: o caminho parte dela
     const g = montar({ ...res, ascensao: asc, endgame: eg }, G); if (g) g.alcance = require('./alcance.js').lerAlcance(classe, ascCalculo(asc)) || undefined;

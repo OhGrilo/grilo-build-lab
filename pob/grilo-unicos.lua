@@ -142,4 +142,5 @@ function M.pede(it, medir, corte)
   for _, p in ipairs(fixas) do p.v, p.sobe, p.sinal, p.peso = nil, nil, nil, nil end
   return fixas
 end
+M.codigo = codigo
 return M

@@ -233,6 +233,33 @@ local function repor(quem)
   pcall(function() build.spec:RestoreUndoState(O.arvore) for s, it in pairs(O.original) do trocarDeVerdade(s, it) end build.spec:RestoreUndoState(O.arvore) build.spec:BuildAllDependsAndPaths() X.reconstruir() seguirPrincipal(O.principal, O.parte) end)
   return igual()
 end
+-- A peça e a árvore juntas: passa pontos de atributo do que sobra para o que falta e mede a peça de novo, com a árvore assim. Depois devolve os pontos.
+local NOMES_ATR = { Str = "Strength", Dex = "Dexterity", Int = "Intelligence" }
+local function comArvore(it, s, m, d0)
+  local ganho = m.numeros and m.numeros.dps or 0
+  if ganho < 1.03 * d0 then return nil end
+  local falta = {}
+  for set, x in pairs(m.conjuntos or {}) do for k, v in pairs(x.falta or {}) do local antes = (((O.falta0 or {})[set] or {}).falta or {})[k] or 0 if v > antes + 0.01 then falta[k] = max(falta[k] or 0, v) end end end
+  for _, k in ipairs(ATR) do local d = ((m.pede or {})[k] or 0) - ((m.vestindo or {})[k] or 1e9) if d > 0.01 then falta[k] = max(falta[k] or 0, d) end end
+  local para, quanto for k, v in pairs(falta) do if para then return nil end para, quanto = k, v end -- dois atributos faltando: uma troca só não resolve
+  if not para then return nil end
+  local dos = { Str = {}, Dex = {}, Int = {} }
+  for id, nd in pairs(build.spec.allocNodes) do if nd.isAttribute then local t = table.concat(nd.sd or {}, " ") for k, n in pairs(NOMES_ATR) do if t:find(n) and not t:find("any Attribute") then dos[k][#dos[k] + 1] = id end end end end
+  local o, quantos = calcular({ repSlotName = s, repItem = it }), math.ceil(quanto / 5)
+  local de, folga for _, k in ipairs(ATR) do local f = (o[k] or 0) - (o["Req" .. k] or 0) if k ~= para and #dos[k] >= quantos and f >= 5 * quantos and (not folga or f > folga) then de, folga = k, f end end
+  if not de then return nil end
+  local I, antes, ids = { Str = 1, Dex = 2, Int = 3 }, O.arvore, dos[de]
+  table.sort(ids)
+  for i = 1, quantos do build.spec:SwitchAttributeNode(ids[i], I[para]) end
+  build.spec:BuildAllDependsAndPaths() X.reconstruir() O.arvore = build.spec:CreateUndoState()
+  local ok, fato = pcall(medirEm, it, s, true)
+  O.arvore = antes
+  build.spec:RestoreUndoState(antes)
+  for i = 1, quantos do build.spec:SwitchAttributeNode(ids[i], I[de]) end
+  build.spec:BuildAllDependsAndPaths() X.reconstruir()
+  if not ok then error(fato) end
+  return { de = de, para = para, quantos = quantos, fato = fato }
+end
 -- pedido = { itens = { { topo, linhas, corrompido, slot ou nil } }, pares = { { i, j } } ou nil }
 function O.simular(pedido)
   fotografar()
@@ -249,7 +276,7 @@ function O.simular(pedido)
           -- só a que ajuda em alguma coisa passa pela troca de verdade; as outras já têm resposta
           return medirEm(it, s, dps(o) > 1.001 * d0 or ehp(o) > 1.01 * e0)
         end)
-        if ok then r.espacos[#r.espacos + 1] = m else r.falhou = true io.stderr:write("oferta " .. i .. " " .. s .. ": " .. tostring(m) .. "\n") end
+        if ok then r.espacos[#r.espacos + 1] = m local certo, p = pcall(comArvore, it, s, m, d0) if certo then m.comArvore = p else io.stderr:write("item e árvore " .. i .. ": " .. tostring(p) .. "\n") end else r.falhou = true io.stderr:write("oferta " .. i .. " " .. s .. ": " .. tostring(m) .. "\n") end
       end end
       if #r.espacos == 0 and not pedido.soPares then r.erro = r.falhou and "conta" or "espaco" end
       if not repor(a.topo:match("\n([^\n]+)") .. " " .. tostring(a.slot)) then r.erro = "conta" end
@@ -312,6 +339,8 @@ function O.candidatos(pedido)
   for _, s in ipairs(posicoes(pedido.posicoes)) do
     local it, joia = O.original[s], s:find("^Jewel") and true or false
     local p = { slot = s, hoje = ficha(it), pesos = {}, arma = it and it.base.weapon and true or nil }
+    -- o código de busca de cada linha da peça de hoje: se uma delas mantém a build de pé, a busca pede outra igual
+    if it then p.codigos = {} for _, l in ipairs(it.explicitModLines or {}) do if l.line then local id = X.unicos.codigo(l.line, (it.base.weapon or it.base.armour) and true or false) if id then p.codigos[#p.codigos + 1] = { linha = l.line, id = id } end end end end
     local wd = p.arma and it.weaponData and it.weaponData[1]
     if wd and (wd.TotalDPS or 0) > 0 then p.dpsArma = { total = floor(wd.TotalDPS), fisico = floor(wd.PhysicalDPS or 0) } end
     if p.arma then local v = atributosVestindo(s) p.reqMax = { str = floor(v.atr.Str / v.mult), dex = floor(v.atr.Dex / v.mult), int = floor(v.atr.Int / v.mult) } end
@@ -355,7 +384,7 @@ function O.candidatos(pedido)
     res.posicoes[#res.posicoes + 1] = p
   end
   -- Únicos: cada um na melhor versão para esta build, em toda posição onde cabe. O que a conta não mede vai marcado, e não some da lista.
-  local todos, tipos = {}, {}
+  local todos, tipos, medidos = {}, {}, {}
   for _, p in ipairs(res.posicoes) do tipos[p.slot] = true end
   for _, u in pairs(main.uniqueDB.list) do todos[#todos + 1] = u end
   table.sort(todos, function(a, b) return (a.title or "") .. (a.baseName or "") < (b.title or "") .. (b.baseName or "") end)
@@ -374,6 +403,7 @@ function O.candidatos(pedido)
             local dela, deHoje = semEfeito(i), atual and atual.title == u.title
             res.unicos[#res.unicos + 1] = { slot = s:find("^Jewel") and "Joia" or s, nome = u.title, base = u.baseName, preco = preco, nivel = u.requirements and u.requirements.level or 0, valor = valor(o) - base,
               dano = 100 * (dps(o) / d0 - 1), vida = 100 * (ehp(o) / e0 - 1), falta = X.faltaAtributos(o) - falta0, faltaRes = H.faltaRes(o) - res0, semEfeito = #dela > 0 and dela or nil, meu = deHoje or nil, linhas = linhasTodas(i), concede = concede(i) }
+            medidos[res.unicos[#res.unicos]] = { i = i, nota = nota }
           end)
           if not ok then X.log("único", u.title, s, erro) end
         end
@@ -381,7 +411,12 @@ function O.candidatos(pedido)
     end
   end
   table.sort(res.unicos, function(a, b) if a.valor ~= b.valor then return a.valor > b.valor end return a.nome .. a.slot < b.nome .. b.slot end)
-  res.hoje, res.falta0, res.nivel, res.conjuntos = O.hoje, O.falta0, L, #O.sets
+  -- O que o exemplar precisa ter para servir nesta build. Sem isso, a busca do mais barato só traz cópias que não ajudam em nada.
+  local n = 0
+  for _, u in ipairs(res.unicos) do if u.valor > 0.008 and not u.meu and n < 24 then n = n + 1
+    local ok, l = pcall(X.unicos.pede, medidos[u].i, medidos[u].nota, 0.2) if ok and #l > 0 then u.pede = l end
+  end end
+  res.hoje, res.falta0, res.nivel, res.conjuntos, res.pecas = O.hoje, O.falta0, L, #O.sets, pecas()
   return res
 end
 return O

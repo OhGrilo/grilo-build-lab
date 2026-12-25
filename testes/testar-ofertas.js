@@ -44,6 +44,19 @@ const venceu = (r, f) => Object.values(r.cartoes).find(x => x.faixas.includes(f)
   teste('Exalted converte', Math.abs(escolher([oferta('e', 9, { valor: 30, moeda: 'exalted' })]).cartoes.maximo.custo - 0.1) < 1e-9);
   const nada = escolher([oferta('x', 0.2, 1), oferta('y', -5, 1)]); teste('nada melhora: manter', nada.manter && !Object.keys(nada.cartoes).length && nada.lacunas.maximo);
 }
+{ // preço fora do comum e linha essencial na busca
+  const r = escolher([oferta('normal', 40, 20), oferta('absurdo', 42, 15000), oferta('outro', 38, 25), oferta('eco', 9, 1)]);
+  teste('preço absurdo é avisado, sem sumir', r.cartoes.maximo.id === 'absurdo' && r.cartoes.maximo.precoEstranho?.tipo === 'caro', r.cartoes.maximo.precoEstranho);
+  const s = escolher([oferta('bom', 45, 30), oferta('absurdo', 42, 15000), oferta('outro', 38, 25)], { orcamento: 26 }); teste('substituta não é a de preço absurdo', s.cartoes.maximo.id === 'bom' && s.cartoes.maximo.substituta !== 'absurdo', s.cartoes.maximo.substituta);
+  teste('preço normal não leva aviso', !r.cartoes.economica.precoEstranho && !s.cartoes.maximo.precoEstranho);
+  teste('único muito abaixo da média é avisado', escolher([oferta('u', 30, 2, { unico: true })], { media: () => 100 }).cartoes.maximo.precoEstranho?.tipo === 'barato'); teste('único muito acima da média é avisado', escolher([oferta('u', 30, 100, { unico: true })], { media: () => 5 }).cartoes.maximo.precoEstranho?.tipo === 'caro');
+  const leech = 'Leeches 8.19% of Physical Damage as Life', pos = (slot, l) => ({ slot, arma: true, teto: 0.3, dpsArma: { total: 300, fisico: 300 }, hoje: { tipo: 'One Hand Sword', linhas: l }, codigos: l.map(x => ({ linha: x, id: 'explicit.stat_leech' })), pesos: [{ id: 'explicit.stat_n', linha: '+5 to Level of all Melee Skills', topo: 5, rende: 0.2 }, { id: 'explicit.stat_f', linha: '170% increased Physical Damage', topo: 170, rende: 0.3 }] });
+  const cand = vida => ({ nivel: 90, hoje: { custoVida: vida }, pecas: [], posicoes: [pos('Weapon 1', []), pos('Weapon 2', [leech])], unicos: [] }), tem = q => JSON.stringify(q.consulta).includes('stat_leech'), q1 = O.consultas(cand(50), { orcamento: 40, cambio: CAMBIO }), q2 = O.consultas(cand(0), { orcamento: 40, cambio: CAMBIO });
+  teste('a busca da mão secundária pede o roubo de vida que sustenta a build', q1.filter(q => q.slot === 'Weapon 2').length >= 3 && q1.filter(q => q.slot === 'Weapon 2').every(tem) && !q1.filter(q => q.slot === 'Weapon 1').some(tem), q1.map(q => [q.slot, q.faixa, tem(q)]));
+  teste('quem não paga com vida não tem a busca estreitada', !q2.some(tem));
+  const un = { ...cand(0), unicos: [{ slot: 'Joia', nome: 'Prism of Belief', base: 'Diamond', preco: 0.003, valor: 0.1, pede: [{ linha: '+2 to Level of all Eviscerate Skills', id: 'explicit.stat_evis', versao: true, min: 2 }] }] }, qu = O.consultas(un, { orcamento: 40, cambio: CAMBIO }).find(q => q.nome);
+  teste('único de linhas sorteadas: a busca pede a linha que serve, com saída larga', JSON.stringify(qu.consulta).includes('stat_evis') && !JSON.stringify(qu.larga).includes('stat_evis'), qu);
+}
 // ---------- personagem inteiro ----------
 {
   const a = av(fato('Amulet', { dps: 1300 }, { conjuntos: { 1: { espirito: 10, falta: { Str: 51, Dex: 81 } } }, desligam: ['Arma 1', 'Arma 2'] })); teste('Astramentis fora: requisito perdido vira "guardar"', a.classe === 'guardar' && /Destreza/.test(a.depende[0].texto) && /desligam/.test(a.depende[0].texto), a.depende);

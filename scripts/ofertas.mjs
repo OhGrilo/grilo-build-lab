@@ -9,7 +9,8 @@ import { createRequire } from 'node:module';
 import { buscarOfertas, conferir } from './mercado.mjs';
 const O = createRequire(import.meta.url)('../motor/ofertas.js');
 const hash = x => createHash('sha256').update(JSON.stringify(x)).digest('hex').slice(0, 20), lista = x => Array.isArray(x) ? x : [];
-const PASSADA = 14, LOTES = 2, VALE_BUSCA = 10 * 60e3, PLATAFORMA = 'PC';
+const PASSADA = 14, LOTES = q => q.faixa === 'maximo' && q.raridade === 'rara' ? 4 : 2, FUNDO = 2, // sem teto há milhares de anúncios: lê o dobro
+  VALE_BUSCA = 10 * 60e3, PLATAFORMA = 'PC';
 const POSICAO = /^(?:Weapon [12]|Helmet|Body Armour|Gloves|Boots|Amulet|Ring [123]|Belt|Joia)$/;
 const trabalhos = new Map(), buscas = new Map(), medidas = new Map(), candidatos = new Map();
 const limitar = (m, n) => { while (m.size > n) m.delete(m.keys().next().value); };
@@ -72,17 +73,22 @@ export function criar({ PERS, rodarLua, precos }) {
   }
   async function consultar(t, alvo) {
     for (const q of alvo) {
-      const k = hash([t.tabela.mercado, PLATAFORMA, q.consulta, q.ordem || null, LOTES]), g = buscas.get(k);
+      const lotes = LOTES(q), pulo = q.pulo || 0, k = hash([t.tabela.mercado, PLATAFORMA, q.consulta, q.ordem || null, lotes, pulo]), g = buscas.get(k);
       let r = g && Date.now() - g.em < VALE_BUSCA ? g.r : null;
-      if (!r) try { try { r = await buscarOfertas(t.tabela.mercado, q.consulta, q.ordem, LOTES); } catch (e) { if (e.message !== 'consulta' || !q.ordem) throw e; r = await buscarOfertas(t.tabela.mercado, q.consulta, null, LOTES); q.semOrdem = true; } /* o site recusou a ordem: tenta pela de preço */ buscas.set(k, { em: Date.now(), r }); limitar(buscas, 200); } catch (e) {
+      if (!r) try { try { r = await buscarOfertas(t.tabela.mercado, q.consulta, q.ordem, lotes, pulo); } catch (e) { if (e.message !== 'consulta' || !q.ordem) throw e; r = await buscarOfertas(t.tabela.mercado, q.consulta, null, lotes, pulo); q.semOrdem = true; } /* o site recusou a ordem: tenta pela de preço */ buscas.set(k, { em: Date.now(), r }); limitar(buscas, 200); } catch (e) {
         const m = /^pausa:(\d+)/.exec(e.message);
         if (m || e.message === 'verificacao') { t.pausa = m ? { segundos: Number(m[1]), ate: Date.now() + m[1] * 1000 } : { verificacao: true }; break; }
         q.estado = 'falhou'; t.feitas++; continue; // uma consulta recusada não derruba as outras
       }
-      q.estado = 'feita'; q.total = r.total; q.lidos = r.lidos; q.uteis = r.anuncios.length; t.feitas++;
+      // nenhum exemplar com as linhas que a build usa: procura qualquer um, uma vez só
+      if (!r.total && q.larga) { q.consulta = q.larga; q.larga = q.ordem = undefined; q.semFiltro = true; alvo.push(q); continue; }
+      q.estado = 'feita'; q.total = r.total; q.lidos = (pulo ? q.lidos : 0) + r.lidos; q.uteis = (pulo ? q.uteis : 0) + r.anuncios.length; t.feitas++;
       for (const a of r.anuncios) if (!(q.nome && a.nome !== q.nome) && !t.anuncios.has(a.id)) t.anuncios.set(a.id, { ...a, slot: slotDe(q.slot, t.o), raridade: q.raridade, faixa: q.faixa });
     }
   }
+  // Acabaram as buscas: as que ainda têm anúncio não lido vão mais fundo, começando pelas que já acharam peça boa.
+  const fundo = t => { const boas = new Set([...t.anuncios.values()].filter(a => a.sim).map(a => O.avaliarAnuncio(a.sim, a, t.hoje, contexto(t, t.o))).filter(a => a.classe === 'equipar').map(a => a.slot + a.raridade)), v = q => [...boas].some(b => b.startsWith(q.slot) && b.endsWith(q.raridade)) ? 0 : 1;
+    return t.fila.filter(q => q.estado === 'feita' && Math.min(100, q.total) > q.lidos && (q.pulo || 0) < FUNDO).sort((a, b) => v(a) - v(b)); };
   async function andar(t) {
     try {
       if (!t.manual) {
@@ -92,7 +98,7 @@ export function criar({ PERS, rodarLua, precos }) {
         if (!t.cand) throw new Error('conta');
         t.hoje ??= t.cand.hoje; t.falta0 ??= t.cand.falta0; t.nivel ??= t.cand.nivel;
         t.fila ??= O.consultas(t.cand, { ...t.o, orcamento: t.o.orcamento ? O.emDivine(t.o.orcamento, t.tabela.cambio) ?? (t.o.orcamento.valor === 0 ? 0 : null) : null, cambio: t.tabela.cambio }).map(x => ({ ...x, estado: 'pendente' }));
-        t.passo = 'mercado'; t.pausa = null; const alvo = t.fila.filter(x => x.estado !== 'feita').slice(0, PASSADA); t.feitas = 0; t.aFazer = alvo.length;
+        t.passo = 'mercado'; t.pausa = null; const falta = t.fila.filter(x => x.estado !== 'feita'), alvo = (falta.length ? falta : fundo(t).map(x => { x.pulo = (x.pulo || 0) + 1; x.estado = 'pendente'; return x; })).slice(0, PASSADA); t.feitas = 0; t.aFazer = alvo.length;
         await consultar(t, alvo);
       } else { try { t.tabela = await precos(t.p.liga); } catch { t.tabela = { cambio: null, em: Date.now(), liga: '' }; } }
       t.passo = 'medindo'; await medir(t, [...t.anuncios.values()].filter(a => !a.sim));
@@ -112,7 +118,7 @@ export function criar({ PERS, rodarLua, precos }) {
     if (t.estado !== 'pronto') return { estado: t.estado, id: t.id, passo: t.passo, feitas: t.feitas || 0, aFazer: t.aFazer || 0, segundos: Math.round((Date.now() - t.inicio) / 1000), erro: t.erro };
     const c = contexto(t, o), av = [...t.anuncios.values()].map(a => a.sim ? O.avaliarAnuncio(a.sim, a, t.hoje, c) : { ...a, erro: 'conta', classe: 'fora', motivos: ['A conta deste anúncio falhou.'] });
     const cambio = t.tabela.cambio, orc = o.orcamento ? O.emDivine(o.orcamento, cambio) ?? (o.orcamento.valor === 0 ? 0 : null) : null;
-    const e = O.escolher(av, { orcamento: orc, pct: o.pct, tetoMedio: o.tetoMedio, extraMinimo: o.extraMinimo, cambio, soUnicos: o.soUnicos });
+    const e = O.escolher(av, { orcamento: orc, pct: o.pct, tetoMedio: o.tetoMedio, extraMinimo: o.extraMinimo, cambio, soUnicos: o.soUnicos, media: x => x.item && x.item.raridade === 'UNIQUE' && t.tabela.itens ? t.tabela.itens[`${x.item.nome}|${x.base}`] || t.tabela.itens[x.item.nome] || null : null });
     if (o.orcamento && orc === null) e.avisos.push('Não há cotação para converter o seu dinheiro em Divine: as faixas usam só a referência dos preços encontrados.');
     const de = x => x && av.find(y => y.id === x), porId = new Map(av.map(x => [x.id, x])), comPreco = x => ({ ...publico(x), custo: O.emDivine(x.preco, cambio) });
     const cartoes = Object.fromEntries(Object.entries(e.cartoes).map(([k, x]) => [k, { ...publico(x), substituta: de(x.substituta) ? comPreco(de(x.substituta)) : null }]));
@@ -122,7 +128,7 @@ export function criar({ PERS, rodarLua, precos }) {
     const cob = t.manual ? { achados: t.achados || av.length, lidos: av.length, simulados: av.filter(x => !x.erro).length, validos: av.filter(x => x.classe === 'equipar').length, pendentes: 0, falhas: 0, linhas: [], parcial: true, semUnicos: false } : O.cobertura(t.fila, av);
     const lim = t.cand ? [...lista(t.cand.posicoes)].filter(x => Number.isFinite(x.teto)).sort((a, b) => b.teto - a.teto).slice(0, 4).map(x => ({ slot: x.slot, teto: 100 * (Math.exp(x.teto) - 1), modelo: x.modelo })) : [];
     return { estado: 'pronto', id: t.id, manual: Boolean(t.manual), hoje: t.hoje, ...e, semCambio: e.semCambio.slice(0, 4).map(publico), cartoes, proxima: e.proxima ? comPreco(e.proxima) : null, pacotes: pares, guardar: outras('guardar'), testar: outras('testar'), porPosicao, cobertura: cob, limitam: lim, objetivo: { id: o.objetivo, ...O.OBJETIVOS[o.objetivo], nota: undefined }, opcoes: o, cambio, cotacao: { fonte: 'poe.ninja', em: t.tabela.em, liga: t.tabela.liga }, plataforma: PLATAFORMA,
-      restantes: t.manual ? 0 : t.fila.filter(x => x.estado === 'pendente').length, pausa: t.pausa, falhaConta: Boolean(t.falhaConta), em: t.fim, unicosAvaliados: t.cand ? lista(t.cand.unicos).slice(0, 60).map(u => ({ nome: u.nome, slot: u.slot, preco: u.preco, dano: u.dano, vida: u.vida, falta: u.falta, faltaRes: u.faltaRes, semEfeito: u.semEfeito, buscado: t.fila.some(f => f.nome === u.nome && f.estado === 'feita') })) : [] };
+      restantes: t.manual ? 0 : t.fila.filter(x => x.estado === 'pendente').length, fundo: t.manual ? 0 : fundo(t).length, mantem: t.manual ? [] : [...new Map(t.fila.flatMap(q => lista(q.mantem).map(m => [q.slot + m.recurso, { slot: q.slot, ...m }]))).values()], semLinha: t.manual ? [] : t.fila.filter(q => q.semLinha && q.estado === 'feita').map(q => ({ nome: q.nome, linha: q.semLinha[0] })), semFiltro: t.manual ? [] : t.fila.filter(q => q.semFiltro && q.estado === 'feita').map(q => q.nome), pausa: t.pausa, falhaConta: Boolean(t.falhaConta), em: t.fim, unicosAvaliados: t.cand ? lista(t.cand.unicos).slice(0, 60).map(u => ({ nome: u.nome, slot: u.slot, preco: u.preco, dano: u.dano, vida: u.vida, falta: u.falta, faltaRes: u.faltaRes, semEfeito: u.semEfeito, buscado: t.fila.some(f => f.nome === u.nome && f.estado === 'feita') })) : [] };
   }
   let ocupado = null;
   const comecar = t => { ocupado = t; t.estado = 'calculando'; t.inicio = Date.now(); andar(t).finally(() => { if (ocupado === t) ocupado = null; }); };

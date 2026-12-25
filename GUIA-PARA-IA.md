@@ -77,6 +77,13 @@ node testes/testar-ofertas-mercado.mjs a
 node testes/testar-ofertas-mercado.mjs b
 node testes/testar-combinar.js
 node testes/testar-migracao.js
+node testes/testar-caminho.js
+node testes/testar-descoberta.js
+node testes/testar-objetivos.js
+node testes/testar-janelas.js
+node testes/testar-alcance.mjs
+node testes/testar-item-arvore.mjs
+node testes/testar-casos.mjs
 ```
 
 Antes de cada versão, rode também "Melhorar" com personagens reais de pelo menos três classes. Dois defeitos só apareceram assim.
@@ -87,6 +94,12 @@ Antes de cada versão, rode também "Melhorar" com personagens reais de pelo men
 - **Mercado em teste:** use `testes/mercado-falso.mjs`. Nunca teste no mercado oficial por conta própria: só o clique do jogador consulta.
 - **Cinco caminhos:** `motor/combinar.js` compara ficar como está, itens, gemas, árvore e tudo junto. Não recomenda caminho que só perde.
 - **Troca de build:** `node otimizador/migrar.js` (cerca de 70 segundos) grava `otimizador/migracao/`. Rode depois de mudar o endgame ou a build da campanha e gere os guias de novo.
+- **Descoberta:** toda habilidade da arma tem prévia, sem regra especial e com cada uma (Giant's Blood, Arcane Archery e outras). Nunca limite as prévias a um número fixo: Skewer só vence com a regra. Toda eliminada grava motivo e distância em `decisoes`; perto da melhor, vai com `testar`.
+- **Campanha livre:** com a habilidade em "*", cada fase escolhe a dela (`fases(..., "livre")`). Quem escolheu a habilidade na tela mantém a escolhida. A tela "Do zero ao endgame" vem de `motor/caminho.js`.
+- **Joias que alcançam longe:** `node otimizador/alcance.js` grava `otimizador/alcance/`. O ganho desconta os pontos que saem da árvore para pagar.
+- **Objetivos e janelas:** `motor/objetivos.js` separa chefe, abertura, mapas, sobrevivência e equilíbrio. `motor/janelas.js` separa dano sustentado de rajada.
+- **O que a busca pede ao mercado:** o recurso da peça de hoje que sustenta a build (`essenciais`) e, nos únicos, as linhas que a build usa (`pede`). Preço fora do comum leva aviso (`precoEstranho`), nunca some.
+- **Item e árvore juntos:** peça que só não entra por atributo é medida de novo com pontos de atributo trocados (`comArvore`). É pacote: nunca vira "Equipar agora".
 - **Endgame antigo em motor novo:** só abre pela lista de `otimizador/compativel.json` e se passar em `otimizador/ordem.js`.
 
 O esperado é zero falhas, com 345 builds conferidas no segundo.

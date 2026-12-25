@@ -37,14 +37,17 @@ try {
   const todos = [...Object.values(r.porPosicao).flat(), ...r.guardar, ...r.testar, ...Object.values(c)], de = i => todos.find(x => x.id === i) || r.unicos.find(x => x.id === i);
   teste('único disputa com raro', Object.values(c).some(x => x.item.raridade === 'UNIQUE') && Object.values(c).some(x => x.item.raridade === 'RARE'), Object.values(c).map(x => x.id));
   teste('a boa do meio da lista foi achada', Boolean(de('espada-meio') && de('anel-bom')), Object.keys(r.porPosicao));
-  teste('dois exemplares do mesmo único têm decisões diferentes', r.unicos.find(x => x.id === 'coracao-bom')?.classe === 'equipar' && r.unicos.find(x => x.id === 'coracao-ruim')?.classe === 'fora', r.unicos.map(x => [x.id, x.classe]));
-  teste('o prisma da outra habilidade não serve', r.unicos.find(x => x.id === 'prisma-outro')?.classe === 'fora');
+  teste('único de linhas sorteadas: a busca acha o exemplar que serve e nem lê o que não serve', r.unicos.find(x => x.id === 'coracao-bom')?.classe === 'equipar' && !r.unicos.some(x => x.id === 'coracao-ruim'), r.unicos.map(x => [x.id, x.classe]));
+  teste('o prisma que o mercado não filtra fica para o fim da fila, e o da outra habilidade nunca serve', !['equipar', 'guardar'].includes(r.unicos.find(x => x.id === 'prisma-outro')?.classe) && _teste.trabalhos.get(r.id).fila.at(-1).nome === 'Prism of Belief', _teste.trabalhos.get(r.id).fila.slice(-3).map(q => q.nome || q.slot));
+  teste('a mão que sustenta a build é buscada com o que ela dá', Array.isArray(r.mantem), r.mantem); console.log('  mantém:', JSON.stringify(r.mantem), 'sem filtro:', r.semFiltro);
   teste('único que não venceu diz o motivo', r.unicos.every(x => x.venceu || x.motivo));
   teste('peça sem cotação fica fora das faixas, e o app avisa', r.semCambio.some(x => x.id === 'sem-cotacao') && r.avisos.some(x => /cotação/.test(x)), [r.semCambio.length, r.avisos]);
   teste('pacote de duas trocas: só aparece se as duas juntas servem, com ordem', r.pacotes.every(x => x.classe === 'equipar' && x.ordem && x.pecas.length === 2));
   teste('único que troca uma regra da build vai para "A testar"', r.testar.some(x => x.id === 'muda-regra'), r.testar.map(x => x.id));
   teste('cobertura soma', r.cobertura.simulados > 20 && r.cobertura.lidos >= r.cobertura.simulados && r.cobertura.validos > 0 && r.cobertura.linhas.some(x => x.raridade === 'unica') && r.cobertura.linhas.some(x => x.raridade === 'rara'), r.cobertura);
   teste('nada pessoal foi ao mercado', m.pedidos.every(x => !/aaaabbbb|Teste"|Soul Stinger|Astramentis/.test(x.corpo)));
+  { const cola = i => { const x = itensPadrao().find(y => y.id === i); return { topo: `Rarity: Unique\n${x.nome}\n${x.base}\n--------\nItem Level: 82`, linhas: x.explicit, corrompido: false, nome: x.nome, base: x.base, vendedor: i, preco: { valor: x.preco, moeda: x.moeda } }; };
+    const d = await pedir({ aceitou: false, ...D(10), anuncios: [cola('coracao-bom'), cola('coracao-ruim')] }), c2 = i => d.unicos.find(x => x.nome === 'Heart of the Well' && Math.abs(x.custo - i) < 1e-6)?.classe; teste('dois exemplares do mesmo único têm decisões diferentes', c2(0.8) === 'equipar' && c2(0.5) === 'fora', d.unicos.map(x => [x.nome, x.custo, x.classe])); }
   // só muda um limite: não consulta de novo
   let antes = m.pedidos.length; const contasAntes = contas; const [, r2] = S.ver(r.id, { ...D(1), ganhoMinimo: 3 });
   teste('mudar o limite refaz a escolha sem consultar', m.pedidos.length === antes && contas === contasAntes && r2.tetos.intermediaria === 1 && r2.cartoes.maximo.id === c.maximo.id);
