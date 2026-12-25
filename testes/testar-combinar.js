@@ -1,0 +1,13 @@
+// Os cinco caminhos do Melhorar (motor/combinar.js): o recomendado nunca piora o personagem. Os números do Lich e da Infernalist são de medições reais.
+'use strict';
+const C = require('../motor/combinar.js'); let ok = 0; const falhas = [], teste = (n, c) => { if (c) ok++; else falhas.push(n); };
+const x = (dps, ehp, o = {}) => ({ dps, ehp, nota: Math.log(dps + 1) + 0.3 * Math.log(ehp + 1), falta: 0, espiritoLivre: 0, ...o }), motivo = (r, id) => r.lista.find(l => l.id === id).motivo;
+let r = C.comparar({ hoje: x(853965, 138460), itens: x(848282, 130159), gemas: x(853965, 138460), arvore: x(853965, 138460), tudo: x(848282, 130159) });
+teste('Lich: todas pioram ou não mudam, então fica como está', r.melhor === 'hoje' && /não ganha nada/.test(motivo(r, 'tudo')) && /não muda nada/.test(motivo(r, 'gemas')));
+r = C.comparar({ hoje: x(270631, 14719), itens: x(843931, 14867), gemas: x(802443, 14719), arvore: x(564451, 14446), tudo: x(821155, 14684) }); teste('só itens ganha de tudo junto: recomenda só itens', r.melhor === 'itens');
+r = C.comparar({ hoje: x(270631, 14719), itens: x(532520, 15139), gemas: x(802443, 14719), arvore: x(564451, 14446), tudo: x(843931, 14867) }); teste('tudo junto ganha quando é o melhor', r.melhor === 'tudo' && !r.parcial);
+r = C.comparar({ hoje: x(100, 100), itens: x(300, 120, { falta: 5 }), gemas: x(110, 100), arvore: x(105, 100), tudo: x(400, 120, { espiritoLivre: -3 }) }); teste('falta de atributo ou de Espírito tira o caminho', r.melhor === 'gemas' && /atributo/.test(motivo(r, 'itens')) && /Espírito/.test(motivo(r, 'tudo')));
+r = C.comparar({ hoje: x(100, 100, { falta: 76 }), itens: x(120, 100, { falta: 76 }), gemas: null, arvore: undefined, tudo: x(110, 100, { falta: 21 }) }); teste('o que já faltava hoje não reprova', r.melhor === 'itens'); teste('caminho que não terminou aparece e avisa', r.parcial && motivo(r, 'gemas') === 'não foi calculado');
+r = C.comparar({ hoje: x(100, 100), itens: x(0, 200), gemas: x(100, 100), arvore: x(130, 40, { nota: -9 }), tudo: x(100, 100) }); teste('perder o dano reprova, e nota menor que a de hoje não é melhora', r.melhor === 'hoje' && /causar dano/.test(motivo(r, 'itens')) && /equilíbrio/.test(motivo(r, 'arvore')));
+r = C.comparar({ hoje: x(0, 100), itens: x(50, 100), gemas: x(0, 100), arvore: x(0, 100), tudo: x(60, 100) }); teste('base zero: sem porcentagem inventada', r.lista.every(l => l.dano === null) && r.melhor === 'tudo'); teste('sem base: não compara', C.comparar({ itens: x(1, 1) }) === null);
+for (const f of falhas) console.log('FALHOU:', f); console.log(`combinar: ${ok} ok, ${falhas.length} falhas`); process.exitCode = falhas.length ? 1 : 0;

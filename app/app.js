@@ -922,6 +922,29 @@
     ];
   }
 
+  // Como sair da build da campanha e chegar na do endgame sem ficar no meio do caminho com uma build que não funciona.
+  function painelMigracao(guia, e) {
+    const m = e.migracao; if (e.mesma || !m) return null;
+    const num = v => Math.round(v || 0).toLocaleString('pt-BR'), par = x => `${num(x.dps)} de dano por segundo e ${num(x.ehp)} de vida efetiva`;
+    if (!m.fecha) return h('section', { class: 'painel' }, h('h2', {}, 'Como trocar de build'), h('p', {}, etiqueta('aviso', 'Não resolvido'), ' O app não achou uma sequência em que todos os passos funcionam. Continue com a build da campanha e não gaste na outra ainda.'), h('ul', {}, m.pendente.map(t => h('li', {}, t.charAt(0).toUpperCase() + t.slice(1) + '.'))));
+    const K = m.trocarDepois, ate = m.compras.slice(0, K), ja = ate.filter(c => c.usarJa), guarda = ate.filter(c => !c.usarJa), depois = m.compras.slice(K), gema = (guia.habilidades || {}).principal || guia.gema;
+    const preco = c => c.unico ? precoDe({ nome: c.unico }) : null, sabe = ate.filter(c => preco(c) > 0), soma = sabe.reduce((s, c) => s + preco(c), 0), semPreco = ate.length - sabe.length;
+    const item = c => h('li', {}, h('b', {}, `${c.slot}: ${c.nome}`), c.unico ? ' (único)' : ' (raro)', preco(c) > 0 ? `, cerca de ${div(preco(c))}` : '', c.usarJa ? '.' : `. Guarde: ${c.motivo}.`, c.soCom ? ` Só vista depois da compra ${c.soCom}: antes dela falta atributo.` : '');
+    const antes = K > 0 && m.melhorDesde !== null && m.melhorDesde < K ? (m.melhorDesde ? m.compras[m.melhorDesde - 1] : null) : null;
+    return h('section', { class: 'painel' }, h('h2', {}, 'Como trocar de build, passo a passo'),
+      h('p', {}, `O app montou a troca inteira e fez ${m.conferencias} conferências: pontos ligados, pontos trancados, total de pontos, atributos, Espírito e dano. Todas passaram.`),
+      h('ol', {},
+        h('li', {}, h('b', {}, 'Farme com a build da campanha. '), `Pronta, ela faz ${par(m.farm)}. A partir daqui, não gaste mais na arma, nas gemas e nas joias dela: isso não vai para a build nova.`),
+        K === 0 ? h('li', {}, h('b', {}, 'Já pode trocar. '), `Com peças raras comuns, a build nova faz ${par(m.nova)}.`)
+          : h('li', {}, h('b', {}, `Junte ${K === 1 ? 'a compra que libera' : `as ${K} compras que liberam`} a troca, nesta ordem:`), ja.length ? [h('p', {}, 'Compre e já use na build da campanha:'), h('ul', {}, ja.map(item))] : null, guarda.length ? [h('p', {}, 'Compre e guarde:'), h('ul', {}, guarda.map(item))] : null,
+            h('p', {}, h('small', {}, soma > 0 ? `Reserva para os únicos desta lista: cerca de ${div(soma)}.${semPreco ? ` ${semPreco === 1 ? 'Outra peça não tem' : `Outras ${semPreco} peças não têm`} preço médio: veja no mercado.` : ''}` : 'Estas peças não têm preço médio: use a busca de cada uma, logo abaixo.'))),
+        h('li', {}, h('b', {}, 'Separe o ouro. '), `São ${m.pontos.sai} pontos para devolver${m.pontos.voltam ? ` (${m.pontos.voltam} deles você pega de novo, porque o caminho muda)` : ''}. O custo por ponto sobe com o nível e aparece no NPC. O app não tem essa tabela, então não calcula o total.`),
+        h('li', {}, h('b', {}, 'Na cidade, devolva os pontos da ponta para dentro '), 'e pegue os novos na ordem da árvore desta aba.'),
+        h('li', {}, h('b', {}, 'Acerte os pontos de atributo, '), `depois vista as peças nesta ordem: ${m.vestir.join(', ')}. As gemas entram por último. Onde você ainda não tem a peça de topo, use uma rara comum.`),
+        h('li', {}, h('b', {}, 'Confira antes de sair: '), `${par(m.fim)}. Se der muito menos, alguma peça está desligada por falta de atributo.`)),
+      antes ? h('p', {}, etiqueta('info', 'Dá para trocar antes'), ` Já com ${antes.nome}, a build nova rende mais no equilíbrio: ${par(antes.nova)}, contra ${par(antes.farm)}. Mas ainda perde defesa.`) : null,
+      depois.length && K > 0 ? h('p', {}, h('small', {}, `Depois da troca, siga com ${depois.length === 1 ? 'a peça que falta' : `as ${depois.length} peças que faltam`} na lista abaixo.`)) : null);
+  }
   // Endgame: a campanha segue o caminho fácil; depois a árvore se redistribui pagando ouro. Esta aba mostra a build mais forte
   // da ascensão com itens de topo (sem olhar o preço), o que mudar para chegar nela e a ordem de troca das peças.
   function abaEndgame(guia) {
@@ -940,6 +963,7 @@
         ...lista('Pontos da árvore para tirar', e.tirar), ...lista('Pontos da árvore para pôr', e.por),
         ...lista('Ascensão: tirar', e.ascTirar), ...lista('Ascensão: pôr', e.ascPor),
         h('p', {}, h('small', {}, `Ao todo mudam ${e.pontosMudam} pontos da árvore, contando os pequenos do caminho. Redistribua com o ouro do personagem, num dos NPCs que reembolsam pontos.`))),
+      painelMigracao(guia, e),
       e.escada.length ? h('section', { class: 'painel' }, h('h2', {}, 'Do econômico ao máximo'),
         h('p', {}, 'Troque uma peça por vez, nesta ordem: cada uma é a que mais sobe a build naquele momento. Os números são o total ganho até ali.'),
         h('ol', {}, e.escada.map(x => h('li', {}, h('b', {}, x.slot), x.unico ? [': ', h('b', {}, x.unico), ` (item único, ${x.base}): `] : ` (item raro, ${x.base}): `, x.linhas.join('; '), '. ',
@@ -1671,15 +1695,34 @@
     if (v.testado) return h('section', { class: 'painel' }, h('h2', {}, 'E com 1 de vida (Chaos Inoculation)?'), h('p', {}, `O app montou o pacote inteiro: ${linha(v.testado)}. Com vida: ${linha(f)}. ${v.perto ? porPouco : 'No equilíbrio entre dano e defesa, ficou a versão com vida.'}`));
     return null;
   }
+  // Os cinco caminhos na mesma régua (motor/combinar.js). O recomendado é o que rende mais, e não sempre "tudo junto".
+  const caminhosDe = r => estado.modo === 'melhorar' && r.soItens && r.antes && typeof r.antes.nota === 'number' ? Combinar.comparar({ hoje: r.antes, itens: r.soItens, gemas: (r.caminhos || {}).gemas, arvore: (r.caminhos || {}).arvore, tudo: r.depoisDeTudo }) : null;
+  const resumoCaminho = (r, id) => ({ hoje: r.antes, itens: r.soItens, tudo: r.depoisDeTudo })[id] || (r.caminhos || {})[id];
+  function painelCaminhos(r, c) {
+    if (!c) return null;
+    const p = x => x === null || x === undefined ? 'sem base para comparar' : `${x >= 0 ? '+' : ''}${x.toFixed(1).replace('.', ',')}%`, m = c.lista.find(x => x.id === c.melhor), g = (r.caminhos || {}).gemas, av = (r.caminhos || {}).arvore;
+    const sai = g ? lista(g.suportesAntes).filter(x => !lista(g.suportesDepois).includes(x)) : [], entra = g ? lista(g.suportesDepois).filter(x => !lista(g.suportesAntes).includes(x)) : [];
+    const ids = l => new Set(lista(l).map(x => String(x.id))), A0 = av ? ids(av.antes) : new Set(), A1 = av ? ids(av.depois) : new Set(), nomesNo = s => [...new Set([...s].filter(id => A.nos[id] && A.nos[id].f & 3).map(id => noDe(id).n))];
+    const tira = nomesNo(new Set([...A0].filter(x => !A1.has(x)))), pega = nomesNo(new Set([...A1].filter(x => !A0.has(x))));
+    return h('section', { class: 'painel' }, h('h2', {}, 'O que rende mais: um caminho só ou tudo junto?'),
+      h('p', {}, h('b', {}, c.melhor === 'hoje' ? 'Ficar como está. ' : `${m.nome}. `), c.melhor === 'hoje' ? 'Nenhum caminho que o app calculou melhora o personagem.' : c.melhor === 'tudo' ? 'Fazer as três coisas rende mais do que qualquer uma sozinha.' : 'Aqui, somar as outras mudanças não compensa: elas atrapalham o que este caminho ganha.'),
+      h('table', { class: 'tabela' }, h('thead', {}, h('tr', {}, ['Caminho', 'Dano/s', 'Vida efetiva', 'Situação'].map(t => h('th', {}, t)))), h('tbody', {}, c.lista.map(x => h('tr', x.id === c.melhor ? { class: 'melhor' } : {}, h('td', {}, x.nome), h('td', {}, x.falhou ? '' : `${milhar(x.dps)}${x.id === 'hoje' ? '' : ` (${p(x.dano)})`}`), h('td', {}, x.falhou ? '' : `${milhar(x.ehp)}${x.id === 'hoje' ? '' : ` (${p(x.defesa)})`}`), h('td', {}, x.id === c.melhor ? 'recomendado' : x.motivo || (x.id === 'hoje' ? 'referência' : 'melhora, mas menos')))))),
+      sai.length || entra.length ? h('p', {}, h('b', {}, 'Só gemas: '), `sai ${juntar(sai) || 'nada'}; entra ${juntar(entra) || 'nada'}.`) : null, tira.length || pega.length ? h('p', {}, h('b', {}, 'Só árvore: '), `sai ${juntar(tira) || 'só pontos pequenos'}; entra ${juntar(pega) || 'só pontos pequenos'}.`) : null,
+      c.parcial ? h('p', {}, etiqueta('aviso', 'Atenção'), ' Um dos caminhos não terminou. A escolha vale só entre os que aparecem com número.') : null);
+  }
+  function avisoDesligadas(r) {
+    const l = lista(r.desligadas), N = { Str: 'Força', Dex: 'Destreza', Int: 'Inteligência' }; if (!l.length || estado.modo !== 'melhorar') return null;
+    return h('p', {}, etiqueta('info', 'Repare'), ` ${l.map(x => `${x.gema} pede ${x.pede} de ${N[x.atributo]}, e você tem ${Math.round(x.tem)}`).join('; ')}. ${l.length === 1 ? 'Esta gema não funciona' : 'Estas gemas não funcionam'} hoje no jogo, e o app não gastou pontos para ${l.length === 1 ? 'ligá-la' : 'ligá-las'}.`);
+  }
   function lidoResumo(r, igual, titulo, pdf) {
-    const a = r.antes, f = r.depoisDeTudo, si = estado.modo === 'melhorar' ? r.soItens : null, hp = habPrincipal(meu), pc = (x, y) => y > 0 ? ` (${x >= y ? '+' : ''}${Math.round(100 * (x / y - 1))}%)` : '';
+    const cam = caminhosDe(r), a = r.antes, f = cam ? resumoCaminho(r, cam.melhor) : r.depoisDeTudo, si = estado.modo === 'melhorar' ? r.soItens : null, hp = habPrincipal(meu), pc = (x, y) => y > 0 ? ` (${x >= y ? '+' : ''}${Math.round(100 * (x / y - 1))}%)` : '';
     const eb = igual || si ? null : estadoBase(), rb = eb && eb.estado === 'pronto' ? eb.mudanca : null, b = rb ? rb.depoisDeTudo : null, ve = veredito(a, f, b, r.habilidade, igual, hp.gema);
-    const colunas = [['Hoje', a], ...(r.planos ? [['Itens custo-benefício', r.planos.custo.depois], ['Itens de alto investimento', r.planos.alto.depois]] : si ? [['Só com itens e joias', si]] : []), [r.planos ? 'Custo-benefício, com joias, passivas e suportes' : si ? 'Com passivas e suportes também' : 'Depois de tudo', f], ...(b ? [[`Só melhorando ${hp.gema}`, b]] : [])];
+    const colunas = [['Hoje', a], ...(r.planos ? [['Itens custo-benefício', r.planos.custo.depois], ['Itens de alto investimento', r.planos.alto.depois]] : si ? [['Só com itens e joias', si]] : []), [r.planos ? 'Custo-benefício, com joias, passivas e suportes' : si ? 'Com passivas e suportes também' : 'Depois de tudo', r.depoisDeTudo], ...(b ? [[`Só melhorando ${hp.gema}`, b]] : [])];
     return [estado.modo === 'melhorar' && !pdf ? blocoOfertas() : null, h('section', { class: 'painel destaque veredito' }, h('small', { class: 'ouro' }, titulo.toUpperCase()), h('h2', {}, etiqueta(ve.tipo, { ok: 'Sim', aviso: 'Atenção', erro: 'Não' }[ve.tipo]), ' ', ve.titulo),
       h('div', { class: 'numeros' }, colunas.map(([n, x], i) => h('div', {}, h('small', {}, n), h('b', {}, milhar(x.dps)), 'dano/s' + (i ? pc(x.dps, a.dps) : ''), h('b', {}, milhar(x.ehp)), 'vida efetiva' + (i ? pc(x.ehp, a.ehp) : '')))),
       ve.porque.slice(1).map(t => h('p', {}, t)), r.planos ? h('button', { class: 'principal', onclick: () => { estado.abaLido = 'itens'; desenhar(); window.scrollTo(0, 0); } }, 'Comparar os itens') : null,
       eb && !b ? (eb.estado === 'fila' || eb.estado === 'calculando' ? h('p', {}, `Ainda calculando quanto renderia só melhorar ${hp.gema}; a resposta pode mudar quando terminar.`) : eb.estado === 'carregando' ? null : h('button', { onclick: () => { mudancas.delete(chaveMudanca(pedidoBase())); pedirBase(); desenhar(); } }, `Comparar com só melhorar ${hp.gema}`)) : null),
-    comoFunciona(), ligacoesDe(r.ligacoes), vida1De(r), oQueMuda(r, igual), secundariaDe(r)];
+    avisoDesligadas(r), painelCaminhos(r, cam), comoFunciona(), ligacoesDe(r.ligacoes), vida1De(r), oQueMuda(r, igual), secundariaDe(r)];
   }
   function lidoFazer(r, igual) {
     const melhorar = estado.modo === 'melhorar', hp = habPrincipal(meu), eb = igual || melhorar ? null : estadoBase(), rb = eb && eb.estado === 'pronto' ? eb.mudanca : null;
@@ -1744,7 +1787,8 @@
   // Compara com o que a pessoa ganharia só melhorando a build que já tem, 
   function pedidoBase() {
     const hp = habPrincipal(meu);
-    return hp && OPC.armas[meu.arma] && meu.ascensao ? { id: meu.id, asc: meu.ascensao, arma: meu.arma, gema: hp.gema, foco: 'tudo' } : null;
+    // O mesmo cálculo do Melhorar: o outro, em ordem fixa (gemas, árvore, itens), dava um número menor e fazia mudar de build parecer melhor do que é.
+    return hp && OPC.armas[meu.arma] && meu.ascensao ? { id: meu.id, asc: meu.ascensao, arma: meu.arma, gema: hp.gema, foco: 'itens' } : null;
   }
   function pedirBase() {
     const b = pedidoBase(), d = b && mudancas.get(chaveMudanca(b));

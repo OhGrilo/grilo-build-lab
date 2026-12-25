@@ -179,6 +179,13 @@ function explicarVida1(v, ascensao, outro) {
 const SUFIXO_PACOTE = { gigante: n => `${n} em cada mão (Giant's Blood)`, arqueiro: n => `${n.replace(' e aljava', '')} e varinha (Arcane Archery)`, selvagem: n => `${n} e cetro (Lord of the Wilds)`, instrumentos: n => `${n} e foco (Instruments of Power)`,
   granadeiro: n => `${n} com granadas (Trarthan Ingenuity)`, palma: () => 'Mãos vazias, como bastão (Hollow Palm Technique)', parceria: n => `${n} com dois companheiros (Trusted Kinship)`, maldicao: n => `${n} com duas maldições (Whispers of Doom)` };
 const nomeComPacote = f => { const n = ARMA_NOME[f.arma] || f.arma; return SUFIXO_PACOTE[f.pacote] ? SUFIXO_PACOTE[f.pacote](n) : n; };
+// O caminho entre as duas builds (otimizador/migrar.js), só com o que a tela usa.
+function migracaoDoGuia(m, SLOT) {
+  const lst = x => Array.isArray(x) ? x : [], par = x => ({ dps: Math.round(x.dps), ehp: Math.round(x.ehp) }), nome = c => c.unico || c.base;
+  return { fecha: !!m.fecha, pendente: lst(m.pendente), conferencias: m.conferencias, farm: par(m.farm), nova: par(m.nova), fim: par(m.depoisDaTroca), trocarDepois: m.trocarDepois ?? null, melhorDesde: m.melhorDesde ?? null,
+    pontos: { sai: m.arvore.sai, entra: m.arvore.entra, voltam: m.arvore.voltam }, vestir: lst(m.vestir).map(s => SLOT[s] || s),
+    compras: lst(m.compras).map(c => ({ slot: SLOT[c.slot] || c.slot, nome: nome(c), unico: c.unico || null, usarJa: !!c.usarJa, motivo: c.motivo || null, soCom: c.soCom || null, farm: par(c.farm), nova: par(c.nova) })) };
+}
 function montarEndgame(eg, v, nosClasse) {
   if (!eg || !eg.vencedor || !eg.vencedor.topo) return null;
   const w = eg.vencedor, chave = f => [f.arma, f.gema, f.pacote || '', f.vida1 ? 1 : 0].join('|');
@@ -199,6 +206,7 @@ function montarEndgame(eg, v, nosClasse) {
     ascTirar: mesma ? [] : nomesAsc(av, aw), ascPor: mesma ? [] : nomesAsc(aw, av),
     escada: ((eg.escada || {}).passos || []).map(x => ({ slot: SLOT[x.slot] || x.slot, slotEn: x.slot, base: x.base, tipo: x.tipo || null, sub: x.sub || null, unico: x.unico || null, busca: Array.isArray(x.busca) ? x.busca : [], naoLidas: Array.isArray(x.naoLidas) ? x.naoLidas : [], linhas: Array.isArray(x.linhas) ? x.linhas : [], dano: x.dano, defesa: x.defesa })),
     ranking: (eg.candidatas || []).slice(0, 6).map(f => ({ gema: f.gema, arma: nomeArma(f), dps: Math.round(f.dps), ehp: Math.round(f.ehp) })),
+    migracao: mesma || !eg.migracao ? undefined : migracaoDoGuia(eg.migracao, SLOT),
     aviso: eg.aproveitado || undefined, ordemAcertada: eg.ordemAcertada || undefined,
     calculadoEm: eg.calculadoEm
   };
@@ -483,6 +491,7 @@ function main() {
     if (!res || !res.vencedor) { console.log('sem resultado', classe, asc); continue; }
     if (porArma.length) melhores[classe + '/' + asc] = porArma.map(r => ({ arma: r.vencedor.arma, gema: r.vencedor.gema, dps: Math.round(L.comEfeitos(r.vencedor).dps), ehp: Math.round(L.comEfeitos(r.vencedor).ehp) }));
     const cf = L.conferirEndgame(classe, asc), eg = cf.eg; if (!eg) console.log('endgame fechado:', classe, asc + ':', cf.motivo);
+    if (eg) eg.migracao = require('./migrar.js').lerMigracao(classe, asc); // só para a build do guia: o caminho parte dela
     const g = montar({ ...res, ascensao: asc, endgame: eg }, G);
     if (!g) { console.log('ascensão fora da árvore do app', classe, asc); continue; }
     if (asc === 'Abyssal Lich') g.fases[0].dicas = (g.fases[0].dicas || []).concat('Nos dados da árvore 1.0 a Abyssal Lich usa os mesmos nós de ascensão da Lich; este guia foi calculado com eles.');

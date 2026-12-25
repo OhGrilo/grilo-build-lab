@@ -75,7 +75,7 @@ export async function rodarEmPartes({ prog, pasta, xml, pedido, saida, limite })
   try {
     const principal = lua('m', { partes: raiz, grupos: GRUPOS });
     GRUPOS.forEach((g, i) => { lua('s' + (i + 1), { espacos: g }).then(r => entregar('s' + (i + 1), r)).catch(() => { /* o principal faz a conta sozinho ao fim da espera */ }); });
-    const alto = lua('alto', { soPlano: 'alto' });
+    const alto = lua('alto', { soPlano: 'alto' }), so = { gemas: lua('so-gemas', { so: 'gemas' }), arvore: lua('so-arvore', { so: 'arvore' }) }; // cada caminho sozinho, para comparar com tudo junto
     // máximo poder: abre conforme sobra memória; pelo menos uma opção sempre roda
     const res = {}, faltam = [...MODOS], indo = new Map();
     const apice = (async () => {
@@ -99,6 +99,7 @@ export async function rodarEmPartes({ prog, pasta, xml, pedido, saida, limite })
     })();
     const [r, al] = await Promise.all([principal, alto]); if (!r || r.planos && !(al && al.plano)) return false;
     const a = await apice; acabou = true; await arvore;
+    r.caminhos = {}; for (const k of Object.keys(so)) { const x = await so[k]; if (x && x.caminho) r.caminhos[k] = x.caminho; }
     if (r.planos) r.planos.alto = al.plano;
     if (r.planos && a) r.planos.apice = a;
     await writeFile(saida, JSON.stringify(r));

@@ -2793,6 +2793,10 @@ elseif modo == "endgame" then -- classe, ascensão, etapa A, saída, resultados 
     gravar(a4, { classe = a1, ascensao = a2, vencedor = v, candidatas = lista, escada = { inicio = inicio, passos = passos }, linhagem = v.linhagem, ficha = fichaFim, calculadoEm = os.date("%Y-%m-%d") })
     log("fim endgame", a1, a2, v.gema, v.arma, v.pacote or "", floor(v.topo.dps), floor(v.topo.ehp))
   end
+elseif modo == "migrar" then -- classe, ascensão, resultado da campanha, resultado do endgame, saída: o caminho de uma build para a outra (grilo-migrar.lua)
+  assert(loadfile("grilo-migrar.lua"))()({ nota = nota, dps = dps, ehp = ehp, calcular = calcular, faltaAtributos = faltaAtributos, montar = montarVencedor, equipar = equipar, reconstruir = reconstruir, acertar = acertarAtributos, gravar = gravar, aberto = arvoreJogo.aberto,
+    tirar = function(s) build.itemsTab.slots[s]:SetSelItemId(0) end, vestidos = function() local t = {} for s, raw in pairs(EQUIPADO) do local e = build.itemsTab.slots[s] if e and e.selItemId ~= 0 then t[s] = raw end end return t end })
+    .rodar(a1, a2, json.decode(ler(a3)).vencedor, json.decode(ler(a4)), a5)
 elseif modo == "ficha" then -- classe, ascensão, resultado, saída: a ficha fechada da vencedora, medida do zero, para conferir o que está gravado
   local v = json.decode(ler(a3)).vencedor gravar(a4, DISPARO.ficha(a1, a2, v))
 elseif modo == "modelo" then -- saída: cada linha dos itens-modelo ao lado do que o jogo dá na base (testes/testar-modelo.js)

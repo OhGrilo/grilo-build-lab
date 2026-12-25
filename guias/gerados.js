@@ -427,6 +427,204 @@
      "ehp": 94987
     }
    ],
+   "migracao": {
+    "fecha": true,
+    "pendente": [],
+    "conferencias": 18,
+    "farm": {
+     "dps": 254348,
+     "ehp": 26626
+    },
+    "nova": {
+     "dps": 220064,
+     "ehp": 30907
+    },
+    "fim": {
+     "dps": 547194,
+     "ehp": 32542
+    },
+    "trocarDepois": 1,
+    "melhorDesde": 1,
+    "pontos": {
+     "sai": 114,
+     "entra": 114,
+     "voltam": 60
+    },
+    "vestir": [
+     "Amuleto",
+     "Cinto",
+     "Peitoral",
+     "Botas",
+     "Luvas",
+     "Capacete",
+     "Anel",
+     "Segundo anel",
+     "Arma",
+     "Mão secundária"
+    ],
+    "compras": [
+     {
+      "slot": "Arma",
+      "nome": "Dueling Wand",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "é a arma da build nova",
+      "soCom": null,
+      "farm": {
+       "dps": 254348,
+       "ehp": 26626
+      },
+      "nova": {
+       "dps": 547194,
+       "ehp": 32542
+      }
+     },
+     {
+      "slot": "Cinto",
+      "nome": "Mageblood",
+      "unico": "Mageblood",
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 293881,
+       "ehp": 50521
+      },
+      "nova": {
+       "dps": 636897,
+       "ehp": 60578
+      }
+     },
+     {
+      "slot": "Amuleto",
+      "nome": "Corona Amulet",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 475426,
+       "ehp": 56710
+      },
+      "nova": {
+       "dps": 1047528,
+       "ehp": 68743
+      }
+     },
+     {
+      "slot": "Mão secundária",
+      "nome": "Tasalian Focus",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "é a arma da build nova",
+      "soCom": null,
+      "farm": {
+       "dps": 475426,
+       "ehp": 56710
+      },
+      "nova": {
+       "dps": 1583846,
+       "ehp": 70378
+      }
+     },
+     {
+      "slot": "Peitoral",
+      "nome": "Loreweave",
+      "unico": "Loreweave",
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 657535,
+       "ehp": 60238
+      },
+      "nova": {
+       "dps": 2201159,
+       "ehp": 76513
+      }
+     },
+     {
+      "slot": "Capacete",
+      "nome": "Ancestral Tiara",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 699766,
+       "ehp": 74968
+      },
+      "nova": {
+       "dps": 2313467,
+       "ehp": 92178
+      }
+     },
+     {
+      "slot": "Anel",
+      "nome": "Grip of Kulemak",
+      "unico": "Grip of Kulemak",
+      "usarJa": false,
+      "motivo": "na build de farm perde defesa",
+      "soCom": null,
+      "farm": {
+       "dps": 699766,
+       "ehp": 74968
+      },
+      "nova": {
+       "dps": 3325132,
+       "ehp": 73273
+      }
+     },
+     {
+      "slot": "Segundo anel",
+      "nome": "The Taming",
+      "unico": "The Taming",
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 738900,
+       "ehp": 73934
+      },
+      "nova": {
+       "dps": 3520412,
+       "ehp": 84062
+      }
+     },
+     {
+      "slot": "Luvas",
+      "nome": "Sirenscale Gloves",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 781776,
+       "ehp": 83134
+      },
+      "nova": {
+       "dps": 3674370,
+       "ehp": 91872
+      }
+     },
+     {
+      "slot": "Botas",
+      "nome": "Sekhema Sandals",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 781776,
+       "ehp": 93000
+      },
+      "nova": {
+       "dps": 3674370,
+       "ehp": 104876
+      }
+     }
+    ]
+   },
    "aviso": "Calculado antes das últimas correções da busca. A build foi conferida nas regras de agora; uma busca nova pode achar outra melhor.",
    "calculadoEm": "2026-12-24"
   },
@@ -6652,6 +6850,204 @@
      "ehp": 122672
     }
    ],
+   "migracao": {
+    "fecha": true,
+    "pendente": [],
+    "conferencias": 123,
+    "farm": {
+     "dps": 242613,
+     "ehp": 30675
+    },
+    "nova": {
+     "dps": 220843,
+     "ehp": 30634
+    },
+    "fim": {
+     "dps": 551767,
+     "ehp": 32240
+    },
+    "trocarDepois": 1,
+    "melhorDesde": 1,
+    "pontos": {
+     "sai": 9,
+     "entra": 9,
+     "voltam": 0
+    },
+    "vestir": [
+     "Amuleto",
+     "Cinto",
+     "Peitoral",
+     "Botas",
+     "Luvas",
+     "Capacete",
+     "Anel",
+     "Segundo anel",
+     "Arma",
+     "Mão secundária"
+    ],
+    "compras": [
+     {
+      "slot": "Arma",
+      "nome": "Dueling Wand",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "é a arma da build nova",
+      "soCom": null,
+      "farm": {
+       "dps": 242613,
+       "ehp": 30675
+      },
+      "nova": {
+       "dps": 551767,
+       "ehp": 32240
+      }
+     },
+     {
+      "slot": "Cinto",
+      "nome": "Mageblood",
+      "unico": "Mageblood",
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 280239,
+       "ehp": 58363
+      },
+      "nova": {
+       "dps": 665375,
+       "ehp": 61643
+      }
+     },
+     {
+      "slot": "Amuleto",
+      "nome": "Corona Amulet",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 460856,
+       "ehp": 66445
+      },
+      "nova": {
+       "dps": 1099301,
+       "ehp": 70440
+      }
+     },
+     {
+      "slot": "Mão secundária",
+      "nome": "Tasalian Focus",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "é a arma da build nova",
+      "soCom": null,
+      "farm": {
+       "dps": 460856,
+       "ehp": 66445
+      },
+      "nova": {
+       "dps": 1629673,
+       "ehp": 71894
+      }
+     },
+     {
+      "slot": "Peitoral",
+      "nome": "Loreweave",
+      "unico": "Loreweave",
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 572407,
+       "ehp": 77303
+      },
+      "nova": {
+       "dps": 2003561,
+       "ehp": 87206
+      }
+     },
+     {
+      "slot": "Anel",
+      "nome": "Grip of Kulemak",
+      "unico": "Grip of Kulemak",
+      "usarJa": false,
+      "motivo": "na build de farm perde defesa",
+      "soCom": null,
+      "farm": {
+       "dps": 572407,
+       "ehp": 77303
+      },
+      "nova": {
+       "dps": 3036344,
+       "ehp": 78188
+      }
+     },
+     {
+      "slot": "Segundo anel",
+      "nome": "Blackflame",
+      "unico": "Blackflame",
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 586960,
+       "ehp": 75676
+      },
+      "nova": {
+       "dps": 3813294,
+       "ehp": 75985
+      }
+     },
+     {
+      "slot": "Capacete",
+      "nome": "Ancestral Tiara",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 607398,
+       "ehp": 90332
+      },
+      "nova": {
+       "dps": 3948735,
+       "ehp": 89858
+      }
+     },
+     {
+      "slot": "Luvas",
+      "nome": "Sirenscale Gloves",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 627836,
+       "ehp": 100079
+      },
+      "nova": {
+       "dps": 4074404,
+       "ehp": 98210
+      }
+     },
+     {
+      "slot": "Botas",
+      "nome": "Sekhema Sandals",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 627836,
+       "ehp": 112881
+      },
+      "nova": {
+       "dps": 4074404,
+       "ehp": 109619
+      }
+     }
+    ]
+   },
    "aviso": "Calculado antes das últimas correções da busca. A build foi conferida nas regras de agora; uma busca nova pode achar outra melhor.",
    "calculadoEm": "2026-12-24"
   },
@@ -9797,6 +10193,204 @@
      "ehp": 122672
     }
    ],
+   "migracao": {
+    "fecha": true,
+    "pendente": [],
+    "conferencias": 123,
+    "farm": {
+     "dps": 242613,
+     "ehp": 30675
+    },
+    "nova": {
+     "dps": 220843,
+     "ehp": 30634
+    },
+    "fim": {
+     "dps": 551767,
+     "ehp": 32240
+    },
+    "trocarDepois": 1,
+    "melhorDesde": 1,
+    "pontos": {
+     "sai": 9,
+     "entra": 9,
+     "voltam": 0
+    },
+    "vestir": [
+     "Amuleto",
+     "Cinto",
+     "Peitoral",
+     "Botas",
+     "Luvas",
+     "Capacete",
+     "Anel",
+     "Segundo anel",
+     "Arma",
+     "Mão secundária"
+    ],
+    "compras": [
+     {
+      "slot": "Arma",
+      "nome": "Dueling Wand",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "é a arma da build nova",
+      "soCom": null,
+      "farm": {
+       "dps": 242613,
+       "ehp": 30675
+      },
+      "nova": {
+       "dps": 551767,
+       "ehp": 32240
+      }
+     },
+     {
+      "slot": "Cinto",
+      "nome": "Mageblood",
+      "unico": "Mageblood",
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 280239,
+       "ehp": 58363
+      },
+      "nova": {
+       "dps": 665375,
+       "ehp": 61643
+      }
+     },
+     {
+      "slot": "Amuleto",
+      "nome": "Corona Amulet",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 460856,
+       "ehp": 66445
+      },
+      "nova": {
+       "dps": 1099301,
+       "ehp": 70440
+      }
+     },
+     {
+      "slot": "Mão secundária",
+      "nome": "Tasalian Focus",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "é a arma da build nova",
+      "soCom": null,
+      "farm": {
+       "dps": 460856,
+       "ehp": 66445
+      },
+      "nova": {
+       "dps": 1629673,
+       "ehp": 71894
+      }
+     },
+     {
+      "slot": "Peitoral",
+      "nome": "Loreweave",
+      "unico": "Loreweave",
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 572407,
+       "ehp": 77303
+      },
+      "nova": {
+       "dps": 2003561,
+       "ehp": 87206
+      }
+     },
+     {
+      "slot": "Anel",
+      "nome": "Grip of Kulemak",
+      "unico": "Grip of Kulemak",
+      "usarJa": false,
+      "motivo": "na build de farm perde defesa",
+      "soCom": null,
+      "farm": {
+       "dps": 572407,
+       "ehp": 77303
+      },
+      "nova": {
+       "dps": 3036344,
+       "ehp": 78188
+      }
+     },
+     {
+      "slot": "Segundo anel",
+      "nome": "Blackflame",
+      "unico": "Blackflame",
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 586960,
+       "ehp": 75676
+      },
+      "nova": {
+       "dps": 3813294,
+       "ehp": 75985
+      }
+     },
+     {
+      "slot": "Capacete",
+      "nome": "Ancestral Tiara",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 607398,
+       "ehp": 90332
+      },
+      "nova": {
+       "dps": 3948735,
+       "ehp": 89858
+      }
+     },
+     {
+      "slot": "Luvas",
+      "nome": "Sirenscale Gloves",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 627836,
+       "ehp": 100079
+      },
+      "nova": {
+       "dps": 4074404,
+       "ehp": 98210
+      }
+     },
+     {
+      "slot": "Botas",
+      "nome": "Sekhema Sandals",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 627836,
+       "ehp": 112881
+      },
+      "nova": {
+       "dps": 4074404,
+       "ehp": 109619
+      }
+     }
+    ]
+   },
    "aviso": "Calculado antes das últimas correções da busca. A build foi conferida nas regras de agora; uma busca nova pode achar outra melhor.",
    "calculadoEm": "2026-12-24"
   },
@@ -12996,6 +13590,204 @@
      "ehp": 110811
     }
    ],
+   "migracao": {
+    "fecha": true,
+    "pendente": [],
+    "conferencias": 23,
+    "farm": {
+     "dps": 113778,
+     "ehp": 32393
+    },
+    "nova": {
+     "dps": 68636,
+     "ehp": 24225
+    },
+    "fim": {
+     "dps": 195992,
+     "ehp": 50963
+    },
+    "trocarDepois": 2,
+    "melhorDesde": 1,
+    "pontos": {
+     "sai": 109,
+     "entra": 109,
+     "voltam": 18
+    },
+    "vestir": [
+     "Amuleto",
+     "Cinto",
+     "Peitoral",
+     "Botas",
+     "Luvas",
+     "Capacete",
+     "Anel",
+     "Segundo anel",
+     "Arma",
+     "Mão secundária"
+    ],
+    "compras": [
+     {
+      "slot": "Arma",
+      "nome": "Dueling Wand",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "é a arma da build nova",
+      "soCom": null,
+      "farm": {
+       "dps": 113778,
+       "ehp": 32393
+      },
+      "nova": {
+       "dps": 158621,
+       "ehp": 25421
+      }
+     },
+     {
+      "slot": "Cinto",
+      "nome": "Mageblood",
+      "unico": "Mageblood",
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 131251,
+       "ehp": 45660
+      },
+      "nova": {
+       "dps": 195992,
+       "ehp": 50963
+      }
+     },
+     {
+      "slot": "Amuleto",
+      "nome": "Corona Amulet",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "na build de farm não muda nada",
+      "soCom": null,
+      "farm": {
+       "dps": 131251,
+       "ehp": 45660
+      },
+      "nova": {
+       "dps": 327388,
+       "ehp": 57991
+      }
+     },
+     {
+      "slot": "Anel",
+      "nome": "Grip of Kulemak",
+      "unico": "Grip of Kulemak",
+      "usarJa": false,
+      "motivo": "na build de farm faltaria atributo ou Espírito",
+      "soCom": null,
+      "farm": {
+       "dps": 131251,
+       "ehp": 45660
+      },
+      "nova": {
+       "dps": 386094,
+       "ehp": 82241
+      }
+     },
+     {
+      "slot": "Mão secundária",
+      "nome": "Tasalian Focus",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "é a arma da build nova",
+      "soCom": null,
+      "farm": {
+       "dps": 131251,
+       "ehp": 45660
+      },
+      "nova": {
+       "dps": 601411,
+       "ehp": 100905
+      }
+     },
+     {
+      "slot": "Peitoral",
+      "nome": "Loreweave",
+      "unico": "Loreweave",
+      "usarJa": false,
+      "motivo": "na build de farm faltaria atributo ou Espírito",
+      "soCom": null,
+      "farm": {
+       "dps": 131251,
+       "ehp": 45660
+      },
+      "nova": {
+       "dps": 805509,
+       "ehp": 94521
+      }
+     },
+     {
+      "slot": "Segundo anel",
+      "nome": "Biostatic Ring",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 138679,
+       "ehp": 45248
+      },
+      "nova": {
+       "dps": 907722,
+       "ehp": 99178
+      }
+     },
+     {
+      "slot": "Capacete",
+      "nome": "Atsak's Sight",
+      "unico": "Atsak's Sight",
+      "usarJa": false,
+      "motivo": "na build de farm perde defesa",
+      "soCom": null,
+      "farm": {
+       "dps": 138679,
+       "ehp": 45248
+      },
+      "nova": {
+       "dps": 1223342,
+       "ehp": 86495
+      }
+     },
+     {
+      "slot": "Botas",
+      "nome": "Daggerfoot Shoes",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "na build de farm faltaria atributo ou Espírito",
+      "soCom": null,
+      "farm": {
+       "dps": 138679,
+       "ehp": 45248
+      },
+      "nova": {
+       "dps": 1223342,
+       "ehp": 104401
+      }
+     },
+     {
+      "slot": "Luvas",
+      "nome": "Maligaro's Virtuosity",
+      "unico": "Maligaro's Virtuosity",
+      "usarJa": false,
+      "motivo": "na build de farm perde defesa",
+      "soCom": null,
+      "farm": {
+       "dps": 138679,
+       "ehp": 45248
+      },
+      "nova": {
+       "dps": 1593609,
+       "ehp": 90574
+      }
+     }
+    ]
+   },
    "aviso": "Calculado antes das últimas correções da busca. A build foi conferida nas regras de agora; uma busca nova pode achar outra melhor.",
    "calculadoEm": "2026-12-24"
   },
@@ -16169,6 +16961,204 @@
      "ehp": 103291
     }
    ],
+   "migracao": {
+    "fecha": true,
+    "pendente": [],
+    "conferencias": 19,
+    "farm": {
+     "dps": 126768,
+     "ehp": 36670
+    },
+    "nova": {
+     "dps": 99496,
+     "ehp": 40724
+    },
+    "fim": {
+     "dps": 241808,
+     "ehp": 43057
+    },
+    "trocarDepois": 1,
+    "melhorDesde": 1,
+    "pontos": {
+     "sai": 113,
+     "entra": 113,
+     "voltam": 12
+    },
+    "vestir": [
+     "Amuleto",
+     "Cinto",
+     "Peitoral",
+     "Botas",
+     "Luvas",
+     "Capacete",
+     "Anel",
+     "Segundo anel",
+     "Arma",
+     "Mão secundária"
+    ],
+    "compras": [
+     {
+      "slot": "Arma",
+      "nome": "Dueling Wand",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "é a arma da build nova",
+      "soCom": null,
+      "farm": {
+       "dps": 126768,
+       "ehp": 36670
+      },
+      "nova": {
+       "dps": 241808,
+       "ehp": 43057
+      }
+     },
+     {
+      "slot": "Amuleto",
+      "nome": "Corona Amulet",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 126768,
+       "ehp": 40959
+      },
+      "nova": {
+       "dps": 405897,
+       "ehp": 49908
+      }
+     },
+     {
+      "slot": "Cinto",
+      "nome": "Mageblood",
+      "unico": "Mageblood",
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 156311,
+       "ehp": 66126
+      },
+      "nova": {
+       "dps": 531174,
+       "ehp": 75592
+      }
+     },
+     {
+      "slot": "Mão secundária",
+      "nome": "Tasalian Focus",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "é a arma da build nova",
+      "soCom": null,
+      "farm": {
+       "dps": 156311,
+       "ehp": 66126
+      },
+      "nova": {
+       "dps": 788575,
+       "ehp": 78795
+      }
+     },
+     {
+      "slot": "Anel",
+      "nome": "Grip of Kulemak",
+      "unico": "Grip of Kulemak",
+      "usarJa": false,
+      "motivo": "na build de farm faltaria atributo ou Espírito",
+      "soCom": null,
+      "farm": {
+       "dps": 156311,
+       "ehp": 66126
+      },
+      "nova": {
+       "dps": 1135789,
+       "ehp": 81642
+      }
+     },
+     {
+      "slot": "Peitoral",
+      "nome": "Perfidy",
+      "unico": "Perfidy",
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 168780,
+       "ehp": 100653
+      },
+      "nova": {
+       "dps": 1222536,
+       "ehp": 131553
+      }
+     },
+     {
+      "slot": "Capacete",
+      "nome": "Atsak's Sight",
+      "unico": "Atsak's Sight",
+      "usarJa": false,
+      "motivo": "na build de farm perde defesa",
+      "soCom": null,
+      "farm": {
+       "dps": 168780,
+       "ehp": 100653
+      },
+      "nova": {
+       "dps": 1663105,
+       "ehp": 112492
+      }
+     },
+     {
+      "slot": "Luvas",
+      "nome": "Maligaro's Virtuosity",
+      "unico": "Maligaro's Virtuosity",
+      "usarJa": false,
+      "motivo": "na build de farm perde defesa",
+      "soCom": null,
+      "farm": {
+       "dps": 168780,
+       "ehp": 100653
+      },
+      "nova": {
+       "dps": 2166451,
+       "ehp": 93332
+      }
+     },
+     {
+      "slot": "Segundo anel",
+      "nome": "Biostatic Ring",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 168780,
+       "ehp": 104455
+      },
+      "nova": {
+       "dps": 2434612,
+       "ehp": 108133
+      }
+     },
+     {
+      "slot": "Botas",
+      "nome": "Drakeskin Boots",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 168780,
+       "ehp": 113216
+      },
+      "nova": {
+       "dps": 2434612,
+       "ehp": 128914
+      }
+     }
+    ]
+   },
    "aviso": "Calculado antes das últimas correções da busca. A build foi conferida nas regras de agora; uma busca nova pode achar outra melhor. Uma build por arma foi refeita depois e ainda não entrou nesta disputa.",
    "calculadoEm": "2026-12-24"
   },
@@ -19468,6 +20458,204 @@
      "ehp": 163165
     }
    ],
+   "migracao": {
+    "fecha": true,
+    "pendente": [],
+    "conferencias": 24,
+    "farm": {
+     "dps": 58327,
+     "ehp": 101059
+    },
+    "nova": {
+     "dps": 95019,
+     "ehp": 32982
+    },
+    "fim": {
+     "dps": 1138724,
+     "ehp": 129431
+    },
+    "trocarDepois": 6,
+    "melhorDesde": 1,
+    "pontos": {
+     "sai": 110,
+     "entra": 110,
+     "voltam": 0
+    },
+    "vestir": [
+     "Amuleto",
+     "Cinto",
+     "Peitoral",
+     "Botas",
+     "Luvas",
+     "Capacete",
+     "Anel",
+     "Segundo anel",
+     "Arma",
+     "Mão secundária"
+    ],
+    "compras": [
+     {
+      "slot": "Arma",
+      "nome": "Dueling Wand",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "é a arma da build nova",
+      "soCom": null,
+      "farm": {
+       "dps": 58327,
+       "ehp": 101059
+      },
+      "nova": {
+       "dps": 235455,
+       "ehp": 32982
+      }
+     },
+     {
+      "slot": "Cinto",
+      "nome": "Mageblood",
+      "unico": "Mageblood",
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 72222,
+       "ehp": 187304
+      },
+      "nova": {
+       "dps": 328317,
+       "ehp": 56952
+      }
+     },
+     {
+      "slot": "Amuleto",
+      "nome": "Corona Amulet",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 72222,
+       "ehp": 192196
+      },
+      "nova": {
+       "dps": 548768,
+       "ehp": 64247
+      }
+     },
+     {
+      "slot": "Anel",
+      "nome": "Grip of Kulemak",
+      "unico": "Grip of Kulemak",
+      "usarJa": false,
+      "motivo": "na build de farm faltaria atributo ou Espírito",
+      "soCom": null,
+      "farm": {
+       "dps": 72222,
+       "ehp": 192196
+      },
+      "nova": {
+       "dps": 767336,
+       "ehp": 75483
+      }
+     },
+     {
+      "slot": "Mão secundária",
+      "nome": "Tasalian Focus",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "é a arma da build nova",
+      "soCom": null,
+      "farm": {
+       "dps": 72222,
+       "ehp": 192196
+      },
+      "nova": {
+       "dps": 1138724,
+       "ehp": 77603
+      }
+     },
+     {
+      "slot": "Peitoral",
+      "nome": "Morior Invictus",
+      "unico": "Morior Invictus",
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 73878,
+       "ehp": 261747
+      },
+      "nova": {
+       "dps": 1138724,
+       "ehp": 129431
+      }
+     },
+     {
+      "slot": "Segundo anel",
+      "nome": "Biostatic Ring",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "na build de farm perde defesa",
+      "soCom": null,
+      "farm": {
+       "dps": 73878,
+       "ehp": 261747
+      },
+      "nova": {
+       "dps": 1287848,
+       "ehp": 140501
+      }
+     },
+     {
+      "slot": "Capacete",
+      "nome": "Atsak's Sight",
+      "unico": "Atsak's Sight",
+      "usarJa": false,
+      "motivo": "na build de farm perde defesa",
+      "soCom": null,
+      "farm": {
+       "dps": 73878,
+       "ehp": 261747
+      },
+      "nova": {
+       "dps": 1727342,
+       "ehp": 99808
+      }
+     },
+     {
+      "slot": "Luvas",
+      "nome": "Secured Wraps",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 74986,
+       "ehp": 264829
+      },
+      "nova": {
+       "dps": 1808655,
+       "ehp": 108540
+      }
+     },
+     {
+      "slot": "Botas",
+      "nome": "Daggerfoot Shoes",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 74986,
+       "ehp": 283614
+      },
+      "nova": {
+       "dps": 1808655,
+       "ehp": 128628
+      }
+     }
+    ]
+   },
    "aviso": "Calculado antes das últimas correções da busca. A build foi conferida nas regras de agora; uma busca nova pode achar outra melhor. 5 builds por arma foram refeitas depois e ainda não entraram nesta disputa.",
    "calculadoEm": "2026-12-24"
   },
@@ -22930,6 +24118,204 @@
      "ehp": 109578
     }
    ],
+   "migracao": {
+    "fecha": true,
+    "pendente": [],
+    "conferencias": 22,
+    "farm": {
+     "dps": 112250,
+     "ehp": 33502
+    },
+    "nova": {
+     "dps": 85190,
+     "ehp": 30836
+    },
+    "fim": {
+     "dps": 211097,
+     "ehp": 30836
+    },
+    "trocarDepois": 1,
+    "melhorDesde": 1,
+    "pontos": {
+     "sai": 110,
+     "entra": 110,
+     "voltam": 0
+    },
+    "vestir": [
+     "Amuleto",
+     "Cinto",
+     "Peitoral",
+     "Botas",
+     "Luvas",
+     "Capacete",
+     "Anel",
+     "Segundo anel",
+     "Arma",
+     "Mão secundária"
+    ],
+    "compras": [
+     {
+      "slot": "Arma",
+      "nome": "Dueling Wand",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "é a arma da build nova",
+      "soCom": null,
+      "farm": {
+       "dps": 112250,
+       "ehp": 33502
+      },
+      "nova": {
+       "dps": 211097,
+       "ehp": 30836
+      }
+     },
+     {
+      "slot": "Cinto",
+      "nome": "Mageblood",
+      "unico": "Mageblood",
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 139519,
+       "ehp": 55644
+      },
+      "nova": {
+       "dps": 300176,
+       "ehp": 52410
+      }
+     },
+     {
+      "slot": "Amuleto",
+      "nome": "Corona Amulet",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 139519,
+       "ehp": 57273
+      },
+      "nova": {
+       "dps": 505444,
+       "ehp": 59099
+      }
+     },
+     {
+      "slot": "Anel",
+      "nome": "Grip of Kulemak",
+      "unico": "Grip of Kulemak",
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 139708,
+       "ehp": 62037
+      },
+      "nova": {
+       "dps": 707538,
+       "ehp": 72659
+      }
+     },
+     {
+      "slot": "Mão secundária",
+      "nome": "Tasalian Focus",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "é a arma da build nova",
+      "soCom": null,
+      "farm": {
+       "dps": 139708,
+       "ehp": 62037
+      },
+      "nova": {
+       "dps": 1050001,
+       "ehp": 74746
+      }
+     },
+     {
+      "slot": "Peitoral",
+      "nome": "Morior Invictus",
+      "unico": "Morior Invictus",
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 139708,
+       "ehp": 106393
+      },
+      "nova": {
+       "dps": 1050001,
+       "ehp": 124125
+      }
+     },
+     {
+      "slot": "Segundo anel",
+      "nome": "Biostatic Ring",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "na build de farm perde defesa",
+      "soCom": null,
+      "farm": {
+       "dps": 139708,
+       "ehp": 106393
+      },
+      "nova": {
+       "dps": 1194054,
+       "ehp": 129530
+      }
+     },
+     {
+      "slot": "Capacete",
+      "nome": "Atsak's Sight",
+      "unico": "Atsak's Sight",
+      "usarJa": false,
+      "motivo": "na build de farm perde defesa",
+      "soCom": null,
+      "farm": {
+       "dps": 139708,
+       "ehp": 106393
+      },
+      "nova": {
+       "dps": 1601179,
+       "ehp": 91612
+      }
+     },
+     {
+      "slot": "Botas",
+      "nome": "Daggerfoot Shoes",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 139708,
+       "ehp": 123161
+      },
+      "nova": {
+       "dps": 1601179,
+       "ehp": 114102
+      }
+     },
+     {
+      "slot": "Luvas",
+      "nome": "Secured Wraps",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 141855,
+       "ehp": 123454
+      },
+      "nova": {
+       "dps": 1676539,
+       "ehp": 123676
+      }
+     }
+    ]
+   },
    "aviso": "Calculado antes das últimas correções da busca. A build foi conferida nas regras de agora; uma busca nova pode achar outra melhor. 7 builds por arma foram refeitas depois e ainda não entraram nesta disputa.",
    "calculadoEm": "2026-12-24"
   },
@@ -26256,6 +27642,204 @@
      "ehp": 98596
     }
    ],
+   "migracao": {
+    "fecha": true,
+    "pendente": [],
+    "conferencias": 85,
+    "farm": {
+     "dps": 140857,
+     "ehp": 30360
+    },
+    "nova": {
+     "dps": 137330,
+     "ehp": 30539
+    },
+    "fim": {
+     "dps": 337784,
+     "ehp": 32142
+    },
+    "trocarDepois": 1,
+    "melhorDesde": 1,
+    "pontos": {
+     "sai": 47,
+     "entra": 47,
+     "voltam": 0
+    },
+    "vestir": [
+     "Amuleto",
+     "Cinto",
+     "Peitoral",
+     "Botas",
+     "Luvas",
+     "Capacete",
+     "Anel",
+     "Segundo anel",
+     "Arma",
+     "Mão secundária"
+    ],
+    "compras": [
+     {
+      "slot": "Arma",
+      "nome": "Dueling Wand",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "é a arma da build nova",
+      "soCom": null,
+      "farm": {
+       "dps": 140857,
+       "ehp": 30360
+      },
+      "nova": {
+       "dps": 337784,
+       "ehp": 32142
+      }
+     },
+     {
+      "slot": "Amuleto",
+      "nome": "Corona Amulet",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 238382,
+       "ehp": 34324
+      },
+      "nova": {
+       "dps": 562374,
+       "ehp": 37795
+      }
+     },
+     {
+      "slot": "Cinto",
+      "nome": "Mageblood",
+      "unico": "Mageblood",
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 273729,
+       "ehp": 60313
+      },
+      "nova": {
+       "dps": 650428,
+       "ehp": 55942
+      }
+     },
+     {
+      "slot": "Anel",
+      "nome": "Grip of Kulemak",
+      "unico": "Grip of Kulemak",
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 369479,
+       "ehp": 99665
+      },
+      "nova": {
+       "dps": 908516,
+       "ehp": 73575
+      }
+     },
+     {
+      "slot": "Mão secundária",
+      "nome": "Tasalian Focus",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "é a arma da build nova",
+      "soCom": null,
+      "farm": {
+       "dps": 369479,
+       "ehp": 99665
+      },
+      "nova": {
+       "dps": 1346864,
+       "ehp": 76046
+      }
+     },
+     {
+      "slot": "Peitoral",
+      "nome": "Loreweave",
+      "unico": "Loreweave",
+      "usarJa": false,
+      "motivo": "na build de farm perde defesa",
+      "soCom": null,
+      "farm": {
+       "dps": 369479,
+       "ehp": 99665
+      },
+      "nova": {
+       "dps": 1817744,
+       "ehp": 85024
+      }
+     },
+     {
+      "slot": "Segundo anel",
+      "nome": "Biostatic Ring",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 420767,
+       "ehp": 104800
+      },
+      "nova": {
+       "dps": 2031572,
+       "ehp": 96955
+      }
+     },
+     {
+      "slot": "Capacete",
+      "nome": "Atsak's Sight",
+      "unico": "Atsak's Sight",
+      "usarJa": false,
+      "motivo": "na build de farm perde defesa",
+      "soCom": null,
+      "farm": {
+       "dps": 420767,
+       "ehp": 104800
+      },
+      "nova": {
+       "dps": 2745516,
+       "ehp": 76906
+      }
+     },
+     {
+      "slot": "Botas",
+      "nome": "Daggerfoot Shoes",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 420767,
+       "ehp": 125212
+      },
+      "nova": {
+       "dps": 2745516,
+       "ehp": 100317
+      }
+     },
+     {
+      "slot": "Luvas",
+      "nome": "Secured Wraps",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 436690,
+       "ehp": 130492
+      },
+      "nova": {
+       "dps": 2874084,
+       "ehp": 106875
+      }
+     }
+    ]
+   },
    "aviso": "Calculado antes das últimas correções da busca. A build foi conferida nas regras de agora; uma busca nova pode achar outra melhor.",
    "calculadoEm": "2026-12-24"
   },
@@ -29391,6 +30975,204 @@
      "ehp": 103569
     }
    ],
+   "migracao": {
+    "fecha": true,
+    "pendente": [],
+    "conferencias": 19,
+    "farm": {
+     "dps": 129600,
+     "ehp": 31424
+    },
+    "nova": {
+     "dps": 129854,
+     "ehp": 26714
+    },
+    "fim": {
+     "dps": 626142,
+     "ehp": 53695
+    },
+    "trocarDepois": 3,
+    "melhorDesde": 1,
+    "pontos": {
+     "sai": 113,
+     "entra": 113,
+     "voltam": 56
+    },
+    "vestir": [
+     "Amuleto",
+     "Cinto",
+     "Peitoral",
+     "Botas",
+     "Luvas",
+     "Capacete",
+     "Anel",
+     "Segundo anel",
+     "Arma",
+     "Mão secundária"
+    ],
+    "compras": [
+     {
+      "slot": "Arma",
+      "nome": "Dueling Wand",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "é a arma da build nova",
+      "soCom": null,
+      "farm": {
+       "dps": 129600,
+       "ehp": 31424
+      },
+      "nova": {
+       "dps": 321271,
+       "ehp": 26714
+      }
+     },
+     {
+      "slot": "Amuleto",
+      "nome": "Corona Amulet",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 216543,
+       "ehp": 34671
+      },
+      "nova": {
+       "dps": 536042,
+       "ehp": 30721
+      }
+     },
+     {
+      "slot": "Cinto",
+      "nome": "Mageblood",
+      "unico": "Mageblood",
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 247663,
+       "ehp": 52149
+      },
+      "nova": {
+       "dps": 626142,
+       "ehp": 53695
+      }
+     },
+     {
+      "slot": "Mão secundária",
+      "nome": "Tasalian Focus",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "é a arma da build nova",
+      "soCom": null,
+      "farm": {
+       "dps": 247663,
+       "ehp": 52149
+      },
+      "nova": {
+       "dps": 929086,
+       "ehp": 55240
+      }
+     },
+     {
+      "slot": "Anel",
+      "nome": "Grip of Kulemak",
+      "unico": "Grip of Kulemak",
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 294919,
+       "ehp": 72639
+      },
+      "nova": {
+       "dps": 1291788,
+       "ehp": 74273
+      }
+     },
+     {
+      "slot": "Peitoral",
+      "nome": "Perfidy",
+      "unico": "Perfidy",
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 321391,
+       "ehp": 105617
+      },
+      "nova": {
+       "dps": 1390185,
+       "ehp": 106498
+      }
+     },
+     {
+      "slot": "Capacete",
+      "nome": "Atsak's Sight",
+      "unico": "Atsak's Sight",
+      "usarJa": false,
+      "motivo": "na build de farm perde defesa",
+      "soCom": null,
+      "farm": {
+       "dps": 321391,
+       "ehp": 105617
+      },
+      "nova": {
+       "dps": 1870295,
+       "ehp": 87623
+      }
+     },
+     {
+      "slot": "Segundo anel",
+      "nome": "Biostatic Ring",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 368835,
+       "ehp": 110547
+      },
+      "nova": {
+       "dps": 2107951,
+       "ehp": 97153
+      }
+     },
+     {
+      "slot": "Luvas",
+      "nome": "Secured Wraps",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 382553,
+       "ehp": 123429
+      },
+      "nova": {
+       "dps": 2209825,
+       "ehp": 109131
+      }
+     },
+     {
+      "slot": "Botas",
+      "nome": "Daggerfoot Shoes",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 382553,
+       "ehp": 152876
+      },
+      "nova": {
+       "dps": 2209825,
+       "ehp": 130841
+      }
+     }
+    ]
+   },
    "aviso": "Calculado antes das últimas correções da busca. A build foi conferida nas regras de agora; uma busca nova pode achar outra melhor.",
    "calculadoEm": "2026-12-24"
   },
@@ -32631,6 +34413,204 @@
      "ehp": 74876
     }
    ],
+   "migracao": {
+    "fecha": true,
+    "pendente": [],
+    "conferencias": 25,
+    "farm": {
+     "dps": 157327,
+     "ehp": 36930
+    },
+    "nova": {
+     "dps": 178411,
+     "ehp": 34416
+    },
+    "fim": {
+     "dps": 178411,
+     "ehp": 34416
+    },
+    "trocarDepois": 0,
+    "melhorDesde": 2,
+    "pontos": {
+     "sai": 107,
+     "entra": 107,
+     "voltam": 0
+    },
+    "vestir": [
+     "Amuleto",
+     "Cinto",
+     "Peitoral",
+     "Botas",
+     "Luvas",
+     "Capacete",
+     "Anel",
+     "Segundo anel",
+     "Arma",
+     "Mão secundária"
+    ],
+    "compras": [
+     {
+      "slot": "Arma",
+      "nome": "Dueling Wand",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "é a arma da build nova",
+      "soCom": 2,
+      "farm": {
+       "dps": 157327,
+       "ehp": 36930
+      },
+      "nova": {
+       "dps": 441833,
+       "ehp": 37167
+      }
+     },
+     {
+      "slot": "Amuleto",
+      "nome": "Corona Amulet",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 157327,
+       "ehp": 39739
+      },
+      "nova": {
+       "dps": 733835,
+       "ehp": 41441
+      }
+     },
+     {
+      "slot": "Peitoral",
+      "nome": "Loreweave",
+      "unico": "Loreweave",
+      "usarJa": false,
+      "motivo": "na build de farm faltaria atributo ou Espírito",
+      "soCom": null,
+      "farm": {
+       "dps": 157327,
+       "ehp": 39739
+      },
+      "nova": {
+       "dps": 936016,
+       "ehp": 55597
+      }
+     },
+     {
+      "slot": "Cinto",
+      "nome": "Mageblood",
+      "unico": "Mageblood",
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 179485,
+       "ehp": 43950
+      },
+      "nova": {
+       "dps": 1284080,
+       "ehp": 67281
+      }
+     },
+     {
+      "slot": "Anel",
+      "nome": "Grip of Kulemak",
+      "unico": "Grip of Kulemak",
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 181321,
+       "ehp": 45958
+      },
+      "nova": {
+       "dps": 1748011,
+       "ehp": 81719
+      }
+     },
+     {
+      "slot": "Mão secundária",
+      "nome": "Tasalian Focus",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "é a arma da build nova",
+      "soCom": null,
+      "farm": {
+       "dps": 181321,
+       "ehp": 45958
+      },
+      "nova": {
+       "dps": 2525471,
+       "ehp": 86952
+      }
+     },
+     {
+      "slot": "Segundo anel",
+      "nome": "Biostatic Ring",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 181321,
+       "ehp": 51398
+      },
+      "nova": {
+       "dps": 2759359,
+       "ehp": 96004
+      }
+     },
+     {
+      "slot": "Botas",
+      "nome": "Tasalian Greaves",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 181321,
+       "ehp": 61271
+      },
+      "nova": {
+       "dps": 2759359,
+       "ehp": 114476
+      }
+     },
+     {
+      "slot": "Capacete",
+      "nome": "Atsak's Sight",
+      "unico": "Atsak's Sight",
+      "usarJa": false,
+      "motivo": "na build de farm perde defesa",
+      "soCom": null,
+      "farm": {
+       "dps": 181321,
+       "ehp": 61271
+      },
+      "nova": {
+       "dps": 3496789,
+       "ehp": 85073
+      }
+     },
+     {
+      "slot": "Luvas",
+      "nome": "Massive Mitts",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 181321,
+       "ehp": 68814
+      },
+      "nova": {
+       "dps": 3496789,
+       "ehp": 101527
+      }
+     }
+    ]
+   },
    "aviso": "Calculado antes das últimas correções da busca. A build foi conferida nas regras de agora; uma busca nova pode achar outra melhor. 2 builds por arma foram refeitas depois e ainda não entraram nesta disputa.",
    "calculadoEm": "2026-12-24"
   },
@@ -35768,6 +37748,204 @@
      "ehp": 98205
     }
    ],
+   "migracao": {
+    "fecha": true,
+    "pendente": [],
+    "conferencias": 17,
+    "farm": {
+     "dps": 106135,
+     "ehp": 37653
+    },
+    "nova": {
+     "dps": 97169,
+     "ehp": 29220
+    },
+    "fim": {
+     "dps": 559953,
+     "ehp": 44779
+    },
+    "trocarDepois": 3,
+    "melhorDesde": 1,
+    "pontos": {
+     "sai": 115,
+     "entra": 115,
+     "voltam": 3
+    },
+    "vestir": [
+     "Amuleto",
+     "Cinto",
+     "Peitoral",
+     "Botas",
+     "Luvas",
+     "Capacete",
+     "Anel",
+     "Segundo anel",
+     "Arma",
+     "Mão secundária"
+    ],
+    "compras": [
+     {
+      "slot": "Arma",
+      "nome": "Dueling Wand",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "é a arma da build nova",
+      "soCom": null,
+      "farm": {
+       "dps": 106135,
+       "ehp": 37653
+      },
+      "nova": {
+       "dps": 237678,
+       "ehp": 31569
+      }
+     },
+     {
+      "slot": "Amuleto",
+      "nome": "Corona Amulet",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 106135,
+       "ehp": 41585
+      },
+      "nova": {
+       "dps": 407576,
+       "ehp": 34767
+      }
+     },
+     {
+      "slot": "Peitoral",
+      "nome": "Loreweave",
+      "unico": "Loreweave",
+      "usarJa": false,
+      "motivo": "na build de farm faltaria atributo ou Espírito",
+      "soCom": null,
+      "farm": {
+       "dps": 106135,
+       "ehp": 41585
+      },
+      "nova": {
+       "dps": 559953,
+       "ehp": 44779
+      }
+     },
+     {
+      "slot": "Cinto",
+      "nome": "Mageblood",
+      "unico": "Mageblood",
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 126677,
+       "ehp": 53201
+      },
+      "nova": {
+       "dps": 676342,
+       "ehp": 69200
+      }
+     },
+     {
+      "slot": "Anel",
+      "nome": "Grip of Kulemak",
+      "unico": "Grip of Kulemak",
+      "usarJa": false,
+      "motivo": "na build de farm faltaria atributo ou Espírito",
+      "soCom": null,
+      "farm": {
+       "dps": 126677,
+       "ehp": 53201
+      },
+      "nova": {
+       "dps": 950136,
+       "ehp": 77526
+      }
+     },
+     {
+      "slot": "Mão secundária",
+      "nome": "Tasalian Focus",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "é a arma da build nova",
+      "soCom": null,
+      "farm": {
+       "dps": 126677,
+       "ehp": 53201
+      },
+      "nova": {
+       "dps": 1396307,
+       "ehp": 81290
+      }
+     },
+     {
+      "slot": "Segundo anel",
+      "nome": "Biostatic Ring",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "na build de farm faltaria atributo ou Espírito",
+      "soCom": null,
+      "farm": {
+       "dps": 126677,
+       "ehp": 53201
+      },
+      "nova": {
+       "dps": 1573920,
+       "ehp": 90116
+      }
+     },
+     {
+      "slot": "Botas",
+      "nome": "Tasalian Greaves",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 126677,
+       "ehp": 64535
+      },
+      "nova": {
+       "dps": 1573920,
+       "ehp": 103693
+      }
+     },
+     {
+      "slot": "Capacete",
+      "nome": "Atsak's Sight",
+      "unico": "Atsak's Sight",
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 132734,
+       "ehp": 62684
+      },
+      "nova": {
+       "dps": 2027538,
+       "ehp": 86015
+      }
+     },
+     {
+      "slot": "Luvas",
+      "nome": "Massive Mitts",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 132734,
+       "ehp": 82175
+      },
+      "nova": {
+       "dps": 2027538,
+       "ehp": 100439
+      }
+     }
+    ]
+   },
    "aviso": "Calculado antes das últimas correções da busca. A build foi conferida nas regras de agora; uma busca nova pode achar outra melhor. Uma build por arma foi refeita depois e ainda não entrou nesta disputa.",
    "calculadoEm": "2026-12-24"
   },
@@ -38987,6 +41165,204 @@
      "ehp": 102839
     }
    ],
+   "migracao": {
+    "fecha": true,
+    "pendente": [],
+    "conferencias": 28,
+    "farm": {
+     "dps": 90472,
+     "ehp": 32908
+    },
+    "nova": {
+     "dps": 108614,
+     "ehp": 28458
+    },
+    "fim": {
+     "dps": 264459,
+     "ehp": 30653
+    },
+    "trocarDepois": 1,
+    "melhorDesde": 1,
+    "pontos": {
+     "sai": 105,
+     "entra": 105,
+     "voltam": 0
+    },
+    "vestir": [
+     "Amuleto",
+     "Cinto",
+     "Peitoral",
+     "Botas",
+     "Luvas",
+     "Capacete",
+     "Anel",
+     "Segundo anel",
+     "Arma",
+     "Mão secundária"
+    ],
+    "compras": [
+     {
+      "slot": "Arma",
+      "nome": "Dueling Wand",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "é a arma da build nova",
+      "soCom": null,
+      "farm": {
+       "dps": 90472,
+       "ehp": 32908
+      },
+      "nova": {
+       "dps": 264459,
+       "ehp": 30653
+      }
+     },
+     {
+      "slot": "Amuleto",
+      "nome": "Corona Amulet",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "na build de farm não muda nada",
+      "soCom": null,
+      "farm": {
+       "dps": 90472,
+       "ehp": 32908
+      },
+      "nova": {
+       "dps": 470030,
+       "ehp": 34100
+      }
+     },
+     {
+      "slot": "Cinto",
+      "nome": "Mageblood",
+      "unico": "Mageblood",
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 90472,
+       "ehp": 56782
+      },
+      "nova": {
+       "dps": 549226,
+       "ehp": 62664
+      }
+     },
+     {
+      "slot": "Peitoral",
+      "nome": "Loreweave",
+      "unico": "Loreweave",
+      "usarJa": false,
+      "motivo": "na build de farm faltaria atributo ou Espírito",
+      "soCom": null,
+      "farm": {
+       "dps": 90472,
+       "ehp": 56782
+      },
+      "nova": {
+       "dps": 751998,
+       "ehp": 86501
+      }
+     },
+     {
+      "slot": "Mão secundária",
+      "nome": "Tasalian Focus",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "é a arma da build nova",
+      "soCom": null,
+      "farm": {
+       "dps": 90472,
+       "ehp": 56782
+      },
+      "nova": {
+       "dps": 1103734,
+       "ehp": 90302
+      }
+     },
+     {
+      "slot": "Anel",
+      "nome": "Grip of Kulemak",
+      "unico": "Grip of Kulemak",
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 91399,
+       "ehp": 59696
+      },
+      "nova": {
+       "dps": 1528883,
+       "ehp": 99347
+      }
+     },
+     {
+      "slot": "Segundo anel",
+      "nome": "Biostatic Ring",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 91399,
+       "ehp": 67140
+      },
+      "nova": {
+       "dps": 1712228,
+       "ehp": 109834
+      }
+     },
+     {
+      "slot": "Luvas",
+      "nome": "Massive Mitts",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 91399,
+       "ehp": 81089
+      },
+      "nova": {
+       "dps": 1779239,
+       "ehp": 138309
+      }
+     },
+     {
+      "slot": "Botas",
+      "nome": "Tasalian Greaves",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 91399,
+       "ehp": 92094
+      },
+      "nova": {
+       "dps": 1779239,
+       "ehp": 166338
+      }
+     },
+     {
+      "slot": "Capacete",
+      "nome": "Atsak's Sight",
+      "unico": "Atsak's Sight",
+      "usarJa": false,
+      "motivo": "na build de farm perde defesa",
+      "soCom": null,
+      "farm": {
+       "dps": 91399,
+       "ehp": 92094
+      },
+      "nova": {
+       "dps": 2442623,
+       "ehp": 101232
+      }
+     }
+    ]
+   },
    "aviso": "Calculado antes das últimas correções da busca. A build foi conferida nas regras de agora; uma busca nova pode achar outra melhor.",
    "calculadoEm": "2026-12-24"
   },
@@ -45346,6 +47722,204 @@
      "ehp": 107744
     }
    ],
+   "migracao": {
+    "fecha": true,
+    "pendente": [],
+    "conferencias": 89,
+    "farm": {
+     "dps": 232114,
+     "ehp": 32372
+    },
+    "nova": {
+     "dps": 200497,
+     "ehp": 35176
+    },
+    "fim": {
+     "dps": 493884,
+     "ehp": 36993
+    },
+    "trocarDepois": 1,
+    "melhorDesde": 1,
+    "pontos": {
+     "sai": 43,
+     "entra": 43,
+     "voltam": 7
+    },
+    "vestir": [
+     "Amuleto",
+     "Cinto",
+     "Peitoral",
+     "Botas",
+     "Luvas",
+     "Capacete",
+     "Anel",
+     "Segundo anel",
+     "Arma",
+     "Mão secundária"
+    ],
+    "compras": [
+     {
+      "slot": "Arma",
+      "nome": "Dueling Wand",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "é a arma da build nova",
+      "soCom": null,
+      "farm": {
+       "dps": 232114,
+       "ehp": 32372
+      },
+      "nova": {
+       "dps": 493884,
+       "ehp": 36993
+      }
+     },
+     {
+      "slot": "Cinto",
+      "nome": "Mageblood",
+      "unico": "Mageblood",
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 273236,
+       "ehp": 60464
+      },
+      "nova": {
+       "dps": 569316,
+       "ehp": 71115
+      }
+     },
+     {
+      "slot": "Amuleto",
+      "nome": "Corona Amulet",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 448861,
+       "ehp": 68210
+      },
+      "nova": {
+       "dps": 934107,
+       "ehp": 83474
+      }
+     },
+     {
+      "slot": "Mão secundária",
+      "nome": "Tasalian Focus",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "é a arma da build nova",
+      "soCom": null,
+      "farm": {
+       "dps": 448861,
+       "ehp": 68210
+      },
+      "nova": {
+       "dps": 1396754,
+       "ehp": 86161
+      }
+     },
+     {
+      "slot": "Anel",
+      "nome": "Grip of Kulemak",
+      "unico": "Grip of Kulemak",
+      "usarJa": false,
+      "motivo": "na build de farm perde defesa",
+      "soCom": null,
+      "farm": {
+       "dps": 448861,
+       "ehp": 68210
+      },
+      "nova": {
+       "dps": 2040280,
+       "ehp": 83111
+      }
+     },
+     {
+      "slot": "Peitoral",
+      "nome": "Loreweave",
+      "unico": "Loreweave",
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 599297,
+       "ehp": 71174
+      },
+      "nova": {
+       "dps": 2793821,
+       "ehp": 92254
+      }
+     },
+     {
+      "slot": "Segundo anel",
+      "nome": "Kalandra's Touch",
+      "unico": "Kalandra's Touch",
+      "usarJa": false,
+      "motivo": "na build de farm não muda nada",
+      "soCom": null,
+      "farm": {
+       "dps": 599297,
+       "ehp": 71174
+      },
+      "nova": {
+       "dps": 3362106,
+       "ehp": 94997
+      }
+     },
+     {
+      "slot": "Capacete",
+      "nome": "Ancestral Tiara",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 634772,
+       "ehp": 81606
+      },
+      "nova": {
+       "dps": 3513817,
+       "ehp": 110381
+      }
+     },
+     {
+      "slot": "Luvas",
+      "nome": "Sirenscale Gloves",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 669160,
+       "ehp": 89125
+      },
+      "nova": {
+       "dps": 3657872,
+       "ehp": 123295
+      }
+     },
+     {
+      "slot": "Botas",
+      "nome": "Sekhema Sandals",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 669160,
+       "ehp": 99384
+      },
+      "nova": {
+       "dps": 3657872,
+       "ehp": 137896
+      }
+     }
+    ]
+   },
    "aviso": "Calculado antes das últimas correções da busca. A build foi conferida nas regras de agora; uma busca nova pode achar outra melhor.",
    "calculadoEm": "2026-12-24"
   },
@@ -51218,6 +53792,187 @@
      "ehp": 105484
     }
    ],
+   "migracao": {
+    "fecha": true,
+    "pendente": [],
+    "conferencias": 17,
+    "farm": {
+     "dps": 128853,
+     "ehp": 31817
+    },
+    "nova": {
+     "dps": 110463,
+     "ehp": 30362
+    },
+    "fim": {
+     "dps": 365289,
+     "ehp": 30362
+    },
+    "trocarDepois": 1,
+    "melhorDesde": 1,
+    "pontos": {
+     "sai": 116,
+     "entra": 116,
+     "voltam": 30
+    },
+    "vestir": [
+     "Amuleto",
+     "Cinto",
+     "Peitoral",
+     "Botas",
+     "Luvas",
+     "Capacete",
+     "Anel",
+     "Segundo anel",
+     "Arma"
+    ],
+    "compras": [
+     {
+      "slot": "Arma",
+      "nome": "Ravenous Staff",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "é a arma da build nova",
+      "soCom": null,
+      "farm": {
+       "dps": 128853,
+       "ehp": 31817
+      },
+      "nova": {
+       "dps": 365289,
+       "ehp": 30362
+      }
+     },
+     {
+      "slot": "Amuleto",
+      "nome": "Corona Amulet",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 128853,
+       "ehp": 37026
+      },
+      "nova": {
+       "dps": 626652,
+       "ehp": 34237
+      }
+     },
+     {
+      "slot": "Cinto",
+      "nome": "Mageblood",
+      "unico": "Mageblood",
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 160339,
+       "ehp": 38208
+      },
+      "nova": {
+       "dps": 867778,
+       "ehp": 43031
+      }
+     },
+     {
+      "slot": "Segundo anel",
+      "nome": "Grip of Kulemak",
+      "unico": "Grip of Kulemak",
+      "usarJa": false,
+      "motivo": "na build de farm perde defesa",
+      "soCom": null,
+      "farm": {
+       "dps": 160339,
+       "ehp": 38208
+      },
+      "nova": {
+       "dps": 1318993,
+       "ehp": 38490
+      }
+     },
+     {
+      "slot": "Anel",
+      "nome": "Kalandra's Touch",
+      "unico": "Kalandra's Touch",
+      "usarJa": false,
+      "motivo": "na build de farm faltaria atributo ou Espírito",
+      "soCom": 6,
+      "farm": {
+       "dps": 160339,
+       "ehp": 38208
+      },
+      "nova": {
+       "dps": 2205180,
+       "ehp": 36194
+      }
+     },
+     {
+      "slot": "Peitoral",
+      "nome": "Morior Invictus",
+      "unico": "Morior Invictus",
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 161818,
+       "ehp": 47982
+      },
+      "nova": {
+       "dps": 2205180,
+       "ehp": 68079
+      }
+     },
+     {
+      "slot": "Botas",
+      "nome": "Drakeskin Boots",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 161818,
+       "ehp": 59716
+      },
+      "nova": {
+       "dps": 2205180,
+       "ehp": 95123
+      }
+     },
+     {
+      "slot": "Capacete",
+      "nome": "Freebooter Cap",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 165501,
+       "ehp": 69842
+      },
+      "nova": {
+       "dps": 2288610,
+       "ehp": 108844
+      }
+     },
+     {
+      "slot": "Luvas",
+      "nome": "Polished Bracers",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 169170,
+       "ehp": 79987
+      },
+      "nova": {
+       "dps": 2367694,
+       "ehp": 118588
+      }
+     }
+    ]
+   },
    "aviso": "Calculado antes das últimas correções da busca. A build foi conferida nas regras de agora; uma busca nova pode achar outra melhor. 2 builds por arma foram refeitas depois e ainda não entraram nesta disputa.",
    "calculadoEm": "2026-12-24"
   },
@@ -54522,6 +57277,204 @@
      "ehp": 147033
     }
    ],
+   "migracao": {
+    "fecha": true,
+    "pendente": [],
+    "conferencias": 23,
+    "farm": {
+     "dps": 73164,
+     "ehp": 46749
+    },
+    "nova": {
+     "dps": 67930,
+     "ehp": 29137
+    },
+    "fim": {
+     "dps": 1952539,
+     "ehp": 75847
+    },
+    "trocarDepois": 8,
+    "melhorDesde": 1,
+    "pontos": {
+     "sai": 109,
+     "entra": 109,
+     "voltam": 8
+    },
+    "vestir": [
+     "Amuleto",
+     "Cinto",
+     "Peitoral",
+     "Botas",
+     "Luvas",
+     "Capacete",
+     "Anel",
+     "Segundo anel",
+     "Arma",
+     "Mão secundária"
+    ],
+    "compras": [
+     {
+      "slot": "Arma",
+      "nome": "Dueling Wand",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "é a arma da build nova",
+      "soCom": null,
+      "farm": {
+       "dps": 73164,
+       "ehp": 46749
+      },
+      "nova": {
+       "dps": 167050,
+       "ehp": 29137
+      }
+     },
+     {
+      "slot": "Cinto",
+      "nome": "Mageblood",
+      "unico": "Mageblood",
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 88306,
+       "ehp": 69265
+      },
+      "nova": {
+       "dps": 229728,
+       "ehp": 52782
+      }
+     },
+     {
+      "slot": "Amuleto",
+      "nome": "Corona Amulet",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 88306,
+       "ehp": 71662
+      },
+      "nova": {
+       "dps": 384494,
+       "ehp": 60668
+      }
+     },
+     {
+      "slot": "Mão secundária",
+      "nome": "Tasalian Focus",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "é a arma da build nova",
+      "soCom": null,
+      "farm": {
+       "dps": 88306,
+       "ehp": 71662
+      },
+      "nova": {
+       "dps": 569997,
+       "ehp": 62687
+      }
+     },
+     {
+      "slot": "Anel",
+      "nome": "Grip of Kulemak",
+      "unico": "Grip of Kulemak",
+      "usarJa": false,
+      "motivo": "na build de farm perde defesa",
+      "soCom": null,
+      "farm": {
+       "dps": 88306,
+       "ehp": 71662
+      },
+      "nova": {
+       "dps": 981457,
+       "ehp": 53106
+      }
+     },
+     {
+      "slot": "Segundo anel",
+      "nome": "Kalandra's Touch",
+      "unico": "Kalandra's Touch",
+      "usarJa": false,
+      "motivo": "na build de farm perde defesa",
+      "soCom": null,
+      "farm": {
+       "dps": 88306,
+       "ehp": 71662
+      },
+      "nova": {
+       "dps": 1649105,
+       "ehp": 46065
+      }
+     },
+     {
+      "slot": "Peitoral",
+      "nome": "Loreweave",
+      "unico": "Loreweave",
+      "usarJa": false,
+      "motivo": "na build de farm faltaria atributo ou Espírito",
+      "soCom": null,
+      "farm": {
+       "dps": 88306,
+       "ehp": 71662
+      },
+      "nova": {
+       "dps": 1952539,
+       "ehp": 56840
+      }
+     },
+     {
+      "slot": "Capacete",
+      "nome": "Grinning Mask",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "na build de farm faltaria atributo ou Espírito",
+      "soCom": null,
+      "farm": {
+       "dps": 88306,
+       "ehp": 71662
+      },
+      "nova": {
+       "dps": 1952539,
+       "ehp": 75847
+      }
+     },
+     {
+      "slot": "Botas",
+      "nome": "Daggerfoot Shoes",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "na build de farm faltaria atributo ou Espírito",
+      "soCom": null,
+      "farm": {
+       "dps": 88306,
+       "ehp": 71662
+      },
+      "nova": {
+       "dps": 1952539,
+       "ehp": 91838
+      }
+     },
+     {
+      "slot": "Luvas",
+      "nome": "Secured Wraps",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "na build de farm faltaria atributo ou Espírito",
+      "soCom": null,
+      "farm": {
+       "dps": 88306,
+       "ehp": 71662
+      },
+      "nova": {
+       "dps": 1952539,
+       "ehp": 106395
+      }
+     }
+    ]
+   },
    "aviso": "Calculado antes das últimas correções da busca. A build foi conferida nas regras de agora; uma busca nova pode achar outra melhor. Uma build por arma foi refeita depois e ainda não entrou nesta disputa.",
    "calculadoEm": "2026-12-24"
   },
@@ -57721,6 +60674,221 @@
      "ehp": 101488
     }
    ],
+   "migracao": {
+    "fecha": true,
+    "pendente": [],
+    "conferencias": 23,
+    "farm": {
+     "dps": 123613,
+     "ehp": 34181
+    },
+    "nova": {
+     "dps": 128985,
+     "ehp": 25717
+    },
+    "fim": {
+     "dps": 681936,
+     "ehp": 64493
+    },
+    "trocarDepois": 3,
+    "melhorDesde": 1,
+    "pontos": {
+     "sai": 109,
+     "entra": 109,
+     "voltam": 7
+    },
+    "vestir": [
+     "Amuleto",
+     "Cinto",
+     "Peitoral",
+     "Botas",
+     "Luvas",
+     "Capacete",
+     "Anel",
+     "Segundo anel",
+     "Terceiro anel (Unfurled Finger)",
+     "Arma",
+     "Mão secundária"
+    ],
+    "compras": [
+     {
+      "slot": "Arma",
+      "nome": "Dueling Wand",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "é a arma da build nova",
+      "soCom": null,
+      "farm": {
+       "dps": 123613,
+       "ehp": 34181
+      },
+      "nova": {
+       "dps": 315880,
+       "ehp": 25717
+      }
+     },
+     {
+      "slot": "Cinto",
+      "nome": "Mageblood",
+      "unico": "Mageblood",
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 130242,
+       "ehp": 69102
+      },
+      "nova": {
+       "dps": 362470,
+       "ehp": 58023
+      }
+     },
+     {
+      "slot": "Amuleto",
+      "nome": "Corona Amulet",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 136267,
+       "ehp": 69340
+      },
+      "nova": {
+       "dps": 681936,
+       "ehp": 64493
+      }
+     },
+     {
+      "slot": "Mão secundária",
+      "nome": "Tasalian Focus",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "é a arma da build nova",
+      "soCom": null,
+      "farm": {
+       "dps": 136267,
+       "ehp": 69340
+      },
+      "nova": {
+       "dps": 1007626,
+       "ehp": 66315
+      }
+     },
+     {
+      "slot": "Anel",
+      "nome": "Grip of Kulemak",
+      "unico": "Grip of Kulemak",
+      "usarJa": false,
+      "motivo": "na build de farm perde defesa",
+      "soCom": null,
+      "farm": {
+       "dps": 136267,
+       "ehp": 69340
+      },
+      "nova": {
+       "dps": 1434693,
+       "ehp": 80482
+      }
+     },
+     {
+      "slot": "Terceiro anel (Unfurled Finger)",
+      "nome": "Biostatic Ring",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "na build de farm não muda nada",
+      "soCom": null,
+      "farm": {
+       "dps": 136267,
+       "ehp": 69340
+      },
+      "nova": {
+       "dps": 1655882,
+       "ehp": 89063
+      }
+     },
+     {
+      "slot": "Peitoral",
+      "nome": "Loreweave",
+      "unico": "Loreweave",
+      "usarJa": false,
+      "motivo": "na build de farm faltaria atributo ou Espírito",
+      "soCom": null,
+      "farm": {
+       "dps": 136267,
+       "ehp": 69340
+      },
+      "nova": {
+       "dps": 2347710,
+       "ehp": 74455
+      }
+     },
+     {
+      "slot": "Segundo anel",
+      "nome": "The Taming",
+      "unico": "The Taming",
+      "usarJa": false,
+      "motivo": "na build de farm perde defesa",
+      "soCom": null,
+      "farm": {
+       "dps": 136267,
+       "ehp": 69340
+      },
+      "nova": {
+       "dps": 2545070,
+       "ehp": 86931
+      }
+     },
+     {
+      "slot": "Capacete",
+      "nome": "Grinning Mask",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "na build de farm faltaria atributo ou Espírito",
+      "soCom": null,
+      "farm": {
+       "dps": 136267,
+       "ehp": 69340
+      },
+      "nova": {
+       "dps": 2649009,
+       "ehp": 101925
+      }
+     },
+     {
+      "slot": "Luvas",
+      "nome": "Secured Wraps",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "na build de farm faltaria atributo ou Espírito",
+      "soCom": null,
+      "farm": {
+       "dps": 136267,
+       "ehp": 69340
+      },
+      "nova": {
+       "dps": 2748959,
+       "ehp": 113711
+      }
+     },
+     {
+      "slot": "Botas",
+      "nome": "Daggerfoot Shoes",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "na build de farm faltaria atributo ou Espírito",
+      "soCom": null,
+      "farm": {
+       "dps": 136267,
+       "ehp": 69340
+      },
+      "nova": {
+       "dps": 2748959,
+       "ehp": 143606
+      }
+     }
+    ]
+   },
    "aviso": "Calculado antes das últimas correções da busca. A build foi conferida nas regras de agora; uma busca nova pode achar outra melhor.",
    "calculadoEm": "2026-12-24"
   },
@@ -60894,6 +64062,187 @@
      "ehp": 92882
     }
    ],
+   "migracao": {
+    "fecha": true,
+    "pendente": [],
+    "conferencias": 20,
+    "farm": {
+     "dps": 132296,
+     "ehp": 31640
+    },
+    "nova": {
+     "dps": 113132,
+     "ehp": 25486
+    },
+    "fim": {
+     "dps": 650350,
+     "ehp": 28909
+    },
+    "trocarDepois": 2,
+    "melhorDesde": 1,
+    "pontos": {
+     "sai": 112,
+     "entra": 112,
+     "voltam": 41
+    },
+    "vestir": [
+     "Amuleto",
+     "Cinto",
+     "Peitoral",
+     "Botas",
+     "Luvas",
+     "Capacete",
+     "Anel",
+     "Segundo anel",
+     "Arma"
+    ],
+    "compras": [
+     {
+      "slot": "Arma",
+      "nome": "Ravenous Staff",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "é a arma da build nova",
+      "soCom": null,
+      "farm": {
+       "dps": 132296,
+       "ehp": 31640
+      },
+      "nova": {
+       "dps": 368431,
+       "ehp": 25486
+      }
+     },
+     {
+      "slot": "Amuleto",
+      "nome": "Corona Amulet",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "na build de farm faltaria atributo ou Espírito",
+      "soCom": null,
+      "farm": {
+       "dps": 132296,
+       "ehp": 31640
+      },
+      "nova": {
+       "dps": 650350,
+       "ehp": 28909
+      }
+     },
+     {
+      "slot": "Peitoral",
+      "nome": "Perfidy",
+      "unico": "Perfidy",
+      "usarJa": false,
+      "motivo": "na build de farm faltaria atributo ou Espírito",
+      "soCom": null,
+      "farm": {
+       "dps": 132296,
+       "ehp": 31640
+      },
+      "nova": {
+       "dps": 705985,
+       "ehp": 48129
+      }
+     },
+     {
+      "slot": "Cinto",
+      "nome": "Mageblood",
+      "unico": "Mageblood",
+      "usarJa": false,
+      "motivo": "na build de farm faltaria atributo ou Espírito",
+      "soCom": null,
+      "farm": {
+       "dps": 132296,
+       "ehp": 31640
+      },
+      "nova": {
+       "dps": 1005736,
+       "ehp": 54536
+      }
+     },
+     {
+      "slot": "Segundo anel",
+      "nome": "Grip of Kulemak",
+      "unico": "Grip of Kulemak",
+      "usarJa": false,
+      "motivo": "na build de farm faltaria atributo ou Espírito",
+      "soCom": null,
+      "farm": {
+       "dps": 132296,
+       "ehp": 31640
+      },
+      "nova": {
+       "dps": 1385025,
+       "ehp": 47891
+      }
+     },
+     {
+      "slot": "Anel",
+      "nome": "Biostatic Ring",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "na build de farm faltaria atributo ou Espírito",
+      "soCom": null,
+      "farm": {
+       "dps": 132296,
+       "ehp": 31640
+      },
+      "nova": {
+       "dps": 1505087,
+       "ehp": 51054
+      }
+     },
+     {
+      "slot": "Capacete",
+      "nome": "Gladiatorial Helm",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "na build de farm faltaria atributo ou Espírito",
+      "soCom": null,
+      "farm": {
+       "dps": 132296,
+       "ehp": 31640
+      },
+      "nova": {
+       "dps": 1558316,
+       "ehp": 56689
+      }
+     },
+     {
+      "slot": "Botas",
+      "nome": "Blacksteel Sabatons",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "na build de farm faltaria atributo ou Espírito",
+      "soCom": null,
+      "farm": {
+       "dps": 132296,
+       "ehp": 31640
+      },
+      "nova": {
+       "dps": 1558316,
+       "ehp": 64112
+      }
+     },
+     {
+      "slot": "Luvas",
+      "nome": "Maligaro's Virtuosity",
+      "unico": "Maligaro's Virtuosity",
+      "usarJa": false,
+      "motivo": "na build de farm faltaria atributo ou Espírito",
+      "soCom": null,
+      "farm": {
+       "dps": 132296,
+       "ehp": 31640
+      },
+      "nova": {
+       "dps": 1999553,
+       "ehp": 55959
+      }
+     }
+    ]
+   },
    "aviso": "Calculado antes das últimas correções da busca. A build foi conferida nas regras de agora; uma busca nova pode achar outra melhor. 4 builds por arma foram refeitas depois e ainda não entraram nesta disputa.",
    "calculadoEm": "2026-12-24"
   },
@@ -63839,6 +67188,204 @@
      "ehp": 172337
     }
    ],
+   "migracao": {
+    "fecha": true,
+    "pendente": [],
+    "conferencias": 19,
+    "farm": {
+     "dps": 118534,
+     "ehp": 34737
+    },
+    "nova": {
+     "dps": 94851,
+     "ehp": 24087
+    },
+    "fim": {
+     "dps": 344423,
+     "ehp": 37831
+    },
+    "trocarDepois": 2,
+    "melhorDesde": 1,
+    "pontos": {
+     "sai": 113,
+     "entra": 113,
+     "voltam": 0
+    },
+    "vestir": [
+     "Amuleto",
+     "Cinto",
+     "Peitoral",
+     "Botas",
+     "Luvas",
+     "Capacete",
+     "Anel",
+     "Segundo anel",
+     "Arma",
+     "Mão secundária"
+    ],
+    "compras": [
+     {
+      "slot": "Arma",
+      "nome": "Dueling Wand",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "é a arma da build nova",
+      "soCom": null,
+      "farm": {
+       "dps": 118534,
+       "ehp": 34737
+      },
+      "nova": {
+       "dps": 234724,
+       "ehp": 24087
+      }
+     },
+     {
+      "slot": "Cinto",
+      "nome": "Mageblood",
+      "unico": "Mageblood",
+      "usarJa": false,
+      "motivo": "na build de farm faltaria atributo ou Espírito",
+      "soCom": null,
+      "farm": {
+       "dps": 118534,
+       "ehp": 34737
+      },
+      "nova": {
+       "dps": 344423,
+       "ehp": 37831
+      }
+     },
+     {
+      "slot": "Amuleto",
+      "nome": "Corona Amulet",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "na build de farm faltaria atributo ou Espírito",
+      "soCom": null,
+      "farm": {
+       "dps": 118534,
+       "ehp": 34737
+      },
+      "nova": {
+       "dps": 585591,
+       "ehp": 43426
+      }
+     },
+     {
+      "slot": "Anel",
+      "nome": "Grip of Kulemak",
+      "unico": "Grip of Kulemak",
+      "usarJa": false,
+      "motivo": "na build de farm faltaria atributo ou Espírito",
+      "soCom": null,
+      "farm": {
+       "dps": 118534,
+       "ehp": 34737
+      },
+      "nova": {
+       "dps": 795487,
+       "ehp": 51971
+      }
+     },
+     {
+      "slot": "Peitoral",
+      "nome": "Loreweave",
+      "unico": "Loreweave",
+      "usarJa": false,
+      "motivo": "na build de farm faltaria atributo ou Espírito",
+      "soCom": null,
+      "farm": {
+       "dps": 118534,
+       "ehp": 34737
+      },
+      "nova": {
+       "dps": 1088956,
+       "ehp": 59896
+      }
+     },
+     {
+      "slot": "Mão secundária",
+      "nome": "Tasalian Focus",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "é a arma da build nova",
+      "soCom": null,
+      "farm": {
+       "dps": 118534,
+       "ehp": 34737
+      },
+      "nova": {
+       "dps": 1386428,
+       "ehp": 73650
+      }
+     },
+     {
+      "slot": "Botas",
+      "nome": "Daggerfoot Shoes",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "na build de farm faltaria atributo ou Espírito",
+      "soCom": null,
+      "farm": {
+       "dps": 118534,
+       "ehp": 34737
+      },
+      "nova": {
+       "dps": 1386428,
+       "ehp": 92393
+      }
+     },
+     {
+      "slot": "Luvas",
+      "nome": "Secured Wraps",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "na build de farm faltaria atributo ou Espírito",
+      "soCom": null,
+      "farm": {
+       "dps": 118534,
+       "ehp": 34737
+      },
+      "nova": {
+       "dps": 1439683,
+       "ehp": 99362
+      }
+     },
+     {
+      "slot": "Segundo anel",
+      "nome": "The Taming",
+      "unico": "The Taming",
+      "usarJa": false,
+      "motivo": "na build de farm faltaria atributo ou Espírito",
+      "soCom": null,
+      "farm": {
+       "dps": 118534,
+       "ehp": 34737
+      },
+      "nova": {
+       "dps": 1561035,
+       "ehp": 100653
+      }
+     },
+     {
+      "slot": "Capacete",
+      "nome": "Atsak's Sight",
+      "unico": "Atsak's Sight",
+      "usarJa": false,
+      "motivo": "na build de farm faltaria atributo ou Espírito",
+      "soCom": null,
+      "farm": {
+       "dps": 118534,
+       "ehp": 34737
+      },
+      "nova": {
+       "dps": 2042787,
+       "ehp": 89986
+      }
+     }
+    ]
+   },
    "aviso": "Calculado antes das últimas correções da busca. A build foi conferida nas regras de agora; uma busca nova pode achar outra melhor. 2 builds por arma foram refeitas depois e ainda não entraram nesta disputa.",
    "calculadoEm": "2026-12-24"
   },
@@ -72617,6 +76164,204 @@
      "ehp": 155879
     }
    ],
+   "migracao": {
+    "fecha": true,
+    "pendente": [],
+    "conferencias": 19,
+    "farm": {
+     "dps": 180870,
+     "ehp": 29878
+    },
+    "nova": {
+     "dps": 140307,
+     "ehp": 25144
+    },
+    "fim": {
+     "dps": 610461,
+     "ehp": 43378
+    },
+    "trocarDepois": 2,
+    "melhorDesde": 1,
+    "pontos": {
+     "sai": 113,
+     "entra": 113,
+     "voltam": 37
+    },
+    "vestir": [
+     "Amuleto",
+     "Cinto",
+     "Peitoral",
+     "Botas",
+     "Luvas",
+     "Capacete",
+     "Anel",
+     "Segundo anel",
+     "Arma",
+     "Mão secundária"
+    ],
+    "compras": [
+     {
+      "slot": "Arma",
+      "nome": "Dueling Wand",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "é a arma da build nova",
+      "soCom": null,
+      "farm": {
+       "dps": 180870,
+       "ehp": 29878
+      },
+      "nova": {
+       "dps": 431724,
+       "ehp": 25144
+      }
+     },
+     {
+      "slot": "Cinto",
+      "nome": "Mageblood",
+      "unico": "Mageblood",
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 247760,
+       "ehp": 47685
+      },
+      "nova": {
+       "dps": 610461,
+       "ehp": 43378
+      }
+     },
+     {
+      "slot": "Amuleto",
+      "nome": "Corona Amulet",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 408285,
+       "ehp": 53878
+      },
+      "nova": {
+       "dps": 1017777,
+       "ehp": 51064
+      }
+     },
+     {
+      "slot": "Mão secundária",
+      "nome": "Tasalian Focus",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "é a arma da build nova",
+      "soCom": null,
+      "farm": {
+       "dps": 408285,
+       "ehp": 53878
+      },
+      "nova": {
+       "dps": 1501319,
+       "ehp": 52563
+      }
+     },
+     {
+      "slot": "Anel",
+      "nome": "Grip of Kulemak",
+      "unico": "Grip of Kulemak",
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 467300,
+       "ehp": 62867
+      },
+      "nova": {
+       "dps": 1728561,
+       "ehp": 63128
+      }
+     },
+     {
+      "slot": "Peitoral",
+      "nome": "Loreweave",
+      "unico": "Loreweave",
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 583594,
+       "ehp": 72286
+      },
+      "nova": {
+       "dps": 2172498,
+       "ehp": 69408
+      }
+     },
+     {
+      "slot": "Capacete",
+      "nome": "Atsak's Sight",
+      "unico": "Atsak's Sight",
+      "usarJa": false,
+      "motivo": "na build de farm perde defesa",
+      "soCom": null,
+      "farm": {
+       "dps": 583594,
+       "ehp": 72286
+      },
+      "nova": {
+       "dps": 3002205,
+       "ehp": 62546
+      }
+     },
+     {
+      "slot": "Segundo anel",
+      "nome": "Biostatic Ring",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 645457,
+       "ehp": 80844
+      },
+      "nova": {
+       "dps": 3346329,
+       "ehp": 69782
+      }
+     },
+     {
+      "slot": "Botas",
+      "nome": "Daggerfoot Shoes",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 645457,
+       "ehp": 100361
+      },
+      "nova": {
+       "dps": 3346329,
+       "ehp": 87819
+      }
+     },
+     {
+      "slot": "Luvas",
+      "nome": "Secured Wraps",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 670214,
+       "ehp": 103018
+      },
+      "nova": {
+       "dps": 3505284,
+       "ehp": 97449
+      }
+     }
+    ]
+   },
    "aviso": "Calculado antes das últimas correções da busca. A build foi conferida nas regras de agora; uma busca nova pode achar outra melhor.",
    "calculadoEm": "2026-12-24"
   },
@@ -75828,6 +79573,204 @@
      "ehp": 97027
     }
    ],
+   "migracao": {
+    "fecha": true,
+    "pendente": [],
+    "conferencias": 17,
+    "farm": {
+     "dps": 172608,
+     "ehp": 31624
+    },
+    "nova": {
+     "dps": 106494,
+     "ehp": 32411
+    },
+    "fim": {
+     "dps": 237336,
+     "ehp": 34070
+    },
+    "trocarDepois": 1,
+    "melhorDesde": 1,
+    "pontos": {
+     "sai": 115,
+     "entra": 115,
+     "voltam": 19
+    },
+    "vestir": [
+     "Amuleto",
+     "Cinto",
+     "Peitoral",
+     "Botas",
+     "Luvas",
+     "Capacete",
+     "Anel",
+     "Segundo anel",
+     "Arma",
+     "Mão secundária"
+    ],
+    "compras": [
+     {
+      "slot": "Arma",
+      "nome": "Dueling Wand",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "é a arma da build nova",
+      "soCom": null,
+      "farm": {
+       "dps": 172608,
+       "ehp": 31624
+      },
+      "nova": {
+       "dps": 237336,
+       "ehp": 34070
+      }
+     },
+     {
+      "slot": "Amuleto",
+      "nome": "Corona Amulet",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "na build de farm perde defesa",
+      "soCom": null,
+      "farm": {
+       "dps": 172608,
+       "ehp": 31624
+      },
+      "nova": {
+       "dps": 527036,
+       "ehp": 32800
+      }
+     },
+     {
+      "slot": "Cinto",
+      "nome": "Mageblood",
+      "unico": "Mageblood",
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 183980,
+       "ehp": 64575
+      },
+      "nova": {
+       "dps": 708739,
+       "ehp": 64368
+      }
+     },
+     {
+      "slot": "Mão secundária",
+      "nome": "Tasalian Focus",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "é a arma da build nova",
+      "soCom": null,
+      "farm": {
+       "dps": 183980,
+       "ehp": 64575
+      },
+      "nova": {
+       "dps": 984597,
+       "ehp": 67043
+      }
+     },
+     {
+      "slot": "Peitoral",
+      "nome": "Loreweave",
+      "unico": "Loreweave",
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 212842,
+       "ehp": 63934
+      },
+      "nova": {
+       "dps": 1169460,
+       "ehp": 71696
+      }
+     },
+     {
+      "slot": "Anel",
+      "nome": "Grip of Kulemak",
+      "unico": "Grip of Kulemak",
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 223461,
+       "ehp": 85729
+      },
+      "nova": {
+       "dps": 1314866,
+       "ehp": 94694
+      }
+     },
+     {
+      "slot": "Segundo anel",
+      "nome": "Kalandra's Touch",
+      "unico": "Kalandra's Touch",
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 235959,
+       "ehp": 94138
+      },
+      "nova": {
+       "dps": 1470469,
+       "ehp": 111426
+      }
+     },
+     {
+      "slot": "Capacete",
+      "nome": "Scold's Bridle",
+      "unico": "Scold's Bridle",
+      "usarJa": false,
+      "motivo": "na build de farm perde defesa",
+      "soCom": null,
+      "farm": {
+       "dps": 235959,
+       "ehp": 94138
+      },
+      "nova": {
+       "dps": 1757917,
+       "ehp": 95980
+      }
+     },
+     {
+      "slot": "Luvas",
+      "nome": "Secured Wraps",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "na build de farm perde defesa",
+      "soCom": null,
+      "farm": {
+       "dps": 235959,
+       "ehp": 94138
+      },
+      "nova": {
+       "dps": 1866298,
+       "ehp": 103285
+      }
+     },
+     {
+      "slot": "Botas",
+      "nome": "Daggerfoot Shoes",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 235959,
+       "ehp": 105380
+      },
+      "nova": {
+       "dps": 1866298,
+       "ehp": 128763
+      }
+     }
+    ]
+   },
    "aviso": "Calculado antes das últimas correções da busca. A build foi conferida nas regras de agora; uma busca nova pode achar outra melhor.",
    "calculadoEm": "2026-12-24"
   },
@@ -81770,6 +85713,204 @@
      "ehp": 97177
     }
    ],
+   "migracao": {
+    "fecha": true,
+    "pendente": [],
+    "conferencias": 19,
+    "farm": {
+     "dps": 183049,
+     "ehp": 26154
+    },
+    "nova": {
+     "dps": 122942,
+     "ehp": 32612
+    },
+    "fim": {
+     "dps": 300869,
+     "ehp": 34289
+    },
+    "trocarDepois": 1,
+    "melhorDesde": 1,
+    "pontos": {
+     "sai": 113,
+     "entra": 113,
+     "voltam": 48
+    },
+    "vestir": [
+     "Amuleto",
+     "Cinto",
+     "Peitoral",
+     "Botas",
+     "Luvas",
+     "Capacete",
+     "Anel",
+     "Segundo anel",
+     "Arma",
+     "Mão secundária"
+    ],
+    "compras": [
+     {
+      "slot": "Arma",
+      "nome": "Dueling Wand",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "é a arma da build nova",
+      "soCom": null,
+      "farm": {
+       "dps": 183049,
+       "ehp": 26154
+      },
+      "nova": {
+       "dps": 300869,
+       "ehp": 34289
+      }
+     },
+     {
+      "slot": "Amuleto",
+      "nome": "Corona Amulet",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 303969,
+       "ehp": 29064
+      },
+      "nova": {
+       "dps": 509662,
+       "ehp": 37928
+      }
+     },
+     {
+      "slot": "Mão secundária",
+      "nome": "Tasalian Focus",
+      "unico": null,
+      "usarJa": false,
+      "motivo": "é a arma da build nova",
+      "soCom": null,
+      "farm": {
+       "dps": 303969,
+       "ehp": 29064
+      },
+      "nova": {
+       "dps": 749122,
+       "ehp": 39798
+      }
+     },
+     {
+      "slot": "Cinto",
+      "nome": "Mageblood",
+      "unico": "Mageblood",
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 409546,
+       "ehp": 28561
+      },
+      "nova": {
+       "dps": 997166,
+       "ehp": 42193
+      }
+     },
+     {
+      "slot": "Anel",
+      "nome": "Grip of Kulemak",
+      "unico": "Grip of Kulemak",
+      "usarJa": false,
+      "motivo": "na build de farm perde defesa",
+      "soCom": null,
+      "farm": {
+       "dps": 409546,
+       "ehp": 28561
+      },
+      "nova": {
+       "dps": 1565256,
+       "ehp": 38415
+      }
+     },
+     {
+      "slot": "Segundo anel",
+      "nome": "Kalandra's Touch",
+      "unico": "Kalandra's Touch",
+      "usarJa": false,
+      "motivo": "na build de farm perde defesa",
+      "soCom": null,
+      "farm": {
+       "dps": 409546,
+       "ehp": 28561
+      },
+      "nova": {
+       "dps": 2713122,
+       "ehp": 31106
+      }
+     },
+     {
+      "slot": "Peitoral",
+      "nome": "Morior Invictus",
+      "unico": "Morior Invictus",
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 409546,
+       "ehp": 40403
+      },
+      "nova": {
+       "dps": 2713122,
+       "ehp": 54357
+      }
+     },
+     {
+      "slot": "Capacete",
+      "nome": "Cryptic Crown",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 409546,
+       "ehp": 53053
+      },
+      "nova": {
+       "dps": 2713122,
+       "ehp": 71477
+      }
+     },
+     {
+      "slot": "Botas",
+      "nome": "Cryptic Leggings",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 409546,
+       "ehp": 63479
+      },
+      "nova": {
+       "dps": 2713122,
+       "ehp": 89469
+      }
+     },
+     {
+      "slot": "Luvas",
+      "nome": "Adherent Cuffs",
+      "unico": null,
+      "usarJa": true,
+      "motivo": null,
+      "soCom": null,
+      "farm": {
+       "dps": 409546,
+       "ehp": 73083
+      },
+      "nova": {
+       "dps": 2713122,
+       "ehp": 104333
+      }
+     }
+    ]
+   },
    "aviso": "Calculado antes das últimas correções da busca. A build foi conferida nas regras de agora; uma busca nova pode achar outra melhor.",
    "calculadoEm": "2026-12-24"
   },

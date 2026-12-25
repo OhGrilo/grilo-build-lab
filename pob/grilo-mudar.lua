@@ -47,7 +47,7 @@ end
 local function resumo(o)
   o = o or calcular(nil)
   return { det = detalhes(o), dps = dps(o), ehp = ehp(o), vida = o.Life, es = o.EnergyShield, armadura = o.Armour, evasao = o.Evasion, espirito = o.Spirit, espiritoLivre = o.SpiritUnreserved,
-    fogo = o.FireResist, frio = o.ColdResist, raio = o.LightningResist, caos = o.ChaosResist, forca = o.Str, destreza = o.Dex, inteligencia = o.Int, falta = X.faltaAtributos(o) }
+    fogo = o.FireResist, frio = o.ColdResist, raio = o.LightningResist, caos = o.ChaosResist, forca = o.Str, destreza = o.Dex, inteligencia = o.Int, falta = X.faltaAtributos(o), nota = nota(o) }
 end
 -- O papel de cada habilidade na build: sai dos textos das gemas e dos itens, não só do dano.
 local function papel(i, gr, g, principal, dano)
@@ -295,6 +295,27 @@ function M.refino(pedido, saida)
   if math.abs(v - e.nota) > 1e-6 then log("a build não chegou igual", v, e.nota, dps(calcular(nil)), ehp(calcular(nil))) X.gravar(saida, { falhou = true }) return end
   X.gravar(saida, { melhora = refinar({}, e.pontos, true, pedido.tanto, nil, e.inicial) })
 end
+-- Gema solta que pede mais atributo do que o personagem tem já está desligada no jogo (ex.: uma marca guardada no nível 20). Sem isto, o app gastava
+-- pontos da árvore para ligá-la e o personagem piorava. Só sai da conta se não muda nenhum número de hoje; a pessoa é avisada.
+function M.desligadas(principal)
+  local l = {}
+  local o = calcular(nil)
+  for i, gr in ipairs(build.skillsTab.socketGroupList) do if gr ~= principal and gr.enabled ~= false and not gr.source then for _, g in ipairs(gr.gemList or {}) do
+    if g.gemData and g.enabled ~= false and not g.gemData.grantedEffect.support then
+      for _, a in ipairs({ { "Str", "reqStr" }, { "Dex", "reqDex" }, { "Int", "reqInt" } }) do
+        local pede = g[a[2]] or 0
+        if g.enabled ~= false and pede > (o[a[1]] or 0) then
+          g.enabled = false build.skillsTab:ProcessSocketGroup(gr) reconstruir()
+          local n = calcular(nil)
+          if math.abs(dps(n) - dps(o)) <= 1e-6 * max(1, dps(o)) and math.abs(ehp(n) - ehp(o)) <= 1e-6 * max(1, ehp(o)) and math.abs((n[a[1]] or 0) - (o[a[1]] or 0)) < 0.01 then
+            l[#l + 1] = { gema = g.gemData.name, atributo = a[1], pede = pede, tem = o[a[1]] or 0 } log("já desligada no jogo", g.gemData.name, pede, o[a[1]])
+          else g.enabled = true build.skillsTab:ProcessSocketGroup(gr) reconstruir() end
+        end
+      end
+    end
+  end end end
+  return l
+end
 function M.mudar(arq, pedido, saida)
   pedido = X.ler(pedido)
   if pedido.refino then return M.refino(pedido, saida) end
@@ -326,9 +347,10 @@ function M.mudar(arq, pedido, saida)
   local mesmaAsc = pedido.asc == velhaAsc
   local soItens = pedido.foco == "itens" -- melhorar a build atual: itens e joias primeiro, a ascensão fica
   local ascFica = mesmaAsc and (mesmaGema or soItens)
-  if soItens then X.danoPrimeiro() end -- quem já joga a build quer dano primeiro; resistências e vida efetiva vêm depois
+  if soItens then res.desligadas = M.desligadas(grVelho) if #res.desligadas > 0 then reconstruir() end end
+  if soItens then X.danoPrimeiro() res.antes = resumo(nil) end -- quem já joga a build quer dano primeiro; resistências e vida efetiva vêm depois
   res.mesmaGema, res.mesmaAsc = mesmaGema and true or false, mesmaAsc
-  if soItens and mesmaGema and not pedido.soApice and not pedido.partes and not pedido.soPlano then X.procurar({ res = res, L = L, SLOTS = pedido.espacos or SLOTS, itemNoSlot = itemNoSlot, faltaRes = faltaRes }) end -- "quero trocar esta peça": medido na build como ela está
+  if soItens and mesmaGema and not pedido.soApice and not pedido.partes and not pedido.soPlano and not pedido.so then X.procurar({ res = res, L = L, SLOTS = pedido.espacos or SLOTS, itemNoSlot = itemNoSlot, faltaRes = faltaRes }) end -- "quero trocar esta peça": medido na build como ela está
   -- Chaos Inoculation (vida 1): quem já usa mantém, com equipamento de escudo. Para quem não usa, o servidor pede um segundo
   -- cálculo com o pacote inteiro (querCI), porque o keystone sozinho nunca compensa.
   local tinhaCI = build.calcsTab.mainOutput.ChaosInoculation and true or false
@@ -525,6 +547,12 @@ function M.mudar(arq, pedido, saida)
   else res.arvoreModo = "refazer" end
   etapa("Árvore")
   end
+  if soItens and pedido.so then -- um caminho sozinho, para comparar com os outros: só gemas ou só árvore
+    if pedido.so == "gemas" then sup = escolherSuportes() else fazArvore() end
+    local c = resumo(nil) c.suportesAntes, c.suportesDepois = nomes(antesSup), nomes(suportesDe(X.grupo()))
+    if pedido.so ~= "gemas" then c.antes, c.depois, c.ordem = comum0, (nos()), ordem end
+    X.gravar(saida, { caminho = c }) return
+  end
   if not soItens then fazArvore() end
 
   -- 5) itens: troca só o que melhora, com únicos dentro do investimento
@@ -623,9 +651,12 @@ function M.mudar(arq, pedido, saida)
   end
 
   do -- os nós "Atributo" cobrem de novo o que os itens e as gemas pedem
-    local guarda, v0 = build.spec:CreateUndoState(), nota(calcular(nil))
+    local o1 = calcular(nil) local guarda, v0, f1, d1, e1 = build.spec:CreateUndoState(), nota(o1), X.faltaAtributos(o1), dps(o1), ehp(o1)
     X.acertar()
-    if nota(calcular(nil)) < v0 then build.spec:RestoreUndoState(guarda) build.spec:BuildAllDependsAndPaths() reconstruir() end
+    local o2 = calcular(nil)
+    -- o que já faltava antes das trocas não é culpa delas: não se paga com dano e defesa para cobrir
+    local aToa = soItens and f1 <= falta0 + 0.01 and dps(o2) <= d1 and ehp(o2) <= e1
+    if aToa or nota(o2) < v0 then build.spec:RestoreUndoState(guarda) build.spec:BuildAllDependsAndPaths() reconstruir() end
   end
   etapa("Itens")
   X.joias({ res = res, original = original, trocados = trocados, precos = precos, porItem = porItem, L = L, mesmaGema = mesmaGema, faltaRes = faltaRes, fichaItem = fichaItem, daKeystone = daKeystone })
