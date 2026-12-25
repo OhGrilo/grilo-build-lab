@@ -157,6 +157,14 @@ end
 O.posicoes = posicoes
 local function ficha(i) return i and { nome = i.title or i.name, base = i.baseName, raridade = i.rarity, tipo = i.type, sub = i.base and i.base.subType, linhas = linhasTodas(i), semEfeito = semEfeito(i), nivel = i.requirements and i.requirements.level or 0 } or nil end
 local function concede(it) local t = {} for _, g in ipairs(it and it.grantedSkills or {}) do local ge = data.skills[g.skillId] t[#t + 1] = ge and ge.name or tostring(g.skillId) end return t end
+-- Habilidades que o par de armas dá (Parry, por exemplo): dependem das duas mãos juntas, e o texto da peça sozinho não basta.
+local function doPar(s, it)
+  local lado, resto = s:match("^Weapon ([12])(.*)$") if not lado then return {} end
+  local outra = H.itemNoSlot("Weapon " .. (lado == "1" and "2" or "1") .. resto)
+  local a, b if lado == "1" then a, b = itemLib.getDefaultSkills(it, outra) else a, b = itemLib.getDefaultSkills(outra, it) end
+  local t = {} for _, l in ipairs({ a or {}, b or {} }) do for _, g in ipairs(l) do if g and g.name then t[g.name] = true end end end
+  return t
+end
 local function pontosDaPeca(it) local t = {} for _, l in ipairs(linhasTodas(it)) do if l:find("^Allocates ") then t[#t + 1] = l end end return t end
 
 -- Tudo o que a build usa, com o texto: serve para saber quem cria e quem gasta cada recurso (inclusive nos outros conjuntos de armas).
@@ -189,7 +197,8 @@ local function medirEm(it, s, real)
   local lim = limiteDe(it)
   if lim then local n = 1 for s2, x in pairs(O.original) do if s2 ~= s and x and (x.title or "") == (it.title or "") then n = n + 1 end end if n > lim then r.limite = { copias = n, maximo = lim } end end
   -- o que sai junto com a peça antiga
-  r.perdeHabilidades = {} do local tem = {} for _, n in ipairs(concede(it)) do tem[n] = true end for _, n in ipairs(concede(atual)) do if not tem[n] then r.perdeHabilidades[#r.perdeHabilidades + 1] = n end end end
+  r.perdeHabilidades = {} do local tem = {} for _, n in ipairs(concede(it)) do tem[n] = true end for _, n in ipairs(concede(atual)) do if not tem[n] then r.perdeHabilidades[#r.perdeHabilidades + 1] = n tem[n] = true end end
+    local fica = doPar(s, it) for n in pairs(doPar(s, atual)) do if not fica[n] and not tem[n] then r.perdeDoPar = r.perdeDoPar or {} r.perdeDoPar[#r.perdeDoPar + 1] = n end end if r.perdeDoPar then table.sort(r.perdeDoPar) end end
   local k0, k1 = atual and H.daKeystone(atual), H.daKeystone(it)
   if k0 ~= k1 then r.perdeKeystone, r.ganhaKeystone = k0, k1 end
   r.perdePontos = {} do local tem = {} for _, l in ipairs(pontosDaPeca(it)) do tem[l] = true end for _, l in ipairs(pontosDaPeca(atual)) do if not tem[l] then r.perdePontos[#r.perdePontos + 1] = l end end end

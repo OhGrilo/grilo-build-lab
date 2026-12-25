@@ -69,7 +69,7 @@ Conferido em 22 de dezembro de 2026, relendo as mensagens desde 18 de dezembro. 
 - Peça que quebra a build vai para "Comprar e guardar" ou "A testar". Testes: `testar-ofertas.js` e `testar-ofertas-mercado.mjs`.
 - "Melhorar" compara cinco caminhos e pode mandar ficar como está. Teste: `testar-combinar.js`.
 - Rota da campanha ao endgame nas 21 ascensões que trocam de build. Teste: `testar-migracao.js`.
-- Defeito aberto: o cartão Máximo tirou o roubo de vida da build sem avisar. Ver a seção 2A do relatório.
+- Corrigido em 25/12: peça que tira o roubo de vida de quem paga com vida, ou o Parry que a build usa, vai para "A testar". Teste: `testar-ofertas.js`. Ver a seção 2A do relatório.
 - Retirado pelo dono em 25/12: limite de valor e atualização por item no custo-benefício. Não fazer sem novo pedido.
 - Falta autorização para refazer as 24 buscas que descartaram uma build mais forte.
 
@@ -83,5 +83,5 @@ Conferido em 22 de dezembro de 2026, relendo as mensagens desde 18 de dezembro. 
 ## Ordem que falta
 
 1. Conferir no jogo o filtro de drops e a janelinha do Ctrl+C (publicados na 0.3.4).
-2. Corrigir o que a primeira busca real mostrou, refazer as 24 buscas e publicar, quando o dono mandar.
+2. Repetir a busca real com a correção, resolver os outros três pontos que ela mostrou, refazer as 24 buscas e publicar, quando o dono mandar.
 3. Depois, itens 11 e 12.

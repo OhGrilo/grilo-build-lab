@@ -7,7 +7,7 @@ Cada item traz uma de quatro marcas: **comprovado** (rodou no programa, com test
 ## 1. Veredito
 
 - O botão "Achar as três melhores compras" funciona do clique até os cartões, com raros e únicos na mesma disputa. **Comprovado no mercado real em uma busca do dono** (seção 2A); os casos difíceis seguem simulados.
-- **Essa busca real também mostrou um defeito aberto:** o cartão Máximo recomendou uma espada que tira o roubo de vida da build sem avisar. A Grinding Gear Games não autoriza consulta por programa; por isso o app só consulta no clique do jogador.
+- **Essa busca real mostrou um defeito, já corrigido:** o cartão Máximo recomendou uma espada que tira o roubo de vida e o Parry da build sem avisar. A Grinding Gear Games não autoriza consulta por programa; por isso o app só consulta no clique do jogador.
 - "Melhorar" agora compara ficar como está, só itens, só gemas, só árvore e tudo junto. Também sabe dizer "fique como está". **Comprovado** em cinco personagens reais.
 - As 21 ascensões que trocam de build entre campanha e endgame ganharam uma rota calculada. **Comprovado na conta**, nunca dentro do jogo.
 - 24 buscas antigas descartaram uma build mais forte. A regra está corrigida, mas os resultados publicados continuam os antigos. **Depende de autorização.**
@@ -75,8 +75,13 @@ Foram 280 anúncios medidos e 55 que servem, 6 deles em moeda sem cotação. Fic
 
 **O que funcionou.** Os três cartões trouxeram peças diferentes, com preço, vendedor e substituta. Luvas que baixariam a resistência foram para "Comprar e guardar", e a espada que desligaria Golem Hunger por falta de 21 de Destreza também. O mesmo Mageblood foi de -8,8% a +84,3% conforme o exemplar.
 
-**O que esta busca mostrou de ruim. Nada disto foi corrigido.**
-1. **O cartão Máximo tira o roubo de vida da build sem dizer.** Golem Hunger dá "Leeches 8.19% of Physical Damage as Life" e a habilidade Parry; Wrath Scalpel não tem nenhum dos dois. O cartão só avisa que o gasto de vida aumenta (faltam 189,8 por segundo hoje, faltariam 305,5). Na tabela de itens, o próprio app diz que essa linha de roubo de vida "fica, porque a build usa". As duas telas se contradizem. Até a correção, essa oferta deveria ser lida como "A testar".
+**O que esta busca mostrou de ruim.** O item 1 foi corrigido; os outros três, não.
+1. **O cartão Máximo tirava o roubo de vida e o Parry sem dizer. Corrigido no mesmo dia.** Golem Hunger dá "Leeches 8.19% of Physical Damage as Life" e Parry; Wrath Scalpel não tem nenhum dos dois, e o cartão só avisava que o gasto de vida aumenta.
+   - **Causa do roubo de vida:** a regra existia, mas tratava o ponto de "8.19%" como fim de frase. O mesmo erro valia para os outros recursos com número quebrado.
+   - **Causa do Parry:** ele depende do par de armas, e o app só olhava o texto da peça. A conta agora compara o que o par dá antes e depois. Nesta build, Ancestral Advantage e Greentusk usam o Parry.
+   - **Regra nova:** perder o roubo de vida de quem paga habilidade com vida, ou o Parry que a build usa, manda a peça para "A testar". Quem não paga com vida, ou não usa o Parry, recebe só o aviso.
+   - **Prova:** com uma espada igual em base e linhas principais, no lugar da Golem Hunger, a decisão mudou de "Equipar" para "A testar". Infiltrator recebeu só o aviso; Titan e Lich não ganharam alarme falso.
+   - **Limite:** a busca ainda não pede roubo de vida no anúncio, então a mão secundária desta build pode ficar sem oferta segura. A busca real não foi repetida depois da correção.
 2. **Buscas de único barato gastam leitura à toa.** Os 20 lidos na faixa econômica renderam zero: a lista traz 20 cópias de Prism of Belief a 1 Exalted, todas com 0% de ganho.
 3. **Preço fora da realidade não tem aviso.** A substituta do Máximo custa 15.000 Div.
 4. **A cobertura foi estreita.** No Máximo, 20 raros lidos de 2.673 que existiam. "A melhor" quer dizer a melhor entre as lidas.
@@ -117,7 +122,7 @@ O defeito da joia do Lich **não tem teste automático no repositório**: ele s�
 
 | Comando | Resultado |
 |---|---|
-| `node testes/testar-ofertas.js` | 70 ok |
+| `node testes/testar-ofertas.js` | 80 ok |
 | `node testes/testar-ofertas-mercado.mjs a` | 29 ok (simulado) |
 | `node testes/testar-ofertas-mercado.mjs b` | 8 ok (simulado) |
 | `node testes/testar-mercado.mjs` | 11 ok (simulado) |
@@ -167,7 +172,7 @@ No cenário simulado, a primeira passada mediu 29 anúncios e deixou 20 buscas p
 **Depende de autorização**
 1. Refazer as 24 buscas ([lista](evidencias-mercado/buscas-com-build-descartada.md)). Três já foram refeitas fora do projeto: Warbringer melhora (dano +39%, defesa +3%), Master at Arms troca defesa por dano (+40% e -27%) e Assassin empata. Se a campeã de uma ascensão mudar, o endgame e a rota dela também precisam ser refeitos.
 2. Publicar uma versão. A branch já está no GitHub.
-3. Corrigir os quatro pontos da seção 2A.
+3. Corrigir os pontos 2, 3 e 4 da seção 2A.
 
 **Bloqueado para mim**
 1. Repetir a busca no mercado oficial, que depende do clique do dono. Falta confirmar a ordenação por dano da arma: se o site recusar, o app usa a ordem por preço.

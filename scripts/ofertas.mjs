@@ -62,7 +62,7 @@ export function criar({ PERS, rodarLua, precos }) {
   }
   // Quem escolheu só um anel quer aquele; quem escolheu os dois (ou nenhum) quer o melhor lugar.
   const slotDe = (s, o) => o.posicoes.filter(x => x.split(' ')[0] === s.split(' ')[0]).length === 1 ? s : /^Ring/.test(s) ? 'Anel' : /^Weapon/.test(s) ? 'Arma' : s;
-  function contexto(t, o) { return { nivel: t.nivel, falta0: t.falta0, objetivo: o.objetivo, minimos: o.minimos, perdaVida: o.perdaVida, ganhoMinimo: o.ganhoMinimo, travados: o.travados, build: t.pecas, habilidades: t.p.habilidades.map(h => h.gema) }; }
+  function contexto(t, o) { return { nivel: t.nivel, falta0: t.falta0, objetivo: o.objetivo, minimos: o.minimos, perdaVida: o.perdaVida, ganhoMinimo: o.ganhoMinimo, travados: o.travados, build: t.pecas, habilidades: t.p.habilidades.map(h => h.gema), comSuporte: t.p.habilidades.filter(h => (h.suportes || []).length).map(h => h.gema) }; }
   async function pacotes(t) {
     const o = t.o, c = contexto(t, o), av = [...t.anuncios.values()].filter(a => a.sim).map(a => O.avaliarAnuncio(a.sim, a, t.hoje, c)), pares = O.paresPara(av); t.pares = [];
     if (!pares.length) return;

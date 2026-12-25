@@ -31,15 +31,17 @@
     ['Parried', 'Parried'], ['Combo', 'Combo'], ['Darkness', 'Darkness'], ['Druidic Prowess', 'Druidic Prowess'], ['Impale', 'Impal(?:e|es|ed|ing)'], ['Wither', 'Wither(?:ed)?']
   ].map(([nome, t]) => ({ nome, da: new RegExp(`(?:\\bgains?\\b|generat|\\bgrants?\\b|\\bappl(?:y|ies)\\b|\\binflict|\\bbuilds?\\b|chance to|\\+\\d+ to maximum)[^.]*\\b${t}\\b|^Hits[^.]*\\b${t}\\b`, 'i'), usa: new RegExp(`(?:consum|spend|spent|expend|remov|extract|\\bper\\b|for each|for every|\\bwhile\\b|requires?|against|\\bagainst\\b)[^.]*\\b${t}\\b|\\b${t}\\b[^.]*(?:consumed|spent)|All Hits count as Consuming[^.]*\\b${t}\\b`, 'i') }));
   const RUIM = /\b(?:cannot|can't|no longer|lose|loses|less|reduced|sacrifice|disabled|instead|you take|taken|cannot be)\b/i;
-  const ROUBO = /Leech\w*[^.]*\bLife\b|\bLife\b[^.]*Leech/i;
+  // Só a linha que CRIA o roubo de vida: "Leeches 8.19% of Physical Damage as Life". "30% increased amount of Life Leeched" aumenta um roubo que já existe.
+  const ROUBO = /\bLeech\w* \d+% of [^.]*\bas\b[^.]*\bLife\b|\d+% of [^.]*\bLeeched as\b[^.]*\bLife\b|\bLeech Life\b(?! \d)/i;
+  const semDecimal = l => String(l).replace(/(\d)[.,](?=\d)/g, '$1'); // o ponto de "8.19%" não é fim de frase
   // fora: linhas do resto da build { nome, linhas } (árvore, gemas, outras peças); recursos que a peça que sai cria e alguém usa
   function elosPerdidos(sai, entra, build, custaVida) {
-    const out = [], tem = (l, re) => lista(l).some(x => re.test(x)), resto = lista(build);
+    const out = [], tem = (l, re) => lista(l).some(x => re.test(semDecimal(x))), resto = lista(build);
     for (const r of RECURSOS) if (tem(sai, r.da) && !tem(entra, r.da)) {
       const quem = resto.filter(p => tem(p.linhas, r.usa)).map(p => p.nome);
       if (quem.length) out.push({ recurso: r.nome, quem: [...new Set(quem)].slice(0, 3), sobra: resto.filter(p => tem(p.linhas, r.da)).map(p => p.nome).slice(0, 3) });
     }
-    if (custaVida && tem(sai, ROUBO) && !tem(entra, ROUBO)) out.push({ recurso: 'roubo de vida', quem: ['as habilidades, que gastam vida'], sobra: resto.filter(p => tem(p.linhas, ROUBO)).map(p => p.nome).slice(0, 3) });
+    if (custaVida && tem(sai, ROUBO) && !tem(entra, ROUBO)) out.push({ recurso: 'roubo de vida', vida: true, quem: [], sobra: resto.filter(p => tem(p.linhas, ROUBO)).map(p => p.nome).slice(0, 3) });
     return out;
   }
 
@@ -105,13 +107,21 @@
     }
     if ((n.manaLivre ?? 1) < 0 && (hoje.manaLivre ?? 1) >= 0 || (n.vidaLivre ?? 1) <= 0) depende.push({ tipo: 'reserva', texto: 'As reservas passam do que você tem de vida ou mana.' });
     // mecanismo
+    const fora = lista(c.build).filter(p => !p.slot || !(e.slot === p.slot || lista(c.saem).includes(p.slot)));
     if (lista(e.arvoreCai).length) depende.push({ tipo: 'arvore', texto: `A joia que sai liga pontos distantes da árvore. Sem ela, caem: ${juntar(e.arvoreCai.slice(0, 4))}.` });
     if (lista(e.perdePontos).length) duvidas.push(`A peça que sai dá pontos da árvore: ${juntar(e.perdePontos)}.`);
     if (lista(e.perdeHabilidades).length) { const usa = e.perdeHabilidades.filter(h => lista(c.habilidades).includes(h)); if (usa.length) duvidas.push(`A peça que sai concede ${juntar(usa)}, que a sua build usa.`); }
+    // Habilidade que vem de brinde com a arma: só é da build se tem suporte nela ou se outra peça usa o estado que ela cria.
+    for (const h of lista(e.perdeDoPar)) {
+      const estado = h === 'Parry' ? RECURSOS.find(x => x.nome === 'Parried') : null, quem = estado ? fora.filter(p => p.nome !== h && lista(p.linhas).some(l => estado.usa.test(semDecimal(l)))).map(p => p.nome) : [];
+      if (quem.length || lista(c.comSuporte).includes(h)) duvidas.push(`A arma que sai dá ${h}, que a sua build usa${quem.length ? ` em ${juntar([...new Set(quem)].slice(0, 3))}` : ''}.`);
+      else riscos.push(`Você perde ${h}, que a arma de hoje dá.`);
+    }
     if (e.perdeKeystone) duvidas.push(`Sai a regra "${e.perdeKeystone}", que muda como a build inteira funciona.`);
     if (e.ganhaKeystone) duvidas.push(`Entra a regra "${e.ganhaKeystone}", que muda como a build inteira funciona.`);
     if (e.outroTipo) duvidas.push('É outro tipo de arma: confira se todas as suas habilidades funcionam com ela.');
-    for (const x of elosPerdidos((e.antes || {}).linhas, item.linhas, lista(c.build).filter(p => !p.slot || !(e.slot === p.slot || lista(c.saem).includes(p.slot))), hoje.custoVida > 0)) duvidas.push(`A peça que sai alimenta ${x.recurso}, usado por ${juntar(x.quem)}.${x.sobra.length ? ` Ainda sobra ${juntar(x.sobra)}, mas o ritmo não foi medido.` : ' Nenhuma outra peça sua faz isso.'}`);
+    for (const x of elosPerdidos((e.antes || {}).linhas, item.linhas, fora, hoje.custoVida > 0)) duvidas.push(`${x.vida ? 'A peça que sai dá o roubo de vida que ajuda a pagar as suas habilidades, que gastam vida.' : `A peça que sai alimenta ${x.recurso}, usado por ${juntar(x.quem)}.`}${x.sobra.length ? ` Ainda sobra ${juntar(x.sobra)}, mas o ritmo não foi medido.` : ' Nenhuma outra peça sua faz isso.'}`);
+    if (!(hoje.custoVida > 0) && lista((e.antes || {}).linhas).some(l => ROUBO.test(semDecimal(l))) && !lista(item.linhas).some(l => ROUBO.test(semDecimal(l)))) riscos.push('Você perde o roubo de vida da peça de hoje.');
     const cegas = lista(item.semEfeito), cegasRuins = cegas.filter(l => RUIM.test(l));
     if ((e.antes || {}).raridade === 'UNIQUE' && lista(e.antes.semEfeito).length) duvidas.push(`A peça de hoje tem efeito que a conta não mede: ${lista(e.antes.semEfeito).join(' · ')}.`);
     else if (lista((e.antes || {}).semEfeito).length) riscos.push(`A peça de hoje tem efeito que a conta não mede: ${e.antes.semEfeito.join(' · ')}.`);
