@@ -71,7 +71,8 @@ Conferido em 22 de dezembro de 2026, relendo as mensagens desde 18 de dezembro. 
 - Rota da campanha ao endgame nas 21 ascensões que trocam de build. Teste: `testar-migracao.js`.
 - Corrigido em 25/12: peça que tira o roubo de vida de quem paga com vida, ou o Parry que a build usa, vai para "A testar". Teste: `testar-ofertas.js`. Ver a seção 2A do relatório.
 - Retirado pelo dono em 25/12: limite de valor e atualização por item no custo-benefício. Não fazer sem novo pedido.
-- Falta autorização para refazer as 24 buscas que descartaram uma build mais forte.
+- As 7 etapas pedidas em 25/12: `docs/relatorio-etapas.md`. Motor, começar do zero, migração e mercado feitos; especialistas parcial.
+- Falta autorização para refazer as 24 buscas que descartaram uma build mais forte. Comando: `otimizador/recalcular-lista.js`.
 
 ## O que não dá para prometer
 

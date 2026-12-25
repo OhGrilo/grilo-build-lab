@@ -2,6 +2,8 @@
 
 25/12/2026. Branch `mercado-e-migracao`, criada sobre a `v0.3.4` (`81de889`). Dados do jogo 1.0.0C, baixados em 17/12/2026. A branch foi enviada ao GitHub em 25/12/2026, por ordem do dono. **Nenhuma versão foi publicada**: a mais nova para quem baixa continua a 0.3.4, e `main` não mudou. Não houve recálculo geral.
 
+**Este relatório é a primeira parte.** O que mudou depois está em [relatório das 7 etapas](relatorio-etapas.md), que vale mais onde os dois discordarem: os pontos 2, 3 e 4 da seção 2A e os itens 4 e 7 de "Não feito" foram resolvidos.
+
 Cada item traz uma de quatro marcas: **comprovado** (rodou no programa, com teste), **simulado** (rodou com anúncios inventados por nós), **pendente** e **bloqueado**.
 
 ## 1. Veredito
