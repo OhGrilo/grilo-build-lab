@@ -142,7 +142,7 @@ A bateria completa passou sem falhas. Depois dela mudei duas coisas no motor, e 
 | atributos / árvore / fontes | 7.083 / 6.123 / 2.781 ok |
 | busca completa | 93 ok |
 
-**Repetição:** REPETICAO
+**Repetição:** busca completa 93 ok, pontos trancados 7.214, ofertas 88, item e árvore 5, casos no personagem 7, descoberta 4, joias de alcance 44 e únicos sem falhas, todos com o motor final.
 
 ## Telas
 
