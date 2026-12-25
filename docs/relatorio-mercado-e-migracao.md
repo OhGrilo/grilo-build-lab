@@ -1,13 +1,13 @@
 # Relatório para auditoria independente: mercado e migração
 
-25/12/2026. Branch `mercado-e-migracao`, criada sobre a `v0.3.4` (`81de889`). Dados do jogo 1.0.0C, baixados em 17/12/2026. Nada foi publicado nem enviado ao GitHub. Não houve recálculo geral.
+25/12/2026. Branch `mercado-e-migracao`, criada sobre a `v0.3.4` (`81de889`). Dados do jogo 1.0.0C, baixados em 17/12/2026. A branch foi enviada ao GitHub em 25/12/2026, por ordem do dono. **Nenhuma versão foi publicada**: a mais nova para quem baixa continua a 0.3.4, e `main` não mudou. Não houve recálculo geral.
 
 Cada item traz uma de quatro marcas: **comprovado** (rodou no programa, com teste), **simulado** (rodou com anúncios inventados por nós), **pendente** e **bloqueado**.
 
 ## 1. Veredito
 
-- O botão "Achar as três melhores compras" funciona do clique até os cartões, com raros e únicos na mesma disputa. **Simulado.**
-- **Nenhuma busca foi feita no mercado oficial.** A Grinding Gear Games não autoriza consulta por programa, e a decisão do projeto é só consultar no clique do jogador. O primeiro teste real é o clique do dono. Até lá, não dá para afirmar que a busca rápida funciona no site.
+- O botão "Achar as três melhores compras" funciona do clique até os cartões, com raros e únicos na mesma disputa. **Comprovado no mercado real em uma busca do dono** (seção 2A); os casos difíceis seguem simulados.
+- **Essa busca real também mostrou um defeito aberto:** o cartão Máximo recomendou uma espada que tira o roubo de vida da build sem avisar. A Grinding Gear Games não autoriza consulta por programa; por isso o app só consulta no clique do jogador.
 - "Melhorar" agora compara ficar como está, só itens, só gemas, só árvore e tudo junto. Também sabe dizer "fique como está". **Comprovado** em cinco personagens reais.
 - As 21 ascensões que trocam de build entre campanha e endgame ganharam uma rota calculada. **Comprovado na conta**, nunca dentro do jogo.
 - 24 buscas antigas descartaram uma build mais forte. A regra está corrigida, mas os resultados publicados continuam os antigos. **Depende de autorização.**
@@ -15,6 +15,8 @@ Cada item traz uma de quatro marcas: **comprovado** (rodou no programa, com test
 ## 2. O que foi implementado
 
 ### As três compras
+A coluna "Estado" é a de antes da busca real. O que a busca real confirmou está na seção 2A.
+
 | Pedido | Estado | Onde |
 |---|---|---|
 | Econômica, Intermediária e Máximo, com tetos editáveis | simulado | `motor/ofertas.js`, `escolher` |
@@ -47,6 +49,39 @@ Para cada uma das 21 ascensões: build de farm, quando parar de gastar nela, o q
 |---|---|---|---|
 | Master at Arms | 58.327 / 101.059 | 6 compras | 1.138.724 / 129.431 |
 | Deadeye | 113.778 / 32.393 | 2 compras | 195.992 / 50.963 |
+
+## 2A. Primeira busca real no mercado
+
+Em 25/12/2026, às 10h, o dono clicou em "Achar as três melhores compras" com o próprio personagem (Duelist Master at Arms, Eviscerate) e 40 Divines. O Claude não fez nenhuma busca: só leu o resultado que ficou na tela. **Comprovado no site**, uma vez, com um personagem.
+
+| Cartão | Peça | Preço | Dano | Vida efetiva |
+|---|---|---|---|---|
+| Hoje | | | 21.357 | 19.358 |
+| Econômica | Cataclysm Bane, arma | 99 Chaos (4,08 Div) | 23.782 (+11,4%) | igual |
+| Intermediária | Miracle Impaler, arma | 36 Div | 26.100 (+22,2%) | igual |
+| Máximo | Wrath Scalpel, mão secundária | 2.000 Div | 44.212 (+107%) | igual |
+
+| Busca | Consultas | Lidos e medidos | Servem | Falharam ou faltam |
+|---|---|---|---|---|
+| Raros, máximo | 9 | 20 | 20 | 7 |
+| Raros, intermediária | 11 | 140 | 19 | 3 |
+| Raros, econômica | 9 | 20 | 2 | 8 |
+| Únicos, máximo | 4 | 80 | 14 | 0 |
+| Únicos, intermediária | 1 | 0 | 0 | 1 |
+| Únicos, econômica | 3 | 20 | 0 | 2 |
+| Únicos, pelo mecanismo | 2 | 0 | 0 | 2 |
+
+Foram 280 anúncios medidos e 55 que servem, 6 deles em moeda sem cotação. Ficaram 23 buscas para "Procurar mais", então a tela disse "busca parcial". O site não pediu verificação nem pausa. Os nomes dos vendedores ficaram fora deste relatório.
+
+**O que funcionou.** Os três cartões trouxeram peças diferentes, com preço, vendedor e substituta. Luvas que baixariam a resistência foram para "Comprar e guardar", e a espada que desligaria Golem Hunger por falta de 21 de Destreza também. O mesmo Mageblood foi de -8,8% a +84,3% conforme o exemplar.
+
+**O que esta busca mostrou de ruim. Nada disto foi corrigido.**
+1. **O cartão Máximo tira o roubo de vida da build sem dizer.** Golem Hunger dá "Leeches 8.19% of Physical Damage as Life" e a habilidade Parry; Wrath Scalpel não tem nenhum dos dois. O cartão só avisa que o gasto de vida aumenta (faltam 189,8 por segundo hoje, faltariam 305,5). Na tabela de itens, o próprio app diz que essa linha de roubo de vida "fica, porque a build usa". As duas telas se contradizem. Até a correção, essa oferta deveria ser lida como "A testar".
+2. **Buscas de único barato gastam leitura à toa.** Os 20 lidos na faixa econômica renderam zero: a lista traz 20 cópias de Prism of Belief a 1 Exalted, todas com 0% de ganho.
+3. **Preço fora da realidade não tem aviso.** A substituta do Máximo custa 15.000 Div.
+4. **A cobertura foi estreita.** No Máximo, 20 raros lidos de 2.673 que existiam. "A melhor" quer dizer a melhor entre as lidas.
+
+**Não verificado nesta busca:** se o site aceitou a ordenação por dano da arma, abrir o anúncio e qualquer número dentro do jogo.
 
 ## 3. Antes e depois
 
@@ -131,10 +166,11 @@ No cenário simulado, a primeira passada mediu 29 anúncios e deixou 20 buscas p
 
 **Depende de autorização**
 1. Refazer as 24 buscas ([lista](evidencias-mercado/buscas-com-build-descartada.md)). Três já foram refeitas fora do projeto: Warbringer melhora (dano +39%, defesa +3%), Master at Arms troca defesa por dano (+40% e -27%) e Assassin empata. Se a campeã de uma ascensão mudar, o endgame e a rota dela também precisam ser refeitos.
-2. Enviar a branch ao GitHub e publicar uma versão.
+2. Publicar uma versão. A branch já está no GitHub.
+3. Corrigir os quatro pontos da seção 2A.
 
 **Bloqueado para mim**
-1. Testar a busca no mercado oficial, inclusive a ordenação por dano da arma. Se o site recusar essa ordenação, o app usa a ordem por preço.
+1. Repetir a busca no mercado oficial, que depende do clique do dono. Falta confirmar a ordenação por dano da arma: se o site recusar, o app usa a ordem por preço.
 2. Confirmar qualquer número dentro do jogo.
 
 **Não feito**
@@ -146,7 +182,8 @@ No cenário simulado, a primeira passada mediu 29 anúncios e deixou 20 buscas p
 6. A lista de recursos que uma peça sustenta é lida do texto dela. Um texto fora do padrão pode escapar.
 7. Skewer, Whirlwind Lance e Cyclone ainda podem perder a triagem inicial da busca.
 8. O Path of Building conta algumas marcas mesmo quando o jogo as desligaria. No Lich, Sniper's Mark segue na conta por isso.
-9. Filtro de drops e janelinha do Ctrl+C com item no chão, da 0.3.4, seguem sem teste no jogo.
+9. Na tabela "custo-benefício", o limite de 3 Div por único é fixo. O dono pediu para mudar o valor e atualizar um item por vez, e depois mandou deixar. **Não foi feito.**
+10. Filtro de drops e janelinha do Ctrl+C com item no chão, da 0.3.4, seguem sem teste no jogo.
 
 ## 8. Para reproduzir
 
