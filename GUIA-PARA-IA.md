@@ -65,6 +65,8 @@ node testes/testar-pacotes.js
 node testes/testar-arvore.js
 node testes/testar-validade.js
 node testes/testar-busca.js
+node testes/testar-coadjuvante.js
+node testes/testar-ordem-troca.js
 ```
 
 O esperado é zero falhas, com 345 builds conferidas no segundo.
@@ -134,7 +136,7 @@ Tudo isto está escrito dentro de `pob/`. Se trocar a cópia do Path of Building
 - **Cargas cheias só com fonte que as mantém** (`carga` em `grilo-ligar.lua`). Combat Frenzy, Lingering Illusion e Magma Barrier dão uma carga de vez em quando. Quem consome a carga nunca a tem cheia.
 - **Enfeeble vale contra chefe** (`act_int.lua`). O Path of Building dava zero.
 - **Rage só conta com fonte de verdade**, e a quantidade depende da frequência dos golpes.
-- **Comparação justa:** toda finalista é medida com os próprios buffs. Quem gasta recurso (Eviscerate, Tempest Bell) recebe os mesmos buffs no ciclo inteiro (`ciclo.ganho`).
+- **Comparação justa:** toda finalista é medida com os próprios buffs. Quem gasta recurso (Eviscerate, Tempest Bell) recebe os mesmos buffs no ciclo inteiro (`ciclo.ganho`). No modo livre ela só sai da disputa se a habilidade que junta a carga, sozinha, chegou até o fim e rende igual ou mais (`ciclo.coadjuvante`); nunca por um corte fixo da parte do dano. Cada candidata grava estado e motivo em `decisoes`.
 - **Canalizar conta o tempo de carregar e soltar** (`DISPARO.CANAL`, Snipe, Plasma Blast).
 - **Um salto de dano de repente é suspeito.** Abra a conta com `luajit grilo-otimizar.lua abrir <classe> <asc> <arquivo>` antes de aceitar.
 - **Repetição que é do jogo:** a Flameblast perdeu a recarga no patch 1.0.0 e rende quase o dobro das rivais antes de qualquer item. Ela repete em várias ascensões com staff, e a conta foi conferida à mão.
