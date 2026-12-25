@@ -1793,9 +1793,31 @@ local FASES = { { 1, 12, "Começo da campanha (Ato 1)" }, { 13, 24, "Ato 2" }, {
   { 51, 64, "Atos 5 e 6" }, { 65, 79, "Começo dos mapas" }, { 80, 90, "Endgame" } }
 
 -- escolhida: true = a pessoa escolheu a habilidade, entra assim que abre. "livre" = o motor descobre com qual subir e quando a troca para a do fim compensa.
-local FOLGA_FASE, FOLGA_ARMA = 0.1, 0.2 -- trocar de habilidade custa gema e costume; trocar de arma custa também a arma: só com ganho claro
+-- Trocar de habilidade custa gema e costume; trocar de arma custa também a arma. O percurso é escolhido inteiro, não fase por fase:
+-- olhando só a fase, a Lich ia e voltava entre cajado e lança cinco vezes, quando ficar de lança até o nível 50 rende mais na soma.
+DISPARO.TROCA_GEMA, DISPARO.TROCA_ARMA, DISPARO.FIM_JA = 0.1, 0.2, 0.1
+function DISPARO.percurso(porFase, vencedor, k)
+  local n, melhor = #porFase, {}
+  local function troca(a, b) return (a.gema ~= b.gema and DISPARO.TROCA_GEMA or 0) + (a.arma ~= b.arma and DISPARO.TROCA_ARMA or 0) end
+  for i = 1, n do melhor[i] = {}
+    local inteira = false for _, x in ipairs(porFase[i]) do if not x.falta then inteira = true end end
+    for j, x in ipairs(porFase[i]) do
+      local v = x.nota + (x.gema == vencedor.gema and k + DISPARO.FIM_JA or 0) - (x.falta and inteira and 100 or 0) -- com atributo faltando a arma ou a gema não funciona
+      if i == n then v = v - troca(x, vencedor) end
+      local de, base = nil, i == 1 and 0 or nil
+      if i > 1 then for h, y in ipairs(porFase[i - 1]) do local b = melhor[i - 1][h].v - troca(y, x) if not base or b > base then base, de = b, h end end end
+      melhor[i][j] = { v = v + (base or 0), de = de }
+    end
+  end
+  local escolha, j = {}, nil
+  for i = n, 1, -1 do
+    if not j then for h, m in ipairs(melhor[i]) do if not j or m.v > melhor[i][j].v then j = h end end end
+    escolha[i] = j j = j and melhor[i][j].de
+  end
+  return escolha
+end
 local function fases(classe, asc, vencedor, A, escolhida)
-  local saida, anterior = {}, nil
+  local saida, lideres, pendentes = {}, {}, {}
   local todos, todosAsc = {}, {}
   for _, p in ipairs(vencedor.ordem) do for _, id in ipairs(p.caminho) do todos[#todos + 1] = id end end
   for _, p in ipairs(vencedor.ordemAsc) do for _, id in ipairs(p.caminho) do todosAsc[#todosAsc + 1] = id end end
@@ -1831,10 +1853,10 @@ local function fases(classe, asc, vencedor, A, escolhida)
       if g and nivelDoTier(g) <= L and not vistos[e.gema] and e.arma == vencedor.arma then vistos[e.gema] = true cands[#cands + 1] = e end
       if #cands >= (escolhida and 4 or 6) then break end
     end end
-    if livre then -- a da fase anterior continua na disputa, e as duas melhores de outras armas também
+    if livre then -- as que lideraram uma fase continuam na disputa, e as duas melhores de outras armas também
       local outras = 0
       for _, e in ipairs(A) do local g = data.gems[e.id]
-        if g and nivelDoTier(g) <= L and not vistos[e.gema] and (e.gema == anterior or e.arma ~= vencedor.arma and outras < 2) then vistos[e.gema] = true cands[#cands + 1] = e if e.gema ~= anterior then outras = outras + 1 end end
+        if g and nivelDoTier(g) <= L and not vistos[e.gema] and (lideres[e.gema] or e.arma ~= vencedor.arma and outras < 2) then vistos[e.gema] = true cands[#cands + 1] = e if not lideres[e.gema] then outras = outras + 1 end end
       end
     end
     if #cands == 0 then
@@ -1867,26 +1889,25 @@ local function fases(classe, asc, vencedor, A, escolhida)
       if fixa and (x.gema == vencedor.gema) ~= (y.gema == vencedor.gema) then return x.gema == vencedor.gema end
       return x.nota > y.nota
     end)
-    local por
-    if livre and resultados[1] then
-      local melhor, ganha = resultados[1], nil
-      for _, x in ipairs(resultados) do if not x.falta then melhor = x break end end -- com atributo faltando a arma ou a gema não funciona
-      local function de(gema) for _, x in ipairs(resultados) do if x.gema == gema then return x end end end
-      local fim, segue = de(vencedor.gema), de(anterior)
-      local k = vencedor.ciclo and logn(max(0.01, vencedor.ciclo.dps / max(1, vencedor.ciclo.semParar))) or 0 -- a que gasta recurso vale pela volta inteira
-      if fim and fim.falta and not melhor.falta then fim = nil end if segue and segue.falta and not melhor.falta then segue = nil end
-      if fim and fim.nota + k >= melhor.nota - FOLGA_FASE then ganha, por = fim, "fim"
-      elseif segue and segue.nota >= melhor.nota - FOLGA_FASE then ganha, por = segue, "segue"
-      else ganha, por = melhor, "melhor"
-        if melhor.arma ~= vencedor.arma then for _, x in ipairs(resultados) do if x.arma == vencedor.arma and not (x.falta and not melhor.falta) and x.nota >= melhor.nota - FOLGA_ARMA then ganha, por = x, "mesmaArma" break end end end
-      end
-      for i, x in ipairs(resultados) do if x == ganha then table.remove(resultados, i) break end end table.insert(resultados, 1, ganha)
-    end
-    anterior = resultados[1] and resultados[1].gema
-    local itens = itensArma(resultados[1] and resultados[1].arma or vencedor.arma, L, elementoTags(resultados[1] and resultados[1].tags or vencedor.tags), resultados[1] and resultados[1].gema or vencedor.gema) or {}
-    saida[#saida + 1] = { niveis = { fz[1], fz[2] }, nome = fz[3], pontos = np, pontosAsc = na, nosPrincipal = np, por = por, habilidades = resultados,
-      itens = itens, armadura = DISPARO.corpo(classe, asc, L) }
+    if livre and resultados[1] then lideres[resultados[1].gema] = true end
+    pendentes[fi] = { livre = livre, resultados = resultados, np = np, na = na }
     log("fase", fi, resultados[1] and resultados[1].gema or "-", resultados[1] and floor(resultados[1].dps) or 0)
+  end
+  local lista = {} for fi = 1, #FASES do if pendentes[fi].livre and #pendentes[fi].resultados > 0 then lista[#lista + 1] = { fi = fi } end end
+  if #lista > 0 then
+    local k = vencedor.ciclo and logn(max(0.01, vencedor.ciclo.dps / max(1, vencedor.ciclo.semParar))) or 0 -- a que gasta recurso vale pela volta inteira
+    local l = {} for i, x in ipairs(lista) do l[i] = pendentes[x.fi].resultados end
+    local e, antes = DISPARO.percurso(l, vencedor, k), nil
+    for i, x in ipairs(lista) do local r = l[i] local g = table.remove(r, e[i]) table.insert(r, 1, g)
+      pendentes[x.fi].por = g.gema == vencedor.gema and "fim" or g.gema == antes and "segue" or "melhor" antes = g.gema
+      log("percurso", x.fi, g.gema, g.arma, floor(g.dps), pendentes[x.fi].por)
+    end
+  end
+  for fi, fz in ipairs(FASES) do
+    local L, p = fz[2], pendentes[fi] local r = p.resultados[1]
+    VIDA1 = vencedor.vida1 and fi == #FASES
+    saida[#saida + 1] = { niveis = { fz[1], fz[2] }, nome = fz[3], pontos = p.np, pontosAsc = p.na, nosPrincipal = p.np, por = p.por, habilidades = p.resultados,
+      itens = itensArma(r and r.arma or vencedor.arma, L, elementoTags(r and r.tags or vencedor.tags), r and r.gema or vencedor.gema) or {}, armadura = DISPARO.corpo(classe, asc, L) }
   end
   return saida
 end
