@@ -54,5 +54,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create $env:GITHUB_REF_NAME "PQP-$env:VERSAO.zip" "Guia do PQP.pdf" --verify-tag --title "PQP $env:VERSAO" --notes-file docs/notas-da-versao.md
+          gh release create $env:GITHUB_REF_NAME "PQP-$env:VERSAO.zip" "PQP-manifesto.json" "Guia do PQP.pdf" --verify-tag --title "PQP $env:VERSAO" --notes-file docs/notas-da-versao.md
           if ($LASTEXITCODE) { throw 'O Release falhou' }

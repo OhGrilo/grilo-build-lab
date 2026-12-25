@@ -1,31 +1,26 @@
-## O que mudou na 0.3.3
+## O que mudou na 0.3.4
 
-**Tudo foi recalculado:** as 26 ascensões, com 15 opções de arma cada, e o endgame de todas.
+### Conserto importante
+- **O botão de analisar a build voltou a funcionar.** Na 0.3.3, "Melhorar a build atual" e "Mudar minha build" paravam com erro. Se você usa a 0.3.3, atualize.
 
-### A aba Endgame voltou
-- Mostra a build mais forte de cada ascensão com os melhores itens, incluindo únicos, e a ordem de troca das peças.
-- Só aparece se foi calculada com o mesmo motor, o mesmo patch e as mesmas builds que estão no app. Se algo não bater, ela fica fechada e diz o motivo.
+### Novidades
+- **Filtro de drops com preços:** o app cria um filtro para o jogo com os preços do dia. O seu filtro antigo não é alterado.
+- **Janelinha de preço:** com ela ligada, Ctrl+C no item mostra LEVA, CONFERE ou LARGA por cima do jogo. Nos raros, ela busca os parecidos à venda no mercado. Vem desligada.
+- **Atualizar agora:** da próxima versão em diante, um clique no rodapé atualiza o app sem baixar tudo de novo. **Para chegar à 0.3.4, ainda é preciso baixar o .zip** e extrair por cima da mesma pasta.
+- **Itens únicos em "Melhorar":** uma lista dos únicos que superam os seus, com botão para procurar no mercado.
 
-### Contas corrigidas
-- **Atributos:** a 0.3.2 dizia que não faltava nada em 285 builds que pediam mais Força, Destreza ou Inteligência do que tinham. Agora a conta inclui equipamento, gemas, buffs e conjuntos de armas, e nenhuma build pede o que não tem.
-- **Varinha e cajado:** estavam subestimados. O dano subiu 48% e 43% na mediana.
-- **Efeitos sem fonte:** bônus que dependem de veneno, congelamento e parecidos só contam quando a build consegue criar o efeito.
-- **Itens de referência:** saíram combinações de atributos que não existem no jogo.
-- No geral, o dano mediano ficou igual e a defesa caiu 4%.
+### Ainda sem conferência completa
+- O filtro foi testado fora do jogo. Falta confirmar que o jogo o aceita.
+- A janelinha funcionou no jogo com item do inventário. Falta testar com item no chão.
+- O "Atualizar agora" ainda não passou por uma troca de versão de verdade.
+- "Melhorar" pode sugerir uma troca que piora um pouco a build: apareceu em 1 de 5 personagens testados. Compare os números antes de comprar.
 
-### Guia corrigido
-- Pontos grátis de ascensão, como o Sanguimancy da Blood Mage, não são mais cobrados em nenhum caminho.
-- Na Ritualist, o passo a passo mostrava um ponto diferente do calculado.
-- O app não oferece mais um "outro caminho" que pede atributo que falta.
+### Erros conhecidos, já corrigidos para a próxima versão
+- **5 builds prontas usam um ponto trancado da árvore** (Path of the Renegade sem todos os pontos que o liberam): Knight com maça de duas mãos e com bastão, Tactician com maça de duas mãos, Titan com espada de duas mãos e com talismã. Em outras, o passo a passo manda pegar esse ponto cedo demais: pegue antes Mutewind Agility, Brinerot Ferocity e Redblade Discipline.
+- **Eviscerate no Master at Arms de espada de duas mãos** foi descartada por engano na busca. Escolha a habilidade na lista para ver a build.
+- As duas correções exigem recalcular o endgame, por isso ficaram para a próxima.
 
-### Testes
-São 18 conjuntos, todos passando. Só a conferência das builds e dos guias faz 67.776 verificações. O relatório completo está em [relatorio-auditoria-0.3.2.md](https://github.com/OhGrilo/grilo-build-lab/blob/main/docs/relatorio-auditoria-0.3.2.md).
-
-### O que ainda não está pronto
-- **Flameblast vence o endgame em 25 das 26 ascensões.** Conferimos com os números do jogo: ela é mesmo a mais forte na conta. Se quiser outra, escolha a arma e a habilidade.
-- Os números do endgame são o teto: chefe parado e peças quase impossíveis de achar.
-- Summon Squire e Impale não são calculados. Joias únicas ainda não disputam o endgame.
-- A busca de itens únicos no mercado ainda vai ser melhorada.
+O relatório completo está em [relatorio-auditoria-0.3.4.md](https://github.com/OhGrilo/grilo-build-lab/blob/main/docs/relatorio-auditoria-0.3.4.md).
 
 O **PQP (Poe que Pariu)** é o novo nome do Grilo Build Lab.
 

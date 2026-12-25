@@ -65,4 +65,11 @@ async function buscarJa(liga, query, outra) { // o site deixa baixar 50 lotes de
   }
   return { total: s.total || 0, lidos: n, anuncios: out };
 }
+// Só os preços dos 10 mais baratos, para a janelinha: uma busca e um lote por item copiado.
+export function precosDe(liga, query) { const r = fila.then(() => precosJa(liga, query)); fila = r.catch(() => {}); return r; }
+async function precosJa(liga, query) {
+  const s = await pedir('busca', `${SITE}/search/poe2/${encodeURIComponent(liga)}`, { query, sort: { price: 'asc' } }), ids = (s.result || []).slice(0, 10); if (!ids.length) return { total: 0, precos: [] };
+  const f = await pedir('baixar', `${SITE}/fetch/${ids.join(',')}?query=${encodeURIComponent(s.id)}&realm=poe2`);
+  return { total: s.total || ids.length, precos: (f.result || []).map(r => r && r.listing && r.listing.price).filter(p => p && Number.isFinite(p.amount) && p.amount > 0).map(p => ({ valor: p.amount, moeda: String(p.currency || '') })) };
+}
 export const _teste = { anuncio, texto, ler };

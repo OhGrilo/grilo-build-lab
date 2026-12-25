@@ -10,8 +10,10 @@ import { join, normalize, extname, dirname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { rodarEmPartes, cabeEmPartes } from './partes.mjs';
-import { buscar as buscarMercado, guardarEm as limiteDoMercadoEm } from './mercado.mjs';
+import { buscar as buscarMercado, precosDe, guardarEm as limiteDoMercadoEm } from './mercado.mjs';
 import { lerEntrada, baixarXml, precos, precosDeTudo } from './ninja.mjs';
+import * as drops from './drops.mjs';
+import { atualizar, lerManifesto, MANIFESTO, REINICIAR } from './atualizar-app.mjs';
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
 const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp' };
@@ -275,7 +277,7 @@ async function validarMudanca(q) {
     if (!c.length) return null;
     m.sec = { arma: q.sec, uso, gema: escolhida, candidatas: c };
   }
-  return { p, m, saida: join(PERS, `${id}-${resumoHash('v27' + JSON.stringify(m) + new Date().toISOString().slice(0, 10)).slice(0, 10)}.json`) };
+  return { p, m, saida: join(PERS, `${id}-${resumoHash('v28' + JSON.stringify(m) + new Date().toISOString().slice(0, 10)).slice(0, 10)}.json`) };
 }
 // Linhas de cada item que dependem de pontos da árvore ou da ascensão: o cálculo não pode tirar.
 const arvoreLida = (() => { let a; return () => { if (!a) { const t = readFileSync(join(RAIZ, 'dados', 'arvore.js'), 'utf8'); a = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)); } return a; }; })();
@@ -326,16 +328,32 @@ const REPO = 'OhGrilo/grilo-build-lab';
 let versaoGuardada = null;
 const partesVersao = v => String(v || '').replace(/^v/, '').split('.').map(n => parseInt(n, 10) || 0);
 const maisNova = (a, b) => { const x = partesVersao(a), y = partesVersao(b); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); return false; };
+// Endereço da lista de arquivos da versão nova, se o Release trouxer uma.
+const manifestoDe = j => { const a = Array.isArray(j.assets) && j.assets.find(x => x && x.name === MANIFESTO), u = a && a.browser_download_url; return typeof u === 'string' && u.startsWith(`https://github.com/${REPO}/releases/download/`) ? u : null; };
 async function versao() {
   if (versaoGuardada && Date.now() - versaoGuardada.em < 6 * 3600e3) return versaoGuardada.r;
   const atual = (readFileSync(join(RAIZ, 'dados/versao.js'), 'utf8').match(/VERSAO = '([\d.]+)'/) || [])[1] || '0';
   let nova = null;
   try {
     const r = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { redirect: 'error', signal: AbortSignal.timeout(8000), headers: { 'User-Agent': 'GriloBuildLab', Accept: 'application/vnd.github+json' } });
-    if (r.ok) { const j = await r.json(); if (typeof j.tag_name === 'string' && maisNova(j.tag_name, atual)) nova = { versao: j.tag_name.replace(/^v/, ''), pagina: `https://github.com/${REPO}/releases/latest` }; }
+    if (r.ok) { const j = await r.json(); if (typeof j.tag_name === 'string' && maisNova(j.tag_name, atual)) nova = { versao: j.tag_name.replace(/^v/, ''), pagina: `https://github.com/${REPO}/releases/latest`, manifesto: manifestoDe(j) }; }
   } catch { /* sem internet: sem aviso */ }
   versaoGuardada = { em: Date.now(), r: { atual, nova } };
   return versaoGuardada.r;
+}
+// Atualizar agora: só com o clique da pessoa, e nunca no meio de um cálculo.
+let atualizacao = { estado: 'parado' };
+async function atualizarAgora() {
+  if (atualizacao.estado === 'baixando') return;
+  if (existsSync(join(RAIZ, '.git'))) { atualizacao = { estado: 'erro', erro: 'Esta pasta é a de quem desenvolve o app: atualize pelo Git.' }; return; }
+  if (rodando) { atualizacao = { estado: 'erro', erro: 'Há um cálculo rodando. Espere terminar e tente de novo.' }; return; }
+  atualizacao = { estado: 'baixando', feitos: 0, total: 0 };
+  try {
+    const { nova } = await versao(); if (!nova || !nova.manifesto) throw new Error('sem manifesto');
+    const manifesto = await lerManifesto(nova.manifesto, nova.versao, RAIZ);
+    const r = await atualizar({ manifesto, base: `https://raw.githubusercontent.com/${REPO}/v${nova.versao}/`, raiz: RAIZ, avisar: (feitos, total) => { atualizacao = { estado: 'baixando', feitos, total }; } });
+    atualizacao = r.pacote ? { estado: 'erro', erro: 'Esta versão mudou também os programas de dentro do pacote. Desta vez é preciso baixar o arquivo inteiro.' } : { estado: 'pronto', versao: nova.versao, trocados: r.trocados };
+  } catch (e) { console.error('Atualização:', e.message); atualizacao = { estado: 'erro', erro: 'Não consegui atualizar. Nada foi trocado: o app continua na versão de antes.' }; }
 }
 // PDF da tela: o app manda o documento montado; o Edge (ou o Chrome) do computador, sem janela, abre a página e salva em PDF.
 // A pessoa recebe o arquivo pronto, sem a janela de impressão. Um PDF de cada vez; a página do documento some depois de 2 minutos.
@@ -370,6 +388,20 @@ async function gerarPdf(q) {
 async function api(req, res, url) {
   const json = (cod, obj) => res.writeHead(cod, { ...SEGURANCA, 'Content-Type': 'application/json' }).end(JSON.stringify(obj));
   if (url.pathname === '/api/versao' && req.method === 'GET') return json(200, await versao());
+  if (url.pathname === '/api/atualizar' && req.method === 'GET') return json(200, atualizacao);
+  if (url.pathname === '/api/drops' && req.method === 'GET') return json(200, await drops.estado());
+  if (req.method === 'POST' && ['/api/atualizar', '/api/reabrir', '/api/drops', '/api/filtro', '/api/olhar', '/api/preco'].includes(url.pathname)) {
+    if (!ORIGENS.has(req.headers.origin) || !/^application\/json\b/.test(req.headers['content-type'] || '')) return json(403, { erro: 'Pedido recusado.' });
+    const corpo = await lerCorpo(req, /^\/api\/(?:olhar|preco)$/.test(url.pathname) ? 20000 : 2048);
+    if (url.pathname === '/api/atualizar') { atualizarAgora(); return json(202, atualizacao); }
+    if (url.pathname === '/api/reabrir') { if (atualizacao.estado !== 'pronto') return json(409, { erro: 'Nada para reabrir.' }); json(200, { ok: true }); drops.desligar(); setTimeout(() => process.exit(REINICIAR), 300); return; }
+    if (url.pathname === '/api/drops') { await drops.mudar(corpo, PORTA); if (corpo.janelinha) precosDeTudo('').catch(() => {}); /* a primeira resposta já sai rápida */ return json(200, await drops.estado()); }
+    let tudo = null; try { tudo = await precosDeTudo(''); } catch { /* sem preços: a janelinha ainda avalia os atributos */ }
+    if (url.pathname === '/api/olhar') return json(200, await drops.olhar(corpo.texto, tudo) || {});
+    if (url.pathname === '/api/preco') return json(200, await drops.preco(corpo.texto, tudo, precosDe) || {});
+    if (!tudo) return json(502, { erro: 'O poe.ninja não respondeu. O filtro de antes continua valendo.' });
+    const [cod, r] = await drops.gravarFiltro(tudo); return json(cod, typeof r === 'string' ? { erro: r } : r);
+  }
   if (url.pathname.startsWith('/api/pdf/') && req.method === 'GET') {
     const d = docsPdf.get(url.pathname.slice(9)); if (!d) { res.writeHead(404, SEGURANCA).end(); return; }
     res.writeHead(200, { ...SEGURANCA, 'Content-Type': 'text/html; charset=utf-8' }).end(d); return;
@@ -445,6 +477,8 @@ async function api(req, res, url) {
 await mkdir(L.DIR, { recursive: true });
 await mkdir(PERS, { recursive: true });
 limiteDoMercadoEm(join(PERS, 'mercado-limite.json'));
+drops.guardarEm(join(PERS, 'drops.cfg'));
+process.on('exit', () => drops.desligar());
 createServer(async (req, res) => {
   try {
     if (!HOSTS.has(req.headers.host)) { res.writeHead(403).end(); return; }
@@ -456,4 +490,4 @@ createServer(async (req, res) => {
     const corpo = await readFile(arquivo);
     res.writeHead(200, { ...SEGURANCA, 'Content-Type': TIPOS[extname(arquivo)] }).end(corpo);
   } catch (e) { if (e.code !== 'ENOENT') console.error(req.method, e); if (!res.headersSent) res.writeHead(404); res.end(); }
-}).listen(PORTA, '127.0.0.1', () => console.log(`PQP em http://127.0.0.1:${PORTA}`));
+}).listen(PORTA, '127.0.0.1', () => { console.log(`PQP em http://127.0.0.1:${PORTA}`); drops.config().then(c => { if (c.janelinha) drops.ligar(PORTA); }); });

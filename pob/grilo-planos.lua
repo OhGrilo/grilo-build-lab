@@ -187,16 +187,43 @@ return function(c)
     return ok and r or nil
   end
 
+  -- Todo único que supera a peça de hoje, trocando só ela, sem corte de preço: os planos escolhem uma peça por espaço, e a pessoa pode preferir o único.
+  -- O que só tira resistência entra também, com o quanto repor em outra peça: atributo e Espírito que faltam desligam a build, então esses não.
+  local function unicosBons()
+    local o = calcular(nil) local d, e, n0 = dps(o), ehp(o), nota(o) local v0, lista = valor(o, d), {}
+    for _, s in ipairs(c.SLOTS) do if not regra[s].travada then
+      local l = {}
+      for _, u in ipairs(c.unicos) do if u.slot == s and not meus[u.item.title or ""] and unicoServe(u.item, s) then
+        local ok, oo = pcall(calcular, { repSlotName = s, repItem = u.item })
+        if ok and oo and respeita(oo) then local v = valor(oo, d) - v0 if v > 0.03 then l[#l + 1] = { u = u, v = v, o = oo } end
+        elseif ok and oo and X.faltaAtributos(oo) <= atr0 + 0.01 and (oo.SpiritUnreserved or 0) >= esp0 and dps(oo) >= 0.995 * d and ehp(oo) >= 0.9 * e then
+          local falta = c.faltaRes(oo) - res0 local v = nota(oo) - n0 - 0.004 * falta
+          if falta <= 75 and v > 0.05 then l[#l + 1] = { u = u, v = v, o = oo, falta = falta } end
+        end
+      end end
+      table.sort(l, function(a, b) if a.v ~= b.v then return a.v > b.v end return (a.u.item.title or "") < (b.u.item.title or "") end)
+      -- os três que mais rendem e, se nenhum deles for barato, o melhor de até 3 Divines
+      local fica, barato = {}, nil
+      for i, x in ipairs(l) do if i <= 3 then fica[#fica + 1] = x end if not barato and x.u.preco <= PLANOS[2].teto then barato = i end end
+      if barato and barato > 3 then fica[#fica + 1] = l[barato] end
+      for _, x in ipairs(fica) do lista[#lista + 1] = { slot = s, tipo = "unico", repor = x.falta and math.ceil(x.falta) or nil, preco = x.u.preco, nivel = x.u.nivel, varia = x.u.item.hasAltVariant and true or nil, dano = r1(100 * (dps(x.o) / max(d, 1) - 1)), defesa = r1(100 * (ehp(x.o) / max(e, 1) - 1)), item = c.fichaItem(x.u.item, s) } end
+    end end
+    return lista
+  end
+
   if c.espacos then return fazer(PLANOS[2], nil, true) end
+  if c.soPlano == "unicos" then return { unicos = unicosBons() } end -- só esta parte, para teste
   local planos, feitos = {}, {}
   if c.emPartes then -- o alto investimento sai em outro processo; a base modelo de cada peça tem de ser escolhida na build de hoje, antes de qualquer troca
     local d = dps(calcular(nil))
     for _, s in ipairs(c.SLOTS) do if not regra[s].travada and c.original[s] and c.original[s].base then local ok, e = pcall(modeloDe, s, d) if not ok then log("erro base", s, e) end end end
   end
   for _, plano in ipairs(PLANOS) do if (not c.soPlano or c.soPlano == plano.id) and not (c.emPartes and plano.id ~= "custo") then
+    local certo, bons = true, nil
+    if plano.id == "alto" then certo, bons = pcall(unicosBons) if not certo then log("erro únicos", bons) bons = nil end end
     local feito = fazer(plano, plano.id == "custo" and c.primeiros() or nil)
     feitos[plano.id] = feito
-    local p = { depois = c.resumo(nil), gasto = 0, raros = 0, itens = {} }
+    local p = { depois = c.resumo(nil), gasto = 0, raros = 0, itens = {}, unicos = bons }
     for _, s in ipairs(c.SLOTS) do local m = feito[s] if m then
       local f = { slot = s, tipo = m.tipo, preco = m.preco, nivel = m.nivel, dano = m.dano, defesa = m.defesa, ordem = m.ordem, quase = m.quase or nil, facil = m.facil or nil, item = c.fichaItem(m.copia, m.tipo == "unico" and s) }
       if m.tipo == "unico" then p.gasto = p.gasto + m.preco f.varia = m.item.hasAltVariant and true or nil else

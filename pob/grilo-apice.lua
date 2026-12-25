@@ -132,7 +132,7 @@ return function(q)
     end
     return falta(calcular(nil)) <= atr0
   end
-  local function acertar() X.acertar(true) n = nos() end
+  local function acertar() X.acertar() n = nos() end
   -- linha ou runa de atributo que sobrou sai, se a build ficar melhor e continuar ligada
   local function enxugar()
     for _, s in ipairs(SLOTS) do local e = est[s] if e and next(e.runas) then for k in pairs(copia(e).runas) do

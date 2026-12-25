@@ -27,7 +27,7 @@
 
 <div class="capa">
   <h1>PQP: Poe que Pariu</h1>
-  <p><b>Guia de instalação e uso</b> · versão 0.3.3 · Path of Exile 2, patch 1.0.0C</p>
+  <p><b>Guia de instalação e uso</b> · versão 0.3.4 · Path of Exile 2, patch 1.0.0C</p>
   <p>Planejador de builds em português, para quem acha o Path of Building complicado.</p>
 </div>
 
@@ -46,7 +46,7 @@
 
 <h2>3. Baixar e instalar</h2>
 <ol>
-  <li>Abra a página do app no GitHub: <b>github.com/OhGrilo/grilo-build-lab</b>. Clique em <b>Releases</b>, à direita, e baixe o arquivo <code>PQP-0.3.3.zip</code>.</li>
+  <li>Abra a página do app no GitHub: <b>github.com/OhGrilo/grilo-build-lab</b>. Clique em <b>Releases</b>, à direita, e baixe o arquivo <code>PQP-0.3.4.zip</code>.</li>
   <li>Clique com o botão direito no arquivo baixado, escolha <b>Extrair tudo</b> e escolha uma pasta fácil, por exemplo <code>C:\PQP</code>. Evite a área de trabalho dentro do OneDrive: ela deixa tudo mais lento.</li>
   <li>Na pasta, dê dois cliques em <b>Abrir PQP</b>. Uma janela preta abre e, logo depois, o app aparece no navegador, no endereço <code>http://127.0.0.1:5173</code>.</li>
 </ol>
@@ -93,6 +93,14 @@
 <h3>Quanto vale meu item</h3>
 <p>No jogo, passe o mouse no item, aperte <span class="tecla">Ctrl</span>+<span class="tecla">C</span> e cole no app. Moedas, gemas e únicos mostram o preço do poe.ninja na hora. Raros e mágicos abrem o mercado com os anúncios parecidos.</p>
 
+<h3>Enquanto você joga: filtro e janelinha</h3>
+<p>Ficam na mesma tela, em <b>Quanto vale meu item</b>.</p>
+<ul>
+  <li><b>Filtro:</b> clique em <b>Criar o filtro</b>. O app grava o arquivo <code>PQP.filter</code> na pasta do jogo, com os preços do dia. No jogo, abra Opções, procure Filtro de Itens e escolha PQP. O seu filtro antigo não é alterado, e dá para somar os dois.</li>
+  <li><b>Janelinha:</b> clique em <b>Ligar a janelinha</b>. Com o mouse no item, aperte <span class="tecla">Ctrl</span>+<span class="tecla">C</span>: aparece LEVA, CONFERE ou LARGA e o preço por cima do jogo. O jogo precisa estar em janela ou janela sem borda.</li>
+  <li>Nos raros, cada item copiado faz até duas buscas no mercado oficial. Vale o mesmo aviso da parte 7: a dona do jogo não quer programas de fora usando essa parte do site, e o risco é seu. Vem desligada.</li>
+</ul>
+
 <h2>5. Levar o guia para o celular ou tablet (PDF)</h2>
 <p>Em Começar do zero, Mudar minha build e Melhorar a build atual, o botão <b>Gerar PDF</b>, ao lado das abas, junta todas as abas num documento só, com a árvore desenhada e a ordem dos pontos.</p>
 <ol>
@@ -128,7 +136,7 @@
 <div class="ok">O app nunca compra, nunca negocia e nunca manda mensagem sozinho. Quem decide e quem fala com o vendedor é você.</div>
 
 <h2>8. Atualizações</h2>
-<p>Quando sair uma versão nova, aparece no rodapé do app: <b>Saiu a versão X · Baixar</b>. Baixe o .zip novo e extraia por cima da mesma pasta, aceitando substituir os arquivos. Seus personagens lidos e as contas já feitas continuam.</p>
+<p>Quando sair uma versão nova, aparece no rodapé do app: <b>Saiu a versão X</b>. Clique em <b>Atualizar agora</b>: o app baixa só o que mudou, confere cada arquivo e troca. Se algo falhar, ele volta como estava. Quem está na 0.3.3 ou antes ainda não tem o botão: baixe o .zip novo e extraia por cima da mesma pasta, aceitando substituir os arquivos. Seus personagens lidos e as contas já feitas continuam.</p>
 <p>Depois de um patch grande do jogo, os dados precisam ser atualizados. Até sair a versão nova, os números podem ficar um pouco diferentes do jogo.</p>
 
 <h2>9. Privacidade e segurança</h2>
@@ -139,10 +147,11 @@
     <ul>
       <li><b>poe.ninja</b>: o seu personagem (quando você cola o link) e os preços;</li>
       <li><b>PoE2DB</b>: as imagens das peças, uma vez, e depois ficam guardadas;</li>
-      <li><b>pathofexile.com</b>: o mercado, só quando você clica em "Achar a melhor para mim";</li>
-      <li><b>GitHub</b>: ver se saiu versão nova, a cada 6 horas.</li>
+      <li><b>pathofexile.com</b>: o mercado, só quando você clica em "Achar a melhor para mim" ou copia um item raro com a janelinha ligada;</li>
+      <li><b>GitHub</b>: ver se saiu versão nova, a cada 6 horas, e baixar quando você clica em Atualizar agora.</li>
     </ul>
   </li>
+  <li>Com a janelinha ligada, o app lê o que você copia <b>só enquanto o jogo está na frente</b>. Ela não aperta tecla, não olha a tela e não lê a memória do jogo.</li>
   <li><b>Baixe só da página oficial</b>, <code>github.com/OhGrilo/grilo-build-lab</code>. Se alguém mandar o app por outro link, não abra.</li>
   <li><b>O app nunca pede senha.</b> Se uma tela com o nome dele pedir a senha da sua conta do jogo, feche: não é o app.</li>
   <li>O código é aberto: qualquer pessoa pode ler, na mesma página, tudo o que o app faz.</li>

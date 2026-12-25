@@ -258,7 +258,7 @@ local function refinar(ordem, limite, proteger, so, ajuda, inicial)
     reconstruir()
     local parte = {}
     X.arvoreGulosa(limite, nil, parte)
-    X.acertar(true)
+    X.acertar()
     local v = nota(calcular(nil))
     log("refino", tanto, base, v, pontosComuns())
     if v <= base + (proteger and 0.015 or 0.004) or pontosComuns() > limite or (proteger and (ehp(calcular(nil)) < 0.95 * vidaInicial or dps(calcular(nil)) < 0.99 * danoInicial)) then build.spec:RestoreUndoState(guarda) build.spec:BuildAllDependsAndPaths() reconstruir()
@@ -489,7 +489,7 @@ function M.mudar(arq, pedido, saida)
   local function fazArvore()
   if querCI then
     ordem = ordemCI
-    X.arvoreGulosa(pontos, nil, ordem) X.acertar(true)
+    X.arvoreGulosa(pontos, nil, ordem) X.acertar()
     res.arvoreModo = "refazer" etapa("Árvore")
     return
   end
@@ -516,7 +516,7 @@ function M.mudar(arq, pedido, saida)
   esvaziar()
   if tinhaCI then X.pegarKeystone(X.CI, ordemB) end
   X.arvoreGulosa(pontos, nil, ordemB)
-  X.acertar(true)
+  X.acertar()
   notaB = nota(calcular(nil))
   end
   log("ajustada", notaA, "do zero", notaB)
@@ -624,7 +624,7 @@ function M.mudar(arq, pedido, saida)
 
   do -- os nós "Atributo" cobrem de novo o que os itens e as gemas pedem
     local guarda, v0 = build.spec:CreateUndoState(), nota(calcular(nil))
-    X.acertar(true)
+    X.acertar()
     if nota(calcular(nil)) < v0 then build.spec:RestoreUndoState(guarda) build.spec:BuildAllDependsAndPaths() reconstruir() end
   end
   etapa("Itens")

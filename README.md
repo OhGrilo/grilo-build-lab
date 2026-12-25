@@ -14,7 +14,7 @@ O passo a passo completo, com os avisos, está no **[Guia do PQP.pdf](Guia%20do%
 
 Se o Windows avisar "O Windows protegeu o computador", clique em **Mais informações** e **Executar assim mesmo**. Se a página não carregar de primeira, espere alguns segundos e aperte F5. Baixe o app só desta página: ele nunca pede senha.
 
-Saiu versão nova? O rodapé do app avisa. Baixe o .zip novo e extraia por cima da mesma pasta: seus personagens e contas continuam.
+Saiu versão nova? O rodapé do app avisa: clique em **Atualizar agora**. Quem está na 0.3.3 ou antes ainda não tem o botão: baixe o .zip novo e extraia por cima da mesma pasta: seus personagens e contas continuam.
 
 ### Pelo Git (para quem vai mexer no código)
 
@@ -77,6 +77,13 @@ O app compara como você está hoje, como ficaria mudando e quanto renderia só 
 1. No jogo, em inglês ou português, passe o mouse no item e aperte **Ctrl+C**. Cole no app. Em português, o app traduz o item para o inglês antes de medir.
 2. Moedas, runas, essências, gemas e únicos: o valor aparece na hora (preço do poe.ninja).
 3. Raros e mágicos: deixe marcados os atributos que importam e clique em **Ver itens parecidos**. O mercado oficial abre com os anúncios parecidos e o preço pedido em cada um.
+
+### Enquanto você joga
+
+Na tela **Quanto vale meu item**:
+
+- **Filtro:** grava o `PQP.filter` na pasta do jogo, com os preços do dia. Escolha PQP em Opções, Filtro de Itens. O seu filtro antigo não é alterado.
+- **Janelinha:** depois de ligada, **Ctrl+C** no item mostra LEVA, CONFERE ou LARGA e o preço por cima do jogo. Nos raros ela consulta o mercado oficial, com o mesmo aviso de risco abaixo. Vem desligada.
 
 ### Levar para o celular ou tablet
 

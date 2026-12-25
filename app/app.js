@@ -18,7 +18,7 @@
     zero: { nome: 'Começar do zero', texto: 'Escolha a classe, a arma e a habilidade. Receba a árvore, os itens e o passo a passo desde o nível 1.' },
     mudar: { nome: 'Mudar minha build', texto: 'Você já está no endgame e quer trocar de ascensão, de arma ou de habilidade.', rotulo: 'Cole o link do seu personagem no poe.ninja', exemplo: 'https://poe.ninja/poe2/profile/…/character/…' },
     melhorar: { nome: 'Melhorar a build atual', texto: 'Você gosta da sua build e quer saber que itens trocar para ela render mais.', rotulo: 'Cole o link ou o código do Path of Building (PoB)', exemplo: 'https://pobb.in/… ou o código que o PoB exporta' },
-    valor: { nome: 'Quanto vale meu item', texto: 'Caiu algo no mapa? Copie o item no jogo, cole aqui e veja por quanto itens parecidos estão anunciados.' },
+    valor: { nome: 'Quanto vale meu item', texto: 'Filtro com os preços do dia, janelinha de preço dentro do jogo e a busca de itens parecidos no mercado.' },
   };
   const ABAS_LIDO = { mudar: [['resumo', 'Resumo'], ['fazer', 'O que fazer'], ['itens', 'Itens e joias'], ['numeros', 'Números']], melhorar: [['resumo', 'Resumo'], ['itens', 'Itens e joias'], ['fazer', 'Passivas e suportes'], ['numeros', 'Números']] };
   const ESTILOS = ['troca', 'mapas', 'chefe'];
@@ -1571,7 +1571,7 @@
   }
   function lidoItens(r, igual) {
     const hp = habPrincipal(meu), melhorar = estado.modo === 'melhorar', eb = igual || melhorar ? null : estadoBase(), rb = eb && eb.estado === 'pronto' ? eb.mudanca : null;
-    if (melhorar && r.planos) return [blocoPeca(), avisoAtributos(), arvoreLida(), tabelaPlanos(r), blocoApice(r), blocoJoias(r)];
+    if (melhorar && r.planos) return [blocoPeca(), avisoAtributos(), arvoreLida(), tabelaPlanos(r), blocoUnicos(r), blocoApice(r), blocoJoias(r)];
     const ids = [...lista(r.arvore && r.arvore.depois).map(x => x.id), ...lista(r.ascensao && r.ascensao.depois)];
     return [ids.length ? arvoreLida(Mecanicas.acumula(nosDe(ids)), [], 'O que a árvore sugerida acumula') : null, tabelaItens(r, rb, igual || melhorar, r.ascensao.de === r.ascensao.para ? r.habilidade.para : `${r.habilidade.para} (${r.ascensao.para})`, igual ? hp.gema : r.habilidade.para, eb), blocoJoias(r),
       lista(r.depois).length ? opcao('Opções mais caras', null, false, () => h('ul', {}, r.depois.map(i => h('li', {}, h('b', {}, i.nome), ` (${ESPACO_PT[i.slot].toLowerCase()}) · ${div(i.preco)} `, efeito(i))))) : null];
@@ -1773,6 +1773,16 @@
           lista(r.itens).map(i => h('tr', {}, h('th', {}, ESPACO_PT[i.slot] || i.slot, qualArma(i.slot)), h('td', {}, i.antes ? [imagemPeca(i.antes), h('b', {}, i.antes.nome), h('div', {}, h('small', {}, i.antes.base)), linhas(i.antes.linhas), ligacao(i.slot)] : 'vazio'), col('custo', i), col('alto', i)))))),
       h('p', {}, h('small', {}, 'O ganho de cada peça conta as que vêm antes na ordem de compra. Únicos: preço do poe.ninja. Raras: o app diz o que pedir, e "Achar a melhor para mim" mede os anúncios à venda na sua build.')));
   }
+  // Únicos que superam a peça de hoje, em qualquer preço. As colunas mostram uma peça por espaço; aqui a pessoa escolhe o único e busca no mercado.
+  function blocoUnicos(r) {
+    const l = lista(r.planos.alto.unicos); if (!Array.isArray(r.planos.alto.unicos)) return null;
+    const espacos = [...new Set(l.map(x => x.slot))], hoje = s => (lista(r.itens).find(i => i.slot === s) || {}).antes;
+    return h('section', { class: 'painel' }, h('h2', {}, 'Itens únicos que superam os seus'),
+      h('p', {}, l.length ? 'Todos os únicos com preço no poe.ninja foram medidos na sua build, um de cada vez, sem limite de preço. O ganho é trocando só aquela peça.' : 'Medi na sua build todos os únicos com preço no poe.ninja que cabem nela. Nenhum supera a peça que você usa hoje sem faltar atributo, Espírito ou muita resistência.'),
+      espacos.map(s => h('details', {}, h('summary', {}, `${ESPACO_PT[s] || s}: ${l.filter(x => x.slot === s).map(x => `${x.item.nome} (${div(x.preco)})`).join(', ')}`), hoje(s) ? h('p', {}, h('small', {}, `Hoje: ${hoje(s).nome} (${hoje(s).base}).`)) : null,
+        l.filter(x => x.slot === s).map((x, k) => h('div', { class: 'gema' }, imagemNova(x), h('b', { class: 'entra' }, `${x.item.nome} (${x.item.base})`), h('div', {}, h('small', {}, `${div(x.preco)} no poe.ninja${x.nivel > meu.nivel ? ` · nível ${x.nivel}` : ''}`)), h('div', {}, efeito(x)), x.repor ? h('p', { class: 'sai' }, `Com ele faltam ${fmt(x.repor)}% de resistência elemental. Reponha em outra peça antes de trocar.`) : null, h('ul', { class: 'linhas' }, lista(x.item.linhas).map(t => h('li', {}, t))),
+          x.varia ? h('p', { class: 'sai' }, h('small', {}, 'Parte das linhas deste item é sorteada. O ganho vale para um com as linhas acima: confira antes de comprar.')) : null, buscarItem(s, x.item, false, x.preco, null, `${s}-unico${k}`))))));
+  }
   // Máximo poder: o conjunto inteiro muda junto. Mostra cada jeito de fechar a conta de atributos e a ordem em que nada desliga.
   const RUNA_PT = { 'Greater Robust Rune': '+12 de Força', 'Greater Adept Rune': '+12 de Destreza', 'Greater Resolve Rune': '+12 de Inteligência' };
   const RE_ATR = /^\+\d+ to (Strength|Dexterity|Intelligence|all Attributes)|reduced Attribute Requirements/;
@@ -1878,6 +1888,40 @@
     const ch = v * c.chaos, ex = v * c.exalted;
     return ch >= 1 ? `${fmt(ch)} Chaos` : ex >= 0.1 ? `${fmt(ex)} Exalted` : 'menos de 0,1 Exalted';
   }
+  // Enquanto você joga: o filtro com preços e a janelinha do Ctrl+C. Quem grava o arquivo e abre a janelinha é o servidor.
+  const postar = async (rota, corpo) => { const r = await fetch(rota, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo || {}) }), j = await r.json(); if (!r.ok) throw new Error(j.erro || 'Não deu certo.'); return j; };
+  function painelDrops() {
+    const caixa = h('section', { class: 'painel peca valor drops' }, h('h2', {}, 'Enquanto você joga'), h('p', {}, 'Carregando…'));
+    if (location.protocol === 'file:') { caixa.replaceChildren(h('h2', {}, 'Enquanto você joga'), h('p', {}, 'Abra o app pelo "Abrir PQP" para usar o filtro e a janelinha.')); return caixa; }
+    let e = null, recado = null, recadoJ = null;
+    const tentar = async (f, onde) => { try { await f(); } catch (err) { if (onde === 'j') recadoJ = [etiqueta('erro', 'Não deu certo'), ' ' + err.message]; else recado = [etiqueta('erro', 'Não deu certo'), ' ' + err.message]; } pintar(); };
+    const mudar = (q, onde) => tentar(async () => { e = await postar('/api/drops', q); }, onde);
+    const gerar = () => { recado = 'Buscando os preços e montando o filtro…'; pintar(); return tentar(async () => {
+      const r = await postar('/api/filtro'); e = await (await fetch('/api/drops')).json();
+      recado = [etiqueta('ok', 'Filtro pronto'), ` Liga ${r.liga}. Valem 1 Divine ou mais: ${r.conta.fortuna} tipos de item. Acima do seu mínimo: mais ${r.conta.alto + r.conta.minimo}.`,
+        r.fora.length ? h('small', {}, ` Ficaram de fora, porque não confirmei o nome no jogo: ${r.fora.join(', ')}.`) : '', r.faltou ? h('small', {}, ` ${r.faltou} listas de preço não carregaram: gere de novo mais tarde.`) : '']; }); };
+    function pintar() {
+      if (!e) return;
+      const min = h('input', { type: 'number', min: 0.1, step: 'any', value: e.minimo, onchange: x => { const v = Number(x.target.value); if (v >= 0.1) mudar({ minimo: v }); } });
+      const junto = h('select', { onchange: x => mudar({ junto: x.target.value }) }, h('option', { value: '', selected: !e.junto }, 'Nenhum, só o do PQP'), e.filtros.map(f => h('option', { value: f, selected: f === e.junto }, f.replace(/\.filter$/i, ''))));
+      const j = e.janelinha;
+      caixa.replaceChildren(...[h('h2', {}, 'Enquanto você joga'),
+        h('div', { class: 'ajustes' }, h('label', {}, 'Só me avise a partir de (em Exalted)', min)),
+        h('h3', {}, '1. Filtro: o jogo mostra o que vale quando cai'),
+        !e.temPasta ? h('p', {}, etiqueta('aviso', 'Pasta não encontrada'), ' Não achei a pasta do Path of Exile 2 em Documentos. Abra o jogo uma vez neste computador.') : [
+          h('div', { class: 'ajustes' }, h('label', {}, 'Somar ao filtro que você já usa', junto), h('label', { class: 'linha' }, h('input', { type: 'checkbox', checked: e.esconder, onchange: x => mudar({ esconder: x.target.checked }) }), ' Esconder o que não chega ao mínimo nem em montes de 20')),
+          h('button', { class: 'principal', onclick: gerar }, e.feito ? 'Atualizar os preços do filtro' : 'Criar o filtro'), e.feito ? h('small', {}, ` Feito em ${e.feito}.`) : '',
+          recado ? h('p', { 'aria-live': 'polite' }, recado) : '',
+          h('p', {}, h('small', {}, e.usandoPqp ? 'O jogo está usando o filtro do PQP. Depois de atualizar os preços, recarregue o filtro nas opções do jogo.' : 'Para usar: no jogo, abra Opções, procure Filtro de Itens e escolha PQP. O seu filtro antigo não é alterado.'))],
+        h('h3', {}, '2. Janelinha: Ctrl+C no item e a resposta aparece'),
+        h('p', {}, 'Mouse em cima do item, Ctrl+C, e aparece por cima do jogo: LEVA, CONFERE ou LARGA. Não precisa colar nada.'),
+        h('button', { class: j.ligada ? '' : 'principal', onclick: () => mudar({ janelinha: !j.ligada }, 'j') }, j.ligada ? 'Desligar a janelinha' : 'Ligar a janelinha'), ' ', j.ligada ? etiqueta('ok', 'Ligada') : '',
+        j.erro || recadoJ ? h('p', {}, recadoJ || [etiqueta('erro', 'Não deu certo'), ' ' + j.erro]) : '',
+        h('p', {}, h('small', {}, 'O jogo precisa estar em janela ou janela sem borda. Moedas e únicos usam o preço do poe.ninja. Nos raros, ela busca os parecidos à venda no mercado e mostra quanto pedem: cada Ctrl+C faz até duas buscas, e o mercado aceita umas 30 a cada 5 minutos. A Grinding Gear Games diz que programas de fora não devem usar essa parte do site: o risco de o mercado bloquear a sua internet por um tempo é seu. A janelinha lê só o item que você copiou com o jogo na frente: não aperta tecla e não mexe no jogo.'))].flat(Infinity).filter(Boolean));
+    }
+    fetch('/api/drops').then(r => r.json()).then(j => { e = j; pintar(); }).catch(() => caixa.replaceChildren(h('h2', {}, 'Enquanto você joga'), h('p', {}, 'Não consegui falar com o app. Feche e abra o PQP de novo.')));
+    return caixa;
+  }
   function telaValor() {
     if (quadroValor) return quadroValor;
     const texto = h('textarea', { rows: 8, maxlength: 6000, spellcheck: 'false', 'aria-label': 'Texto do item copiado do jogo', placeholder: 'Clique aqui e aperte Ctrl+V' }), saida = h('div', { 'aria-live': 'polite' });
@@ -1894,8 +1938,8 @@
     };
     texto.addEventListener('input', avaliar);
     texto.addEventListener('focus', () => texto.select()); // o próximo Ctrl+V troca o item anterior
-    quadroValor = h('section', { class: 'painel peca valor' }, h('h2', {}, 'Quanto vale meu item'),
-      h('p', {}, 'No jogo, em inglês ou português: mouse em cima do item e Ctrl+C. Depois volte aqui e cole.'), texto, saida);
+    quadroValor = h('div', {}, painelDrops(), h('section', { class: 'painel peca valor' }, h('h2', {}, 'Quanto vale meu item'),
+      h('p', {}, 'No jogo, em inglês ou português: mouse em cima do item e Ctrl+C. Depois volte aqui e cole.'), texto, saida));
     carregarValor().catch(() => { /* tenta de novo ao colar */ });
     return quadroValor;
   }
@@ -1965,11 +2009,27 @@
       h('p', {}, 'Árvore e gemas: ', linkExterno('https://poe2db.tw/us/', 'PoE2DB ↗'), ` (${A.licenca}) Atualize com os scripts da pasta "scripts" a cada patch.`),
       h('p', {}, 'Cálculo: ', linkExterno('https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2', 'Path of Building PoE2 ↗'), ' (MIT). Preços e personagens: ', linkExterno('https://poe.ninja/poe2', 'poe.ninja ↗'), '. Tradução do português: mercado oficial e ', linkExterno('https://github.com/Kvan7/Exiled-Exchange-2', 'Exiled Exchange 2 ↗'), ' (MIT). Lista completa em CREDITOS.md.'),
       h('p', {}, h('small', {}, `PQP ${window.VERSAO || ''} é feito por fãs, gratuito e não tem ligação com a Grinding Gear Games. Path of Exile, os nomes e as imagens do jogo pertencem a ela.`)),
-      novaVersao ? h('p', { class: 'nova-versao' }, etiqueta('ok', `Saiu a versão ${novaVersao.versao}`), ' ', linkExterno(novaVersao.pagina, 'Baixar ↗'), ' Descompacte por cima da pasta do app: seus personagens e contas continuam.') : '',
+      novaVersao ? h('p', { class: 'nova-versao' }, etiqueta('ok', `Saiu a versão ${novaVersao.versao}`), ' ', linkExterno(novaVersao.pagina, 'Baixar ↗'), ' Seus personagens e contas continuam.', novaVersao.manifesto ? [' ', botaoAtualizar()] : ' Descompacte por cima da pasta do app.') : '',
       h('button', { onclick: restaurar }, 'Restaurar padrão'), ' ', h('button', { onclick: () => window.print() }, 'Imprimir plano'));
   }
   // Aviso de versão nova: o servidor olha no GitHub uma vez a cada 6 horas. Sem internet ou com o app aberto como arquivo, não aparece nada.
   let novaVersao = null;
+  // Baixa só o que mudou. O servidor confere cada arquivo antes de trocar; se algo falhar, nada muda.
+  function botaoAtualizar() {
+    const aviso = h('small', { 'aria-live': 'polite' }), b = h('button', { type: 'button', class: 'principal' }, 'Atualizar agora'), espera = ms => new Promise(r => setTimeout(r, ms));
+    b.addEventListener('click', async () => {
+      b.disabled = true; aviso.textContent = ' Vendo o que mudou…';
+      try {
+        await postar('/api/atualizar'); let s;
+        for (;;) { await espera(700); s = await (await fetch('/api/atualizar')).json(); if (s.estado !== 'baixando') break; if (s.total) aviso.textContent = ` Baixando ${s.feitos} de ${s.total} arquivos…`; }
+        if (s.estado !== 'pronto') throw new Error(s.erro || 'Não consegui atualizar.');
+        aviso.textContent = ' Pronto. Reabrindo o app…'; await postar('/api/reabrir');
+        for (let i = 0; i < 20; i++) { await espera(1000); try { if ((await fetch('/api/versao')).ok) { location.reload(); return; } } catch { /* ainda abrindo */ } }
+        aviso.textContent = ' Atualizado. Feche a janela preta e abra o PQP de novo.';
+      } catch (err) { b.disabled = false; aviso.textContent = ' ' + err.message; }
+    });
+    return h('span', {}, b, aviso);
+  }
   if (location.protocol !== 'file:') fetch('/api/versao').then(r => r.ok ? r.json() : null).then(j => { if (j && j.nova) { novaVersao = j.nova; rodape(); } }).catch(() => { /* sem aviso */ });
   // PDF: todas as abas da tela, uma depois da outra, num arquivo que já baixa pronto. Dá para abrir no celular ou no tablet e ir acompanhando
   // sem trocar de janela. Os desenhos da árvore viram imagem. Quem faz o arquivo é o servidor, com o Edge ou o Chrome sem janela.

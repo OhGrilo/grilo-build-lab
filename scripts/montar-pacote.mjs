@@ -3,6 +3,7 @@
 // O Node.js e o LuaJIT saem dos que estão instalados aqui (winget). Depois: suba o .zip num Release do GitHub com a etiqueta v<versão>.
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync, statSync } from 'node:fs';
 import { execFileSync, spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,6 +18,8 @@ rmSync(dirname(PASTA), { recursive: true, force: true }); mkdirSync(PASTA, { rec
 const arquivos = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], { cwd: RAIZ, encoding: 'utf8', maxBuffer: 1e8 }).split('\0').filter(Boolean)
   .filter(f => !/^otimizador\/pers\//.test(f) && !/^\.claude\//.test(f) && existsSync(join(RAIZ, f)));
 for (const f of arquivos) { mkdirSync(dirname(join(PASTA, f)), { recursive: true }); cpSync(join(RAIZ, f), join(PASTA, f)); }
+// A impressão digital de cada arquivo, para o botão "Atualizar agora" baixar só o que mudou. Vai no Release ao lado do .zip.
+writeFileSync(join(RAIZ, 'PQP-manifesto.json'), JSON.stringify({ versao: VERSAO, node: process.version, arquivos: Object.fromEntries(arquivos.map(f => { const b = readFileSync(join(RAIZ, f)); return [f, [createHash('sha256').update(b).digest('hex'), b.length]]; })) }));
 // O Node.js e o LuaJIT, com as licenças deles.
 const rt = join(PASTA, 'runtime'); mkdirSync(join(rt, 'luajit'), { recursive: true });
 cpSync(NODE, join(rt, 'node.exe'));
