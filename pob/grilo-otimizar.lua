@@ -1792,8 +1792,10 @@ end
 local FASES = { { 1, 12, "Começo da campanha (Ato 1)" }, { 13, 24, "Ato 2" }, { 25, 36, "Ato 3" }, { 37, 50, "Ato 4" },
   { 51, 64, "Atos 5 e 6" }, { 65, 79, "Começo dos mapas" }, { 80, 90, "Endgame" } }
 
+-- escolhida: true = a pessoa escolheu a habilidade, entra assim que abre. "livre" = o motor descobre com qual subir e quando a troca para a do fim compensa.
+local FOLGA_FASE, FOLGA_ARMA = 0.1, 0.2 -- trocar de habilidade custa gema e costume; trocar de arma custa também a arma: só com ganho claro
 local function fases(classe, asc, vencedor, A, escolhida)
-  local saida = {}
+  local saida, anterior = {}, nil
   local todos, todosAsc = {}, {}
   for _, p in ipairs(vencedor.ordem) do for _, id in ipairs(p.caminho) do todos[#todos + 1] = id end end
   for _, p in ipairs(vencedor.ordemAsc) do for _, id in ipairs(p.caminho) do todosAsc[#todosAsc + 1] = id end end
@@ -1812,12 +1814,12 @@ local function fases(classe, asc, vencedor, A, escolhida)
     equipar(DISPARO.corpo(classe, asc, L))
     -- candidatas: mesma arma do endgame primeiro (sem troca de arma na campanha), liberadas neste nível
     local cands, vistos = {}, {}
-    local fixa = false
+    local fixa, livre = false, escolhida == "livre" and fi < #FASES
     if escolhida and nivelDoTier(data.gems[vencedor.id]) <= L then
       -- a habilidade que o jogador escolheu entra assim que é liberada; só ganha companhia se não acerta em área
-      fixa = true
+      fixa = not livre
       cands[1] = { gema = vencedor.gema, id = vencedor.id, arma = vencedor.arma } vistos[vencedor.gema] = true
-      if not (vencedor.tags or ""):find("AoE") then
+      if fixa and not (vencedor.tags or ""):find("AoE") then
         for _, e in ipairs(A) do
           local g = data.gems[e.id]
           if g and e.arma == vencedor.arma and not vistos[e.gema] and nivelDoTier(g) <= L and (e.tags or ""):find("AoE") then cands[2] = e break end
@@ -1829,6 +1831,12 @@ local function fases(classe, asc, vencedor, A, escolhida)
       if g and nivelDoTier(g) <= L and not vistos[e.gema] and e.arma == vencedor.arma then vistos[e.gema] = true cands[#cands + 1] = e end
       if #cands >= (escolhida and 4 or 6) then break end
     end end
+    if livre then -- a da fase anterior continua na disputa, e as duas melhores de outras armas também
+      local outras = 0
+      for _, e in ipairs(A) do local g = data.gems[e.id]
+        if g and nivelDoTier(g) <= L and not vistos[e.gema] and (e.gema == anterior or e.arma ~= vencedor.arma and outras < 2) then vistos[e.gema] = true cands[#cands + 1] = e if e.gema ~= anterior then outras = outras + 1 end end
+      end
+    end
     if #cands == 0 then
       for _, e in ipairs(A) do
         local g = data.gems[e.id]
@@ -1859,8 +1867,24 @@ local function fases(classe, asc, vencedor, A, escolhida)
       if fixa and (x.gema == vencedor.gema) ~= (y.gema == vencedor.gema) then return x.gema == vencedor.gema end
       return x.nota > y.nota
     end)
+    local por
+    if livre and resultados[1] then
+      local melhor, ganha = resultados[1], nil
+      for _, x in ipairs(resultados) do if not x.falta then melhor = x break end end -- com atributo faltando a arma ou a gema não funciona
+      local function de(gema) for _, x in ipairs(resultados) do if x.gema == gema then return x end end end
+      local fim, segue = de(vencedor.gema), de(anterior)
+      local k = vencedor.ciclo and logn(max(0.01, vencedor.ciclo.dps / max(1, vencedor.ciclo.semParar))) or 0 -- a que gasta recurso vale pela volta inteira
+      if fim and fim.falta and not melhor.falta then fim = nil end if segue and segue.falta and not melhor.falta then segue = nil end
+      if fim and fim.nota + k >= melhor.nota - FOLGA_FASE then ganha, por = fim, "fim"
+      elseif segue and segue.nota >= melhor.nota - FOLGA_FASE then ganha, por = segue, "segue"
+      else ganha, por = melhor, "melhor"
+        if melhor.arma ~= vencedor.arma then for _, x in ipairs(resultados) do if x.arma == vencedor.arma and not (x.falta and not melhor.falta) and x.nota >= melhor.nota - FOLGA_ARMA then ganha, por = x, "mesmaArma" break end end end
+      end
+      for i, x in ipairs(resultados) do if x == ganha then table.remove(resultados, i) break end end table.insert(resultados, 1, ganha)
+    end
+    anterior = resultados[1] and resultados[1].gema
     local itens = itensArma(resultados[1] and resultados[1].arma or vencedor.arma, L, elementoTags(resultados[1] and resultados[1].tags or vencedor.tags), resultados[1] and resultados[1].gema or vencedor.gema) or {}
-    saida[#saida + 1] = { niveis = { fz[1], fz[2] }, nome = fz[3], pontos = np, pontosAsc = na, nosPrincipal = np, habilidades = resultados,
+    saida[#saida + 1] = { niveis = { fz[1], fz[2] }, nome = fz[3], pontos = np, pontosAsc = na, nosPrincipal = np, por = por, habilidades = resultados,
       itens = itens, armadura = DISPARO.corpo(classe, asc, L) }
     log("fase", fi, resultados[1] and resultados[1].gema or "-", resultados[1] and floor(resultados[1].dps) or 0)
   end
@@ -2530,7 +2554,7 @@ local function porEscolha(classe, asc, arqA, saida, arma, gema, antes, completar
   local conjunto2, alternativas = segundoConjunto(classe, asc, v, semGasto)
   log("segundo conjunto", conjunto2.vale, conjunto2.melhor and conjunto2.melhor.gema)
   local conjunto3 = DISPARO.terceiroConjunto(classe, asc, v, semGasto, conjunto2.vale and conjunto2.melhor and conjunto2.melhor.arma)
-  local fz = fases(classe, asc, v, semGasto, true)
+  local fz = fases(classe, asc, v, semGasto, gema == "*" and "livre" or true)
   if v.ciclo then local k = v.ciclo.dps / max(1, v.ciclo.semParar) for _, f in ipairs(fz) do for _, h in ipairs(f.habilidades) do if h.gema == v.gema then h.dps = h.dps * k end end end end
   do local ok, p = pcall(provar, classe, asc, v) if ok then v.prova = p else log("erro prova", p) end VIDA1 = false PACOTE = nil end
   gravar(saida, { outroCaminho = outro, vida1Custa = custa, classe = classe, ascensao = asc, nivel = NIVEL_FIM, pontos = pontos, vencedor = v, finais = finais, decisoes = ciclo.decisoes(triagem, finais, cortadas, impossiveis, notaDisputa), escolha = { arma = arma, gema = gema },
@@ -2686,7 +2710,7 @@ local function moduloMudar()
   local procurar = assert(loadfile("grilo-procurar.lua"))(XP)
   XP.acertar = acertarAtributos
   local planos = assert(loadfile("grilo-planos.lua"))(XP, XP.F, assert(loadfile("grilo-apice.lua"))(XP, XP.F))
-  return assert(loadfile("grilo-mudar.lua"))({ unicos = unicos, joias = joias, procurar = procurar, planos = planos, F = XP.F, traduzida = function(l) return not ligar.desligado and ligar.traduzida(l) end, danoPrimeiro = function() PESO_EHP, PESO_FALTA = 0.3, 0.5 end, ligacoes = function() return not ligar.desligado and ligar.relatorio(build.calcsTab:GetMiscCalculator(), dps, nota, calcular) or nil end, IMPALE = IMPALE, nota = nota, dps = dps, ehp = ehp, calcular = calcular, reconstruir = reconstruir, log = log, gravar = gravar,
+  return assert(loadfile("grilo-mudar.lua"))({ unicos = unicos, joias = joias, alcance = assert(loadfile("grilo-alcance.lua"))({ nota = nota, dps = dps, ehp = ehp, calcular = calcular, faltaAtributos = faltaAtributos, aberto = arvoreJogo.aberto }), procurar = procurar, planos = planos, F = XP.F, traduzida = function(l) return not ligar.desligado and ligar.traduzida(l) end, danoPrimeiro = function() PESO_EHP, PESO_FALTA = 0.3, 0.5 end, ligacoes = function() return not ligar.desligado and ligar.relatorio(build.calcsTab:GetMiscCalculator(), dps, nota, calcular) or nil end, IMPALE = IMPALE, nota = nota, dps = dps, ehp = ehp, calcular = calcular, reconstruir = reconstruir, log = log, gravar = gravar,
     ler = function(c) return json.decode(ler(c)) end, travas = arvoreJogo.travas, faltaAtributos = faltaAtributos, linhasDoItem = linhasDoItem, arvoreGulosa = arvoreGulosa, acertar = acertarAtributos,
     itensArma = itensArma, itensArmadura = itensArmadura, vida1 = function(x) VIDA1 = x end, pegarKeystone = pegarKeystone, CI = CI, custaMana = custaMana, elementoTags = elementoTags, equipar = equipar, limparArmas = limparArmas, origem = origemHabilidades, nivelGema = nivelGema,
     montarGrupo = montarGrupo, melhorParte = melhorParte, suportesGulosos = suportesGulosos, gemaPorNome = gemaPorNome, instancia = instancia, LINHAGEM = LINHAGEM, SUPORTES = SUPORTES, ascNoNivel = ascNoNivel,
@@ -2814,6 +2838,12 @@ elseif modo == "migrar" then -- classe, ascensão, resultado da campanha, result
   assert(loadfile("grilo-migrar.lua"))()({ nota = nota, dps = dps, ehp = ehp, calcular = calcular, faltaAtributos = faltaAtributos, montar = montarVencedor, equipar = equipar, reconstruir = reconstruir, acertar = acertarAtributos, gravar = gravar, aberto = arvoreJogo.aberto,
     tirar = function(s) build.itemsTab.slots[s]:SetSelItemId(0) end, vestidos = function() local t = {} for s, raw in pairs(EQUIPADO) do local e = build.itemsTab.slots[s] if e and e.selItemId ~= 0 then t[s] = raw end end return t end })
     .rodar(a1, a2, json.decode(ler(a3)).vencedor, json.decode(ler(a4)), a5)
+elseif modo == "fases" then -- classe, ascensão, resultado, saída, etapa A: refaz só as fases da campanha de uma build pronta
+  local res = json.decode(ler(a3)) local v, A = res.vencedor, {}
+  for _, e in ipairs(habilidadesPermitidas(a5, a2, true)) do if not ciclo.exige(data.gems[e.id]) then A[#A + 1] = e end end
+  res.fases = fases(a1, a2, v, A, res.escolha and res.escolha.gema ~= "*" and true or "livre")
+  if v.ciclo then local k = v.ciclo.dps / max(1, v.ciclo.semParar) for _, f in ipairs(res.fases) do for _, h in ipairs(f.habilidades) do if h.gema == v.gema then h.dps = h.dps * k end end end end
+  gravar(a4, res)
 elseif modo == "alcance" then -- classe, ascensão, resultado, saída: joias que pegam pontos longe da árvore (grilo-alcance.lua)
   montarVencedor(a1, a2, json.decode(ler(a3)).vencedor)
   gravar(a4, assert(loadfile("grilo-alcance.lua"))({ nota = nota, dps = dps, ehp = ehp, calcular = calcular, faltaAtributos = faltaAtributos, aberto = arvoreJogo.aberto })())

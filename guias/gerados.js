@@ -428,6 +428,30 @@
     }
    ],
    "migracao": {
+    "antes": {
+     "dps": 254348,
+     "ehp": 26626,
+     "fogo": 70,
+     "frio": 70,
+     "raio": 70,
+     "caos": 73,
+     "Str": 81,
+     "Dex": 31,
+     "Int": 163,
+     "espirito": 10
+    },
+    "depois": {
+     "dps": 547194,
+     "ehp": 32542,
+     "fogo": 70,
+     "frio": 70,
+     "raio": 70,
+     "caos": 60,
+     "Str": 116,
+     "Dex": 31,
+     "Int": 166,
+     "espirito": 70
+    },
     "fecha": true,
     "pendente": [],
     "conferencias": 18,
@@ -2413,6 +2437,9 @@
      12
     ],
     "objetivo": "Subir até o nível 12 com Essence Drain (169 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 340,
+    "pontosAsc": 0,
     "habilidades": [
      {
       "gema": "Ice Nova",
@@ -2501,6 +2528,9 @@
      24
     ],
     "objetivo": "Subir até o nível 24 com Bonestorm (373 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 838,
+    "pontosAsc": 0,
     "habilidades": [
      {
       "gema": "Bonestorm",
@@ -2608,6 +2638,9 @@
      36
     ],
     "objetivo": "Subir até o nível 36 com Bonestorm (2.288 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 1871,
+    "pontosAsc": 2,
     "habilidades": [
      {
       "gema": "Bonestorm",
@@ -2718,6 +2751,9 @@
      50
     ],
     "objetivo": "Subir até o nível 50 com Comet (7.494 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 4061,
+    "pontosAsc": 4,
     "habilidades": [
      {
       "gema": "Comet",
@@ -2856,6 +2892,9 @@
      64
     ],
     "objetivo": "Subir até o nível 64 com Flameblast (53.338 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 7883,
+    "pontosAsc": 6,
     "habilidades": [
      {
       "gema": "Flameblast",
@@ -2981,6 +3020,9 @@
      79
     ],
     "objetivo": "Subir até o nível 79 com Flameblast (113.210 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 16224,
+    "pontosAsc": 8,
     "habilidades": [
      {
       "gema": "Flameblast",
@@ -3147,6 +3189,9 @@
      90
     ],
     "objetivo": "Subir até o nível 90 com Flameblast (235.285 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 26626,
+    "pontosAsc": 8,
     "habilidades": [
      {
       "gema": "Flameblast",
@@ -3259,7 +3304,265 @@
      "Set secundário: o app testou as outras armas e nenhuma rendeu 10% a mais. Use uma arma só."
     ]
    }
-  ]
+  ],
+  "alcance": {
+   "hoje": {
+    "dps": 235284.96142744,
+    "ehp": 22371.216525336
+   },
+   "joias": [
+    {
+     "caminho": 5,
+     "dano": -11.8,
+     "defesa": 11.6,
+     "dps": 207630.41413405,
+     "ehp": 24965.135725555,
+     "encaixe": 13511,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 53123,
+       "linhas": [
+        "+3% to all Elemental Resistances"
+       ],
+       "nome": "Shaman"
+      },
+      {
+       "id": 34818,
+       "linhas": [
+        "+5% to Fire Resistance"
+       ],
+       "nome": "Fire Resistance"
+      },
+      {
+       "id": 54982,
+       "linhas": [
+        "+5% to Fire Resistance"
+       ],
+       "nome": "Fire Resistance"
+      },
+      {
+       "id": 21164,
+       "linhas": [
+        "Minions gain 15% of their maximum Life as Extra maximum Energy Shield",
+        "4% of Maximum Life Converted to Energy Shield"
+       ],
+       "nome": "Fleshcrafting"
+      },
+      {
+       "id": 11392,
+       "linhas": [
+        "Gain 5% of Damage as Extra Fire Damage",
+        "5% of Physical Damage taken as Fire Damage"
+       ],
+       "nome": "Molten Being"
+      }
+     ],
+     "pontos": 10,
+     "tira": [
+      {
+       "id": 8569,
+       "nome": "Strength"
+      },
+      {
+       "id": 22314,
+       "nome": "Spell and Minion Damage"
+      },
+      {
+       "id": 26682,
+       "nome": "Spell Critical Damage"
+      },
+      {
+       "id": 45522,
+       "nome": "Chaos Damage"
+      },
+      {
+       "id": 47177,
+       "nome": "Intelligence"
+      },
+      {
+       "id": 48821,
+       "nome": "Spell Critical Damage"
+      },
+      {
+       "id": 49537,
+       "nome": "Speed with Elemental Skills"
+      },
+      {
+       "id": 55507,
+       "nome": "Elemental Damage"
+      },
+      {
+       "id": 59256,
+       "nome": "Critical Damage"
+      },
+      {
+       "id": 64046,
+       "nome": "Entropy"
+      }
+     ],
+     "valor": 0.094369362529207,
+     "versao": "Primal Hunger"
+    },
+    {
+     "caminho": 5,
+     "dano": -6.1,
+     "defesa": 7.4,
+     "dps": 220931.40762774,
+     "ehp": 24029.732828229,
+     "encaixe": 13511,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 56156,
+       "linhas": [
+        "+8% to Fire Resistance",
+        "15% increased Mana Flask Charges gained",
+        "Remove Ignite on you when you use a Mana Flask"
+       ],
+       "nome": "Tempered Chalice"
+      },
+      {
+       "id": 36298,
+       "linhas": [
+        "10% increased Magnitude of Ailments you inflict"
+       ],
+       "nome": "Ailment Effect"
+      },
+      {
+       "id": 4914,
+       "linhas": [
+        "+8% to Cold Resistance",
+        "15% increased Mana Flask Charges gained",
+        "Remove Chill on you when you use a Mana Flask"
+       ],
+       "nome": "Deep Chalice"
+      },
+      {
+       "id": 19195,
+       "linhas": [
+        "+8% to Lightning Resistance",
+        "15% increased Mana Flask Charges gained",
+        "Remove Shock on you when you use a Mana Flask"
+       ],
+       "nome": "Grounded Chalice"
+      },
+      {
+       "id": 21572,
+       "linhas": [
+        "12% increased Damage with Hits against Enemies affected by Elemental Ailments"
+       ],
+       "nome": "Damage against Ailments"
+      }
+     ],
+     "pontos": 10,
+     "tira": [
+      {
+       "id": 8569,
+       "nome": "Strength"
+      },
+      {
+       "id": 22314,
+       "nome": "Spell and Minion Damage"
+      },
+      {
+       "id": 26682,
+       "nome": "Spell Critical Damage"
+      },
+      {
+       "id": 45522,
+       "nome": "Chaos Damage"
+      },
+      {
+       "id": 47177,
+       "nome": "Intelligence"
+      },
+      {
+       "id": 48821,
+       "nome": "Spell Critical Damage"
+      },
+      {
+       "id": 49537,
+       "nome": "Speed with Elemental Skills"
+      },
+      {
+       "id": 55507,
+       "nome": "Elemental Damage"
+      },
+      {
+       "id": 59256,
+       "nome": "Critical Damage"
+      },
+      {
+       "id": 64046,
+       "nome": "Entropy"
+      }
+     ],
+     "valor": 0.080086258153454,
+     "versao": "Oasis"
+    },
+    {
+     "caminho": 5,
+     "dano": 3.4,
+     "defesa": -0.2,
+     "dps": 243221.29525749,
+     "ehp": 22321.301915325,
+     "encaixe": 13511,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 52191,
+       "linhas": [
+        "53% increased Chaos Damage",
+        "Lose 3% of maximum Life and Energy Shield when you use a Chaos Skill"
+       ],
+       "nome": "Event Horizon"
+      }
+     ],
+     "pontos": 6,
+     "tira": [
+      {
+       "id": 8569,
+       "nome": "Strength"
+      },
+      {
+       "id": 26682,
+       "nome": "Spell Critical Damage"
+      },
+      {
+       "id": 47177,
+       "nome": "Intelligence"
+      },
+      {
+       "id": 48821,
+       "nome": "Spell Critical Damage"
+      },
+      {
+       "id": 49537,
+       "nome": "Speed with Elemental Skills"
+      },
+      {
+       "id": 55507,
+       "nome": "Elemental Damage"
+      }
+     ],
+     "valor": 0.028706887576895,
+     "versao": "Resonance"
+    }
+   ],
+   "melhor": {
+    "dano": -11.8,
+    "defesa": 11.6,
+    "nome": "From Nothing",
+    "pontos": 10,
+    "valor": 0.094369362529207,
+    "versao": "Primal Hunger"
+   },
+   "testadas": 138,
+   "entrada": "575fae01db50f6b45c9d5407e02ff127",
+   "gema": "Flameblast",
+   "arma": "staff"
+  }
  },
  {
   "id": "calc-witch-blood-mage-staff-flameblast",
@@ -5533,6 +5836,9 @@
      12
     ],
     "objetivo": "Subir até o nível 12 com Essence Drain (172 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 395,
+    "pontosAsc": 0,
     "habilidades": [
      {
       "gema": "Ice Nova",
@@ -5598,6 +5904,9 @@
      24
     ],
     "objetivo": "Subir até o nível 24 com Essence Drain (366 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 919,
+    "pontosAsc": 0,
     "habilidades": [
      {
       "gema": "Essence Drain",
@@ -5744,6 +6053,9 @@
      36
     ],
     "objetivo": "Subir até o nível 36 com Bonestorm (2.314 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 1947,
+    "pontosAsc": 2,
     "habilidades": [
      {
       "gema": "Bonestorm",
@@ -5911,6 +6223,9 @@
      50
     ],
     "objetivo": "Subir até o nível 50 com Essence Drain (6.120 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 4154,
+    "pontosAsc": 4,
     "habilidades": [
      {
       "gema": "Essence Drain",
@@ -6065,6 +6380,9 @@
      64
     ],
     "objetivo": "Subir até o nível 64 com Flameblast (36.759 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 8983,
+    "pontosAsc": 6,
     "habilidades": [
      {
       "gema": "Flameblast",
@@ -6215,6 +6533,9 @@
      79
     ],
     "objetivo": "Subir até o nível 79 com Flameblast (102.400 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 17522,
+    "pontosAsc": 8,
     "habilidades": [
      {
       "gema": "Flameblast",
@@ -6365,6 +6686,9 @@
      90
     ],
     "objetivo": "Subir até o nível 90 com Flameblast (215.928 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 28556,
+    "pontosAsc": 8,
     "habilidades": [
      {
       "gema": "Flameblast",
@@ -6471,7 +6795,59 @@
      "Set secundário: o app testou as outras armas e nenhuma rendeu 10% a mais. Use uma arma só."
     ]
    }
-  ]
+  ],
+  "alcance": {
+   "hoje": {
+    "dps": 215927.52163562,
+    "ehp": 25476
+   },
+   "joias": [
+    {
+     "caminho": 1,
+     "dano": 4.4,
+     "defesa": 0,
+     "dps": 225416.3957227,
+     "ehp": 25476,
+     "encaixe": 25970,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 52191,
+       "linhas": [
+        "53% increased Chaos Damage",
+        "Lose 3% of maximum Life and Energy Shield when you use a Chaos Skill"
+       ],
+       "nome": "Event Horizon"
+      }
+     ],
+     "pontos": 2,
+     "tira": [
+      {
+       "id": 26682,
+       "nome": "Spell Critical Damage"
+      },
+      {
+       "id": 48821,
+       "nome": "Spell Critical Damage"
+      }
+     ],
+     "valor": 0.043006341182,
+     "versao": "Resonance"
+    }
+   ],
+   "melhor": {
+    "dano": 4.4,
+    "defesa": 0,
+    "nome": "From Nothing",
+    "pontos": 2,
+    "valor": 0.043006341182,
+    "versao": "Resonance"
+   },
+   "testadas": 115,
+   "entrada": "63b1dd2af312b81ab9f0cc0b86a85a13",
+   "gema": "Flameblast",
+   "arma": "staff"
+  }
  },
  {
   "id": "calc-witch-lich-staff-flameblast",
@@ -6879,6 +7255,30 @@
     }
    ],
    "migracao": {
+    "antes": {
+     "dps": 242613,
+     "ehp": 30675,
+     "fogo": 70,
+     "frio": 70,
+     "raio": 70,
+     "caos": 73,
+     "Str": 81,
+     "Dex": 31,
+     "Int": 166,
+     "espirito": 70
+    },
+    "depois": {
+     "dps": 551767,
+     "ehp": 32240,
+     "fogo": 70,
+     "frio": 70,
+     "raio": 70,
+     "caos": 60,
+     "Str": 86,
+     "Dex": 31,
+     "Int": 166,
+     "espirito": 70
+    },
     "fecha": true,
     "pendente": [],
     "conferencias": 123,
@@ -8913,6 +9313,9 @@
      12
     ],
     "objetivo": "Subir até o nível 12 com Essence Drain (172 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 395,
+    "pontosAsc": 0,
     "habilidades": [
      {
       "gema": "Ice Nova",
@@ -8978,6 +9381,9 @@
      24
     ],
     "objetivo": "Subir até o nível 24 com Essence Drain (366 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 860,
+    "pontosAsc": 0,
     "habilidades": [
      {
       "gema": "Essence Drain",
@@ -9105,6 +9511,9 @@
      36
     ],
     "objetivo": "Subir até o nível 36 com Essence Drain (2.187 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 2362,
+    "pontosAsc": 2,
     "habilidades": [
      {
       "gema": "Essence Drain",
@@ -9267,6 +9676,9 @@
      50
     ],
     "objetivo": "Subir até o nível 50 com Comet (4.915 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 5898,
+    "pontosAsc": 4,
     "habilidades": [
      {
       "gema": "Comet",
@@ -9440,6 +9852,9 @@
      64
     ],
     "objetivo": "Subir até o nível 64 com Flameblast (43.765 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 9764,
+    "pontosAsc": 6,
     "habilidades": [
      {
       "gema": "Flameblast",
@@ -9598,6 +10013,9 @@
      79
     ],
     "objetivo": "Subir até o nível 79 com Flameblast (102.094 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 18950,
+    "pontosAsc": 8,
     "habilidades": [
      {
       "gema": "Flameblast",
@@ -9720,6 +10138,9 @@
      90
     ],
     "objetivo": "Subir até o nível 90 com Flameblast (173.620 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 30675,
+    "pontosAsc": 8,
     "habilidades": [
      {
       "gema": "Flameblast",
@@ -9819,7 +10240,26 @@
      "Set secundário: o app testou as outras armas e nenhuma rendeu 10% a mais. Use uma arma só."
     ]
    }
-  ]
+  ],
+  "alcance": {
+   "hoje": {
+    "dps": 173620.23906646,
+    "ehp": 25775.688615146
+   },
+   "joias": [],
+   "melhor": {
+    "dano": -3.3,
+    "defesa": 0,
+    "nome": "From Nothing",
+    "pontos": 8,
+    "valor": -0.034016648620614,
+    "versao": "Resonance"
+   },
+   "testadas": 108,
+   "entrada": "ac69acf9158bb4cb9335d98a0f3ece0f",
+   "gema": "Flameblast",
+   "arma": "staff"
+  }
  },
  {
   "id": "calc-witch-abyssal-lich-staff-flameblast",
@@ -10227,6 +10667,30 @@
     }
    ],
    "migracao": {
+    "antes": {
+     "dps": 242613,
+     "ehp": 30675,
+     "fogo": 70,
+     "frio": 70,
+     "raio": 70,
+     "caos": 73,
+     "Str": 81,
+     "Dex": 31,
+     "Int": 166,
+     "espirito": 70
+    },
+    "depois": {
+     "dps": 551767,
+     "ehp": 32240,
+     "fogo": 70,
+     "frio": 70,
+     "raio": 70,
+     "caos": 60,
+     "Str": 86,
+     "Dex": 31,
+     "Int": 166,
+     "espirito": 70
+    },
     "fecha": true,
     "pendente": [],
     "conferencias": 123,
@@ -12261,6 +12725,9 @@
      12
     ],
     "objetivo": "Subir até o nível 12 com Essence Drain (172 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 395,
+    "pontosAsc": 0,
     "habilidades": [
      {
       "gema": "Ice Nova",
@@ -12327,6 +12794,9 @@
      24
     ],
     "objetivo": "Subir até o nível 24 com Essence Drain (366 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 860,
+    "pontosAsc": 0,
     "habilidades": [
      {
       "gema": "Essence Drain",
@@ -12454,6 +12924,9 @@
      36
     ],
     "objetivo": "Subir até o nível 36 com Essence Drain (2.187 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 2362,
+    "pontosAsc": 2,
     "habilidades": [
      {
       "gema": "Essence Drain",
@@ -12616,6 +13089,9 @@
      50
     ],
     "objetivo": "Subir até o nível 50 com Comet (4.915 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 5898,
+    "pontosAsc": 4,
     "habilidades": [
      {
       "gema": "Comet",
@@ -12789,6 +13265,9 @@
      64
     ],
     "objetivo": "Subir até o nível 64 com Flameblast (43.765 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 9764,
+    "pontosAsc": 6,
     "habilidades": [
      {
       "gema": "Flameblast",
@@ -12947,6 +13426,9 @@
      79
     ],
     "objetivo": "Subir até o nível 79 com Flameblast (102.094 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 18950,
+    "pontosAsc": 8,
     "habilidades": [
      {
       "gema": "Flameblast",
@@ -13069,6 +13551,9 @@
      90
     ],
     "objetivo": "Subir até o nível 90 com Flameblast (173.620 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 30675,
+    "pontosAsc": 8,
     "habilidades": [
      {
       "gema": "Flameblast",
@@ -13168,7 +13653,26 @@
      "Set secundário: o app testou as outras armas e nenhuma rendeu 10% a mais. Use uma arma só."
     ]
    }
-  ]
+  ],
+  "alcance": {
+   "hoje": {
+    "dps": 173620.23906646,
+    "ehp": 25775.688615146
+   },
+   "joias": [],
+   "melhor": {
+    "dano": -3.3,
+    "defesa": 0,
+    "nome": "From Nothing",
+    "pontos": 8,
+    "valor": -0.034016648620614,
+    "versao": "Resonance"
+   },
+   "testadas": 108,
+   "entrada": "ac69acf9158bb4cb9335d98a0f3ece0f",
+   "gema": "Flameblast",
+   "arma": "staff"
+  }
  },
  {
   "id": "calc-ranger-deadeye-spear-explosive-spear",
@@ -13629,6 +14133,30 @@
     }
    ],
    "migracao": {
+    "antes": {
+     "dps": 113778,
+     "ehp": 32393,
+     "fogo": 73,
+     "frio": 73,
+     "raio": 73,
+     "caos": 60,
+     "Str": 71,
+     "Dex": 158,
+     "Int": 41,
+     "espirito": 10
+    },
+    "depois": {
+     "dps": 195992,
+     "ehp": 50963,
+     "fogo": 75,
+     "frio": 75,
+     "raio": 75,
+     "caos": 35,
+     "Str": 171,
+     "Dex": 69,
+     "Int": 159,
+     "espirito": 70
+    },
     "fecha": true,
     "pendente": [],
     "conferencias": 23,
@@ -15705,6 +16233,9 @@
      12
     ],
     "objetivo": "Subir até o nível 12 com Explosive Spear (108 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Lança e broquel",
+    "ehp": 463,
+    "pontosAsc": 0,
     "habilidades": [
      {
       "gema": "Explosive Spear",
@@ -15777,6 +16308,9 @@
      24
     ],
     "objetivo": "Subir até o nível 24 com Explosive Spear (857 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Lança e broquel",
+    "ehp": 882,
+    "pontosAsc": 0,
     "habilidades": [
      {
       "gema": "Explosive Spear",
@@ -15919,6 +16453,9 @@
      36
     ],
     "objetivo": "Subir até o nível 36 com Explosive Spear (3.609 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Lança e broquel",
+    "ehp": 1762,
+    "pontosAsc": 2,
     "habilidades": [
      {
       "gema": "Explosive Spear",
@@ -16024,6 +16561,9 @@
      50
     ],
     "objetivo": "Subir até o nível 50 com Explosive Spear (16.647 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Lança e broquel",
+    "ehp": 3513,
+    "pontosAsc": 4,
     "habilidades": [
      {
       "gema": "Explosive Spear",
@@ -16169,6 +16709,9 @@
      64
     ],
     "objetivo": "Subir até o nível 64 com Explosive Spear (35.255 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Lança e broquel",
+    "ehp": 7527,
+    "pontosAsc": 6,
     "habilidades": [
      {
       "gema": "Explosive Spear",
@@ -16319,6 +16862,9 @@
      79
     ],
     "objetivo": "Subir até o nível 79 com Explosive Spear (68.368 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Lança e broquel",
+    "ehp": 17793,
+    "pontosAsc": 8,
     "habilidades": [
      {
       "gema": "Explosive Spear",
@@ -16487,6 +17033,9 @@
      90
     ],
     "objetivo": "Subir até o nível 90 com Explosive Spear (99.178 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Lança e broquel",
+    "ehp": 32393,
+    "pontosAsc": 8,
     "habilidades": [
      {
       "gema": "Explosive Spear",
@@ -16582,7 +17131,156 @@
      "Set secundário: o app testou as outras armas e nenhuma rendeu 10% a mais. Use uma arma só."
     ]
    }
-  ]
+  ],
+  "alcance": {
+   "hoje": {
+    "dps": 99177.823480965,
+    "ehp": 26724.034871775
+   },
+   "joias": [
+    {
+     "caminho": 1,
+     "dano": 9,
+     "defesa": 9.3,
+     "dps": 108134.4795361,
+     "ehp": 29222.254801453,
+     "encaixe": 36044,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 29306,
+       "linhas": [
+        "8% of Damage is taken from Mana before Life",
+        "15% increased Attack Speed while not on Low Mana"
+       ],
+       "nome": "Chakra of Thought"
+      },
+      {
+       "id": 50817,
+       "linhas": [
+        "4% of Damage is taken from Mana before Life"
+       ],
+       "nome": "Damage from Mana"
+      },
+      {
+       "id": 61355,
+       "linhas": [
+        "4% of Damage is taken from Mana before Life"
+       ],
+       "nome": "Damage from Mana"
+      }
+     ],
+     "pontos": 4,
+     "tira": [
+      {
+       "id": 3994,
+       "nome": "Deflection"
+      },
+      {
+       "id": 40632,
+       "nome": "Deflection"
+      },
+      {
+       "id": 48889,
+       "nome": "Deflection"
+      },
+      {
+       "id": 58526,
+       "nome": "Deflection"
+      }
+     ],
+     "valor": 0.15795158489713,
+     "versao": "Resonance"
+    },
+    {
+     "caminho": 1,
+     "dano": 0,
+     "defesa": 6.7,
+     "dps": 99177.823480965,
+     "ehp": 28525.553482711,
+     "encaixe": 36044,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 9226,
+       "linhas": [
+        "10% of Damage is taken from Mana before Life",
+        "+15 to Intelligence"
+       ],
+       "nome": "Mental Perseverance"
+      }
+     ],
+     "pontos": 2,
+     "tira": [
+      {
+       "id": 3994,
+       "nome": "Deflection"
+      },
+      {
+       "id": 40632,
+       "nome": "Deflection"
+      }
+     ],
+     "valor": 0.052187674328611,
+     "versao": "Conduit"
+    },
+    {
+     "caminho": 1,
+     "dano": 3.6,
+     "defesa": -1,
+     "dps": 102720.16452581,
+     "ehp": 26444.613905804,
+     "encaixe": 36044,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 11392,
+       "linhas": [
+        "Gain 5% of Damage as Extra Fire Damage",
+        "5% of Physical Damage taken as Fire Damage"
+       ],
+       "nome": "Molten Being"
+      },
+      {
+       "id": 53123,
+       "linhas": [
+        "+3% to all Elemental Resistances"
+       ],
+       "nome": "Shaman"
+      }
+     ],
+     "pontos": 3,
+     "tira": [
+      {
+       "id": 3994,
+       "nome": "Deflection"
+      },
+      {
+       "id": 40632,
+       "nome": "Deflection"
+      },
+      {
+       "id": 48889,
+       "nome": "Deflection"
+      }
+     ],
+     "valor": 0.026685303794814,
+     "versao": "Primal Hunger"
+    }
+   ],
+   "melhor": {
+    "dano": 9,
+    "defesa": 9.3,
+    "nome": "From Nothing",
+    "pontos": 4,
+    "valor": 0.15795158489713,
+    "versao": "Resonance"
+   },
+   "testadas": 217,
+   "entrada": "9aa1a73fc27a0169bc3fe8888ab41a98",
+   "gema": "Explosive Spear",
+   "arma": "spear"
+  }
  },
  {
   "id": "calc-ranger-pathfinder-spear-rapid-assault",
@@ -17019,6 +17717,30 @@
     }
    ],
    "migracao": {
+    "antes": {
+     "dps": 126768,
+     "ehp": 36670,
+     "fogo": 70,
+     "frio": 70,
+     "raio": 70,
+     "caos": 65,
+     "Str": 71,
+     "Dex": 157,
+     "Int": 31,
+     "espirito": 40
+    },
+    "depois": {
+     "dps": 241808,
+     "ehp": 43057,
+     "fogo": 70,
+     "frio": 70,
+     "raio": 70,
+     "caos": 65,
+     "Str": 126,
+     "Dex": 129,
+     "Int": 161,
+     "espirito": 70
+    },
     "fecha": true,
     "pendente": [],
     "conferencias": 19,
@@ -19106,6 +19828,9 @@
      12
     ],
     "objetivo": "Subir até o nível 12 com Explosive Spear (110 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Lança e broquel",
+    "ehp": 440,
+    "pontosAsc": 0,
     "habilidades": [
      {
       "gema": "Explosive Spear",
@@ -19175,6 +19900,9 @@
      24
     ],
     "objetivo": "Subir até o nível 24 com Rapid Assault (436 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Lança e broquel",
+    "ehp": 843,
+    "pontosAsc": 0,
     "habilidades": [
      {
       "gema": "Rapid Assault",
@@ -19276,6 +20004,9 @@
      36
     ],
     "objetivo": "Subir até o nível 36 com Rapid Assault (2.091 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Lança e broquel",
+    "ehp": 2117,
+    "pontosAsc": 2,
     "habilidades": [
      {
       "gema": "Rapid Assault",
@@ -19378,6 +20109,9 @@
      50
     ],
     "objetivo": "Subir até o nível 50 com Rapid Assault (12.885 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Lança e broquel",
+    "ehp": 4108,
+    "pontosAsc": 4,
     "habilidades": [
      {
       "gema": "Rapid Assault",
@@ -19559,6 +20293,9 @@
      64
     ],
     "objetivo": "Subir até o nível 64 com Rapid Assault (34.595 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Lança e broquel",
+    "ehp": 9397,
+    "pontosAsc": 6,
     "habilidades": [
      {
       "gema": "Rapid Assault",
@@ -19690,6 +20427,9 @@
      79
     ],
     "objetivo": "Subir até o nível 79 com Rapid Assault (83.649 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Lança e broquel",
+    "ehp": 23636,
+    "pontosAsc": 8,
     "habilidades": [
      {
       "gema": "Rapid Assault",
@@ -19850,6 +20590,9 @@
      90
     ],
     "objetivo": "Subir até o nível 90 com Rapid Assault (100.185 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Lança e broquel",
+    "ehp": 36670,
+    "pontosAsc": 8,
     "habilidades": [
      {
       "gema": "Rapid Assault",
@@ -19957,7 +20700,235 @@
      "Set secundário: o app testou as outras armas e nenhuma rendeu 10% a mais. Use uma arma só."
     ]
    }
-  ]
+  ],
+  "alcance": {
+   "hoje": {
+    "dps": 100185.34403477,
+    "ehp": 34378.14015922
+   },
+   "joias": [
+    {
+     "caminho": 0,
+     "dano": 5.1,
+     "defesa": 14.3,
+     "dps": 105271.51488462,
+     "ehp": 39284.97908766,
+     "encaixe": 60735,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 29306,
+       "linhas": [
+        "8% of Damage is taken from Mana before Life",
+        "15% increased Attack Speed while not on Low Mana"
+       ],
+       "nome": "Chakra of Thought"
+      },
+      {
+       "id": 60138,
+       "linhas": [
+        "Hits Break 30% increased Armour on targets with Ailments",
+        "+10 to Strength",
+        "25% increased Physical Damage"
+       ],
+       "nome": "Stylebender"
+      },
+      {
+       "id": 50817,
+       "linhas": [
+        "4% of Damage is taken from Mana before Life"
+       ],
+       "nome": "Damage from Mana"
+      },
+      {
+       "id": 61355,
+       "linhas": [
+        "4% of Damage is taken from Mana before Life"
+       ],
+       "nome": "Damage from Mana"
+      }
+     ],
+     "pontos": 4,
+     "tira": [
+      {
+       "id": 55,
+       "nome": "Fast Acting Toxins"
+      },
+      {
+       "id": 13030,
+       "nome": "Faster Ailments"
+      },
+      {
+       "id": 50342,
+       "nome": "Evasion"
+      },
+      {
+       "id": 55275,
+       "nome": "Evasion"
+      }
+     ],
+     "valor": 0.15625463496179,
+     "versao": "Resonance"
+    },
+    {
+     "caminho": 0,
+     "dano": 0,
+     "defesa": 11.1,
+     "dps": 100185.34403477,
+     "ehp": 38197.933510245,
+     "encaixe": 60735,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 9226,
+       "linhas": [
+        "10% of Damage is taken from Mana before Life",
+        "+15 to Intelligence"
+       ],
+       "nome": "Mental Perseverance"
+      }
+     ],
+     "pontos": 1,
+     "tira": [
+      {
+       "id": 55,
+       "nome": "Fast Acting Toxins"
+      }
+     ],
+     "valor": 0.084286085530415,
+     "versao": "Conduit"
+    },
+    {
+     "caminho": 0,
+     "dano": 4.7,
+     "defesa": 3.5,
+     "dps": 104928.16945159,
+     "ehp": 35567.600146293,
+     "encaixe": 60735,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 58183,
+       "linhas": [
+        "Gain 15% of Damage as Extra Physical Damage against Pinned Enemies",
+        "25% increased Physical Damage"
+       ],
+       "nome": "Ossification"
+      },
+      {
+       "id": 62122,
+       "linhas": [
+        "4% of Damage is taken from Mana before Life"
+       ],
+       "nome": "Damage from Mana"
+      }
+     ],
+     "pontos": 2,
+     "tira": [
+      {
+       "id": 55,
+       "nome": "Fast Acting Toxins"
+      },
+      {
+       "id": 50342,
+       "nome": "Evasion"
+      }
+     ],
+     "valor": 0.073464246038945,
+     "versao": "Necromantic Talisman"
+    },
+    {
+     "caminho": 0,
+     "dano": 6.8,
+     "defesa": -0.7,
+     "dps": 107041.50687373,
+     "ehp": 34144.896140441,
+     "encaixe": 60735,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 58718,
+       "linhas": [
+        "10% increased Magnitude of Bleeding you inflict"
+       ],
+       "nome": "Bleeding Damage"
+      },
+      {
+       "id": 65322,
+       "linhas": [
+        "10% increased Magnitude of Bleeding you inflict"
+       ],
+       "nome": "Bleeding Damage"
+      }
+     ],
+     "pontos": 2,
+     "tira": [
+      {
+       "id": 55,
+       "nome": "Fast Acting Toxins"
+      },
+      {
+       "id": 50342,
+       "nome": "Evasion"
+      }
+     ],
+     "valor": 0.060748057778632,
+     "versao": "Vaal Pact"
+    },
+    {
+     "caminho": 0,
+     "dano": 5.7,
+     "defesa": 0.3,
+     "dps": 105871.58070481,
+     "ehp": 34483.283501908,
+     "encaixe": 60735,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 8831,
+       "linhas": [
+        "15% increased effect of Fully Broken Armour",
+        "+10 to Strength",
+        "20% increased Physical Damage"
+       ],
+       "nome": "Tempered Mind"
+      },
+      {
+       "id": 6490,
+       "linhas": [
+        "10% increased Physical Damage"
+       ],
+       "nome": "Physical Damage"
+      }
+     ],
+     "pontos": 2,
+     "tira": [
+      {
+       "id": 55,
+       "nome": "Fast Acting Toxins"
+      },
+      {
+       "id": 50342,
+       "nome": "Evasion"
+      }
+     ],
+     "valor": 0.057647353815362,
+     "versao": "Chaos Inoculation"
+    }
+   ],
+   "melhor": {
+    "dano": 5.1,
+    "defesa": 14.3,
+    "nome": "From Nothing",
+    "pontos": 4,
+    "valor": 0.15625463496179,
+    "versao": "Resonance"
+   },
+   "testadas": 214,
+   "entrada": "a211e7eeb87f391f50c27b9391256c26",
+   "gema": "Rapid Assault",
+   "arma": "spear"
+  }
  },
  {
   "id": "calc-duelist-master-at-arms-mace1-rolling-slam",
@@ -20538,6 +21509,30 @@
     }
    ],
    "migracao": {
+    "antes": {
+     "dps": 58327,
+     "ehp": 101059,
+     "fogo": 73,
+     "frio": 75,
+     "raio": 75,
+     "caos": 68,
+     "Str": 160,
+     "Dex": 78,
+     "Int": 31,
+     "espirito": 80
+    },
+    "depois": {
+     "dps": 1138724,
+     "ehp": 129431,
+     "fogo": 75,
+     "frio": 75,
+     "raio": 75,
+     "caos": 20,
+     "Str": 72,
+     "Dex": 73,
+     "Int": 347,
+     "espirito": 80
+    },
     "fecha": true,
     "pendente": [],
     "conferencias": 24,
@@ -22928,6 +23923,9 @@
      12
     ],
     "objetivo": "Subir até o nível 12 com Rolling Slam (38 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Maça de uma mão e escudo",
+    "ehp": 469,
+    "pontosAsc": 0,
     "habilidades": [
      {
       "gema": "Rolling Slam",
@@ -23015,6 +24013,9 @@
      24
     ],
     "objetivo": "Subir até o nível 24 com Rolling Slam (168 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Maça de uma mão e escudo",
+    "ehp": 1070,
+    "pontosAsc": 0,
     "habilidades": [
      {
       "gema": "Rolling Slam",
@@ -23112,6 +24113,9 @@
      36
     ],
     "objetivo": "Subir até o nível 36 com Rolling Slam (1.200 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Maça de uma mão e escudo",
+    "ehp": 1963,
+    "pontosAsc": 2,
     "habilidades": [
      {
       "gema": "Rolling Slam",
@@ -23240,6 +24244,9 @@
      50
     ],
     "objetivo": "Subir até o nível 50 com Rolling Slam (5.340 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Maça de uma mão e escudo",
+    "ehp": 4401,
+    "pontosAsc": 4,
     "habilidades": [
      {
       "gema": "Rolling Slam",
@@ -23391,6 +24398,9 @@
      64
     ],
     "objetivo": "Subir até o nível 64 com Rolling Slam (15.353 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Maça de uma mão e escudo",
+    "ehp": 9780,
+    "pontosAsc": 6,
     "habilidades": [
      {
       "gema": "Rolling Slam",
@@ -23542,6 +24552,9 @@
      79
     ],
     "objetivo": "Subir até o nível 79 com Rolling Slam (28.977 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Maça de uma mão e escudo",
+    "ehp": 46054,
+    "pontosAsc": 8,
     "habilidades": [
      {
       "gema": "Rolling Slam",
@@ -23725,6 +24738,9 @@
      90
     ],
     "objetivo": "Subir até o nível 90 com Rolling Slam (45.498 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Maça de uma mão e escudo",
+    "ehp": 101059,
+    "pontosAsc": 8,
     "habilidades": [
      {
       "gema": "Rolling Slam",
@@ -23842,7 +24858,233 @@
      "Set secundário: Duas maças de uma mão com Boneshatter para limpar mapas. Veja a aba Set secundário."
     ]
    }
-  ]
+  ],
+  "alcance": {
+   "hoje": {
+    "dps": 45497.726112212,
+    "ehp": 83512.088480763
+   },
+   "joias": [
+    {
+     "caminho": 1,
+     "dano": 15.5,
+     "defesa": 13.6,
+     "dps": 52571.997062356,
+     "ehp": 94900.100546321,
+     "encaixe": 36044,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 29306,
+       "linhas": [
+        "8% of Damage is taken from Mana before Life",
+        "15% increased Attack Speed while not on Low Mana"
+       ],
+       "nome": "Chakra of Thought"
+      },
+      {
+       "id": 60138,
+       "linhas": [
+        "Hits Break 30% increased Armour on targets with Ailments",
+        "+10 to Strength",
+        "25% increased Physical Damage"
+       ],
+       "nome": "Stylebender"
+      },
+      {
+       "id": 50817,
+       "linhas": [
+        "4% of Damage is taken from Mana before Life"
+       ],
+       "nome": "Damage from Mana"
+      }
+     ],
+     "pontos": 4,
+     "tira": [
+      {
+       "id": 7741,
+       "nome": "Strength"
+      },
+      {
+       "id": 23724,
+       "nome": "Electrocute Buildup"
+      },
+      {
+       "id": 38270,
+       "nome": "Lightning Damage"
+      },
+      {
+       "id": 42500,
+       "nome": "Strength"
+      }
+     ],
+     "valor": 0.24671080399856,
+     "versao": "Resonance"
+    },
+    {
+     "caminho": 1,
+     "dano": 0,
+     "defesa": 11.1,
+     "dps": 45497.726112212,
+     "ehp": 92791.20942307,
+     "encaixe": 36044,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 9226,
+       "linhas": [
+        "10% of Damage is taken from Mana before Life",
+        "+15 to Intelligence"
+       ],
+       "nome": "Mental Perseverance"
+      }
+     ],
+     "pontos": 2,
+     "tira": [
+      {
+       "id": 23724,
+       "nome": "Electrocute Buildup"
+      },
+      {
+       "id": 38270,
+       "nome": "Lightning Damage"
+      }
+     ],
+     "valor": 0.084287454592012,
+     "versao": "Conduit"
+    },
+    {
+     "caminho": 1,
+     "dano": 0,
+     "defesa": 10.7,
+     "dps": 45497.726112212,
+     "ehp": 92434.700853609,
+     "encaixe": 36044,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 17955,
+       "linhas": [
+        "30% reduced Evasion Rating if you have been Hit Recently",
+        "100% increased Evasion Rating if you haven't been Hit Recently"
+       ],
+       "nome": "Careful Consideration"
+      }
+     ],
+     "pontos": 2,
+     "tira": [
+      {
+       "id": 23724,
+       "nome": "Electrocute Buildup"
+      },
+      {
+       "id": 38270,
+       "nome": "Lightning Damage"
+      }
+     ],
+     "valor": 0.081207927242982,
+     "versao": "Crimson Assault"
+    },
+    {
+     "caminho": 1,
+     "dano": 8.1,
+     "defesa": 0,
+     "dps": 49169.875188117,
+     "ehp": 83512.088480763,
+     "encaixe": 36044,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 8831,
+       "linhas": [
+        "15% increased effect of Fully Broken Armour",
+        "+10 to Strength",
+        "20% increased Physical Damage"
+       ],
+       "nome": "Tempered Mind"
+      },
+      {
+       "id": 6490,
+       "linhas": [
+        "10% increased Physical Damage"
+       ],
+       "nome": "Physical Damage"
+      },
+      {
+       "id": 14082,
+       "linhas": [
+        "10% increased Physical Damage"
+       ],
+       "nome": "Physical Damage"
+      }
+     ],
+     "pontos": 4,
+     "tira": [
+      {
+       "id": 7741,
+       "nome": "Strength"
+      },
+      {
+       "id": 23724,
+       "nome": "Electrocute Buildup"
+      },
+      {
+       "id": 38270,
+       "nome": "Lightning Damage"
+      },
+      {
+       "id": 42500,
+       "nome": "Strength"
+      }
+     ],
+     "valor": 0.077502610483215,
+     "versao": "Chaos Inoculation"
+    },
+    {
+     "caminho": 1,
+     "dano": 0,
+     "defesa": 7.8,
+     "dps": 45497.726112212,
+     "ehp": 90007.80883652,
+     "encaixe": 36044,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 62034,
+       "linhas": [
+        "+30% of Armour also applies to Elemental Damage"
+       ],
+       "nome": "Prism Guard"
+      }
+     ],
+     "pontos": 2,
+     "tira": [
+      {
+       "id": 23724,
+       "nome": "Electrocute Buildup"
+      },
+      {
+       "id": 38270,
+       "nome": "Lightning Damage"
+      }
+     ],
+     "valor": 0.059923338925095,
+     "versao": "Blood Magic"
+    }
+   ],
+   "melhor": {
+    "dano": 15.5,
+    "defesa": 13.6,
+    "nome": "From Nothing",
+    "pontos": 4,
+    "valor": 0.24671080399856,
+    "versao": "Resonance"
+   },
+   "testadas": 178,
+   "entrada": "58a164aacacd003a95605e6f5d042605",
+   "gema": "Rolling Slam",
+   "arma": "mace1"
+  }
  },
  {
   "id": "calc-duelist-knight-spear-rapid-assault",
@@ -24293,6 +25535,30 @@
     }
    ],
    "migracao": {
+    "antes": {
+     "dps": 112250,
+     "ehp": 33502,
+     "fogo": 65,
+     "frio": 70,
+     "raio": 70,
+     "caos": 60,
+     "Str": 115,
+     "Dex": 160,
+     "Int": 31,
+     "espirito": 40
+    },
+    "depois": {
+     "dps": 211097,
+     "ehp": 30836,
+     "fogo": 70,
+     "frio": 70,
+     "raio": 70,
+     "caos": 65,
+     "Str": 35,
+     "Dex": 70,
+     "Int": 274,
+     "espirito": 70
+    },
     "fecha": true,
     "pendente": [],
     "conferencias": 22,
@@ -26626,6 +27892,9 @@
      12
     ],
     "objetivo": "Subir até o nível 12 com Explosive Spear (109 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Lança e broquel",
+    "ehp": 435,
+    "pontosAsc": 0,
     "habilidades": [
      {
       "gema": "Explosive Spear",
@@ -26702,6 +27971,9 @@
      24
     ],
     "objetivo": "Subir até o nível 24 com Rapid Assault (347 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Lança e broquel",
+    "ehp": 937,
+    "pontosAsc": 0,
     "habilidades": [
      {
       "gema": "Rapid Assault",
@@ -26805,6 +28077,9 @@
      36
     ],
     "objetivo": "Subir até o nível 36 com Rapid Assault (1.001 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Lança e broquel",
+    "ehp": 1823,
+    "pontosAsc": 2,
     "habilidades": [
      {
       "gema": "Rapid Assault",
@@ -26931,6 +28206,9 @@
      50
     ],
     "objetivo": "Subir até o nível 50 com Rapid Assault (3.856 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Lança e broquel",
+    "ehp": 4137,
+    "pontosAsc": 4,
     "habilidades": [
      {
       "gema": "Rapid Assault",
@@ -27055,6 +28333,9 @@
      64
     ],
     "objetivo": "Subir até o nível 64 com Rapid Assault (12.478 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Lança e broquel",
+    "ehp": 9396,
+    "pontosAsc": 6,
     "habilidades": [
      {
       "gema": "Rapid Assault",
@@ -27180,6 +28461,9 @@
      79
     ],
     "objetivo": "Subir até o nível 79 com Rapid Assault (58.631 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Lança e broquel",
+    "ehp": 17604,
+    "pontosAsc": 8,
     "habilidades": [
      {
       "gema": "Rapid Assault",
@@ -27363,6 +28647,9 @@
      90
     ],
     "objetivo": "Subir até o nível 90 com Rapid Assault (105.843 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Lança e broquel",
+    "ehp": 33502,
+    "pontosAsc": 8,
     "habilidades": [
      {
       "gema": "Rapid Assault",
@@ -27476,7 +28763,115 @@
      "Set secundário: o app testou as outras armas e nenhuma rendeu 10% a mais. Use uma arma só."
     ]
    }
-  ]
+  ],
+  "alcance": {
+   "hoje": {
+    "dps": 105842.918534,
+    "ehp": 26468.4148116
+   },
+   "joias": [
+    {
+     "caminho": 1,
+     "dano": 1.5,
+     "defesa": 14.7,
+     "dps": 107414.01460659,
+     "ehp": 30363.421456504,
+     "encaixe": 60735,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 29306,
+       "linhas": [
+        "8% of Damage is taken from Mana before Life",
+        "15% increased Attack Speed while not on Low Mana"
+       ],
+       "nome": "Chakra of Thought"
+      },
+      {
+       "id": 60138,
+       "linhas": [
+        "Hits Break 30% increased Armour on targets with Ailments",
+        "+10 to Strength",
+        "25% increased Physical Damage"
+       ],
+       "nome": "Stylebender"
+      },
+      {
+       "id": 50817,
+       "linhas": [
+        "4% of Damage is taken from Mana before Life"
+       ],
+       "nome": "Damage from Mana"
+      }
+     ],
+     "pontos": 4,
+     "tira": [
+      {
+       "id": 9857,
+       "nome": "Bleeding Duration"
+      },
+      {
+       "id": 32314,
+       "nome": "Physical Damage"
+      },
+      {
+       "id": 34291,
+       "nome": "Physical Damage"
+      },
+      {
+       "id": 35359,
+       "nome": "Physical Damage"
+      }
+     ],
+     "valor": 0.12455976505045,
+     "versao": "Resonance"
+    },
+    {
+     "caminho": 1,
+     "dano": -4.8,
+     "defesa": 11.1,
+     "dps": 100746.30642135,
+     "ehp": 29409.349790666,
+     "encaixe": 60735,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 9226,
+       "linhas": [
+        "10% of Damage is taken from Mana before Life",
+        "+15 to Intelligence"
+       ],
+       "nome": "Mental Perseverance"
+      }
+     ],
+     "pontos": 2,
+     "tira": [
+      {
+       "id": 34291,
+       "nome": "Physical Damage"
+      },
+      {
+       "id": 35359,
+       "nome": "Physical Damage"
+      }
+     ],
+     "valor": 0.034935313054454,
+     "versao": "Conduit"
+    }
+   ],
+   "melhor": {
+    "dano": 1.5,
+    "defesa": 14.7,
+    "nome": "From Nothing",
+    "pontos": 4,
+    "valor": 0.12455976505045,
+    "versao": "Resonance"
+   },
+   "testadas": 242,
+   "entrada": "b65567995d84366e90727cba39e3ad74",
+   "gema": "Rapid Assault",
+   "arma": "spear"
+  }
  },
  {
   "id": "calc-shadow-assassin-staff-flameblast",
@@ -27911,6 +29306,30 @@
     }
    ],
    "migracao": {
+    "antes": {
+     "dps": 140857,
+     "ehp": 30360,
+     "fogo": 70,
+     "frio": 70,
+     "raio": 70,
+     "caos": 65,
+     "Str": 121,
+     "Dex": 70,
+     "Int": 160,
+     "espirito": 70
+    },
+    "depois": {
+     "dps": 337784,
+     "ehp": 32142,
+     "fogo": 70,
+     "frio": 70,
+     "raio": 70,
+     "caos": 60,
+     "Str": 126,
+     "Dex": 70,
+     "Int": 158,
+     "espirito": 70
+    },
     "fecha": true,
     "pendente": [],
     "conferencias": 85,
@@ -29968,6 +31387,9 @@
      12
     ],
     "objetivo": "Subir até o nível 12 com Essence Drain (172 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 366,
+    "pontosAsc": 0,
     "habilidades": [
      {
       "gema": "Ice Nova",
@@ -30033,6 +31455,9 @@
      24
     ],
     "objetivo": "Subir até o nível 24 com Living Bomb (293 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 804,
+    "pontosAsc": 0,
     "habilidades": [
      {
       "gema": "Living Bomb",
@@ -30149,6 +31574,9 @@
      36
     ],
     "objetivo": "Subir até o nível 36 com Essence Drain (2.174 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 1710,
+    "pontosAsc": 2,
     "habilidades": [
      {
       "gema": "Essence Drain",
@@ -30277,6 +31705,9 @@
      50
     ],
     "objetivo": "Subir até o nível 50 com Bonestorm (6.063 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 3460,
+    "pontosAsc": 4,
     "habilidades": [
      {
       "gema": "Bonestorm",
@@ -30436,6 +31867,9 @@
      64
     ],
     "objetivo": "Subir até o nível 64 com Flameblast (34.300 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 7543,
+    "pontosAsc": 6,
     "habilidades": [
      {
       "gema": "Flameblast",
@@ -30560,6 +31994,9 @@
      79
     ],
     "objetivo": "Subir até o nível 79 com Flameblast (67.006 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 15546,
+    "pontosAsc": 8,
     "habilidades": [
      {
       "gema": "Flameblast",
@@ -30720,6 +32157,9 @@
      90
     ],
     "objetivo": "Subir até o nível 90 com Flameblast (102.667 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 30360,
+    "pontosAsc": 8,
     "habilidades": [
      {
       "gema": "Flameblast",
@@ -30833,7 +32273,393 @@
      "Set secundário: o app testou as outras armas e nenhuma rendeu 10% a mais. Use uma arma só."
     ]
    }
-  ]
+  ],
+  "alcance": {
+   "hoje": {
+    "dps": 102667.15296473,
+    "ehp": 25767.435781706
+   },
+   "joias": [
+    {
+     "caminho": 4,
+     "dano": 17.5,
+     "defesa": 0,
+     "dps": 120653.10088263,
+     "ehp": 25767.435781706,
+     "encaixe": 32671,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 52191,
+       "linhas": [
+        "53% increased Chaos Damage",
+        "Lose 3% of maximum Life and Energy Shield when you use a Chaos Skill"
+       ],
+       "nome": "Event Horizon"
+      },
+      {
+       "id": 34621,
+       "linhas": [
+        "15% increased Critical Damage Bonus"
+       ],
+       "nome": "Critical Damage"
+      },
+      {
+       "id": 38541,
+       "linhas": [
+        "15% increased Critical Damage Bonus"
+       ],
+       "nome": "Critical Damage"
+      },
+      {
+       "id": 44420,
+       "linhas": [
+        "15% increased Critical Damage Bonus"
+       ],
+       "nome": "Critical Damage"
+      }
+     ],
+     "pontos": 8,
+     "tira": [
+      {
+       "id": 60,
+       "nome": "Blind Effect"
+      },
+      {
+       "id": 1801,
+       "nome": "Blind Effect"
+      },
+      {
+       "id": 11836,
+       "nome": "Critical vs Blinded"
+      },
+      {
+       "id": 11871,
+       "nome": "Damage vs Blinded"
+      },
+      {
+       "id": 25829,
+       "nome": "Spell Damage and Cast Speed"
+      },
+      {
+       "id": 32721,
+       "nome": "Distracted Target"
+      },
+      {
+       "id": 53471,
+       "nome": "Critical vs Blinded"
+      },
+      {
+       "id": 58426,
+       "nome": "Pocket Sand"
+      }
+     ],
+     "valor": 0.16142581027345,
+     "versao": "Resonance"
+    },
+    {
+     "caminho": 4,
+     "dano": 14.8,
+     "defesa": 0,
+     "dps": 117852.79497363,
+     "ehp": 25767.435781706,
+     "encaixe": 32671,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 33730,
+       "linhas": [
+        "50% increased Stun Threshold while Channelling",
+        "Channelling Skills deal 25% increased Damage"
+       ],
+       "nome": "Focused Channel"
+      },
+      {
+       "id": 58096,
+       "linhas": [
+        "20% increased Spell Damage",
+        "15% increased Skill Effect Duration"
+       ],
+       "nome": "Lasting Incantations"
+      },
+      {
+       "id": 10260,
+       "linhas": [
+        "Channelling Skills deal 12% increased Damage"
+       ],
+       "nome": "Channelling Damage"
+      },
+      {
+       "id": 19203,
+       "linhas": [
+        "Channelling Skills deal 12% increased Damage"
+       ],
+       "nome": "Channelling Damage"
+      },
+      {
+       "id": 2653,
+       "linhas": [
+        "Channelling Skills deal 8% increased Damage",
+        "2% increased Skill Speed with Channelling Skills"
+       ],
+       "nome": "Channelling Damage and Speed"
+      }
+     ],
+     "pontos": 9,
+     "tira": [
+      {
+       "id": 60,
+       "nome": "Blind Effect"
+      },
+      {
+       "id": 1801,
+       "nome": "Blind Effect"
+      },
+      {
+       "id": 11836,
+       "nome": "Critical vs Blinded"
+      },
+      {
+       "id": 11871,
+       "nome": "Damage vs Blinded"
+      },
+      {
+       "id": 25829,
+       "nome": "Spell Damage and Cast Speed"
+      },
+      {
+       "id": 32721,
+       "nome": "Distracted Target"
+      },
+      {
+       "id": 44372,
+       "nome": "Spell Damage and Cast Speed"
+      },
+      {
+       "id": 53471,
+       "nome": "Critical vs Blinded"
+      },
+      {
+       "id": 58426,
+       "nome": "Pocket Sand"
+      }
+     ],
+     "valor": 0.13794285946175,
+     "versao": "Scarred Faith"
+    },
+    {
+     "caminho": 4,
+     "dano": 0,
+     "defesa": 15.2,
+     "dps": 102667.15296473,
+     "ehp": 29691.900115753,
+     "encaixe": 32671,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 17955,
+       "linhas": [
+        "30% reduced Evasion Rating if you have been Hit Recently",
+        "100% increased Evasion Rating if you haven't been Hit Recently"
+       ],
+       "nome": "Careful Consideration"
+      },
+      {
+       "id": 30210,
+       "linhas": [
+        "15% increased Evasion Rating"
+       ],
+       "nome": "Evasion Rating"
+      },
+      {
+       "id": 37220,
+       "linhas": [
+        "15% increased Evasion Rating"
+       ],
+       "nome": "Evasion"
+      }
+     ],
+     "pontos": 7,
+     "tira": [
+      {
+       "id": 60,
+       "nome": "Blind Effect"
+      },
+      {
+       "id": 1801,
+       "nome": "Blind Effect"
+      },
+      {
+       "id": 11836,
+       "nome": "Critical vs Blinded"
+      },
+      {
+       "id": 11871,
+       "nome": "Damage vs Blinded"
+      },
+      {
+       "id": 32721,
+       "nome": "Distracted Target"
+      },
+      {
+       "id": 53471,
+       "nome": "Critical vs Blinded"
+      },
+      {
+       "id": 58426,
+       "nome": "Pocket Sand"
+      }
+     ],
+     "valor": 0.12418813899062,
+     "versao": "Crimson Assault"
+    },
+    {
+     "caminho": 4,
+     "dano": 11.3,
+     "defesa": 0,
+     "dps": 114304.78274607,
+     "ehp": 25767.435781706,
+     "encaixe": 32671,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 44487,
+       "linhas": [
+        "12% increased Ignite Magnitude"
+       ],
+       "nome": "Ignite Magnitude"
+      },
+      {
+       "id": 45137,
+       "linhas": [
+        "12% increased Ignite Magnitude"
+       ],
+       "nome": "Ignite Magnitude"
+      },
+      {
+       "id": 39884,
+       "linhas": [
+        "100% increased Flammability Magnitude",
+        "Ignites you inflict deal Damage 10% faster"
+       ],
+       "nome": "Searing Heat"
+      }
+     ],
+     "pontos": 7,
+     "tira": [
+      {
+       "id": 60,
+       "nome": "Blind Effect"
+      },
+      {
+       "id": 1801,
+       "nome": "Blind Effect"
+      },
+      {
+       "id": 11836,
+       "nome": "Critical vs Blinded"
+      },
+      {
+       "id": 11871,
+       "nome": "Damage vs Blinded"
+      },
+      {
+       "id": 32721,
+       "nome": "Distracted Target"
+      },
+      {
+       "id": 53471,
+       "nome": "Critical vs Blinded"
+      },
+      {
+       "id": 58426,
+       "nome": "Pocket Sand"
+      }
+     ],
+     "valor": 0.10737519109514,
+     "versao": "Bulwark"
+    },
+    {
+     "caminho": 4,
+     "dano": 1.8,
+     "defesa": 9.4,
+     "dps": 104546.45289934,
+     "ehp": 28194.215382972,
+     "encaixe": 32671,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 21164,
+       "linhas": [
+        "Minions gain 15% of their maximum Life as Extra maximum Energy Shield",
+        "4% of Maximum Life Converted to Energy Shield"
+       ],
+       "nome": "Fleshcrafting"
+      },
+      {
+       "id": 53123,
+       "linhas": [
+        "+3% to all Elemental Resistances"
+       ],
+       "nome": "Shaman"
+      },
+      {
+       "id": 11392,
+       "linhas": [
+        "Gain 5% of Damage as Extra Fire Damage",
+        "5% of Physical Damage taken as Fire Damage"
+       ],
+       "nome": "Molten Being"
+      }
+     ],
+     "pontos": 7,
+     "tira": [
+      {
+       "id": 60,
+       "nome": "Blind Effect"
+      },
+      {
+       "id": 1801,
+       "nome": "Blind Effect"
+      },
+      {
+       "id": 11836,
+       "nome": "Critical vs Blinded"
+      },
+      {
+       "id": 11871,
+       "nome": "Damage vs Blinded"
+      },
+      {
+       "id": 32721,
+       "nome": "Distracted Target"
+      },
+      {
+       "id": 53471,
+       "nome": "Critical vs Blinded"
+      },
+      {
+       "id": 58426,
+       "nome": "Pocket Sand"
+      }
+     ],
+     "valor": 0.10092269683773,
+     "versao": "Primal Hunger"
+    }
+   ],
+   "melhor": {
+    "dano": 17.5,
+    "defesa": 0,
+    "nome": "From Nothing",
+    "pontos": 8,
+    "valor": 0.16142581027345,
+    "versao": "Resonance"
+   },
+   "testadas": 142,
+   "entrada": "8ba94740e00ebb7c266050acaaa5a29d",
+   "gema": "Flameblast",
+   "arma": "staff"
+  }
  },
  {
   "id": "calc-shadow-infiltrator-staff-flameblast",
@@ -31253,6 +33079,30 @@
     }
    ],
    "migracao": {
+    "antes": {
+     "dps": 129600,
+     "ehp": 31424,
+     "fogo": 75,
+     "frio": 75,
+     "raio": 75,
+     "caos": 65,
+     "Str": 126,
+     "Dex": 70,
+     "Int": 160,
+     "espirito": 40
+    },
+    "depois": {
+     "dps": 626142,
+     "ehp": 53695,
+     "fogo": 75,
+     "frio": 75,
+     "raio": 75,
+     "caos": 54,
+     "Str": 129,
+     "Dex": 68,
+     "Int": 162,
+     "espirito": 40
+    },
     "fecha": true,
     "pendente": [],
     "conferencias": 19,
@@ -33339,6 +35189,9 @@
      12
     ],
     "objetivo": "Subir até o nível 12 com Essence Drain (172 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 366,
+    "pontosAsc": 0,
     "habilidades": [
      {
       "gema": "Ice Nova",
@@ -33404,6 +35257,9 @@
      24
     ],
     "objetivo": "Subir até o nível 24 com Essence Drain (369 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 776,
+    "pontosAsc": 0,
     "habilidades": [
      {
       "gema": "Essence Drain",
@@ -33529,6 +35385,9 @@
      36
     ],
     "objetivo": "Subir até o nível 36 com Bonestorm (1.102 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 1857,
+    "pontosAsc": 2,
     "habilidades": [
      {
       "gema": "Bonestorm",
@@ -33660,6 +35519,9 @@
      50
     ],
     "objetivo": "Subir até o nível 50 com Essence Drain (1.903 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 3603,
+    "pontosAsc": 4,
     "habilidades": [
      {
       "gema": "Essence Drain",
@@ -33804,6 +35666,9 @@
      64
     ],
     "objetivo": "Subir até o nível 64 com Flameblast (11.386 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 9607,
+    "pontosAsc": 6,
     "habilidades": [
      {
       "gema": "Flameblast",
@@ -33958,6 +35823,9 @@
      79
     ],
     "objetivo": "Subir até o nível 79 com Flameblast (50.586 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 17783,
+    "pontosAsc": 8,
     "habilidades": [
      {
       "gema": "Flameblast",
@@ -34136,6 +36004,9 @@
      90
     ],
     "objetivo": "Subir até o nível 90 com Flameblast (94.134 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 31424,
+    "pontosAsc": 8,
     "habilidades": [
      {
       "gema": "Flameblast",
@@ -34242,7 +36113,26 @@
      "Set secundário: o app testou as outras armas e nenhuma rendeu 10% a mais. Use uma arma só."
     ]
    }
-  ]
+  ],
+  "alcance": {
+   "hoje": {
+    "dps": 94134.291224136,
+    "ehp": 26217.421553357
+   },
+   "joias": [],
+   "melhor": {
+    "dano": -7.2,
+    "defesa": 6.2,
+    "nome": "From Nothing",
+    "pontos": 7,
+    "valor": -0.026492272495982,
+    "versao": "Crimson Assault"
+   },
+   "testadas": 125,
+   "entrada": "2b5b96b6589625d4e395e7f0e3b08438",
+   "gema": "Flameblast",
+   "arma": "staff"
+  }
  },
  {
   "id": "calc-warrior-titan-mace1-rolling-slam",
@@ -34716,6 +36606,30 @@
     }
    ],
    "migracao": {
+    "antes": {
+     "dps": 157327,
+     "ehp": 36930,
+     "fogo": 65,
+     "frio": 65,
+     "raio": 65,
+     "caos": 60,
+     "Str": 204,
+     "Dex": 46,
+     "Int": 31,
+     "espirito": 40
+    },
+    "depois": {
+     "dps": 178411,
+     "ehp": 34416,
+     "fogo": 65,
+     "frio": 65,
+     "raio": 65,
+     "caos": 73,
+     "Str": 177,
+     "Dex": 31,
+     "Int": 161,
+     "espirito": 70
+    },
     "fecha": true,
     "pendente": [],
     "conferencias": 25,
@@ -36750,6 +38664,9 @@
      12
     ],
     "objetivo": "Subir até o nível 12 com Rolling Slam (45 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Maça de uma mão e escudo",
+    "ehp": 389,
+    "pontosAsc": 0,
     "habilidades": [
      {
       "gema": "Rolling Slam",
@@ -36826,6 +38743,9 @@
      24
     ],
     "objetivo": "Subir até o nível 24 com Rolling Slam (331 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Maça de uma mão e escudo",
+    "ehp": 910,
+    "pontosAsc": 0,
     "habilidades": [
      {
       "gema": "Rolling Slam",
@@ -36942,6 +38862,9 @@
      36
     ],
     "objetivo": "Subir até o nível 36 com Rolling Slam (1.584 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Maça de uma mão e escudo",
+    "ehp": 1726,
+    "pontosAsc": 2,
     "habilidades": [
      {
       "gema": "Rolling Slam",
@@ -37067,6 +38990,9 @@
      50
     ],
     "objetivo": "Subir até o nível 50 com Rolling Slam (6.276 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Maça de uma mão e escudo",
+    "ehp": 4222,
+    "pontosAsc": 4,
     "habilidades": [
      {
       "gema": "Rolling Slam",
@@ -37196,6 +39122,9 @@
      64
     ],
     "objetivo": "Subir até o nível 64 com Rolling Slam (29.932 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Maça de uma mão e escudo",
+    "ehp": 7450,
+    "pontosAsc": 6,
     "habilidades": [
      {
       "gema": "Rolling Slam",
@@ -37329,6 +39258,9 @@
      79
     ],
     "objetivo": "Subir até o nível 79 com Rolling Slam (81.749 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Maça de uma mão e escudo",
+    "ehp": 18550,
+    "pontosAsc": 8,
     "habilidades": [
      {
       "gema": "Rolling Slam",
@@ -37500,6 +39432,9 @@
      90
     ],
     "objetivo": "Subir até o nível 90 com Rolling Slam (124.759 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Maça de uma mão e escudo",
+    "ehp": 36930,
+    "pontosAsc": 8,
     "habilidades": [
      {
       "gema": "Rolling Slam",
@@ -37607,7 +39542,191 @@
      "Set secundário: o app testou as outras armas e nenhuma rendeu 10% a mais. Use uma arma só."
     ]
    }
-  ]
+  ],
+  "alcance": {
+   "hoje": {
+    "dps": 124759.37962484,
+    "ehp": 27333.620315763
+   },
+   "joias": [
+    {
+     "caminho": 0,
+     "dano": 12.1,
+     "defesa": 9.4,
+     "dps": 139816.54613128,
+     "ehp": 29901.219958803,
+     "encaixe": 26725,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 29306,
+       "linhas": [
+        "8% of Damage is taken from Mana before Life",
+        "15% increased Attack Speed while not on Low Mana"
+       ],
+       "nome": "Chakra of Thought"
+      },
+      {
+       "id": 50817,
+       "linhas": [
+        "4% of Damage is taken from Mana before Life"
+       ],
+       "nome": "Damage from Mana"
+      }
+     ],
+     "pontos": 2,
+     "tira": [
+      {
+       "id": 5686,
+       "nome": "Chillproof"
+      },
+      {
+       "id": 23797,
+       "nome": "Armour and  Applies to Lightning Damage"
+      }
+     ],
+     "valor": 0.18576644994997,
+     "versao": "Resonance"
+    },
+    {
+     "caminho": 0,
+     "dano": 0,
+     "defesa": 9.5,
+     "dps": 124759.37962484,
+     "ehp": 29923.369010625,
+     "encaixe": 26725,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 9226,
+       "linhas": [
+        "10% of Damage is taken from Mana before Life",
+        "+15 to Intelligence"
+       ],
+       "nome": "Mental Perseverance"
+      }
+     ],
+     "pontos": 1,
+     "tira": [
+      {
+       "id": 23797,
+       "nome": "Armour and  Applies to Lightning Damage"
+      }
+     ],
+     "valor": 0.072415298654061,
+     "versao": "Conduit"
+    },
+    {
+     "caminho": 0,
+     "dano": 3.9,
+     "defesa": 0.1,
+     "dps": 129672.36414159,
+     "ehp": 27356.435281458,
+     "encaixe": 26725,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 62122,
+       "linhas": [
+        "4% of Damage is taken from Mana before Life"
+       ],
+       "nome": "Damage from Mana"
+      },
+      {
+       "id": 58183,
+       "linhas": [
+        "Gain 15% of Damage as Extra Physical Damage against Pinned Enemies",
+        "25% increased Physical Damage"
+       ],
+       "nome": "Ossification"
+      }
+     ],
+     "pontos": 2,
+     "tira": [
+      {
+       "id": 5686,
+       "nome": "Chillproof"
+      },
+      {
+       "id": 23797,
+       "nome": "Armour and  Applies to Lightning Damage"
+      }
+     ],
+     "valor": 0.038326430247377,
+     "versao": "Necromantic Talisman"
+    },
+    {
+     "caminho": 0,
+     "dano": 0,
+     "defesa": 4.8,
+     "dps": 124759.37962484,
+     "ehp": 28637.801017226,
+     "encaixe": 26725,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 22967,
+       "linhas": [
+        "12% increased Block chance",
+        "10 Life gained when you Block",
+        "+2% to maximum Block chance"
+       ],
+       "nome": "Vigilance"
+      }
+     ],
+     "pontos": 1,
+     "tira": [
+      {
+       "id": 23797,
+       "nome": "Armour and  Applies to Lightning Damage"
+      }
+     ],
+     "valor": 0.037286748065362,
+     "versao": "Unwavering Stance"
+    },
+    {
+     "caminho": 0,
+     "dano": 3.2,
+     "defesa": -0.5,
+     "dps": 128689.76599828,
+     "ehp": 27187.337314694,
+     "encaixe": 26725,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 8831,
+       "linhas": [
+        "15% increased effect of Fully Broken Armour",
+        "+10 to Strength",
+        "20% increased Physical Damage"
+       ],
+       "nome": "Tempered Mind"
+      }
+     ],
+     "pontos": 1,
+     "tira": [
+      {
+       "id": 23797,
+       "nome": "Armour and  Applies to Lightning Damage"
+      }
+     ],
+     "valor": 0.025947452174861,
+     "versao": "Chaos Inoculation"
+    }
+   ],
+   "melhor": {
+    "dano": 12.1,
+    "defesa": 9.4,
+    "nome": "From Nothing",
+    "pontos": 2,
+    "valor": 0.18576644994997,
+    "versao": "Resonance"
+   },
+   "testadas": 165,
+   "entrada": "b9b9549ba988533c999f4026e626a354",
+   "gema": "Rolling Slam",
+   "arma": "mace1"
+  }
  },
  {
   "id": "calc-warrior-warbringer-spear-rapid-assault",
@@ -38074,6 +40193,30 @@
     }
    ],
    "migracao": {
+    "antes": {
+     "dps": 106135,
+     "ehp": 37653,
+     "fogo": 73,
+     "frio": 73,
+     "raio": 73,
+     "caos": 68,
+     "Str": 124,
+     "Dex": 157,
+     "Int": 31,
+     "espirito": 100
+    },
+    "depois": {
+     "dps": 559953,
+     "ehp": 44779,
+     "fogo": 70,
+     "frio": 70,
+     "raio": 80,
+     "caos": 73,
+     "Str": 164,
+     "Dex": 31,
+     "Int": 161,
+     "espirito": 70
+    },
     "fecha": true,
     "pendente": [],
     "conferencias": 17,
@@ -40291,6 +42434,9 @@
      12
     ],
     "objetivo": "Subir até o nível 12 com Explosive Spear (99 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Lança e broquel",
+    "ehp": 401,
+    "pontosAsc": 0,
     "habilidades": [
      {
       "gema": "Explosive Spear",
@@ -40368,6 +42514,9 @@
      24
     ],
     "objetivo": "Subir até o nível 24 com Rapid Assault (457 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Lança e broquel",
+    "ehp": 838,
+    "pontosAsc": 0,
     "habilidades": [
      {
       "gema": "Rapid Assault",
@@ -40457,6 +42606,9 @@
      36
     ],
     "objetivo": "Subir até o nível 36 com Rapid Assault (1.903 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Lança e broquel",
+    "ehp": 2107,
+    "pontosAsc": 2,
     "habilidades": [
      {
       "gema": "Rapid Assault",
@@ -40573,6 +42725,9 @@
      50
     ],
     "objetivo": "Subir até o nível 50 com Rapid Assault (6.955 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Lança e broquel",
+    "ehp": 4075,
+    "pontosAsc": 4,
     "habilidades": [
      {
       "gema": "Rapid Assault",
@@ -40687,6 +42842,9 @@
      64
     ],
     "objetivo": "Subir até o nível 64 com Rapid Assault (20.092 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Lança e broquel",
+    "ehp": 9264,
+    "pontosAsc": 6,
     "habilidades": [
      {
       "gema": "Rapid Assault",
@@ -40813,6 +42971,9 @@
      79
     ],
     "objetivo": "Subir até o nível 79 com Rapid Assault (81.518 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Lança e broquel",
+    "ehp": 18072,
+    "pontosAsc": 8,
     "habilidades": [
      {
       "gema": "Rapid Assault",
@@ -40955,6 +43116,9 @@
      90
     ],
     "objetivo": "Subir até o nível 90 com Rapid Assault (106.135 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Lança e broquel",
+    "ehp": 37653,
+    "pontosAsc": 8,
     "habilidades": [
      {
       "gema": "Rapid Assault",
@@ -41050,7 +43214,259 @@
      "Set secundário: o app testou as outras armas e nenhuma rendeu 10% a mais. Use uma arma só."
     ]
    }
-  ]
+  ],
+  "alcance": {
+   "hoje": {
+    "dps": 106135.41305636,
+    "ehp": 31598.59375021
+   },
+   "joias": [
+    {
+     "caminho": 0,
+     "dano": 10.2,
+     "defesa": 7,
+     "dps": 116973.15644818,
+     "ehp": 33821.599580538,
+     "encaixe": 24912,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 29306,
+       "linhas": [
+        "8% of Damage is taken from Mana before Life",
+        "15% increased Attack Speed while not on Low Mana"
+       ],
+       "nome": "Chakra of Thought"
+      },
+      {
+       "id": 60138,
+       "linhas": [
+        "Hits Break 30% increased Armour on targets with Ailments",
+        "+10 to Strength",
+        "25% increased Physical Damage"
+       ],
+       "nome": "Stylebender"
+      },
+      {
+       "id": 50817,
+       "linhas": [
+        "4% of Damage is taken from Mana before Life"
+       ],
+       "nome": "Damage from Mana"
+      },
+      {
+       "id": 61355,
+       "linhas": [
+        "4% of Damage is taken from Mana before Life"
+       ],
+       "nome": "Damage from Mana"
+      },
+      {
+       "id": 57230,
+       "linhas": [
+        "10% increased Physical Damage"
+       ],
+       "nome": "Physical Damage"
+      }
+     ],
+     "pontos": 5,
+     "tira": [
+      {
+       "id": 372,
+       "nome": "Heatproof"
+      },
+      {
+       "id": 2200,
+       "nome": "Damage"
+      },
+      {
+       "id": 14655,
+       "nome": "Armour and Applies to Fire Damage"
+      },
+      {
+       "id": 34090,
+       "nome": "Armour and Applies to Fire Damage"
+      },
+      {
+       "id": 64870,
+       "nome": "Armour and Applies to Fire Damage"
+      }
+     ],
+     "valor": 0.15161579592609,
+     "versao": "Resonance"
+    },
+    {
+     "caminho": 0,
+     "dano": -2.2,
+     "defesa": 11.1,
+     "dps": 103853.30889153,
+     "ehp": 35109.548611345,
+     "encaixe": 24912,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 9226,
+       "linhas": [
+        "10% of Damage is taken from Mana before Life",
+        "+15 to Intelligence"
+       ],
+       "nome": "Mental Perseverance"
+      }
+     ],
+     "pontos": 1,
+     "tira": [
+      {
+       "id": 2200,
+       "nome": "Damage"
+      }
+     ],
+     "valor": 0.062549739426398,
+     "versao": "Conduit"
+    },
+    {
+     "caminho": 0,
+     "dano": -2.2,
+     "defesa": 9.8,
+     "dps": 103853.30889153,
+     "ehp": 34704.126996968,
+     "encaixe": 24912,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 62034,
+       "linhas": [
+        "+30% of Armour also applies to Elemental Damage"
+       ],
+       "nome": "Prism Guard"
+      }
+     ],
+     "pontos": 1,
+     "tira": [
+      {
+       "id": 2200,
+       "nome": "Damage"
+      }
+     ],
+     "valor": 0.05325838946893,
+     "versao": "Blood Magic"
+    },
+    {
+     "caminho": 0,
+     "dano": 15.3,
+     "defesa": -10.9,
+     "dps": 122339.52588963,
+     "ehp": 28145.100104071,
+     "encaixe": 24912,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 39881,
+       "linhas": [
+        "25% increased Knockback Distance",
+        "25% increased Magnitude of Daze",
+        "25% increased Physical Damage"
+       ],
+       "nome": "Staggering Palm"
+      },
+      {
+       "id": 48103,
+       "linhas": [
+        "20% increased Stun Buildup",
+        "20% increased Knockback Distance",
+        "20% increased Physical Damage"
+       ],
+       "nome": "Forcewave"
+      },
+      {
+       "id": 1599,
+       "linhas": [
+        "12% increased Physical Damage"
+       ],
+       "nome": "Physical Damage"
+      },
+      {
+       "id": 31286,
+       "linhas": [
+        "12% increased Physical Damage"
+       ],
+       "nome": "Physical Damage"
+      },
+      {
+       "id": 35173,
+       "linhas": [
+        "12% increased Physical Damage"
+       ],
+       "nome": "Physical Damage"
+      }
+     ],
+     "pontos": 5,
+     "tira": [
+      {
+       "id": 372,
+       "nome": "Heatproof"
+      },
+      {
+       "id": 2200,
+       "nome": "Damage"
+      },
+      {
+       "id": 14655,
+       "nome": "Armour and Applies to Fire Damage"
+      },
+      {
+       "id": 34090,
+       "nome": "Armour and Applies to Fire Damage"
+      },
+      {
+       "id": 64870,
+       "nome": "Armour and Applies to Fire Damage"
+      }
+     ],
+     "valor": 0.04949480255549,
+     "versao": "Hollow Palm Technique"
+    },
+    {
+     "caminho": 0,
+     "dano": 3.2,
+     "defesa": 0,
+     "dps": 109560.32689908,
+     "ehp": 31598.59375021,
+     "encaixe": 24912,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 58183,
+       "linhas": [
+        "Gain 15% of Damage as Extra Physical Damage against Pinned Enemies",
+        "25% increased Physical Damage"
+       ],
+       "nome": "Ossification"
+      }
+     ],
+     "pontos": 1,
+     "tira": [
+      {
+       "id": 2200,
+       "nome": "Damage"
+      }
+     ],
+     "valor": 0.031759273113146,
+     "versao": "Necromantic Talisman"
+    }
+   ],
+   "melhor": {
+    "dano": 10.2,
+    "defesa": 7,
+    "nome": "From Nothing",
+    "pontos": 5,
+    "valor": 0.15161579592609,
+    "versao": "Resonance"
+   },
+   "testadas": 289,
+   "entrada": "a3245b41050f175936970ce7d5767746",
+   "gema": "Rapid Assault",
+   "arma": "spear"
+  }
  },
  {
   "id": "calc-warrior-smith-of-kitava-mace1-rolling-slam",
@@ -41517,6 +43933,30 @@
     }
    ],
    "migracao": {
+    "antes": {
+     "dps": 90472,
+     "ehp": 32908,
+     "fogo": 75,
+     "frio": 75,
+     "raio": 75,
+     "caos": 60,
+     "Str": 198,
+     "Dex": 46,
+     "Int": 31,
+     "espirito": 70
+    },
+    "depois": {
+     "dps": 264459,
+     "ehp": 30653,
+     "fogo": 75,
+     "frio": 75,
+     "raio": 75,
+     "caos": 73,
+     "Str": 162,
+     "Dex": 31,
+     "Int": 161,
+     "espirito": 70
+    },
     "fecha": true,
     "pendente": [],
     "conferencias": 28,
@@ -43721,6 +46161,9 @@
      12
     ],
     "objetivo": "Subir até o nível 12 com Rolling Slam (45 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Maça de uma mão e escudo",
+    "ehp": 389,
+    "pontosAsc": 0,
     "habilidades": [
      {
       "gema": "Rolling Slam",
@@ -43797,6 +46240,9 @@
      24
     ],
     "objetivo": "Subir até o nível 24 com Rolling Slam (246 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Maça de uma mão e escudo",
+    "ehp": 996,
+    "pontosAsc": 0,
     "habilidades": [
      {
       "gema": "Rolling Slam",
@@ -43927,6 +46373,9 @@
      36
     ],
     "objetivo": "Subir até o nível 36 com Rolling Slam (1.339 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Maça de uma mão e escudo",
+    "ehp": 1828,
+    "pontosAsc": 2,
     "habilidades": [
      {
       "gema": "Rolling Slam",
@@ -44031,6 +46480,9 @@
      50
     ],
     "objetivo": "Subir até o nível 50 com Rolling Slam (6.622 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Maça de uma mão e escudo",
+    "ehp": 5265,
+    "pontosAsc": 4,
     "habilidades": [
      {
       "gema": "Rolling Slam",
@@ -44191,6 +46643,9 @@
      64
     ],
     "objetivo": "Subir até o nível 64 com Rolling Slam (26.141 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Maça de uma mão e escudo",
+    "ehp": 9344,
+    "pontosAsc": 6,
     "habilidades": [
      {
       "gema": "Rolling Slam",
@@ -44345,6 +46800,9 @@
      79
     ],
     "objetivo": "Subir até o nível 79 com Rolling Slam (48.564 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Maça de uma mão e escudo",
+    "ehp": 20339,
+    "pontosAsc": 8,
     "habilidades": [
      {
       "gema": "Rolling Slam",
@@ -44495,6 +46953,9 @@
      90
     ],
     "objetivo": "Subir até o nível 90 com Rolling Slam (71.311 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Maça de uma mão e escudo",
+    "ehp": 32908,
+    "pontosAsc": 8,
     "habilidades": [
      {
       "gema": "Rolling Slam",
@@ -44598,7 +47059,269 @@
      "Set secundário: o app testou as outras armas e nenhuma rendeu 10% a mais. Use uma arma só."
     ]
    }
-  ]
+  ],
+  "alcance": {
+   "hoje": {
+    "dps": 71311.003612261,
+    "ehp": 27649.630810748
+   },
+   "joias": [
+    {
+     "caminho": 1,
+     "dano": 9.4,
+     "defesa": 15.1,
+     "dps": 78037.050662653,
+     "ehp": 31830.706548008,
+     "encaixe": 26725,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 29306,
+       "linhas": [
+        "8% of Damage is taken from Mana before Life",
+        "15% increased Attack Speed while not on Low Mana"
+       ],
+       "nome": "Chakra of Thought"
+      },
+      {
+       "id": 60138,
+       "linhas": [
+        "Hits Break 30% increased Armour on targets with Ailments",
+        "+10 to Strength",
+        "25% increased Physical Damage"
+       ],
+       "nome": "Stylebender"
+      },
+      {
+       "id": 50817,
+       "linhas": [
+        "4% of Damage is taken from Mana before Life"
+       ],
+       "nome": "Damage from Mana"
+      },
+      {
+       "id": 61355,
+       "linhas": [
+        "4% of Damage is taken from Mana before Life"
+       ],
+       "nome": "Damage from Mana"
+      },
+      {
+       "id": 57230,
+       "linhas": [
+        "10% increased Physical Damage"
+       ],
+       "nome": "Physical Damage"
+      }
+     ],
+     "pontos": 6,
+     "tira": [
+      {
+       "id": 1170,
+       "nome": "Area Damage"
+      },
+      {
+       "id": 10508,
+       "nome": "Shield Attack Speed"
+      },
+      {
+       "id": 15427,
+       "nome": "Melee Damage"
+      },
+      {
+       "id": 19011,
+       "nome": "Melee Damage"
+      },
+      {
+       "id": 21684,
+       "nome": "Block and Shield Defences"
+      },
+      {
+       "id": 37609,
+       "nome": "Armour and Energy Shield"
+      }
+     ],
+     "valor": 0.20264980493585,
+     "versao": "Resonance"
+    },
+    {
+     "caminho": 1,
+     "dano": -1.8,
+     "defesa": 8.7,
+     "dps": 70040.108053255,
+     "ehp": 30060.509554034,
+     "encaixe": 26725,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 9226,
+       "linhas": [
+        "10% of Damage is taken from Mana before Life",
+        "+15 to Intelligence"
+       ],
+       "nome": "Mental Perseverance"
+      }
+     ],
+     "pontos": 2,
+     "tira": [
+      {
+       "id": 1170,
+       "nome": "Area Damage"
+      },
+      {
+       "id": 37609,
+       "nome": "Armour and Energy Shield"
+      }
+     ],
+     "valor": 0.049343898930275,
+     "versao": "Conduit"
+    },
+    {
+     "caminho": 1,
+     "dano": 4.5,
+     "defesa": -2.2,
+     "dps": 74490.779549901,
+     "ehp": 27054.45859863,
+     "encaixe": 26725,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 39881,
+       "linhas": [
+        "25% increased Knockback Distance",
+        "25% increased Magnitude of Daze",
+        "25% increased Physical Damage"
+       ],
+       "nome": "Staggering Palm"
+      },
+      {
+       "id": 48103,
+       "linhas": [
+        "20% increased Stun Buildup",
+        "20% increased Knockback Distance",
+        "20% increased Physical Damage"
+       ],
+       "nome": "Forcewave"
+      }
+     ],
+     "pontos": 3,
+     "tira": [
+      {
+       "id": 1170,
+       "nome": "Area Damage"
+      },
+      {
+       "id": 19011,
+       "nome": "Melee Damage"
+      },
+      {
+       "id": 37609,
+       "nome": "Armour and Energy Shield"
+      }
+     ],
+     "valor": 0.025148600504323,
+     "versao": "Hollow Palm Technique"
+    },
+    {
+     "caminho": 1,
+     "dano": 0.9,
+     "defesa": 1.9,
+     "dps": 71947.458923899,
+     "ehp": 28181.727706907,
+     "encaixe": 26725,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 58183,
+       "linhas": [
+        "Gain 15% of Damage as Extra Physical Damage against Pinned Enemies",
+        "25% increased Physical Damage"
+       ],
+       "nome": "Ossification"
+      },
+      {
+       "id": 62122,
+       "linhas": [
+        "4% of Damage is taken from Mana before Life"
+       ],
+       "nome": "Damage from Mana"
+      }
+     ],
+     "pontos": 3,
+     "tira": [
+      {
+       "id": 1170,
+       "nome": "Area Damage"
+      },
+      {
+       "id": 19011,
+       "nome": "Melee Damage"
+      },
+      {
+       "id": 37609,
+       "nome": "Armour and Energy Shield"
+      }
+     ],
+     "valor": 0.023911285826721,
+     "versao": "Necromantic Talisman"
+    },
+    {
+     "caminho": 1,
+     "dano": -0.5,
+     "defesa": -2.2,
+     "dps": 70928.42726303,
+     "ehp": 27054.45859863,
+     "encaixe": 26725,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 2645,
+       "linhas": [
+        "20% more Damage against Heavy Stunned Enemies with Maces"
+       ],
+       "nome": "Skullcrusher"
+      },
+      {
+       "id": 52829,
+       "linhas": [
+        "12% increased Stun Buildup",
+        "5% Surpassing chance for Slam Skills you use yourself to cause an Aftershock"
+       ],
+       "nome": "Mace Aftershock Chance and Stun Buildup"
+      }
+     ],
+     "pontos": 3,
+     "tira": [
+      {
+       "id": 1170,
+       "nome": "Area Damage"
+      },
+      {
+       "id": 19011,
+       "nome": "Melee Damage"
+      },
+      {
+       "id": 37609,
+       "nome": "Armour and Energy Shield"
+      }
+     ],
+     "valor": 0.023704578576208,
+     "versao": "Avatar of Fire"
+    }
+   ],
+   "melhor": {
+    "dano": 9.4,
+    "defesa": 15.1,
+    "nome": "From Nothing",
+    "pontos": 6,
+    "valor": 0.20264980493585,
+    "versao": "Resonance"
+   },
+   "testadas": 136,
+   "entrada": "45861b21f51a8fa0939143e46e533f43",
+   "gema": "Rolling Slam",
+   "arma": "mace1"
+  }
  },
  {
   "id": "calc-sorceress-stormweaver-staff-flameblast",
@@ -46784,6 +49507,9 @@
      12
     ],
     "objetivo": "Subir até o nível 12 com Essence Drain (172 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 395,
+    "pontosAsc": 0,
     "habilidades": [
      {
       "gema": "Ice Nova",
@@ -46849,6 +49575,9 @@
      24
     ],
     "objetivo": "Subir até o nível 24 com Essence Drain (436 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 812,
+    "pontosAsc": 0,
     "habilidades": [
      {
       "gema": "Essence Drain",
@@ -46981,6 +49710,9 @@
      36
     ],
     "objetivo": "Subir até o nível 36 com Essence Drain (2.339 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 1925,
+    "pontosAsc": 2,
     "habilidades": [
      {
       "gema": "Essence Drain",
@@ -47105,6 +49837,9 @@
      50
     ],
     "objetivo": "Subir até o nível 50 com Essence Drain (5.303 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 4944,
+    "pontosAsc": 4,
     "habilidades": [
      {
       "gema": "Essence Drain",
@@ -47321,6 +50056,9 @@
      64
     ],
     "objetivo": "Subir até o nível 64 com Flameblast (41.803 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 8499,
+    "pontosAsc": 6,
     "habilidades": [
      {
       "gema": "Flameblast",
@@ -47436,6 +50174,9 @@
      79
     ],
     "objetivo": "Subir até o nível 79 com Flameblast (100.376 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 15679,
+    "pontosAsc": 8,
     "habilidades": [
      {
       "gema": "Flameblast",
@@ -47565,6 +50306,9 @@
      90
     ],
     "objetivo": "Subir até o nível 90 com Flameblast (155.196 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 27403,
+    "pontosAsc": 8,
     "habilidades": [
      {
       "gema": "Flameblast",
@@ -47680,7 +50424,26 @@
      "Set secundário: o app testou as outras armas e nenhuma rendeu 10% a mais. Use uma arma só."
     ]
    }
-  ]
+  ],
+  "alcance": {
+   "hoje": {
+    "dps": 155196.37240411,
+    "ehp": 23026.921393245
+   },
+   "joias": [],
+   "melhor": {
+    "dano": -15.5,
+    "defesa": 9.1,
+    "nome": "From Nothing",
+    "pontos": 8,
+    "valor": 0.0062439703819983,
+    "versao": "Primal Hunger"
+   },
+   "testadas": 126,
+   "entrada": "087e6d5f7ba7c2acc6cf2c074705f81b",
+   "gema": "Flameblast",
+   "arma": "staff"
+  }
  },
  {
   "id": "calc-sorceress-chronomancer-staff-flameblast",
@@ -48098,6 +50861,30 @@
     }
    ],
    "migracao": {
+    "antes": {
+     "dps": 232114,
+     "ehp": 32372,
+     "fogo": 70,
+     "frio": 70,
+     "raio": 70,
+     "caos": 60,
+     "Str": 116,
+     "Dex": 31,
+     "Int": 157,
+     "espirito": 70
+    },
+    "depois": {
+     "dps": 493884,
+     "ehp": 36993,
+     "fogo": 75,
+     "frio": 65,
+     "raio": 65,
+     "caos": 73,
+     "Str": 81,
+     "Dex": 31,
+     "Int": 157,
+     "espirito": 70
+    },
     "fecha": true,
     "pendente": [],
     "conferencias": 89,
@@ -49991,6 +52778,9 @@
      12
     ],
     "objetivo": "Subir até o nível 12 com Essence Drain (172 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 395,
+    "pontosAsc": 0,
     "habilidades": [
      {
       "gema": "Ice Nova",
@@ -50056,6 +52846,9 @@
      24
     ],
     "objetivo": "Subir até o nível 24 com Essence Drain (369 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 979,
+    "pontosAsc": 0,
     "habilidades": [
      {
       "gema": "Essence Drain",
@@ -50182,6 +52975,9 @@
      36
     ],
     "objetivo": "Subir até o nível 36 com Essence Drain (1.637 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 3403,
+    "pontosAsc": 2,
     "habilidades": [
      {
       "gema": "Essence Drain",
@@ -50314,6 +53110,9 @@
      50
     ],
     "objetivo": "Subir até o nível 50 com Essence Drain (3.224 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 7335,
+    "pontosAsc": 4,
     "habilidades": [
      {
       "gema": "Essence Drain",
@@ -50475,6 +53274,9 @@
      64
     ],
     "objetivo": "Subir até o nível 64 com Flameblast (39.531 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 11649,
+    "pontosAsc": 6,
     "habilidades": [
      {
       "gema": "Flameblast",
@@ -50651,6 +53453,9 @@
      79
     ],
     "objetivo": "Subir até o nível 79 com Flameblast (95.666 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 18841,
+    "pontosAsc": 8,
     "habilidades": [
      {
       "gema": "Flameblast",
@@ -50789,6 +53594,9 @@
      90
     ],
     "objetivo": "Subir até o nível 90 com Flameblast (163.541 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 32372,
+    "pontosAsc": 8,
     "habilidades": [
      {
       "gema": "Flameblast",
@@ -50905,7 +53713,158 @@
      "Set secundário: o app testou as outras armas e nenhuma rendeu 10% a mais. Use uma arma só."
     ]
    }
-  ]
+  ],
+  "alcance": {
+   "hoje": {
+    "dps": 163540.90122436,
+    "ehp": 27204.458604815
+   },
+   "joias": [
+    {
+     "caminho": 1,
+     "dano": 10.4,
+     "defesa": -4.1,
+     "dps": 180602.98038523,
+     "ehp": 26076.943810701,
+     "encaixe": 7960,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 52191,
+       "linhas": [
+        "53% increased Chaos Damage",
+        "Lose 3% of maximum Life and Energy Shield when you use a Chaos Skill"
+       ],
+       "nome": "Event Horizon"
+      }
+     ],
+     "pontos": 2,
+     "tira": [
+      {
+       "id": 6006,
+       "nome": "Energy Shield"
+      },
+      {
+       "id": 19355,
+       "nome": "Energy Shield"
+      }
+     ],
+     "valor": 0.065375250553998,
+     "versao": "Resonance"
+    },
+    {
+     "caminho": 1,
+     "dano": 10.8,
+     "defesa": -6.2,
+     "dps": 181246.61293879,
+     "ehp": 25513.186413644,
+     "encaixe": 7960,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 16940,
+       "linhas": [
+        "12% increased Area of Effect while you have Arcane Surge",
+        "30% increased Spell Damage while you have Arcane Surge"
+       ],
+       "nome": "Arcane Nature"
+      },
+      {
+       "id": 33730,
+       "linhas": [
+        "50% increased Stun Threshold while Channelling",
+        "Channelling Skills deal 25% increased Damage"
+       ],
+       "nome": "Focused Channel"
+      }
+     ],
+     "pontos": 3,
+     "tira": [
+      {
+       "id": 6006,
+       "nome": "Energy Shield"
+      },
+      {
+       "id": 19355,
+       "nome": "Energy Shield"
+      },
+      {
+       "id": 29432,
+       "nome": "Energy Shield"
+      }
+     ],
+     "valor": 0.028767155443749,
+     "versao": "Scarred Faith"
+    },
+    {
+     "caminho": 1,
+     "dano": 2.1,
+     "defesa": 0.6,
+     "dps": 166996.62391219,
+     "ehp": 27379.679271337,
+     "encaixe": 7960,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 11392,
+       "linhas": [
+        "Gain 5% of Damage as Extra Fire Damage",
+        "5% of Physical Damage taken as Fire Damage"
+       ],
+       "nome": "Molten Being"
+      },
+      {
+       "id": 53123,
+       "linhas": [
+        "+3% to all Elemental Resistances"
+       ],
+       "nome": "Shaman"
+      },
+      {
+       "id": 21164,
+       "linhas": [
+        "Minions gain 15% of their maximum Life as Extra maximum Energy Shield",
+        "4% of Maximum Life Converted to Energy Shield"
+       ],
+       "nome": "Fleshcrafting"
+      }
+     ],
+     "pontos": 4,
+     "tira": [
+      {
+       "id": 6006,
+       "nome": "Energy Shield"
+      },
+      {
+       "id": 19355,
+       "nome": "Energy Shield"
+      },
+      {
+       "id": 29432,
+       "nome": "Energy Shield"
+      },
+      {
+       "id": 34006,
+       "nome": "Energy Shield"
+      }
+     ],
+     "valor": 0.026046343273489,
+     "versao": "Primal Hunger"
+    }
+   ],
+   "melhor": {
+    "dano": 10.4,
+    "defesa": -4.1,
+    "nome": "From Nothing",
+    "pontos": 2,
+    "valor": 0.065375250553998,
+    "versao": "Resonance"
+   },
+   "testadas": 134,
+   "entrada": "247bfa547fea99b6f2ec938774d3288f",
+   "gema": "Flameblast",
+   "arma": "staff"
+  }
  },
  {
   "id": "calc-sorceress-disciple-of-varashta-staff-flameblast",
@@ -52978,6 +55937,9 @@
      12
     ],
     "objetivo": "Subir até o nível 12 com Essence Drain (175 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 340,
+    "pontosAsc": 0,
     "habilidades": [
      {
       "gema": "Ice Nova",
@@ -53059,6 +56021,9 @@
      24
     ],
     "objetivo": "Subir até o nível 24 com Bonestorm (397 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 819,
+    "pontosAsc": 0,
     "habilidades": [
      {
       "gema": "Bonestorm",
@@ -53166,6 +56131,9 @@
      36
     ],
     "objetivo": "Subir até o nível 36 com Bonestorm (1.726 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 2106,
+    "pontosAsc": 2,
     "habilidades": [
      {
       "gema": "Bonestorm",
@@ -53284,6 +56252,9 @@
      50
     ],
     "objetivo": "Subir até o nível 50 com Comet (4.906 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 4216,
+    "pontosAsc": 4,
     "habilidades": [
      {
       "gema": "Comet",
@@ -53395,6 +56366,9 @@
      64
     ],
     "objetivo": "Subir até o nível 64 com Flameblast (28.394 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 9483,
+    "pontosAsc": 6,
     "habilidades": [
      {
       "gema": "Flameblast",
@@ -53518,6 +56492,9 @@
      79
     ],
     "objetivo": "Subir até o nível 79 com Flameblast (72.340 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 19476,
+    "pontosAsc": 8,
     "habilidades": [
      {
       "gema": "Flameblast",
@@ -53673,6 +56650,9 @@
      90
     ],
     "objetivo": "Subir até o nível 90 com Flameblast (127.029 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 26134,
+    "pontosAsc": 8,
     "habilidades": [
      {
       "gema": "Flameblast",
@@ -53770,7 +56750,93 @@
      "Set secundário: o app testou as outras armas e nenhuma rendeu 10% a mais. Use uma arma só."
     ]
    }
-  ]
+  ],
+  "alcance": {
+   "hoje": {
+    "dps": 127028.77873095,
+    "ehp": 26133.77896262
+   },
+   "joias": [
+    {
+     "caminho": 1,
+     "dano": 3.4,
+     "defesa": 0,
+     "dps": 131305.27267628,
+     "ehp": 26133.77896262,
+     "encaixe": 25970,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 52669,
+       "linhas": [
+        "20% increased Fire Damage",
+        "15% increased Ignite Magnitude",
+        "30% reduced Magnitude of Ignite on you"
+       ],
+       "nome": "Flamekeeper"
+      },
+      {
+       "id": 2617,
+       "linhas": [
+        "12% increased Fire Damage"
+       ],
+       "nome": "Fire Damage"
+      },
+      {
+       "id": 13326,
+       "linhas": [
+        "12% increased Fire Damage"
+       ],
+       "nome": "Fire Damage"
+      },
+      {
+       "id": 55188,
+       "linhas": [
+        "12% increased Fire Damage"
+       ],
+       "nome": "Fire Damage"
+      }
+     ],
+     "pontos": 5,
+     "tira": [
+      {
+       "id": 19125,
+       "nome": "Potent Incantation"
+      },
+      {
+       "id": 33254,
+       "nome": "Spell Damage"
+      },
+      {
+       "id": 38338,
+       "nome": "Elemental Damage"
+      },
+      {
+       "id": 53975,
+       "nome": "Spell Damage"
+      },
+      {
+       "id": 55104,
+       "nome": "Spell Damage"
+      }
+     ],
+     "valor": 0.033111016618104,
+     "versao": "Blood Magic"
+    }
+   ],
+   "melhor": {
+    "dano": 3.4,
+    "defesa": 0,
+    "nome": "From Nothing",
+    "pontos": 5,
+    "valor": 0.033111016618104,
+    "versao": "Blood Magic"
+   },
+   "testadas": 137,
+   "entrada": "36231a21c217ab0397bbcdb52d35ec2b",
+   "gema": "Flameblast",
+   "arma": "staff"
+  }
  },
  {
   "id": "calc-huntress-amazon-spear-rapid-assault",
@@ -54181,6 +57247,30 @@
     }
    ],
    "migracao": {
+    "antes": {
+     "dps": 128853,
+     "ehp": 31817,
+     "fogo": 70,
+     "frio": 70,
+     "raio": 70,
+     "caos": 65,
+     "Str": 71,
+     "Dex": 157,
+     "Int": 31,
+     "espirito": 0
+    },
+    "depois": {
+     "dps": 365289,
+     "ehp": 30362,
+     "fogo": 73,
+     "frio": 70,
+     "raio": 75,
+     "caos": 60,
+     "Str": 31,
+     "Dex": 124,
+     "Int": 157,
+     "espirito": 10
+    },
     "fecha": true,
     "pendente": [],
     "conferencias": 17,
@@ -56387,6 +59477,9 @@
      12
     ],
     "objetivo": "Subir até o nível 12 com Explosive Spear (109 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Lança e broquel",
+    "ehp": 431,
+    "pontosAsc": 0,
     "habilidades": [
      {
       "gema": "Explosive Spear",
@@ -56461,6 +59554,9 @@
      24
     ],
     "objetivo": "Subir até o nível 24 com Rapid Assault (924 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Lança e broquel",
+    "ehp": 856,
+    "pontosAsc": 0,
     "habilidades": [
      {
       "gema": "Rapid Assault",
@@ -56560,6 +59656,9 @@
      36
     ],
     "objetivo": "Subir até o nível 36 com Rapid Assault (2.781 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Lança e broquel",
+    "ehp": 1932,
+    "pontosAsc": 2,
     "habilidades": [
      {
       "gema": "Rapid Assault",
@@ -56675,6 +59774,9 @@
      50
     ],
     "objetivo": "Subir até o nível 50 com Rapid Assault (11.733 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Lança e broquel",
+    "ehp": 4144,
+    "pontosAsc": 4,
     "habilidades": [
      {
       "gema": "Rapid Assault",
@@ -56822,6 +59924,9 @@
      64
     ],
     "objetivo": "Subir até o nível 64 com Rapid Assault (43.722 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Lança e broquel",
+    "ehp": 7219,
+    "pontosAsc": 6,
     "habilidades": [
      {
       "gema": "Rapid Assault",
@@ -56962,6 +60067,9 @@
      79
     ],
     "objetivo": "Subir até o nível 79 com Rapid Assault (102.341 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Lança e broquel",
+    "ehp": 17718,
+    "pontosAsc": 8,
     "habilidades": [
      {
       "gema": "Rapid Assault",
@@ -57121,6 +60229,9 @@
      90
     ],
     "objetivo": "Subir até o nível 90 com Rapid Assault (121.982 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Lança e broquel",
+    "ehp": 31817,
+    "pontosAsc": 8,
     "habilidades": [
      {
       "gema": "Rapid Assault",
@@ -57245,7 +60356,26 @@
      "Set secundário: o app testou as outras armas e nenhuma rendeu 10% a mais. Use uma arma só."
     ]
    }
-  ]
+  ],
+  "alcance": {
+   "hoje": {
+    "dps": 121982.18096014,
+    "ehp": 28317.136434244
+   },
+   "joias": [],
+   "melhor": {
+    "dano": -8.1,
+    "defesa": 4.3,
+    "nome": "From Nothing",
+    "pontos": 7,
+    "valor": -0.050504631512549,
+    "versao": "Iron Reflexes"
+   },
+   "testadas": 169,
+   "entrada": "f818d7376b572aae6d041601698647fc",
+   "gema": "Rapid Assault",
+   "arma": "spear"
+  }
  },
  {
   "id": "calc-huntress-spirit-walker-spear-whirling-slash",
@@ -57692,6 +60822,30 @@
     }
    ],
    "migracao": {
+    "antes": {
+     "dps": 73164,
+     "ehp": 46749,
+     "fogo": 65,
+     "frio": 70,
+     "raio": 70,
+     "caos": 60,
+     "Str": 141,
+     "Dex": 159,
+     "Int": 31,
+     "espirito": 40
+    },
+    "depois": {
+     "dps": 1952539,
+     "ehp": 75847,
+     "fogo": 82,
+     "frio": 82,
+     "raio": 80,
+     "caos": 5,
+     "Str": 106,
+     "Dex": 64,
+     "Int": 159,
+     "espirito": 10
+    },
     "fecha": true,
     "pendente": [],
     "conferencias": 23,
@@ -59823,6 +62977,9 @@
      12
     ],
     "objetivo": "Subir até o nível 12 com Whirling Slash (40 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Lança e broquel",
+    "ehp": 440,
+    "pontosAsc": 0,
     "habilidades": [
      {
       "gema": "Whirling Slash",
@@ -59899,6 +63056,9 @@
      24
     ],
     "objetivo": "Subir até o nível 24 com Whirling Slash (142 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Lança e broquel",
+    "ehp": 1029,
+    "pontosAsc": 0,
     "habilidades": [
      {
       "gema": "Whirling Slash",
@@ -59995,6 +63155,9 @@
      36
     ],
     "objetivo": "Subir até o nível 36 com Whirling Slash (587 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Lança e broquel",
+    "ehp": 2304,
+    "pontosAsc": 2,
     "habilidades": [
      {
       "gema": "Whirling Slash",
@@ -60082,6 +63245,9 @@
      50
     ],
     "objetivo": "Subir até o nível 50 com Whirling Slash (3.898 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Lança e broquel",
+    "ehp": 4805,
+    "pontosAsc": 4,
     "habilidades": [
      {
       "gema": "Whirling Slash",
@@ -60254,6 +63420,9 @@
      64
     ],
     "objetivo": "Subir até o nível 64 com Whirling Slash (8.440 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Lança e broquel",
+    "ehp": 20993,
+    "pontosAsc": 6,
     "habilidades": [
      {
       "gema": "Whirling Slash",
@@ -60374,6 +63543,9 @@
      79
     ],
     "objetivo": "Subir até o nível 79 com Whirling Slash (33.724 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Lança e broquel",
+    "ehp": 26273,
+    "pontosAsc": 8,
     "habilidades": [
      {
       "gema": "Whirling Slash",
@@ -60515,6 +63687,9 @@
      90
     ],
     "objetivo": "Subir até o nível 90 com Whirling Slash (54.656 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Lança e broquel",
+    "ehp": 46749,
+    "pontosAsc": 8,
     "habilidades": [
      {
       "gema": "Whirling Slash",
@@ -60630,7 +63805,239 @@
      "Set secundário: o app testou as outras armas e nenhuma rendeu 10% a mais. Use uma arma só."
     ]
    }
-  ]
+  ],
+  "alcance": {
+   "hoje": {
+    "dps": 54655.989300623,
+    "ehp": 39464.827756387
+   },
+   "joias": [
+    {
+     "caminho": 0,
+     "dano": 3.9,
+     "defesa": 18.7,
+     "dps": 56788.019620229,
+     "ehp": 46859.335418659,
+     "encaixe": 46882,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 29306,
+       "linhas": [
+        "8% of Damage is taken from Mana before Life",
+        "15% increased Attack Speed while not on Low Mana"
+       ],
+       "nome": "Chakra of Thought"
+      },
+      {
+       "id": 60138,
+       "linhas": [
+        "Hits Break 30% increased Armour on targets with Ailments",
+        "+10 to Strength",
+        "25% increased Physical Damage"
+       ],
+       "nome": "Stylebender"
+      },
+      {
+       "id": 50817,
+       "linhas": [
+        "4% of Damage is taken from Mana before Life"
+       ],
+       "nome": "Damage from Mana"
+      },
+      {
+       "id": 61355,
+       "linhas": [
+        "4% of Damage is taken from Mana before Life"
+       ],
+       "nome": "Damage from Mana"
+      },
+      {
+       "id": 57230,
+       "linhas": [
+        "10% increased Physical Damage"
+       ],
+       "nome": "Physical Damage"
+      }
+     ],
+     "pontos": 5,
+     "tira": [
+      {
+       "id": 5191,
+       "nome": "Bond of the Wolf"
+      },
+      {
+       "id": 28142,
+       "nome": "Attack Speed and Companion Attack Speed"
+      },
+      {
+       "id": 35359,
+       "nome": "Physical Damage"
+      },
+      {
+       "id": 46961,
+       "nome": "Attack Speed"
+      },
+      {
+       "id": 49379,
+       "nome": "Physical Damage"
+      }
+     ],
+     "valor": 0.17565502284457,
+     "versao": "Resonance"
+    },
+    {
+     "caminho": 0,
+     "dano": -2,
+     "defesa": 10.3,
+     "dps": 53552.091812262,
+     "ehp": 43542.127458787,
+     "encaixe": 46882,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 9226,
+       "linhas": [
+        "10% of Damage is taken from Mana before Life",
+        "+15 to Intelligence"
+       ],
+       "nome": "Mental Perseverance"
+      }
+     ],
+     "pontos": 1,
+     "tira": [
+      {
+       "id": 49379,
+       "nome": "Physical Damage"
+      }
+     ],
+     "valor": 0.058249797972142,
+     "versao": "Conduit"
+    },
+    {
+     "caminho": 0,
+     "dano": 3.5,
+     "defesa": 0,
+     "dps": 56588.709168748,
+     "ehp": 39464.827756387,
+     "encaixe": 46882,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 39881,
+       "linhas": [
+        "25% increased Knockback Distance",
+        "25% increased Magnitude of Daze",
+        "25% increased Physical Damage"
+       ],
+       "nome": "Staggering Palm"
+      },
+      {
+       "id": 48103,
+       "linhas": [
+        "20% increased Stun Buildup",
+        "20% increased Knockback Distance",
+        "20% increased Physical Damage"
+       ],
+       "nome": "Forcewave"
+      }
+     ],
+     "pontos": 2,
+     "tira": [
+      {
+       "id": 35359,
+       "nome": "Physical Damage"
+      },
+      {
+       "id": 49379,
+       "nome": "Physical Damage"
+      }
+     ],
+     "valor": 0.034750053375173,
+     "versao": "Hollow Palm Technique"
+    },
+    {
+     "caminho": 0,
+     "dano": 0.2,
+     "defesa": 3.9,
+     "dps": 54747.235760219,
+     "ehp": 40993.815144787,
+     "encaixe": 46882,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 58183,
+       "linhas": [
+        "Gain 15% of Damage as Extra Physical Damage against Pinned Enemies",
+        "25% increased Physical Damage"
+       ],
+       "nome": "Ossification"
+      },
+      {
+       "id": 62122,
+       "linhas": [
+        "4% of Damage is taken from Mana before Life"
+       ],
+       "nome": "Damage from Mana"
+      }
+     ],
+     "pontos": 2,
+     "tira": [
+      {
+       "id": 35359,
+       "nome": "Physical Damage"
+      },
+      {
+       "id": 49379,
+       "nome": "Physical Damage"
+      }
+     ],
+     "valor": 0.032076383275946,
+     "versao": "Necromantic Talisman"
+    },
+    {
+     "caminho": 0,
+     "dano": 1.3,
+     "defesa": 0.9,
+     "dps": 55391.956582514,
+     "ehp": 39804.902621239,
+     "encaixe": 46882,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 8831,
+       "linhas": [
+        "15% increased effect of Fully Broken Armour",
+        "+10 to Strength",
+        "20% increased Physical Damage"
+       ],
+       "nome": "Tempered Mind"
+      }
+     ],
+     "pontos": 1,
+     "tira": [
+      {
+       "id": 49379,
+       "nome": "Physical Damage"
+      }
+     ],
+     "valor": 0.020239374455752,
+     "versao": "Chaos Inoculation"
+    }
+   ],
+   "melhor": {
+    "dano": 3.9,
+    "defesa": 18.7,
+    "nome": "From Nothing",
+    "pontos": 5,
+    "valor": 0.17565502284457,
+    "versao": "Resonance"
+   },
+   "testadas": 198,
+   "entrada": "7d5b714fd7d6f755c4e32c824d36f1a6",
+   "gema": "Whirling Slash",
+   "arma": "spear"
+  }
  },
  {
   "id": "calc-huntress-ritualist-spear-rapid-assault",
@@ -61114,6 +64521,30 @@
     }
    ],
    "migracao": {
+    "antes": {
+     "dps": 123613,
+     "ehp": 34181,
+     "fogo": 73,
+     "frio": 73,
+     "raio": 75,
+     "caos": 75,
+     "Str": 110,
+     "Dex": 160,
+     "Int": 38,
+     "espirito": 15
+    },
+    "depois": {
+     "dps": 681936,
+     "ehp": 64493,
+     "fogo": 73,
+     "frio": 73,
+     "raio": 73,
+     "caos": 54,
+     "Str": 52,
+     "Dex": 70,
+     "Int": 291,
+     "espirito": 45
+    },
     "fecha": true,
     "pendente": [],
     "conferencias": 23,
@@ -63256,6 +66687,9 @@
      12
     ],
     "objetivo": "Subir até o nível 12 com Explosive Spear (109 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Lança e broquel",
+    "ehp": 431,
+    "pontosAsc": 0,
     "habilidades": [
      {
       "gema": "Explosive Spear",
@@ -63330,6 +66764,9 @@
      24
     ],
     "objetivo": "Subir até o nível 24 com Rapid Assault (924 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Lança e broquel",
+    "ehp": 856,
+    "pontosAsc": 0,
     "habilidades": [
      {
       "gema": "Rapid Assault",
@@ -63435,6 +66872,9 @@
      36
     ],
     "objetivo": "Subir até o nível 36 com Rapid Assault (4.161 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Lança e broquel",
+    "ehp": 1682,
+    "pontosAsc": 2,
     "habilidades": [
      {
       "gema": "Rapid Assault",
@@ -63576,6 +67016,9 @@
      50
     ],
     "objetivo": "Subir até o nível 50 com Rapid Assault (11.301 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Lança e broquel",
+    "ehp": 4416,
+    "pontosAsc": 4,
     "habilidades": [
      {
       "gema": "Rapid Assault",
@@ -63719,6 +67162,9 @@
      64
     ],
     "objetivo": "Subir até o nível 64 com Rapid Assault (45.701 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Lança e broquel",
+    "ehp": 8743,
+    "pontosAsc": 6,
     "habilidades": [
      {
       "gema": "Rapid Assault",
@@ -63865,6 +67311,9 @@
      79
     ],
     "objetivo": "Subir até o nível 79 com Rapid Assault (85.749 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Lança e broquel",
+    "ehp": 20093,
+    "pontosAsc": 8,
     "habilidades": [
      {
       "gema": "Rapid Assault",
@@ -64011,6 +67460,9 @@
      90
     ],
     "objetivo": "Subir até o nível 90 com Rapid Assault (116.244 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Lança e broquel",
+    "ehp": 34181,
+    "pontosAsc": 8,
     "habilidades": [
      {
       "gema": "Rapid Assault",
@@ -64119,7 +67571,142 @@
      "Set secundário: o app testou as outras armas e nenhuma rendeu 10% a mais. Use uma arma só."
     ]
    }
-  ]
+  ],
+  "alcance": {
+   "hoje": {
+    "dps": 116244.22425687,
+    "ehp": 28519.700679125
+   },
+   "joias": [
+    {
+     "caminho": 0,
+     "dano": 12.9,
+     "defesa": -7,
+     "dps": 131276.6806169,
+     "ehp": 26527.326241707,
+     "encaixe": 60735,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 39881,
+       "linhas": [
+        "25% increased Knockback Distance",
+        "25% increased Magnitude of Daze",
+        "25% increased Physical Damage"
+       ],
+       "nome": "Staggering Palm"
+      },
+      {
+       "id": 48103,
+       "linhas": [
+        "20% increased Stun Buildup",
+        "20% increased Knockback Distance",
+        "20% increased Physical Damage"
+       ],
+       "nome": "Forcewave"
+      },
+      {
+       "id": 1599,
+       "linhas": [
+        "12% increased Physical Damage"
+       ],
+       "nome": "Physical Damage"
+      },
+      {
+       "id": 31286,
+       "linhas": [
+        "12% increased Physical Damage"
+       ],
+       "nome": "Physical Damage"
+      }
+     ],
+     "pontos": 4,
+     "tira": [
+      {
+       "id": 3893,
+       "nome": "Evasion"
+      },
+      {
+       "id": 18818,
+       "nome": "Attack Damage and Speed"
+      },
+      {
+       "id": 28038,
+       "nome": "Evasion"
+      },
+      {
+       "id": 64434,
+       "nome": "Evasion"
+      }
+     ],
+     "valor": 0.063679148135428,
+     "versao": "Hollow Palm Technique"
+    },
+    {
+     "caminho": 0,
+     "dano": 8.9,
+     "defesa": -6.1,
+     "dps": 126560.17576453,
+     "ehp": 26787.398067606,
+     "encaixe": 60735,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 8831,
+       "linhas": [
+        "15% increased effect of Fully Broken Armour",
+        "+10 to Strength",
+        "20% increased Physical Damage"
+       ],
+       "nome": "Tempered Mind"
+      },
+      {
+       "id": 6490,
+       "linhas": [
+        "10% increased Physical Damage"
+       ],
+       "nome": "Physical Damage"
+      },
+      {
+       "id": 14082,
+       "linhas": [
+        "10% increased Physical Damage"
+       ],
+       "nome": "Physical Damage"
+      }
+     ],
+     "pontos": 3,
+     "tira": [
+      {
+       "id": 3893,
+       "nome": "Evasion"
+      },
+      {
+       "id": 28038,
+       "nome": "Evasion"
+      },
+      {
+       "id": 64434,
+       "nome": "Evasion"
+      }
+     ],
+     "valor": 0.03489481028792,
+     "versao": "Chaos Inoculation"
+    }
+   ],
+   "melhor": {
+    "dano": 12.9,
+    "defesa": -7,
+    "nome": "From Nothing",
+    "pontos": 4,
+    "valor": 0.063679148135428,
+    "versao": "Hollow Palm Technique"
+   },
+   "testadas": 235,
+   "entrada": "b317caa2e3d4e6c3812dd4ed34960b60",
+   "gema": "Rapid Assault",
+   "arma": "spear"
+  }
  },
  {
   "id": "calc-mercenary-tactician-mace2-sunder",
@@ -64522,6 +68109,30 @@
     }
    ],
    "migracao": {
+    "antes": {
+     "dps": 132296,
+     "ehp": 31640,
+     "fogo": 73,
+     "frio": 65,
+     "raio": 73,
+     "caos": 60,
+     "Str": 496,
+     "Dex": 76,
+     "Int": 31,
+     "espirito": 78
+    },
+    "depois": {
+     "dps": 650350,
+     "ehp": 28909,
+     "fogo": 73,
+     "frio": 73,
+     "raio": 75,
+     "caos": 68,
+     "Str": 80,
+     "Dex": 70,
+     "Int": 158,
+     "espirito": 18
+    },
     "fecha": true,
     "pendente": [],
     "conferencias": 20,
@@ -66488,6 +70099,9 @@
      12
     ],
     "objetivo": "Subir até o nível 12 com Boneshatter (34 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Maça de duas mãos",
+    "ehp": 347,
+    "pontosAsc": 0,
     "habilidades": [
      {
       "gema": "Boneshatter",
@@ -66535,6 +70149,9 @@
      24
     ],
     "objetivo": "Subir até o nível 24 com Boneshatter (273 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Maça de duas mãos",
+    "ehp": 713,
+    "pontosAsc": 0,
     "habilidades": [
      {
       "gema": "Boneshatter",
@@ -66686,6 +70303,9 @@
      36
     ],
     "objetivo": "Subir até o nível 36 com Sunder (994 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Maça de duas mãos",
+    "ehp": 1414,
+    "pontosAsc": 2,
     "habilidades": [
      {
       "gema": "Sunder",
@@ -66766,6 +70386,9 @@
      50
     ],
     "objetivo": "Subir até o nível 50 com Sunder (4.328 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Maça de duas mãos",
+    "ehp": 3684,
+    "pontosAsc": 4,
     "habilidades": [
      {
       "gema": "Sunder",
@@ -66898,6 +70521,9 @@
      64
     ],
     "objetivo": "Subir até o nível 64 com Sunder (18.697 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Maça de duas mãos",
+    "ehp": 7263,
+    "pontosAsc": 6,
     "habilidades": [
      {
       "gema": "Sunder",
@@ -67017,6 +70643,9 @@
      79
     ],
     "objetivo": "Subir até o nível 79 com Sunder (38.713 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Maça de duas mãos",
+    "ehp": 16055,
+    "pontosAsc": 8,
     "habilidades": [
      {
       "gema": "Sunder",
@@ -67151,6 +70780,9 @@
      90
     ],
     "objetivo": "Subir até o nível 90 com Sunder (104.788 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Maça de duas mãos",
+    "ehp": 31640,
+    "pontosAsc": 8,
     "habilidades": [
      {
       "gema": "Sunder",
@@ -67274,7 +70906,248 @@
      "Set secundário: o app testou as outras armas e nenhuma rendeu 10% a mais. Use uma arma só."
     ]
    }
-  ]
+  ],
+  "alcance": {
+   "hoje": {
+    "dps": 104787.87491422,
+    "ehp": 27583.117685193
+   },
+   "joias": [
+    {
+     "caminho": 1,
+     "dano": 9.7,
+     "defesa": 16.7,
+     "dps": 114922.42243194,
+     "ehp": 32177.82825041,
+     "encaixe": 26725,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 29306,
+       "linhas": [
+        "8% of Damage is taken from Mana before Life",
+        "15% increased Attack Speed while not on Low Mana"
+       ],
+       "nome": "Chakra of Thought"
+      },
+      {
+       "id": 60138,
+       "linhas": [
+        "Hits Break 30% increased Armour on targets with Ailments",
+        "+10 to Strength",
+        "25% increased Physical Damage"
+       ],
+       "nome": "Stylebender"
+      },
+      {
+       "id": 50817,
+       "linhas": [
+        "4% of Damage is taken from Mana before Life"
+       ],
+       "nome": "Damage from Mana"
+      },
+      {
+       "id": 61355,
+       "linhas": [
+        "4% of Damage is taken from Mana before Life"
+       ],
+       "nome": "Damage from Mana"
+      },
+      {
+       "id": 57230,
+       "linhas": [
+        "10% increased Physical Damage"
+       ],
+       "nome": "Physical Damage"
+      }
+     ],
+     "pontos": 6,
+     "tira": [
+      {
+       "id": 10671,
+       "nome": "Attack Damage"
+      },
+      {
+       "id": 31189,
+       "nome": "Unexpected Finesse"
+      },
+      {
+       "id": 33974,
+       "nome": "Attack Damage and Accuracy"
+      },
+      {
+       "id": 45808,
+       "nome": "Armour applies to Elemental Damage and Deflection"
+      },
+      {
+       "id": 51847,
+       "nome": "Attack Damage and Accuracy"
+      },
+      {
+       "id": 64665,
+       "nome": "Attack Damage and Accuracy"
+      }
+     ],
+     "valor": 0.21597778800982,
+     "versao": "Resonance"
+    },
+    {
+     "caminho": 1,
+     "dano": -2.1,
+     "defesa": 8.4,
+     "dps": 102627.96247718,
+     "ehp": 29899.751914098,
+     "encaixe": 26725,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 9226,
+       "linhas": [
+        "10% of Damage is taken from Mana before Life",
+        "+15 to Intelligence"
+       ],
+       "nome": "Mental Perseverance"
+      }
+     ],
+     "pontos": 2,
+     "tira": [
+      {
+       "id": 10671,
+       "nome": "Attack Damage"
+      },
+      {
+       "id": 45808,
+       "nome": "Armour applies to Elemental Damage and Deflection"
+      }
+     ],
+     "valor": 0.043897033329181,
+     "versao": "Conduit"
+    },
+    {
+     "caminho": 1,
+     "dano": 5.6,
+     "defesa": -2.4,
+     "dps": 110619.08857029,
+     "ehp": 26909.776722688,
+     "encaixe": 26725,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 39881,
+       "linhas": [
+        "25% increased Knockback Distance",
+        "25% increased Magnitude of Daze",
+        "25% increased Physical Damage"
+       ],
+       "nome": "Staggering Palm"
+      },
+      {
+       "id": 48103,
+       "linhas": [
+        "20% increased Stun Buildup",
+        "20% increased Knockback Distance",
+        "20% increased Physical Damage"
+       ],
+       "nome": "Forcewave"
+      },
+      {
+       "id": 1599,
+       "linhas": [
+        "12% increased Physical Damage"
+       ],
+       "nome": "Physical Damage"
+      },
+      {
+       "id": 31286,
+       "linhas": [
+        "12% increased Physical Damage"
+       ],
+       "nome": "Physical Damage"
+      },
+      {
+       "id": 35173,
+       "linhas": [
+        "12% increased Physical Damage"
+       ],
+       "nome": "Physical Damage"
+      }
+     ],
+     "pontos": 6,
+     "tira": [
+      {
+       "id": 10671,
+       "nome": "Attack Damage"
+      },
+      {
+       "id": 31189,
+       "nome": "Unexpected Finesse"
+      },
+      {
+       "id": 33974,
+       "nome": "Attack Damage and Accuracy"
+      },
+      {
+       "id": 45808,
+       "nome": "Armour applies to Elemental Damage and Deflection"
+      },
+      {
+       "id": 51847,
+       "nome": "Attack Damage and Accuracy"
+      },
+      {
+       "id": 64665,
+       "nome": "Attack Damage and Accuracy"
+      }
+     ],
+     "valor": 0.033861283037986,
+     "versao": "Hollow Palm Technique"
+    },
+    {
+     "caminho": 1,
+     "dano": 4.7,
+     "defesa": -2.4,
+     "dps": 109754.98245167,
+     "ehp": 26909.776722688,
+     "encaixe": 26725,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 50392,
+       "linhas": [
+        "10% reduced maximum Mana",
+        "1% increased Damage per 15 Strength"
+       ],
+       "nome": "Brute Strength"
+      }
+     ],
+     "pontos": 2,
+     "tira": [
+      {
+       "id": 10671,
+       "nome": "Attack Damage"
+      },
+      {
+       "id": 45808,
+       "nome": "Armour applies to Elemental Damage and Deflection"
+      }
+     ],
+     "valor": 0.026094518383132,
+     "versao": "Giant's Blood"
+    }
+   ],
+   "melhor": {
+    "dano": 9.7,
+    "defesa": 16.7,
+    "nome": "From Nothing",
+    "pontos": 6,
+    "valor": 0.21597778800982,
+    "versao": "Resonance"
+   },
+   "testadas": 149,
+   "entrada": "5ffd2b21220c84d65845baa13d3a1573",
+   "gema": "Sunder",
+   "arma": "mace2"
+  }
  },
  {
   "id": "calc-mercenary-witchhunter-mace2-sunder",
@@ -67760,6 +71633,30 @@
     }
    ],
    "migracao": {
+    "antes": {
+     "dps": 118534,
+     "ehp": 34737,
+     "fogo": 73,
+     "frio": 65,
+     "raio": 73,
+     "caos": 60,
+     "Str": 491,
+     "Dex": 76,
+     "Int": 31,
+     "espirito": 70
+    },
+    "depois": {
+     "dps": 344423,
+     "ehp": 37831,
+     "fogo": 65,
+     "frio": 70,
+     "raio": 70,
+     "caos": 35,
+     "Str": 45,
+     "Dex": 70,
+     "Int": 304,
+     "espirito": 70
+    },
     "fecha": true,
     "pendente": [],
     "conferencias": 19,
@@ -69605,6 +73502,9 @@
      12
     ],
     "objetivo": "Subir até o nível 12 com Boneshatter (34 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Maça de duas mãos",
+    "ehp": 347,
+    "pontosAsc": 0,
     "habilidades": [
      {
       "gema": "Boneshatter",
@@ -69652,6 +73552,9 @@
      24
     ],
     "objetivo": "Subir até o nível 24 com Boneshatter (239 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Maça de duas mãos",
+    "ehp": 722,
+    "pontosAsc": 0,
     "habilidades": [
      {
       "gema": "Boneshatter",
@@ -69779,6 +73682,9 @@
      36
     ],
     "objetivo": "Subir até o nível 36 com Sunder (833 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Maça de duas mãos",
+    "ehp": 1437,
+    "pontosAsc": 2,
     "habilidades": [
      {
       "gema": "Sunder",
@@ -69888,6 +73794,9 @@
      50
     ],
     "objetivo": "Subir até o nível 50 com Sunder (2.370 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Maça de duas mãos",
+    "ehp": 3552,
+    "pontosAsc": 4,
     "habilidades": [
      {
       "gema": "Sunder",
@@ -70014,6 +73923,9 @@
      64
     ],
     "objetivo": "Subir até o nível 64 com Sunder (8.141 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Maça de duas mãos",
+    "ehp": 8292,
+    "pontosAsc": 6,
     "habilidades": [
      {
       "gema": "Sunder",
@@ -70162,6 +74074,9 @@
      79
     ],
     "objetivo": "Subir até o nível 79 com Sunder (31.220 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Maça de duas mãos",
+    "ehp": 18346,
+    "pontosAsc": 8,
     "habilidades": [
      {
       "gema": "Sunder",
@@ -70313,6 +74228,9 @@
      90
     ],
     "objetivo": "Subir até o nível 90 com Sunder (93.769 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Maça de duas mãos",
+    "ehp": 34737,
+    "pontosAsc": 8,
     "habilidades": [
      {
       "gema": "Sunder",
@@ -70420,7 +74338,301 @@
      "Set secundário: o app testou as outras armas e nenhuma rendeu 10% a mais. Use uma arma só."
     ]
    }
-  ]
+  ],
+  "alcance": {
+   "hoje": {
+    "dps": 93768.906714823,
+    "ehp": 29077.620184924
+   },
+   "joias": [
+    {
+     "caminho": 1,
+     "dano": 21.1,
+     "defesa": 6,
+     "dps": 113578.24729919,
+     "ehp": 30834.165156271,
+     "encaixe": 26725,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 29306,
+       "linhas": [
+        "8% of Damage is taken from Mana before Life",
+        "15% increased Attack Speed while not on Low Mana"
+       ],
+       "nome": "Chakra of Thought"
+      },
+      {
+       "id": 60138,
+       "linhas": [
+        "Hits Break 30% increased Armour on targets with Ailments",
+        "+10 to Strength",
+        "25% increased Physical Damage"
+       ],
+       "nome": "Stylebender"
+      },
+      {
+       "id": 50817,
+       "linhas": [
+        "4% of Damage is taken from Mana before Life"
+       ],
+       "nome": "Damage from Mana"
+      },
+      {
+       "id": 61355,
+       "linhas": [
+        "4% of Damage is taken from Mana before Life"
+       ],
+       "nome": "Damage from Mana"
+      }
+     ],
+     "pontos": 5,
+     "tira": [
+      {
+       "id": 3191,
+       "nome": "Armour applies to Elemental Damage and Deflection"
+      },
+      {
+       "id": 17150,
+       "nome": "General's Bindings"
+      },
+      {
+       "id": 24736,
+       "nome": "Knight of Chitus"
+      },
+      {
+       "id": 26648,
+       "nome": "Deflection"
+      },
+      {
+       "id": 53647,
+       "nome": "Armour and Evasion"
+      }
+     ],
+     "valor": 0.23857887633672,
+     "versao": "Resonance"
+    },
+    {
+     "caminho": 1,
+     "dano": 0,
+     "defesa": 7.3,
+     "dps": 93768.906714823,
+     "ehp": 31200.184795707,
+     "encaixe": 26725,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 17955,
+       "linhas": [
+        "30% reduced Evasion Rating if you have been Hit Recently",
+        "100% increased Evasion Rating if you haven't been Hit Recently"
+       ],
+       "nome": "Careful Consideration"
+      },
+      {
+       "id": 30210,
+       "linhas": [
+        "15% increased Evasion Rating"
+       ],
+       "nome": "Evasion Rating"
+      }
+     ],
+     "pontos": 3,
+     "tira": [
+      {
+       "id": 3191,
+       "nome": "Armour applies to Elemental Damage and Deflection"
+      },
+      {
+       "id": 24736,
+       "nome": "Knight of Chitus"
+      },
+      {
+       "id": 26648,
+       "nome": "Deflection"
+      }
+     ],
+     "valor": 0.056362292570252,
+     "versao": "Crimson Assault"
+    },
+    {
+     "caminho": 1,
+     "dano": 15.8,
+     "defesa": -11.3,
+     "dps": 108597.38412856,
+     "ehp": 25782.577800072,
+     "encaixe": 26725,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 39881,
+       "linhas": [
+        "25% increased Knockback Distance",
+        "25% increased Magnitude of Daze",
+        "25% increased Physical Damage"
+       ],
+       "nome": "Staggering Palm"
+      },
+      {
+       "id": 48103,
+       "linhas": [
+        "20% increased Stun Buildup",
+        "20% increased Knockback Distance",
+        "20% increased Physical Damage"
+       ],
+       "nome": "Forcewave"
+      },
+      {
+       "id": 1599,
+       "linhas": [
+        "12% increased Physical Damage"
+       ],
+       "nome": "Physical Damage"
+      },
+      {
+       "id": 31286,
+       "linhas": [
+        "12% increased Physical Damage"
+       ],
+       "nome": "Physical Damage"
+      },
+      {
+       "id": 35173,
+       "linhas": [
+        "12% increased Physical Damage"
+       ],
+       "nome": "Physical Damage"
+      }
+     ],
+     "pontos": 6,
+     "tira": [
+      {
+       "id": 3191,
+       "nome": "Armour applies to Elemental Damage and Deflection"
+      },
+      {
+       "id": 10671,
+       "nome": "Attack Damage"
+      },
+      {
+       "id": 17150,
+       "nome": "General's Bindings"
+      },
+      {
+       "id": 24736,
+       "nome": "Knight of Chitus"
+      },
+      {
+       "id": 26648,
+       "nome": "Deflection"
+      },
+      {
+       "id": 53647,
+       "nome": "Armour and Evasion"
+      }
+     ],
+     "valor": 0.04052313758595,
+     "versao": "Hollow Palm Technique"
+    },
+    {
+     "caminho": 1,
+     "dano": 7.1,
+     "defesa": -5.2,
+     "dps": 100452.3607797,
+     "ehp": 27579.920964019,
+     "encaixe": 26725,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 50392,
+       "linhas": [
+        "10% reduced maximum Mana",
+        "1% increased Damage per 15 Strength"
+       ],
+       "nome": "Brute Strength"
+      },
+      {
+       "id": 41414,
+       "linhas": [
+        "+5% to Cold Resistance"
+       ],
+       "nome": "Cold Resistance"
+      }
+     ],
+     "pontos": 3,
+     "tira": [
+      {
+       "id": 3191,
+       "nome": "Armour applies to Elemental Damage and Deflection"
+      },
+      {
+       "id": 24736,
+       "nome": "Knight of Chitus"
+      },
+      {
+       "id": 26648,
+       "nome": "Deflection"
+      }
+     ],
+     "valor": 0.026546416670264,
+     "versao": "Giant's Blood"
+    },
+    {
+     "caminho": 1,
+     "dano": 0,
+     "defesa": -2.3,
+     "dps": 93768.906714823,
+     "ehp": 28416.711135683,
+     "encaixe": 26725,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 2645,
+       "linhas": [
+        "20% more Damage against Heavy Stunned Enemies with Maces"
+       ],
+       "nome": "Skullcrusher"
+      },
+      {
+       "id": 59589,
+       "linhas": [
+        "Gain Armour equal to 150% of total Strength Requirements of Equipped Boots, Gloves and Helmet"
+       ],
+       "nome": "Heavy Armour"
+      }
+     ],
+     "pontos": 3,
+     "tira": [
+      {
+       "id": 3191,
+       "nome": "Armour applies to Elemental Damage and Deflection"
+      },
+      {
+       "id": 24736,
+       "nome": "Knight of Chitus"
+      },
+      {
+       "id": 26648,
+       "nome": "Deflection"
+      }
+     ],
+     "valor": 0.026293623533064,
+     "versao": "Avatar of Fire"
+    }
+   ],
+   "melhor": {
+    "dano": 21.1,
+    "defesa": 6,
+    "nome": "From Nothing",
+    "pontos": 5,
+    "valor": 0.23857887633672,
+    "versao": "Resonance"
+   },
+   "testadas": 176,
+   "entrada": "6b484a1b3f04e8d4eeee8cd90db4b2c0",
+   "gema": "Sunder",
+   "arma": "mace2"
+  }
  },
  {
   "id": "calc-mercenary-gemling-legionnaire-staff-flameblast",
@@ -72660,6 +76872,9 @@
      12
     ],
     "objetivo": "Subir até o nível 12 com Essence Drain (172 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 296,
+    "pontosAsc": 0,
     "habilidades": [
      {
       "gema": "Ice Nova",
@@ -72733,6 +76948,9 @@
      24
     ],
     "objetivo": "Subir até o nível 24 com Essence Drain (366 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 671,
+    "pontosAsc": 0,
     "habilidades": [
      {
       "gema": "Essence Drain",
@@ -72838,6 +77056,9 @@
      36
     ],
     "objetivo": "Subir até o nível 36 com Living Bomb (968 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 1296,
+    "pontosAsc": 2,
     "habilidades": [
      {
       "gema": "Living Bomb",
@@ -72947,6 +77168,9 @@
      50
     ],
     "objetivo": "Subir até o nível 50 com Comet (3.197 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 2369,
+    "pontosAsc": 4,
     "habilidades": [
      {
       "gema": "Comet",
@@ -73079,6 +77303,9 @@
      64
     ],
     "objetivo": "Subir até o nível 64 com Flameblast (30.698 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 5584,
+    "pontosAsc": 6,
     "habilidades": [
      {
       "gema": "Flameblast",
@@ -73207,6 +77434,9 @@
      79
     ],
     "objetivo": "Subir até o nível 79 com Flameblast (78.100 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 15001,
+    "pontosAsc": 8,
     "habilidades": [
      {
       "gema": "Flameblast",
@@ -73347,6 +77577,9 @@
      90
     ],
     "objetivo": "Subir até o nível 90 com Flameblast (137.094 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 26301,
+    "pontosAsc": 8,
     "habilidades": [
      {
       "gema": "Flameblast",
@@ -73450,7 +77683,261 @@
      "Set secundário: o app testou as outras armas e nenhuma rendeu 10% a mais. Use uma arma só."
     ]
    }
-  ]
+  ],
+  "alcance": {
+   "hoje": {
+    "dps": 137093.95168621,
+    "ehp": 26300.604992439
+   },
+   "joias": [
+    {
+     "caminho": 3,
+     "dano": 0,
+     "defesa": 11.1,
+     "dps": 137093.95168621,
+     "ehp": 29208.191481908,
+     "encaixe": 36044,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 17955,
+       "linhas": [
+        "30% reduced Evasion Rating if you have been Hit Recently",
+        "100% increased Evasion Rating if you haven't been Hit Recently"
+       ],
+       "nome": "Careful Consideration"
+      }
+     ],
+     "pontos": 4,
+     "tira": [
+      {
+       "id": 7721,
+       "nome": "Relentless"
+      },
+      {
+       "id": 41363,
+       "nome": "Lightning Resistance"
+      },
+      {
+       "id": 41414,
+       "nome": "Cold Resistance"
+      },
+      {
+       "id": 62518,
+       "nome": "Fire Resistance"
+      }
+     ],
+     "valor": 0.083882778295958,
+     "versao": "Crimson Assault"
+    },
+    {
+     "caminho": 3,
+     "dano": 0,
+     "defesa": 11,
+     "dps": 137093.95168621,
+     "ehp": 29199.122421541,
+     "encaixe": 36044,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 9226,
+       "linhas": [
+        "10% of Damage is taken from Mana before Life",
+        "+15 to Intelligence"
+       ],
+       "nome": "Mental Perseverance"
+      }
+     ],
+     "pontos": 4,
+     "tira": [
+      {
+       "id": 7721,
+       "nome": "Relentless"
+      },
+      {
+       "id": 41363,
+       "nome": "Lightning Resistance"
+      },
+      {
+       "id": 41414,
+       "nome": "Cold Resistance"
+      },
+      {
+       "id": 62518,
+       "nome": "Fire Resistance"
+      }
+     ],
+     "valor": 0.083634350507047,
+     "versao": "Conduit"
+    },
+    {
+     "caminho": 3,
+     "dano": 8.3,
+     "defesa": -0.1,
+     "dps": 148428.04792031,
+     "ehp": 26279.210179387,
+     "encaixe": 36044,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 33730,
+       "linhas": [
+        "50% increased Stun Threshold while Channelling",
+        "Channelling Skills deal 25% increased Damage"
+       ],
+       "nome": "Focused Channel"
+      },
+      {
+       "id": 58096,
+       "linhas": [
+        "20% increased Spell Damage",
+        "15% increased Skill Effect Duration"
+       ],
+       "nome": "Lasting Incantations"
+      }
+     ],
+     "pontos": 5,
+     "tira": [
+      {
+       "id": 7721,
+       "nome": "Relentless"
+      },
+      {
+       "id": 41363,
+       "nome": "Lightning Resistance"
+      },
+      {
+       "id": 41414,
+       "nome": "Cold Resistance"
+      },
+      {
+       "id": 56061,
+       "nome": "Damage against Burning Enemies"
+      },
+      {
+       "id": 62518,
+       "nome": "Fire Resistance"
+      }
+     ],
+     "valor": 0.078782270621666,
+     "versao": "Scarred Faith"
+    },
+    {
+     "caminho": 3,
+     "dano": 8.3,
+     "defesa": -0.1,
+     "dps": 148416.69169077,
+     "ehp": 26279.210179387,
+     "encaixe": 36044,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 44487,
+       "linhas": [
+        "12% increased Ignite Magnitude"
+       ],
+       "nome": "Ignite Magnitude"
+      },
+      {
+       "id": 45137,
+       "linhas": [
+        "12% increased Ignite Magnitude"
+       ],
+       "nome": "Ignite Magnitude"
+      },
+      {
+       "id": 39884,
+       "linhas": [
+        "100% increased Flammability Magnitude",
+        "Ignites you inflict deal Damage 10% faster"
+       ],
+       "nome": "Searing Heat"
+      }
+     ],
+     "pontos": 6,
+     "tira": [
+      {
+       "id": 7721,
+       "nome": "Relentless"
+      },
+      {
+       "id": 41363,
+       "nome": "Lightning Resistance"
+      },
+      {
+       "id": 41414,
+       "nome": "Cold Resistance"
+      },
+      {
+       "id": 51369,
+       "nome": "Damage against Burning Enemies"
+      },
+      {
+       "id": 56061,
+       "nome": "Damage against Burning Enemies"
+      },
+      {
+       "id": 62518,
+       "nome": "Fire Resistance"
+      }
+     ],
+     "valor": 0.078705758212884,
+     "versao": "Bulwark"
+    },
+    {
+     "caminho": 3,
+     "dano": 0,
+     "defesa": 8.6,
+     "dps": 137093.95168621,
+     "ehp": 28564.358890638,
+     "encaixe": 36044,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 29306,
+       "linhas": [
+        "8% of Damage is taken from Mana before Life",
+        "15% increased Attack Speed while not on Low Mana"
+       ],
+       "nome": "Chakra of Thought"
+      }
+     ],
+     "pontos": 4,
+     "tira": [
+      {
+       "id": 7721,
+       "nome": "Relentless"
+      },
+      {
+       "id": 41363,
+       "nome": "Lightning Resistance"
+      },
+      {
+       "id": 41414,
+       "nome": "Cold Resistance"
+      },
+      {
+       "id": 62518,
+       "nome": "Fire Resistance"
+      }
+     ],
+     "valor": 0.06605183395725,
+     "versao": "Resonance"
+    }
+   ],
+   "melhor": {
+    "dano": 0,
+    "defesa": 11.1,
+    "nome": "From Nothing",
+    "pontos": 4,
+    "valor": 0.083882778295958,
+    "versao": "Crimson Assault"
+   },
+   "testadas": 170,
+   "entrada": "44a9deb5e1405c84b4544a8e5bcb9df5",
+   "gema": "Flameblast",
+   "arma": "staff"
+  }
  },
  {
   "id": "calc-monk-martial-artist-staff-flameblast",
@@ -75513,6 +80000,9 @@
      12
     ],
     "objetivo": "Subir até o nível 12 com Essence Drain (172 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 366,
+    "pontosAsc": 0,
     "habilidades": [
      {
       "gema": "Ice Nova",
@@ -75578,6 +80068,9 @@
      24
     ],
     "objetivo": "Subir até o nível 24 com Essence Drain (275 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 811,
+    "pontosAsc": 0,
     "habilidades": [
      {
       "gema": "Essence Drain",
@@ -75703,6 +80196,9 @@
      36
     ],
     "objetivo": "Subir até o nível 36 com Bonestorm (1.224 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 1792,
+    "pontosAsc": 2,
     "habilidades": [
      {
       "gema": "Bonestorm",
@@ -75840,6 +80336,9 @@
      50
     ],
     "objetivo": "Subir até o nível 50 com Bonestorm (3.618 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 4222,
+    "pontosAsc": 4,
     "habilidades": [
      {
       "gema": "Bonestorm",
@@ -75997,6 +80496,9 @@
      64
     ],
     "objetivo": "Subir até o nível 64 com Flameblast (19.445 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 9036,
+    "pontosAsc": 6,
     "habilidades": [
      {
       "gema": "Flameblast",
@@ -76106,6 +80608,9 @@
      79
     ],
     "objetivo": "Subir até o nível 79 com Flameblast (46.635 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 18704,
+    "pontosAsc": 8,
     "habilidades": [
      {
       "gema": "Flameblast",
@@ -76246,6 +80751,9 @@
      90
     ],
     "objetivo": "Subir até o nível 90 com Flameblast (89.730 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 33343,
+    "pontosAsc": 8,
     "habilidades": [
      {
       "gema": "Flameblast",
@@ -76376,7 +80884,26 @@
      "Set secundário: o app testou as outras armas e nenhuma rendeu 10% a mais. Use uma arma só."
     ]
    }
-  ]
+  ],
+  "alcance": {
+   "hoje": {
+    "dps": 89729.749209431,
+    "ehp": 27772.232897546
+   },
+   "joias": [],
+   "melhor": {
+    "dano": 0,
+    "defesa": 2.2,
+    "nome": "From Nothing",
+    "pontos": 5,
+    "valor": 0.017534645666736,
+    "versao": "Crimson Assault"
+   },
+   "testadas": 180,
+   "entrada": "f1d16ab37a07ea86620903c9f929cd14",
+   "gema": "Flameblast",
+   "arma": "staff"
+  }
  },
  {
   "id": "calc-monk-invoker-staff-flameblast",
@@ -76817,6 +81344,30 @@
     }
    ],
    "migracao": {
+    "antes": {
+     "dps": 180870,
+     "ehp": 29878,
+     "fogo": 75,
+     "frio": 75,
+     "raio": 75,
+     "caos": 65,
+     "Str": 121,
+     "Dex": 70,
+     "Int": 160,
+     "espirito": 146
+    },
+    "depois": {
+     "dps": 610461,
+     "ehp": 43378,
+     "fogo": 70,
+     "frio": 70,
+     "raio": 70,
+     "caos": 40,
+     "Str": 101,
+     "Dex": 70,
+     "Int": 160,
+     "espirito": 86
+    },
     "fecha": true,
     "pendente": [],
     "conferencias": 19,
@@ -78952,6 +83503,9 @@
      12
     ],
     "objetivo": "Subir até o nível 12 com Essence Drain (172 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 366,
+    "pontosAsc": 0,
     "habilidades": [
      {
       "gema": "Ice Nova",
@@ -79017,6 +83571,9 @@
      24
     ],
     "objetivo": "Subir até o nível 24 com Essence Drain (275 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 811,
+    "pontosAsc": 0,
     "habilidades": [
      {
       "gema": "Essence Drain",
@@ -79142,6 +83699,9 @@
      36
     ],
     "objetivo": "Subir até o nível 36 com Bonestorm (1.060 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 1867,
+    "pontosAsc": 2,
     "habilidades": [
      {
       "gema": "Bonestorm",
@@ -79270,6 +83830,9 @@
      50
     ],
     "objetivo": "Subir até o nível 50 com Bonestorm (2.772 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 3932,
+    "pontosAsc": 4,
     "habilidades": [
      {
       "gema": "Bonestorm",
@@ -79410,6 +83973,9 @@
      64
     ],
     "objetivo": "Subir até o nível 64 com Flameblast (16.494 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 9013,
+    "pontosAsc": 6,
     "habilidades": [
      {
       "gema": "Flameblast",
@@ -79538,6 +84104,9 @@
      79
     ],
     "objetivo": "Subir até o nível 79 com Flameblast (73.047 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 16516,
+    "pontosAsc": 8,
     "habilidades": [
      {
       "gema": "Flameblast",
@@ -79693,6 +84262,9 @@
      90
     ],
     "objetivo": "Subir até o nível 90 com Flameblast (138.527 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 29878,
+    "pontosAsc": 8,
     "habilidades": [
      {
       "gema": "Flameblast",
@@ -79793,7 +84365,147 @@
      "Set secundário: o app testou as outras armas e nenhuma rendeu 10% a mais. Use uma arma só."
     ]
    }
-  ]
+  ],
+  "alcance": {
+   "hoje": {
+    "dps": 138527.43528166,
+    "ehp": 24768.156314727
+   },
+   "joias": [
+    {
+     "caminho": 5,
+     "dano": -11.3,
+     "defesa": 18.2,
+     "dps": 122892.08403942,
+     "ehp": 29283.731283877,
+     "encaixe": 13511,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 17955,
+       "linhas": [
+        "30% reduced Evasion Rating if you have been Hit Recently",
+        "100% increased Evasion Rating if you haven't been Hit Recently"
+       ],
+       "nome": "Careful Consideration"
+      },
+      {
+       "id": 30210,
+       "linhas": [
+        "15% increased Evasion Rating"
+       ],
+       "nome": "Evasion Rating"
+      }
+     ],
+     "pontos": 7,
+     "tira": [
+      {
+       "id": 2244,
+       "nome": "Arcane Surge on Critical Hit"
+      },
+      {
+       "id": 16596,
+       "nome": "Speed with Elemental Skills"
+      },
+      {
+       "id": 36479,
+       "nome": "Essence of the Storm"
+      },
+      {
+       "id": 36778,
+       "nome": "Shock Chance"
+      },
+      {
+       "id": 38535,
+       "nome": "Stormcharged"
+      },
+      {
+       "id": 43036,
+       "nome": "Mana Regeneration"
+      },
+      {
+       "id": 48821,
+       "nome": "Spell Critical Damage"
+      }
+     ],
+     "valor": 0.072458069003808,
+     "versao": "Crimson Assault"
+    },
+    {
+     "caminho": 5,
+     "dano": -11.3,
+     "defesa": 10.8,
+     "dps": 122892.08403942,
+     "ehp": 27450.882462923,
+     "encaixe": 13511,
+     "nome": "From Nothing",
+     "pega": [
+      {
+       "id": 53185,
+       "linhas": [
+        "3% increased Evasion Rating per 10 Intelligence",
+        "Gain Accuracy Rating equal to your Intelligence",
+        "+10 to Intelligence"
+       ],
+       "nome": "The Winter Owl"
+      },
+      {
+       "id": 14539,
+       "linhas": [
+        "8% increased Evasion Rating",
+        "Gain Deflection Rating equal to 4% of Evasion Rating"
+       ],
+       "nome": "Deflection and Evasion"
+      }
+     ],
+     "pontos": 7,
+     "tira": [
+      {
+       "id": 2244,
+       "nome": "Arcane Surge on Critical Hit"
+      },
+      {
+       "id": 16596,
+       "nome": "Speed with Elemental Skills"
+      },
+      {
+       "id": 36479,
+       "nome": "Essence of the Storm"
+      },
+      {
+       "id": 36778,
+       "nome": "Shock Chance"
+      },
+      {
+       "id": 38535,
+       "nome": "Stormcharged"
+      },
+      {
+       "id": 43036,
+       "nome": "Mana Regeneration"
+      },
+      {
+       "id": 48821,
+       "nome": "Spell Critical Damage"
+      }
+     ],
+     "valor": 0.020752852911897,
+     "versao": "Heartstopper"
+    }
+   ],
+   "melhor": {
+    "dano": -11.3,
+    "defesa": 18.2,
+    "nome": "From Nothing",
+    "pontos": 7,
+    "valor": 0.072458069003808,
+    "versao": "Crimson Assault"
+   },
+   "testadas": 199,
+   "entrada": "7d0973d1bbd366233da6a249c57f6926",
+   "gema": "Flameblast",
+   "arma": "staff"
+  }
  },
  {
   "id": "calc-monk-acolyte-of-chayula-talisman-oil-barrage",
@@ -80249,6 +84961,30 @@
     }
    ],
    "migracao": {
+    "antes": {
+     "dps": 172608,
+     "ehp": 31624,
+     "fogo": 70,
+     "frio": 70,
+     "raio": 70,
+     "caos": 85,
+     "Str": 111,
+     "Dex": 80,
+     "Int": 90,
+     "espirito": 70
+    },
+    "depois": {
+     "dps": 237336,
+     "ehp": 34070,
+     "fogo": 70,
+     "frio": 70,
+     "raio": 70,
+     "caos": 85,
+     "Str": 81,
+     "Dex": 70,
+     "Int": 158,
+     "espirito": 70
+    },
     "fecha": true,
     "pendente": [],
     "conferencias": 17,
@@ -82075,6 +86811,9 @@
      12
     ],
     "objetivo": "Subir até o nível 12 com Rolling Magma (58 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Talismã",
+    "ehp": 313,
+    "pontosAsc": 0,
     "habilidades": [
      {
       "gema": "Furious Slam",
@@ -82158,6 +86897,9 @@
      24
     ],
     "objetivo": "Subir até o nível 24 com Rolling Magma (320 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Talismã",
+    "ehp": 719,
+    "pontosAsc": 0,
     "habilidades": [
      {
       "gema": "Rolling Magma",
@@ -82263,6 +87005,9 @@
      36
     ],
     "objetivo": "Subir até o nível 36 com Oil Barrage (2.342 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Talismã",
+    "ehp": 1656,
+    "pontosAsc": 2,
     "habilidades": [
      {
       "gema": "Oil Barrage",
@@ -82370,6 +87115,9 @@
      50
     ],
     "objetivo": "Subir até o nível 50 com Oil Barrage (8.737 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Talismã",
+    "ehp": 3525,
+    "pontosAsc": 4,
     "habilidades": [
      {
       "gema": "Oil Barrage",
@@ -82504,6 +87252,9 @@
      64
     ],
     "objetivo": "Subir até o nível 64 com Oil Barrage (40.146 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Talismã",
+    "ehp": 8120,
+    "pontosAsc": 6,
     "habilidades": [
      {
       "gema": "Oil Barrage",
@@ -82622,6 +87373,9 @@
      79
     ],
     "objetivo": "Subir até o nível 79 com Oil Barrage (97.022 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Talismã",
+    "ehp": 18031,
+    "pontosAsc": 8,
     "habilidades": [
      {
       "gema": "Oil Barrage",
@@ -82774,6 +87528,9 @@
      90
     ],
     "objetivo": "Subir até o nível 90 com Oil Barrage (150.826 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Talismã",
+    "ehp": 31624,
+    "pontosAsc": 8,
     "habilidades": [
      {
       "gema": "Oil Barrage",
@@ -82908,7 +87665,26 @@
      "O dano calculado conta 10 chamas roxas (Flames of Chayula) coletadas: elas nascem perto de você com Into the Breach ligado. Passe por cima delas durante a luta."
     ]
    }
-  ]
+  ],
+  "alcance": {
+   "hoje": {
+    "dps": 150825.81591528,
+    "ehp": 27398.40582637
+   },
+   "joias": [],
+   "melhor": {
+    "dano": 0,
+    "defesa": -12.8,
+    "nome": "From Nothing",
+    "pontos": 10,
+    "valor": -0.21079336782941,
+    "versao": "Iron Reflexes"
+   },
+   "testadas": 160,
+   "entrada": "734b766795b44d9acf1584326bcbcbbc",
+   "gema": "Oil Barrage",
+   "arma": "talisman"
+  }
  },
  {
   "id": "calc-druid-oracle-staff-flameblast",
@@ -85088,6 +89864,9 @@
      12
     ],
     "objetivo": "Subir até o nível 12 com Essence Drain (172 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 368,
+    "pontosAsc": 0,
     "habilidades": [
      {
       "gema": "Ice Nova",
@@ -85153,6 +89932,9 @@
      24
     ],
     "objetivo": "Subir até o nível 24 com Essence Drain (538 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 732,
+    "pontosAsc": 0,
     "habilidades": [
      {
       "gema": "Essence Drain",
@@ -85271,6 +90053,9 @@
      36
     ],
     "objetivo": "Subir até o nível 36 com Essence Drain (2.076 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 1654,
+    "pontosAsc": 2,
     "habilidades": [
      {
       "gema": "Essence Drain",
@@ -85421,6 +90206,9 @@
      50
     ],
     "objetivo": "Subir até o nível 50 com Essence Drain (6.423 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 3413,
+    "pontosAsc": 4,
     "habilidades": [
      {
       "gema": "Essence Drain",
@@ -85561,6 +90349,9 @@
      64
     ],
     "objetivo": "Subir até o nível 64 com Flameblast (38.148 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 7083,
+    "pontosAsc": 6,
     "habilidades": [
      {
       "gema": "Flameblast",
@@ -85705,6 +90496,9 @@
      79
     ],
     "objetivo": "Subir até o nível 79 com Flameblast (71.045 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 13973,
+    "pontosAsc": 8,
     "habilidades": [
      {
       "gema": "Flameblast",
@@ -85884,6 +90678,9 @@
      90
     ],
     "objetivo": "Subir até o nível 90 com Flameblast (115.459 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Cajado",
+    "ehp": 26819,
+    "pontosAsc": 8,
     "habilidades": [
      {
       "gema": "Flameblast",
@@ -85993,7 +90790,26 @@
      "Set secundário: o app testou as outras armas e nenhuma rendeu 10% a mais. Use uma arma só."
     ]
    }
-  ]
+  ],
+  "alcance": {
+   "hoje": {
+    "dps": 115458.97919322,
+    "ehp": 21710.531311704
+   },
+   "joias": [],
+   "melhor": {
+    "dano": -19.8,
+    "defesa": 12.3,
+    "nome": "From Nothing",
+    "pontos": 9,
+    "valor": 0.010817027251502,
+    "versao": "Primal Hunger"
+   },
+   "testadas": 148,
+   "entrada": "7a444e8c0e48962ba7a945fd3ec024c9",
+   "gema": "Flameblast",
+   "arma": "staff"
+  }
  },
  {
   "id": "calc-druid-shaman-wand-flameblast",
@@ -86413,6 +91229,30 @@
     }
    ],
    "migracao": {
+    "antes": {
+     "dps": 183049,
+     "ehp": 26154,
+     "fogo": 75,
+     "frio": 75,
+     "raio": 75,
+     "caos": 73,
+     "Str": 90,
+     "Dex": 31,
+     "Int": 160,
+     "espirito": 10
+    },
+    "depois": {
+     "dps": 300869,
+     "ehp": 34289,
+     "fogo": 75,
+     "frio": 75,
+     "raio": 75,
+     "caos": 60,
+     "Str": 145,
+     "Dex": 31,
+     "Int": 158,
+     "espirito": 40
+    },
     "fecha": true,
     "pendente": [],
     "conferencias": 19,
@@ -88589,6 +93429,9 @@
      12
     ],
     "objetivo": "Subir até o nível 12 com Essence Drain (185 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Varinha e foco",
+    "ehp": 380,
+    "pontosAsc": 0,
     "habilidades": [
      {
       "gema": "Ice Nova",
@@ -88673,6 +93516,9 @@
      24
     ],
     "objetivo": "Subir até o nível 24 com Essence Drain (390 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Varinha e foco",
+    "ehp": 857,
+    "pontosAsc": 0,
     "habilidades": [
      {
       "gema": "Essence Drain",
@@ -88777,6 +93623,9 @@
      36
     ],
     "objetivo": "Subir até o nível 36 com Essence Drain (1.500 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Varinha e foco",
+    "ehp": 2247,
+    "pontosAsc": 2,
     "habilidades": [
      {
       "gema": "Essence Drain",
@@ -88914,6 +93763,9 @@
      50
     ],
     "objetivo": "Subir até o nível 50 com Comet (4.023 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Varinha e foco",
+    "ehp": 5336,
+    "pontosAsc": 4,
     "habilidades": [
      {
       "gema": "Comet",
@@ -89042,6 +93894,9 @@
      64
     ],
     "objetivo": "Subir até o nível 64 com Flameblast (20.234 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Varinha e foco",
+    "ehp": 9822,
+    "pontosAsc": 6,
     "habilidades": [
      {
       "gema": "Flameblast",
@@ -89180,6 +94035,9 @@
      79
     ],
     "objetivo": "Subir até o nível 79 com Flameblast (65.777 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Varinha e foco",
+    "ehp": 17963,
+    "pontosAsc": 8,
     "habilidades": [
      {
       "gema": "Flameblast",
@@ -89322,6 +94180,9 @@
      90
     ],
     "objetivo": "Subir até o nível 90 com Flameblast (134.777 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Varinha e foco",
+    "ehp": 26154,
+    "pontosAsc": 8,
     "habilidades": [
      {
       "gema": "Flameblast",
@@ -89432,6 +94293,25 @@
      "Set secundário: o app testou as outras armas e nenhuma rendeu 10% a mais. Use uma arma só."
     ]
    }
-  ]
+  ],
+  "alcance": {
+   "hoje": {
+    "dps": 134777.18393693,
+    "ehp": 26153.713243658
+   },
+   "joias": [],
+   "melhor": {
+    "dano": -5.1,
+    "defesa": 0,
+    "nome": "From Nothing",
+    "pontos": 7,
+    "valor": -0.052634546305992,
+    "versao": "Resonance"
+   },
+   "testadas": 197,
+   "entrada": "68074d9eee203446e3075a65c91546ee",
+   "gema": "Flameblast",
+   "arma": "wand"
+  }
  }
 ]);

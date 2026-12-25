@@ -684,7 +684,8 @@
         h('p', {}, 'Leia o texto do item antes de comprar: efeitos que dependem de situação de luta podem não aparecer no número.')) : null,
       x && x.ungidos.length ? h('section', { class: 'painel' }, h('h2', {}, 'Passiva grátis no amuleto'), h('p', {}, 'Ungir o amuleto com emoções destiladas libera uma passiva de qualquer lugar da árvore sem gastar ponto. As que mais ajudam esta build:'), x.ungidos.map(cartao),
         h('p', {}, 'Confira no jogo se a passiva aceita unção e qual é a receita: os dados do patch 1.0 ainda não trazem isso.')) : null,
-      x && x.joias.length ? h('section', { class: 'painel' }, h('h2', {}, 'Joias únicas'), h('p', {}, `Medidas no encaixe mais perto da sua árvore${x.encaixe ? ` (${x.encaixe.pontos === 1 ? '1 ponto' : x.encaixe.pontos + ' pontos'} a mais)` : ''}.`), x.joias.map(i => cartao(i))) : null
+      x && x.joias.length ? h('section', { class: 'painel' }, h('h2', {}, 'Joias únicas'), h('p', {}, `Medidas no encaixe mais perto da sua árvore${x.encaixe ? ` (${x.encaixe.pontos === 1 ? '1 ponto' : x.encaixe.pontos + ' pontos'} a mais)` : ''}.`), x.joias.map(i => cartao(i))) : null,
+      blocoAlcance(guia.alcance, i => precoDe(i))
     ];
   }
 
@@ -767,7 +768,11 @@
   function abaPassos(guia, p) {
     const idxAtual = faseDoNivel(guia, p.nivel);
     const { plano, asc } = rotaDoGuia(guia);
-    return [h('p', {}, 'O plano inteiro, do nível 1 ao endgame. A sua fase atual já vem aberta.'),
+    const caminho = guia.gerado ? Caminho.montar(guia) : [];
+    return [caminho.length ? h('section', { class: 'painel' }, h('h2', {}, 'Do zero ao endgame'), h('p', {}, 'Para quem começa sem nada. Nenhuma fase até o nível 90 precisa de item único.'),
+        h('div', { class: 'rolagem' }, h('table', { class: 'tabela' }, h('thead', {}, h('tr', {}, ['Etapa', 'Habilidade e suportes', 'Arma', 'Ascensão', 'Dano/s', 'Vida efetiva', 'Quanto gastar'].map(t => h('th', {}, t)))), h('tbody', {}, caminho.map(l => h('tr', {}, h('td', {}, h('b', {}, l.etapa), h('br'), h('small', {}, `nível ${l.niveis}`)),
+          h('td', {}, l.inicio ? h('small', {}, `Comece com ${l.inicio}. `) : null, h('b', {}, l.habilidade || '–'), l.suportes.length ? [h('br'), h('small', {}, l.suportes.join(', '))] : null, l.porque ? [h('br'), h('small', { class: 'porque' }, l.porque)] : null), h('td', {}, l.arma), h('td', {}, l.ascensao ? l.ascensao + ' de 8' : '–'), h('td', {}, l.dps ? fmt(l.dps) : '–'), h('td', {}, l.ehp ? fmt(l.ehp) : '–'), h('td', {}, l.custo))))))) : null,
+      h('p', {}, 'O plano inteiro, do nível 1 ao endgame. A sua fase atual já vem aberta.'),
       guia.fases.map((f, i) => {
         const pass = plano.passos.filter(s => s.fase === i);
         const ascs = asc.passos.filter(s => s.fase === i);
@@ -942,6 +947,9 @@
         h('li', {}, h('b', {}, 'Na cidade, devolva os pontos da ponta para dentro '), `e pegue os novos${m.pontos.ordem.length ? ' nesta ordem, com os pequenos do caminho' : ''}: `, m.pontos.ordem.length ? h('small', {}, m.pontos.ordem.join(', ') + '.') : 'os da lista acima.'),
         h('li', {}, h('b', {}, 'Acerte os pontos de atributo, '), `depois vista as peças nesta ordem: ${m.vestir.join(', ')}. As gemas entram por último. Onde você ainda não tem a peça de topo, use uma rara comum.`),
         h('li', {}, h('b', {}, 'Confira antes de sair: '), `${par(m.fim)}. Se der muito menos, alguma peça está desligada por falta de atributo.`)),
+      m.antes && m.depois ? h('table', { class: 'tabela' }, h('thead', {}, h('tr', {}, ['', 'Build de hoje', 'Logo depois da troca', 'Diferença'].map(t => h('th', {}, t)))), h('tbody', {}, [['dps', 'Dano por segundo', 1], ['ehp', 'Vida efetiva', 1], ['fogo', 'Resistência a fogo'], ['frio', 'Resistência a frio'], ['raio', 'Resistência a raio'], ['caos', 'Resistência a caos'], ['Str', 'Força'], ['Dex', 'Destreza'], ['Int', 'Inteligência'], ['espirito', 'Espírito livre']].map(([k, nome, pct]) => { const a = m.antes[k], b = m.depois[k], s = pct ? '' : /^[a-z]+$/.test(k) && k !== 'espirito' ? '%' : '';
+        return h('tr', {}, h('td', {}, nome), h('td', {}, num(a) + s), h('td', {}, num(b) + s), h('td', {}, a === b ? 'igual' : pct ? sinal(Math.round(1000 * (b / Math.max(1, a) - 1)) / 10) : (b > a ? '+' : '') + num(b - a))); }))) : null,
+      e.suportes.length ? h('p', {}, h('b', {}, 'Gemas para ter antes da troca: '), `${e.gema} com ${e.suportes.join(', ')}.`) : null,
       antes ? h('p', {}, etiqueta('info', 'Dá para trocar antes'), ` Já com ${antes.nome}, a build nova rende mais no equilíbrio: ${par(antes.nova)}, contra ${par(antes.farm)}. Mas ainda perde defesa.`) : null,
       depois.length && K > 0 ? h('p', {}, h('small', {}, `Depois da troca, siga com ${depois.length === 1 ? 'a peça que falta' : `as ${depois.length} peças que faltam`} na lista abaixo.`)) : null);
   }
@@ -1735,6 +1743,16 @@
     const painel = h('section', { class: 'painel' }, h('h2', {}, melhorar ? 'Passivas e suportes que ainda rendem mais' : igual ? 'O que fazer' : `O que fazer para mudar para ${r.habilidade.para}`), melhorar ? h('p', {}, 'Opcional: só depois dos itens. A ascensão não muda.') : null, passosDe(r, !melhorar));
     return [painel, rb ? opcao(`O que fazer para só melhorar ${hp.gema}`, null, false, () => passosDe(rb, true)) : null];
   }
+  // Joias que pegam pontos longe da árvore. O número já desconta os pontos que saem para pagar.
+  function blocoAlcance(a, preco) {
+    if (!a || !a.testadas) return null; const l = lista(a.joias), nomes = x => lista(x).map(p => p.nome).join(', '), m = a.melhor;
+    return h('section', { class: 'painel' }, h('h2', {}, 'Joias que alcançam pontos distantes'),
+      h('p', {}, `O app testou ${a.testadas} combinações de From Nothing e Controlled Metamorphosis. O ganho já desconta os pontos que saem da árvore para pagar.`),
+      !l.length ? h('p', {}, m && m.nome ? `Nenhuma compensou. A que chegou mais perto, ${m.nome} (${m.versao}), daria ${sinal(m.dano)} de dano e ${sinal(m.defesa)} de vida efetiva.` : 'Nenhuma compensou nesta build.') : l.slice(0, 3).map(j => h('div', { class: 'gema' },
+        h('div', {}, h('b', {}, `${j.nome} · ${j.versao}`), preco(j) !== null && preco(j) !== undefined ? ` · a partir de ${div(preco(j))}, varia com o keystone ou o anel` : '', ' ', efeito(j)), h('p', {}, h('b', {}, 'Pega: '), nomes(j.pega)), h('p', {}, h('b', {}, `Sai para pagar (${j.pontos} pontos${j.caminho ? `, ${j.caminho} só para chegar ao encaixe` : ''}): `), nomes(j.tira)), j.sai ? h('p', {}, h('b', {}, 'Joia que sai do encaixe: '), j.sai) : null)),
+      l.slice(0, 3).some(j => lista(j.pega).some(p => /from Mana|on Low Mana/.test(lista(p.linhas).join(' ')))) ? h('p', {}, etiqueta('aviso', 'Atenção'), ' Parte do ganho vem de pontos que usam a mana como defesa ou pedem mana sobrando. Se a sua mana vive no fim, o ganho cai.') : null,
+      l.length ? h('p', {}, h('small', {}, 'O keystone ou o anel precisa ser exatamente o que está escrito: outra versão da mesma joia não alcança estes pontos. Conferido no cálculo, ainda não testado dentro do jogo.')) : null);
+  }
   function blocoJoias(r) {
     const l = lista(r.joias); if (!lista(meu.joias).length && !l.length) return null;
     return h('section', { class: 'painel' }, h('h2', {}, 'Joias'), !l.length ? h('p', {}, 'Mantém as de hoje: nenhuma troca compensou.') : l.map(j => h('div', { class: 'gema' }, h('div', {}, j.antes ? [h('span', { class: 'sai' }, j.antes.nome), ' → '] : null, h('b', { class: 'entra' }, j.tipo === 'raro' ? `${j.depois.base} rara` : `${j.depois.nome} (${j.depois.base})`), ` · ${j.tipo === 'raro' ? 'preço varia' : div(j.preco)} `, efeito(j)),
@@ -1748,9 +1766,9 @@
   }
   function lidoItens(r, igual) {
     const hp = habPrincipal(meu), melhorar = estado.modo === 'melhorar', eb = igual || melhorar ? null : estadoBase(), rb = eb && eb.estado === 'pronto' ? eb.mudanca : null;
-    if (melhorar && r.planos) return [blocoPeca(), avisoAtributos(), arvoreLida(), tabelaPlanos(r), blocoUnicos(r), blocoApice(r), blocoJoias(r)];
+    if (melhorar && r.planos) return [blocoPeca(), avisoAtributos(), arvoreLida(), tabelaPlanos(r), blocoUnicos(r), blocoApice(r), blocoJoias(r), blocoAlcance(r.alcance, j => j.preco)];
     const ids = [...lista(r.arvore && r.arvore.depois).map(x => x.id), ...lista(r.ascensao && r.ascensao.depois)];
-    return [ids.length ? arvoreLida(Mecanicas.acumula(nosDe(ids)), [], 'O que a árvore sugerida acumula') : null, tabelaItens(r, rb, igual || melhorar, r.ascensao.de === r.ascensao.para ? r.habilidade.para : `${r.habilidade.para} (${r.ascensao.para})`, igual ? hp.gema : r.habilidade.para, eb), blocoJoias(r),
+    return [ids.length ? arvoreLida(Mecanicas.acumula(nosDe(ids)), [], 'O que a árvore sugerida acumula') : null, tabelaItens(r, rb, igual || melhorar, r.ascensao.de === r.ascensao.para ? r.habilidade.para : `${r.habilidade.para} (${r.ascensao.para})`, igual ? hp.gema : r.habilidade.para, eb), blocoJoias(r), blocoAlcance(r.alcance, j => j.preco),
       lista(r.depois).length ? opcao('Opções mais caras', null, false, () => h('ul', {}, r.depois.map(i => h('li', {}, h('b', {}, i.nome), ` (${ESPACO_PT[i.slot].toLowerCase()}) · ${div(i.preco)} `, efeito(i))))) : null];
   }
   function lidoNumeros(r, igual) {

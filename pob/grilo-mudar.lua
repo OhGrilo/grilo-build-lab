@@ -687,6 +687,7 @@ function M.mudar(arq, pedido, saida)
   if soItens or dps(calcular(nil)) > 1.005 * dAntesSup then etapa("Suportes") end
   if soItens then fazArvore() end
   res.depoisDeTudo = resumo(nil)
+  if X.alcance then local ok, a = pcall(X.alcance, precos) if ok then res.alcance = a else log("erro joias de alcance", a) end end
   do local ok, l = pcall(X.ligacoes) if ok then res.ligacoes = l else log("erro ligações", l) end end
   res.nota, res.usaVida1 = nota(calcular(nil)), (tinhaCI or querCI) and true or false
   -- Arma de ataque: mede, para cada "+N em habilidades", o menor dano por segundo da arma que já supera a de hoje em 5%.

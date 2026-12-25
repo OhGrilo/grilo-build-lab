@@ -183,7 +183,8 @@ const nomeComPacote = f => { const n = ARMA_NOME[f.arma] || f.arma; return SUFIX
 // O caminho entre as duas builds (otimizador/migrar.js), só com o que a tela usa.
 function migracaoDoGuia(m, SLOT, nosClasse) {
   const lst = x => Array.isArray(x) ? x : [], par = x => ({ dps: Math.round(x.dps), ehp: Math.round(x.ehp) }), nome = c => c.unico || c.base;
-  return { fecha: !!m.fecha, pendente: lst(m.pendente), conferencias: m.conferencias, farm: par(m.farm), nova: par(m.nova), fim: par(m.depoisDaTroca), trocarDepois: m.trocarDepois ?? null, melhorDesde: m.melhorDesde ?? null,
+  const ficha = x => ({ dps: Math.round(x.dps), ehp: Math.round(x.ehp), ...Object.fromEntries(['fogo', 'frio', 'raio', 'caos', 'Str', 'Dex', 'Int'].map(k => [k, Math.round(x[k] || 0)])), espirito: Math.round(x.espiritoLivre || 0) });
+  return { antes: ficha(m.farm), depois: ficha(m.depoisDaTroca), fecha: !!m.fecha, pendente: lst(m.pendente), conferencias: m.conferencias, farm: par(m.farm), nova: par(m.nova), fim: par(m.depoisDaTroca), trocarDepois: m.trocarDepois ?? null, melhorDesde: m.melhorDesde ?? null,
     pontos: { sai: m.arvore.sai, entra: m.arvore.entra, voltam: m.arvore.voltam, ordem: lst(m.arvore.pegar).filter(id => nosClasse[id] && nosClasse[id].f & 3).map(id => nosClasse[id].n) }, vestir: lst(m.vestir).map(s => SLOT[s] || s),
     compras: lst(m.compras).map(c => ({ slot: SLOT[c.slot] || c.slot, nome: nome(c), unico: c.unico || null, usarJa: !!c.usarJa, motivo: c.motivo || null, soCom: c.soCom || null, farm: par(c.farm), nova: par(c.nova) })) };
 }
@@ -367,7 +368,7 @@ function montar(res, G) {
 
     let hs = fz.habilidades || [];
     if (ultima) hs = [{ gema: v.gema, suportes: v.suportes, dps: v.dps, tags: v.tags, arma: v.arma, nivelGema: 20 }].concat(hs.filter(h => h.gema !== v.gema));
-    else { const k = hs.findIndex(h => h.gema === v.gema); if (k > 0 && hs[k].dps >= 0.9 * hs[0].dps) hs = [hs[k]].concat(hs.filter((_, j) => j !== k)); }
+    else if (!fz.por) { const k = hs.findIndex(h => h.gema === v.gema); if (k > 0 && hs[k].dps >= 0.9 * hs[0].dps) hs = [hs[k]].concat(hs.filter((_, j) => j !== k)); }
     const principal = hs[0];
     const habilidades = [];
     if (principal) habilidades.push({ gema: principal.gema, papel: 'Dano principal', suportes: principal.suportes, como: comoUsar(principal.gema, principal.tags, 'principal'), dps: Math.round(principal.dps) });
@@ -447,6 +448,7 @@ function montar(res, G) {
     return {
       id: 'f' + (i + 1), nome: fz.nome, niveis: fz.niveis,
       objetivo: principal ? `Subir até o nível ${fz.niveis[1]} com ${principal.gema} (${fmt(principal.dps)} de dano por segundo no cálculo, com itens comuns deste nível).` : `Subir até o nível ${fz.niveis[1]}.`,
+      arma: armaFase, ehp: principal && principal.ehp ? Math.round(principal.ehp) : ultima ? Math.round(L.comEfeitos(v).ehp) : undefined, pontosAsc: fz.pontosAsc, contra: (() => { const x = principal && principal.gema !== v.gema && (fz.habilidades || []).find(h => h.gema === v.gema); return x ? { dps: Math.round(x.dps), ehp: Math.round(x.ehp) } : undefined; })(),
       habilidades, combo, passivas, ascensao: ascensaoFase, itens, dicas
     };
   });
@@ -495,7 +497,7 @@ function main() {
     const ob = OBJ.escolher(porArma); if (ob) objetivos[classe + '/' + asc] = Object.fromEntries(Object.entries(ob).map(([k, y]) => [k, y && { arma: y.arma, nomeArma: nomeComPacote(y), gema: y.gema, vida1: y.vida1 || undefined, dps: y.dps, ehp: y.ehp, campea: y.campea || undefined }]));
     const cf = L.conferirEndgame(classe, asc), eg = cf.eg; if (!eg) console.log('endgame fechado:', classe, asc + ':', cf.motivo);
     if (eg) eg.migracao = require('./migrar.js').lerMigracao(classe, asc); // só para a build do guia: o caminho parte dela
-    const g = montar({ ...res, ascensao: asc, endgame: eg }, G);
+    const g = montar({ ...res, ascensao: asc, endgame: eg }, G); if (g) g.alcance = require('./alcance.js').lerAlcance(classe, ascCalculo(asc)) || undefined;
     if (!g) { console.log('ascensão fora da árvore do app', classe, asc); continue; }
     if (asc === 'Abyssal Lich') g.fases[0].dicas = (g.fases[0].dicas || []).concat('Nos dados da árvore 1.0 a Abyssal Lich usa os mesmos nós de ascensão da Lich; este guia foi calculado com eles.');
     guias.push(g);
