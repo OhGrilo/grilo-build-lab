@@ -2351,6 +2351,7 @@ local function porEscolha(classe, asc, arqA, saida, arma, gema, antes, completar
   for _, e in ipairs(todas) do if e.arma == arma and (gema == "*" or e.gema == gema) then cands[#cands + 1] = e end end
   if #cands == 0 then gravar(saida, { erro = "combinação sem cálculo possível" }) return end
   local pontos, triagem = pontosNoNivel(NIVEL_FIM), {}
+  local soPrevias = completar == "previas" -- só a prévia de todas as candidatas, para conferir quem a busca deixaria de lado (testes/medir-previas.mjs)
   local fechar = completar == "fechar" -- só confere e fecha as builds que já existem: atributos, efeitos, ficha e guia, sem buscar árvore nova
   if fechar then local r0 = json.decode(ler((antes or ""):match("^[^|]+"))) for _, x in ipairs(r0.triagem or {}) do triagem[#triagem + 1] = { e = { gema = x.gema, arma = x.arma }, dps = x.dps } end DISPARO.resAntes = r0
   elseif #cands > 1 then
@@ -2370,7 +2371,7 @@ local function porEscolha(classe, asc, arqA, saida, arma, gema, antes, completar
     table.sort(triagem, function(x, y) return x.nota > y.nota end)
   else triagem[1] = { e = cands[1], dps = cands[1].dps, nota = 0 } end
   local finais, melhorPrevia, junta = {}, nil, comum
-  -- Prévia com a árvore: as 12 melhores da triagem ganham ascensão e metade da árvore. A ordem das finalistas sai daqui, não da triagem sem árvore.
+  -- Prévia com a árvore: todas ganham ascensão e metade da árvore (leva segundos por habilidade). A ordem das finalistas sai daqui, não da triagem sem árvore.
   local function previa(cand)
     DISPARO.rapido = true
     local ok, x = pcall(otimizarCandidato, classe, asc, cand, pontos)
@@ -2382,26 +2383,38 @@ local function porEscolha(classe, asc, arqA, saida, arma, gema, antes, completar
     log("prévia", cand.gema, PACOTE and PACOTE.nome or VIDA1 and "vida 1" or "", floor(x.dps), floor(x.ehp), x.nota, table.concat(x.suportes, ", "))
     return x
   end
+  -- Regra que muda o que se veste (Giant's Blood, varinha com arco, mãos vazias): cada habilidade é medida também com ela. Testar a regra só com a
+  -- primeira da prévia comum escondia quem só é forte com a regra (Skewer com duas espadas de duas mãos).
+  local comRegra, daRegra = {}, {}
+  if not fechar then for _, pk in ipairs(pacotesDa(arma, asc)) do if not pk.precisa and not pk.candidatos then daRegra[#daRegra + 1] = pk comRegra[pk.chave] = {} end end end
   if #triagem > 1 and not fechar then
     for passo = 1, 2 do for i, t in ipairs(triagem) do -- primeiro as que saem sem juntar nada: elas dizem quanto rende o tempo de juntar o recurso
-      if i <= 12 and (ciclo.exige(data.gems[t.e.id]) ~= nil) == (passo == 2) then
+      if (ciclo.exige(data.gems[t.e.id]) ~= nil) == (passo == 2) then
+        local t0 = os.clock()
         local x = previa(t.e)
+        t.triagemNota, t.lugar, t.segundos = t.nota, i, os.clock() - t0
+        for _, pk in ipairs(daRegra) do
+          PACOTE = pk local y = previa(t.e) PACOTE = nil
+          if y then t.regras = t.regras or {} t.regras[pk.chave] = y.nota table.insert(comRegra[pk.chave], { t = t, nota = y.nota }) end
+        end
         if x then t.dps, t.notaP, t.cheia = x.dps, x.nota, x.cheia if passo == 1 then junta = max(junta, 0.7 * x.dps) end end
       end
     end end
     table.sort(triagem, function(x, y) if (x.notaP ~= nil) ~= (y.notaP ~= nil) then return x.notaP ~= nil end return (x.notaP or x.nota) > (y.notaP or y.nota) end)
     melhorPrevia = triagem[1].notaP
   end
+  if soPrevias then local l = {} for _, t in ipairs(triagem) do l[#l + 1] = { gema = t.e.gema, triagem = t.triagemNota, lugar = t.lugar, previa = t.notaP, cheia = t.cheia, dps = t.dps, segundos = t.segundos, regras = t.regras, gasta = ciclo.exige(data.gems[t.e.id]) and true or nil } end gravar(saida, { previas = l }) return end
   -- Caminho de regra (vida 1, pacotes): só faz a busca completa se a prévia dele chegar perto da melhor prévia.
   local function promete(cand) if not melhorPrevia then return true end local x = previa(cand) return x and x.nota > melhorPrevia - 0.1 end
   local impossiveis = {} -- gema -> motivo, para a lista de decisões
   local prontas, feitas = jaCalculadas(classe, asc, antes, arma, cands, todas)
   -- As duas melhores que não gastam recurso sempre vão até o fim: na triagem, as que gastam entram por estimativa e tomavam a vaga delas.
-  local vao, comuns = {}, 0
+  local PERTO, vao, comuns = 0.1, {}, 0
   for i, t in ipairs(fechar and {} or triagem) do
     local comumT = not ciclo.exige(data.gems[t.e.id])
     if comumT then comuns = comuns + 1 end
-    if i <= 2 or (comumT and comuns <= 2) then vao[#vao + 1] = { t = t, primeira = i == 1 or (comumT and comuns == 1) } end
+    -- mais de duas quando a prévia não separa: com diferença menor que PERTO, a conta inteira pode trocar a ordem
+    if i <= 2 or (comumT and (comuns <= 2 or comuns <= 4 and t.notaP and melhorPrevia and t.notaP > melhorPrevia - PERTO)) then vao[#vao + 1] = { t = t, primeira = i == 1 or (comumT and comuns == 1) } end
   end
   -- Quem gasta recurso entra na prévia por estimativa. Se com o recurso na mão ela passa da melhor, a mais forte delas ganha a conta exata.
   if not fechar then
@@ -2415,6 +2428,10 @@ local function porEscolha(classe, asc, arqA, saida, arma, gema, antes, completar
    if pk and pk.candidatos then -- habilidades que só valem com o pacote (granadas com espada): a de maior dano na etapa A
      local l = pk.candidatos(todas, arma) table.sort(l, function(x, y) return x.dps > y.dps end)
      lista = {} for i = 1, min(1, #l) do lista[#lista + 1] = { t = { e = l[i], dps = l[i].dps, nota = 0 }, primeira = i == 1 } end -- uma só: a conta inteira leva horas
+   elseif pk and comRegra[pk.chave] and #comRegra[pk.chave] > 0 then -- quem rende mais COM a regra, não a primeira sem ela
+     local l = comRegra[pk.chave] table.sort(l, function(x, y) return x.nota > y.nota end)
+     lista = { { t = l[1].t, primeira = true } }
+     if l[2] and l[2].nota > l[1].nota - PERTO then lista[2] = { t = l[2].t } end
    elseif pk then lista = { vao[1] } end
    if pk and pk.precisa then -- só vale testar se a build de base já usa o que o keystone amplia
      local usa = false for _, f in ipairs(finais) do if not f.pacote and pk.precisa(f) then usa = true end end
@@ -2683,7 +2700,7 @@ elseif modo == "peca" then moduloMudar().peca(a1, a2, a3)
 elseif modo == "mudar" then moduloMudar().mudar(a1, a2, a3)
 elseif modo == "etapaA" then local i, n = (a3 or ""):match("^(%d+)/(%d+)$") etapaA(a1, a2, i and { tonumber(i), tonumber(n) } or nil) -- a3 "0/12": só a parte 0 de 12
 elseif modo == "ascensao" then porAscensao(a1, a2, a3, a4)
-elseif modo == "escolha" then porEscolha(a1, a2, a3, a4, a5, a6, a7, a8 == "fechar" and "fechar" or a8 == "completar")
+elseif modo == "escolha" then porEscolha(a1, a2, a3, a4, a5, a6, a7, (a8 == "fechar" or a8 == "previas") and a8 or a8 == "completar")
 elseif modo == "provar" then -- classe, ascensão, resultado, saída: acrescenta a prova peça por peça a uma build já calculada
   local res = json.decode(ler(a3)) res.vencedor.prova = provar(a1, a2, res.vencedor) gravar(a4, res)
 elseif modo == "conjunto2" then -- classe, ascensão, resultado, saída, etapa A: refaz só o segundo conjunto de armas de uma build pronta
@@ -2797,6 +2814,9 @@ elseif modo == "migrar" then -- classe, ascensão, resultado da campanha, result
   assert(loadfile("grilo-migrar.lua"))()({ nota = nota, dps = dps, ehp = ehp, calcular = calcular, faltaAtributos = faltaAtributos, montar = montarVencedor, equipar = equipar, reconstruir = reconstruir, acertar = acertarAtributos, gravar = gravar, aberto = arvoreJogo.aberto,
     tirar = function(s) build.itemsTab.slots[s]:SetSelItemId(0) end, vestidos = function() local t = {} for s, raw in pairs(EQUIPADO) do local e = build.itemsTab.slots[s] if e and e.selItemId ~= 0 then t[s] = raw end end return t end })
     .rodar(a1, a2, json.decode(ler(a3)).vencedor, json.decode(ler(a4)), a5)
+elseif modo == "alcance" then -- classe, ascensão, resultado, saída: joias que pegam pontos longe da árvore (grilo-alcance.lua)
+  montarVencedor(a1, a2, json.decode(ler(a3)).vencedor)
+  gravar(a4, assert(loadfile("grilo-alcance.lua"))({ nota = nota, dps = dps, ehp = ehp, calcular = calcular, faltaAtributos = faltaAtributos, aberto = arvoreJogo.aberto })())
 elseif modo == "ficha" then -- classe, ascensão, resultado, saída: a ficha fechada da vencedora, medida do zero, para conferir o que está gravado
   local v = json.decode(ler(a3)).vencedor gravar(a4, DISPARO.ficha(a1, a2, v))
 elseif modo == "modelo" then -- saída: cada linha dos itens-modelo ao lado do que o jogo dá na base (testes/testar-modelo.js)

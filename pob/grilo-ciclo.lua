@@ -195,8 +195,13 @@ function M.decisoes(triagem, finais, cortadas, impossiveis, notaCampea) -- notaC
   for i, t in ipairs(triagem) do if not visto[t.e.gema] then
     local ruim = impossiveis[t.e.gema]
     if ruim then poe({ gema = t.e.gema, estado = "impossivel", motivo = ruim == "semFonte" and "nada nesta classe com esta arma dá o recurso que ela gasta contra um chefe" or tostring(ruim) })
-    elseif t.notaP then poe({ gema = t.e.gema, estado = "pendente", notaPrevia = t.notaP, motivo = "só a prévia: a conta inteira ficou para as de prévia maior" })
-    else poe({ gema = t.e.gema, estado = "pendente", motivo = "só a triagem: a prévia vai até a 12ª" }) end
+    elseif t.notaP then
+      -- a melhor prévia dela, sem regra especial ou com alguma, contra a melhor da mesma lista. Perto não é prova: fica marcada para testar.
+      local alvo = triagem[1].notaP or t.notaP
+      local dif, com = alvo - t.notaP, nil
+      for k, n in pairs(t.regras or {}) do local m for _, y in ipairs(triagem) do local z = y.regras and y.regras[k] if z and (not m or z > m) then m = z end end if m - n < dif then dif, com = m - n, k end end
+      poe({ gema = t.e.gema, estado = "pendente", testar = dif < 0.35 or nil, notaPrevia = t.notaP, regras = t.regras, regra = com, motivo = string.format("só a prévia: ficou %.2f abaixo da melhor%s", dif, com and " com a mesma regra" or "") })
+    else poe({ gema = t.e.gema, estado = "pendente", testar = true, motivo = "a prévia não terminou" }) end
   end end
   return l
 end

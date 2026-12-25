@@ -2171,6 +2171,7 @@
      "ehp": 32475
     }
    ],
+   "decisoes": [],
    "triagem": [
     {
      "gema": "Bonestorm",
@@ -5136,6 +5137,7 @@
      "ehp": 30446
     }
    ],
+   "decisoes": [],
    "triagem": [
     {
      "gema": "Flameblast",
@@ -8631,6 +8633,7 @@
      "ehp": 37438
     }
    ],
+   "decisoes": [],
    "triagem": [
     {
      "gema": "Flameblast",
@@ -11978,6 +11981,7 @@
      "ehp": 37438
     }
    ],
+   "decisoes": [],
    "triagem": [
     {
      "gema": "Flameblast",
@@ -15439,6 +15443,7 @@
      "ehp": 28831
     }
    ],
+   "decisoes": [],
    "triagem": [
     {
      "gema": "Explosive Spear",
@@ -18792,6 +18797,7 @@
      "ehp": 28249
     }
    ],
+   "decisoes": [],
    "triagem": [
     {
      "gema": "Rapid Assault",
@@ -22441,6 +22447,80 @@
      "ehp": 47973
     }
    ],
+   "decisoes": [
+    {
+     "gema": "Rolling Slam",
+     "estado": "avaliada",
+     "motivo": "campeã"
+    },
+    {
+     "gema": "Sunder",
+     "estado": "avaliada",
+     "motivo": "nota menor que a da campeã"
+    },
+    {
+     "gema": "Boneshatter",
+     "estado": "avaliada",
+     "motivo": "nota menor que a da campeã"
+    },
+    {
+     "gema": "Leap Slam",
+     "estado": "avaliada",
+     "motivo": "nota menor que a da campeã"
+    },
+    {
+     "gema": "Sunder",
+     "estado": "avaliada",
+     "motivo": "nota menor que a da campeã",
+     "vida1": true
+    },
+    {
+     "gema": "Leap Slam",
+     "estado": "avaliada",
+     "motivo": "nota menor que a da campeã",
+     "vida1": true
+    },
+    {
+     "gema": "Hammer of the Gods",
+     "estado": "pendente",
+     "motivo": "só a triagem: a prévia vai até a 12ª"
+    },
+    {
+     "gema": "Stampede",
+     "estado": "pendente",
+     "motivo": "só a triagem: a prévia vai até a 12ª"
+    },
+    {
+     "gema": "Earthshatter",
+     "estado": "pendente",
+     "motivo": "só a triagem: a prévia vai até a 12ª"
+    },
+    {
+     "gema": "Earthquake",
+     "estado": "pendente",
+     "motivo": "só a triagem: a prévia vai até a 12ª"
+    },
+    {
+     "gema": "Perfect Strike",
+     "estado": "pendente",
+     "motivo": "só a triagem: a prévia vai até a 12ª"
+    },
+    {
+     "gema": "Armour Breaker",
+     "estado": "pendente",
+     "motivo": "só a triagem: a prévia vai até a 12ª"
+    },
+    {
+     "gema": "Shield Wall",
+     "estado": "pendente",
+     "motivo": "só a triagem: a prévia vai até a 12ª"
+    },
+    {
+     "gema": "Shield Charge",
+     "estado": "pendente",
+     "motivo": "só a triagem: a prévia vai até a 12ª"
+    }
+   ],
    "triagem": [
     {
      "gema": "Sunder",
@@ -25983,6 +26063,80 @@
      "ehp": 22215
     }
    ],
+   "decisoes": [
+    {
+     "gema": "Rapid Assault",
+     "estado": "avaliada",
+     "motivo": "campeã"
+    },
+    {
+     "gema": "Wind Serpent's Fury",
+     "estado": "avaliada",
+     "motivo": "nota menor que a da campeã"
+    },
+    {
+     "gema": "Whirling Slash",
+     "estado": "avaliada",
+     "motivo": "nota menor que a da campeã"
+    },
+    {
+     "gema": "Whirlwind Lance",
+     "estado": "avaliada",
+     "motivo": "nota menor que a da campeã"
+    },
+    {
+     "gema": "Cull The Weak",
+     "estado": "avaliada",
+     "motivo": "nota menor que a da campeã"
+    },
+    {
+     "gema": "Whirlwind Lance",
+     "estado": "avaliada",
+     "motivo": "nota menor que a da campeã",
+     "vida1": true
+    },
+    {
+     "gema": "Cull The Weak",
+     "estado": "avaliada",
+     "motivo": "nota menor que a da campeã",
+     "vida1": true
+    },
+    {
+     "gema": "Spear of Solaris",
+     "estado": "pendente",
+     "motivo": "só a triagem: a prévia vai até a 12ª"
+    },
+    {
+     "gema": "Blood Hunt",
+     "estado": "pendente",
+     "motivo": "só a triagem: a prévia vai até a 12ª"
+    },
+    {
+     "gema": "Explosive Spear",
+     "estado": "pendente",
+     "motivo": "só a triagem: a prévia vai até a 12ª"
+    },
+    {
+     "gema": "Disengage",
+     "estado": "pendente",
+     "motivo": "só a triagem: a prévia vai até a 12ª"
+    },
+    {
+     "gema": "Spearfield",
+     "estado": "pendente",
+     "motivo": "só a triagem: a prévia vai até a 12ª"
+    },
+    {
+     "gema": "Spear Throw",
+     "estado": "pendente",
+     "motivo": "só a triagem: a prévia vai até a 12ª"
+    },
+    {
+     "gema": "Glacial Lance",
+     "estado": "pendente",
+     "motivo": "só a triagem: a prévia vai até a 12ª"
+    }
+   ],
    "triagem": [
     {
      "gema": "Wind Serpent's Fury",
@@ -29482,6 +29636,7 @@
      "ehp": 24013
     }
    ],
+   "decisoes": [],
    "triagem": [
     {
      "gema": "Comet",
@@ -32843,6 +32998,7 @@
      "ehp": 17816
     }
    ],
+   "decisoes": [],
    "triagem": [
     {
      "gema": "Flameblast",
@@ -36346,6 +36502,7 @@
      "ehp": 33460
     }
    ],
+   "decisoes": [],
    "triagem": [
     {
      "gema": "Rolling Slam",
@@ -39628,6 +39785,7 @@
      "ehp": 23181
     }
    ],
+   "decisoes": [],
    "triagem": [
     {
      "gema": "Rapid Assault",
@@ -43238,6 +43396,7 @@
      "ehp": 23613
     }
    ],
+   "decisoes": [],
    "triagem": [
     {
      "gema": "Rolling Slam",
@@ -46350,6 +46509,7 @@
      "ehp": 28991
     }
    ],
+   "decisoes": [],
    "triagem": [
     {
      "gema": "Flameblast",
@@ -49635,6 +49795,7 @@
      "ehp": 42499
     }
    ],
+   "decisoes": [],
    "triagem": [
     {
      "gema": "Bonestorm",
@@ -52532,6 +52693,7 @@
      "ehp": 32017
     }
    ],
+   "decisoes": [],
    "triagem": [
     {
      "gema": "Bonestorm",
@@ -55791,6 +55953,7 @@
      "ehp": 25798
     }
    ],
+   "decisoes": [],
    "triagem": [
     {
      "gema": "Explosive Spear",
@@ -59375,6 +59538,7 @@
      "ehp": 26062
     }
    ],
+   "decisoes": [],
    "triagem": [
     {
      "gema": "Wind Serpent's Fury",
@@ -62648,6 +62812,7 @@
      "ehp": 31967
     }
    ],
+   "decisoes": [],
    "triagem": [
     {
      "gema": "Explosive Spear",
@@ -65885,6 +66050,92 @@
      "ehp": 25519
     }
    ],
+   "decisoes": [
+    {
+     "gema": "Sunder",
+     "estado": "avaliada",
+     "motivo": "campeã",
+     "pacote": "gigante"
+    },
+    {
+     "gema": "Supercharged Slam",
+     "estado": "avaliada",
+     "motivo": "nota menor que a da campeã",
+     "pacote": "gigante"
+    },
+    {
+     "gema": "Rolling Slam",
+     "estado": "avaliada",
+     "motivo": "nota menor que a da campeã"
+    },
+    {
+     "gema": "Supercharged Slam",
+     "estado": "avaliada",
+     "motivo": "nota menor que a da campeã"
+    },
+    {
+     "gema": "Sunder",
+     "estado": "avaliada",
+     "motivo": "nota menor que a da campeã"
+    },
+    {
+     "gema": "Supercharged Slam",
+     "estado": "avaliada",
+     "motivo": "nota menor que a da campeã",
+     "vida1": true
+    },
+    {
+     "gema": "Sunder",
+     "estado": "avaliada",
+     "motivo": "nota menor que a da campeã",
+     "vida1": true
+    },
+    {
+     "gema": "Hammer of the Gods",
+     "estado": "pendente",
+     "motivo": "só a triagem: a prévia vai até a 12ª"
+    },
+    {
+     "gema": "Boneshatter",
+     "estado": "pendente",
+     "motivo": "só a triagem: a prévia vai até a 12ª"
+    },
+    {
+     "gema": "Leap Slam",
+     "estado": "pendente",
+     "motivo": "só a triagem: a prévia vai até a 12ª"
+    },
+    {
+     "gema": "Earthshatter",
+     "estado": "pendente",
+     "motivo": "só a triagem: a prévia vai até a 12ª"
+    },
+    {
+     "gema": "Stampede",
+     "estado": "pendente",
+     "motivo": "só a triagem: a prévia vai até a 12ª"
+    },
+    {
+     "gema": "Earthquake",
+     "estado": "pendente",
+     "motivo": "só a triagem: a prévia vai até a 12ª"
+    },
+    {
+     "gema": "Perfect Strike",
+     "estado": "pendente",
+     "motivo": "só a triagem: a prévia vai até a 12ª"
+    },
+    {
+     "gema": "Armour Breaker",
+     "estado": "pendente",
+     "motivo": "só a triagem: a prévia vai até a 12ª"
+    },
+    {
+     "gema": "Molten Blast",
+     "estado": "pendente",
+     "motivo": "só a triagem: a prévia vai até a 12ª"
+    }
+   ],
    "triagem": [
     {
      "gema": "Supercharged Slam",
@@ -68939,6 +69190,7 @@
      "ehp": 19376
     }
    ],
+   "decisoes": [],
    "triagem": [
     {
      "gema": "Supercharged Slam",
@@ -70524,7 +70776,6 @@
     }
    ],
    "aviso": "Calculado antes das últimas correções da busca. A build foi conferida nas regras de agora; uma busca nova pode achar outra melhor. 4 builds por arma foram refeitas depois e ainda não entraram nesta disputa.",
-   "ordemAcertada": true,
    "calculadoEm": "2026-12-24"
   },
   "atributos": {
@@ -71957,6 +72208,68 @@
      "arma": "Cajado",
      "dps": 76452,
      "ehp": 43123
+    }
+   ],
+   "decisoes": [
+    {
+     "gema": "Flameblast",
+     "estado": "avaliada",
+     "motivo": "campeã"
+    },
+    {
+     "gema": "Bonestorm",
+     "estado": "avaliada",
+     "motivo": "nota menor que a da campeã"
+    },
+    {
+     "gema": "Living Bomb",
+     "estado": "pendente",
+     "motivo": "só a triagem: a prévia vai até a 12ª"
+    },
+    {
+     "gema": "Comet",
+     "estado": "pendente",
+     "motivo": "só a triagem: a prévia vai até a 12ª"
+    },
+    {
+     "gema": "Bone Cage",
+     "estado": "pendente",
+     "motivo": "só a triagem: a prévia vai até a 12ª"
+    },
+    {
+     "gema": "Firestorm",
+     "estado": "pendente",
+     "motivo": "só a triagem: a prévia vai até a 12ª"
+    },
+    {
+     "gema": "Reap",
+     "estado": "pendente",
+     "motivo": "só a triagem: a prévia vai até a 12ª"
+    },
+    {
+     "gema": "Bone Blast",
+     "estado": "pendente",
+     "motivo": "só a triagem: a prévia vai até a 12ª"
+    },
+    {
+     "gema": "Essence Drain",
+     "estado": "pendente",
+     "motivo": "só a triagem: a prévia vai até a 12ª"
+    },
+    {
+     "gema": "Spark",
+     "estado": "pendente",
+     "motivo": "só a triagem: a prévia vai até a 12ª"
+    },
+    {
+     "gema": "Chaos Bolt",
+     "estado": "pendente",
+     "motivo": "só a triagem: a prévia vai até a 12ª"
+    },
+    {
+     "gema": "Ball Lightning",
+     "estado": "pendente",
+     "motivo": "só a triagem: a prévia vai até a 12ª"
     }
    ],
    "triagem": [
@@ -74999,6 +75312,7 @@
      "ehp": 33348
     }
    ],
+   "decisoes": [],
    "triagem": [
     {
      "gema": "Comet",
@@ -78297,6 +78611,7 @@
      "ehp": 35176
     }
    ],
+   "decisoes": [],
    "triagem": [
     {
      "gema": "Comet",
@@ -81562,6 +81877,7 @@
      "ehp": 24737
     }
    ],
+   "decisoes": [],
    "triagem": [
     {
      "gema": "Oil Barrage",
@@ -84511,6 +84827,7 @@
      "ehp": 31307
     }
    ],
+   "decisoes": [],
    "triagem": [
     {
      "gema": "Flameblast",
@@ -87897,6 +88214,7 @@
      "ehp": 39408
     }
    ],
+   "decisoes": [],
    "triagem": [
     {
      "gema": "Flameblast",

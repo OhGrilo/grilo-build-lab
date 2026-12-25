@@ -12,6 +12,7 @@ const EXPLICA = require(R('motor/explicar.js')), { noDaClasse } = require(R('mot
 const MEC = (globalThis.window || globalThis).Mecanicas || globalThis.Mecanicas;
 const A = window.ARVORE, M = window.MISSOES, GEMAS = window.GEMAS.gemas;
 
+const OBJ = require('../motor/objetivos.js');
 const L = require('./lista.js'), { ARMA_NOME, ASCENSOES, ETAPA_A, DIR: DIR_ESCOLHAS, arquivo, ascCalculo } = L;
 const HERALD = { Lightning: 'Herald of Thunder', Cold: 'Herald of Ice', Fire: 'Herald of Ash', Physical: 'Herald of Blood', Chaos: 'Herald of Plague' };
 const DEFESA = { Warrior: 'Armour', Ranger: 'Evasion', Huntress: 'Evasion', Witch: 'Energy Shield', Sorceress: 'Energy Shield',
@@ -467,6 +468,7 @@ function montar(res, G) {
       dps: Math.round(L.comEfeitos(v).dps), ehp: Math.round(L.comEfeitos(v).ehp), vida: Math.round(v.vida || 0), escudo: Math.round(v.es || 0), vida1: v.vida1 ? explicarVida1(v, ascensao, L.outroCaminho(res)) : null,
       semVida1: v.vida1 ? null : L.outroCaminho(res) ? { gema: L.outroCaminho(res).gema, dps: Math.round(L.outroCaminho(res).dps), ehp: Math.round(L.outroCaminho(res).ehp), perto: !!L.outroCaminho(res).perto, esta: { dps: Math.round(L.comEfeitos(v).dps), ehp: Math.round(L.comEfeitos(v).ehp) } } : res.vida1Custa ? 'custo' : null, pontos: res.pontos, nivel: res.nivel,
       finais: res.finais.map((f, i) => { const n = i ? f : L.comEfeitos(v); return { gema: f.gema, vida1: !!f.vida1, pacote: f.pacote || null, arma: nomeComPacote(f), dps: Math.round(n.dps), ehp: Math.round(n.ehp) }; }),
+      decisoes: (Array.isArray(res.decisoes) ? res.decisoes : []).map(d => ({ gema: d.gema, estado: d.estado, motivo: d.motivo, testar: d.testar || undefined, pacote: d.pacote || undefined, vida1: d.vida1 || undefined })),
       triagem: res.triagem.map(f => ({ gema: f.gema, arma: ARMA_NOME[f.arma] || f.arma, dps: Math.round(f.dps) })),
       alternativas: alts.map(a => ({ gema: a.gema, arma: ARMA_NOME[a.arma] || a.arma, dps: Math.round(a.dps), mesmaArma: a.mesmaArma })),
       ligacoes: v.ligacoes ? { ...v.ligacoes, estados: (Array.isArray(v.ligacoes.estados) ? v.ligacoes.estados : []).filter(e => e.recurso || e.ganho >= 0) } : null,
@@ -483,13 +485,14 @@ function gemasDoApp() { return cacheG || (cacheG = Object.assign({}, gemasExtras
 const lerJson = a => { try { return JSON.parse(fs.readFileSync(a, 'utf8')); } catch { return null; } };
 
 function main() {
-  const extras = gemasExtras(), G = gemasDoApp(), guias = [], melhores = {};
+  const extras = gemasExtras(), G = gemasDoApp(), guias = [], melhores = {}, objetivos = {};
   for (const [classe, asc] of ASCENSOES) {
     const porArma = Object.keys(ARMA_NOME).map(arma => lerJson(arquivo(classe, asc, arma, '*'))).filter(r => r && r.vencedor).sort((a, b) => L.comNota(b.vencedor) - L.comNota(a.vencedor));
     let res = porArma[0];
     if (!res) res = lerJson(path.join(__dirname, 'resultados', `${classe}-${ascCalculo(asc).replace(/[^A-Za-z]/g, '')}.json`));
     if (!res || !res.vencedor) { console.log('sem resultado', classe, asc); continue; }
     if (porArma.length) melhores[classe + '/' + asc] = porArma.map(r => ({ arma: r.vencedor.arma, gema: r.vencedor.gema, dps: Math.round(L.comEfeitos(r.vencedor).dps), ehp: Math.round(L.comEfeitos(r.vencedor).ehp) }));
+    const ob = OBJ.escolher(porArma); if (ob) objetivos[classe + '/' + asc] = Object.fromEntries(Object.entries(ob).map(([k, y]) => [k, y && { arma: y.arma, nomeArma: nomeComPacote(y), gema: y.gema, vida1: y.vida1 || undefined, dps: y.dps, ehp: y.ehp, campea: y.campea || undefined }]));
     const cf = L.conferirEndgame(classe, asc), eg = cf.eg; if (!eg) console.log('endgame fechado:', classe, asc + ':', cf.motivo);
     if (eg) eg.migracao = require('./migrar.js').lerMigracao(classe, asc); // só para a build do guia: o caminho parte dela
     const g = montar({ ...res, ascensao: asc, endgame: eg }, G);
@@ -504,7 +507,7 @@ function main() {
   for (const a of Object.values(armas)) a.gemas.sort((x, y) => x.n.localeCompare(y.n));
   const cab = '// Gerado por otimizador/montar-guias.js a partir do Path of Building — não edite à mão.\n';
   fs.writeFileSync(R('guias/gerados.js'), cab + '(window.GUIAS = window.GUIAS || []).push(...' + JSON.stringify(guias, null, 1) + ');\n');
-  fs.writeFileSync(R('dados/opcoes.js'), cab + 'window.OPCOES = ' + JSON.stringify({ armas, melhores }) + ';\n');
+  fs.writeFileSync(R('dados/opcoes.js'), cab + 'window.OPCOES = ' + JSON.stringify({ armas, melhores, objetivos, objetivosRegra: OBJ.OBJETIVOS }) + ';\n');
   fs.writeFileSync(R('dados/gemas-pob.js'), cab + '(function () { const G = (window.GEMAS = window.GEMAS || { gemas: {} }).gemas; const extra = ' + JSON.stringify(extras) +
     '; for (const k in extra) if (!G[k]) G[k] = extra[k]; })();\n');
   console.log('guias', guias.length, 'com armas comparadas', Object.keys(melhores).length, 'gemas extras', Object.keys(extras).length);
