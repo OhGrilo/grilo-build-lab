@@ -1,13 +1,13 @@
 # PQP: tudo o que foi pedido e como está
 
-Conferido em 22 de dezembro de 2026, relendo as mensagens desde 18 de dezembro. Atualizado em 24 de dezembro, na versão 0.3.3.
+Conferido em 22 de dezembro de 2026, relendo as mensagens desde 18 de dezembro. Atualizado em 25 de dezembro, na versão 0.3.4.
 
 ## FALTANDO
 
 | # | O que você pediu | Como está |
 |---|---|---|
 | 4 | Itens únicos disputando o endgame (22/12) | Feito na 0.3.3 (24/12), nas 26 ascensões. Joias únicas ainda ficam fora. |
-| 10 | Buscar no mercado o item único que melhora a build (19/12 e 22/12) | Feito em 24/12, ainda não publicado. "Melhorar" ganhou a lista "Itens únicos que superam os seus", sem corte de preço e com busca no mercado. |
+| 10 | Buscar no mercado o item único que melhora a build (19/12 e 22/12) | Publicado na 0.3.4 (25/12). "Melhorar" ganhou a lista "Itens únicos que superam os seus", sem corte de preço e com busca no mercado. |
 
 ## PELA METADE
 
@@ -71,6 +71,6 @@ Conferido em 22 de dezembro de 2026, relendo as mensagens desde 18 de dezembro. 
 
 ## Ordem que falta
 
-1. Conferir no jogo o filtro de drops e a janelinha do Ctrl+C (pedidos em 24/12, feitos, ainda não publicados).
-2. Publicar a 0.3.4 com o filtro, a janelinha, o botão "Atualizar agora", a busca dos únicos e o conserto do Melhorar (quebrado na 0.3.3; `node testes/testar-melhorar.js`), quando o dono mandar.
+1. Conferir no jogo o filtro de drops e a janelinha do Ctrl+C (publicados na 0.3.4).
+2. Juntar as correções da branch (pontos trancados e build descartada) e recalcular o endgame, quando o dono mandar.
 3. Depois, itens 11 e 12.

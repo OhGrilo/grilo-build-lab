@@ -103,6 +103,14 @@ Feitos numa cópia limpa do repositório, no mesmo estado que foi publicado.
 
 A suíte dos pontos trancados não faz parte desta versão. Rodada aqui, ela acusaria os defeitos da seção 4.1.
 
+### Depois de publicar
+
+O arquivo foi baixado do GitHub e conferido:
+
+- os 2.933 arquivos do pacote têm a mesma impressão digital da lista publicada;
+- o app abre com os programas do próprio pacote, e os 27 endgames ficam abertos;
+- **Atualizar agora**, com a internet de verdade: numa cópia com 4 arquivos velhos ou apagados, ele baixou os 4 em 0,6 segundo, terminou igual à versão publicada e não tocou nos dados da pessoa. O clique no botão e a reabertura do app só poderão ser vistos quando sair a próxima versão.
+
 ## 6. Próximos passos sugeridos
 
 1. Juntar as correções da branch e recalcular os endgames.
