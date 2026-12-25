@@ -94,7 +94,8 @@ O defeito da joia do Lich **não tem teste automático no repositório**: ele s�
 | `node testes/testar-atributos.js` | 7.083 ok |
 | `node testes/testar-arvore.js` | 6.123 ok |
 | `node testes/testar-fontes.js` | 2.781 ok |
-| `testar-busca.js` e `testar-partes.mjs` | @@LONGOS@@ |
+| `node testes/testar-busca.js` | 93 ok. Leva cerca de 20 minutos. Uma rodada anterior falhou porque eu a cortei em 100 segundos; esta foi até o fim |
+| `node testes/testar-partes.mjs` | 12 ok |
 | Os outros: anuncios, atualizacao, coadjuvante, drops, etiquetas, habilidades, ligacoes, melhorar, modelo, ordem-troca, pacotes, regras, traducao, unicos e `testar.js` | sem falhas |
 | `node testes/lacuna-transicao.js` | **reprova de propósito**: falta o custo em ouro nas 21 rotas |
 
