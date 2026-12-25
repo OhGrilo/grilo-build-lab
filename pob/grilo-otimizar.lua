@@ -2375,6 +2375,7 @@ local function porEscolha(classe, asc, arqA, saida, arma, gema, antes, completar
   end
   -- Caminho de regra (vida 1, pacotes): só faz a busca completa se a prévia dele chegar perto da melhor prévia.
   local function promete(cand) if not melhorPrevia then return true end local x = previa(cand) return x and x.nota > melhorPrevia - 0.1 end
+  local impossiveis = {} -- gema -> motivo, para a lista de decisões
   local prontas, feitas = jaCalculadas(classe, asc, antes, arma, cands, todas)
   -- As duas melhores que não gastam recurso sempre vão até o fim: na triagem, as que gastam entram por estimativa e tomavam a vaga delas.
   local vao, comuns = {}, 0
@@ -2419,7 +2420,7 @@ local function porEscolha(classe, asc, arqA, saida, arma, gema, antes, completar
       end end
       OBRIGA = {}
     end
-    if ok then finais[#finais + 1] = res log("final", res.gema, res.arma, res.pacote or "", floor(res.dps), floor(res.ehp)) else log("erro final", x.t.e.gema, pk and pk.nome or "", res) end
+    if ok then finais[#finais + 1] = res log("final", res.gema, res.arma, res.pacote or "", floor(res.dps), floor(res.ehp)) else log("erro final", x.t.e.gema, pk and pk.nome or "", res) if not pk then impossiveis[x.t.e.gema] = "erro na conta: " .. tostring(res) end end
     end
     ::fimRodar::
   end end PACOTE = nil end
@@ -2449,11 +2450,14 @@ local function porEscolha(classe, asc, arqA, saida, arma, gema, antes, completar
   -- Build com requisito em aberto não funciona no jogo: só fica na frente se nenhuma outra fechar.
   local function aberta(f) return (f.faltaAtributos or 0) > 0.01 end
   table.sort(finais, function(x, y) if aberta(x) ~= aberta(y) then return aberta(y) end return x.nota > y.nota end)
-  -- Se quem gasta recurso faz menos da metade do dano da volta, a principal de verdade é a outra: ela já disputa por conta própria. Só fica quando a pessoa escolheu pelo nome.
+  -- Quem gasta recurso e faz a parte menor do dano só sai se a outra, sozinha, provou que rende igual ou mais (grilo-ciclo.lua). Quando a pessoa escolheu pelo nome, fica sempre.
+  local cortadas = {}
   if gema == "*" then
-    local comum1 = false for _, f in ipairs(finais) do if not f.ciclo then comum1 = true end end
-    if comum1 then for i = #finais, 1, -1 do local c = finais[i].ciclo if c and not c.semFonte and (c.dela or 0) < 0.5 * c.dps then log("é coadjuvante", finais[i].gema, floor(c.dela or 0), "de", floor(c.dps)) table.remove(finais, i) end end end
+    for i = #finais, 1, -1 do local f = finais[i] local por = ciclo.coadjuvante(f, finais)
+      if por then log("é coadjuvante", f.gema, floor(f.ciclo.dela or 0), "de", floor(f.ciclo.dps), "nota", f.nota, "contra", por.gema, por.nota) cortadas[#cortadas + 1] = { f = f, por = por } table.remove(finais, i) end
+    end
   end
+  for i = #finais, 1, -1 do local f = finais[i] if f.ciclo and f.ciclo.semFonte then impossiveis[f.gema] = "semFonte" end end
   local v = finais[1]
   if not v then gravar(saida, { erro = "nenhuma build calculada" }) return end
   if v.ciclo and v.ciclo.semFonte then gravar(saida, { erro = v.gema .. " gasta " .. v.ciclo.nome .. ", e não achei nada nesta classe com esta arma que dê isso contra um chefe. Escolha outra arma ou outra habilidade." }) return end
@@ -2492,7 +2496,7 @@ local function porEscolha(classe, asc, arqA, saida, arma, gema, antes, completar
   local fz = fases(classe, asc, v, semGasto, true)
   if v.ciclo then local k = v.ciclo.dps / max(1, v.ciclo.semParar) for _, f in ipairs(fz) do for _, h in ipairs(f.habilidades) do if h.gema == v.gema then h.dps = h.dps * k end end end end
   do local ok, p = pcall(provar, classe, asc, v) if ok then v.prova = p else log("erro prova", p) end VIDA1 = false PACOTE = nil end
-  gravar(saida, { outroCaminho = outro, vida1Custa = custa, classe = classe, ascensao = asc, nivel = NIVEL_FIM, pontos = pontos, vencedor = v, finais = finais, escolha = { arma = arma, gema = gema },
+  gravar(saida, { outroCaminho = outro, vida1Custa = custa, classe = classe, ascensao = asc, nivel = NIVEL_FIM, pontos = pontos, vencedor = v, finais = finais, decisoes = ciclo.decisoes(triagem, finais, cortadas, impossiveis), escolha = { arma = arma, gema = gema },
     triagem = (function() local t = {} for i = 1, min(12, #triagem) do t[i] = { gema = triagem[i].e.gema, arma = triagem[i].e.arma, dps = triagem[i].dps } end return t end)(),
     alternativas = alternativas, conjunto2 = conjunto2, conjunto3 = conjunto3, interacoes = interacoes, prioridades = prioridades, fases = fz, calculadoEm = os.date("%Y-%m-%d") })
   log("fim escolha", classe, asc, v.gema, v.arma, floor(v.dps), floor(v.ehp))

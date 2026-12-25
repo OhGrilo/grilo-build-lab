@@ -172,6 +172,34 @@ function M.pontos(g, asc)
   return t
 end
 
+-- Quando quem gasta o recurso faz menos da metade do dano da volta, a principal de verdade pode ser a que junta. Só que ela precisa provar isso:
+-- a build é descartada apenas se a que junta, jogada sozinha, chegou até o fim nesta mesma busca e rende igual ou mais. Devolve essa outra build.
+-- Sem essa prova, a volta das duas juntas é a melhor que existe e fica: descartar por um corte fixo entregava uma build pior no lugar.
+function M.coadjuvante(f, finais)
+  local c = f.ciclo
+  if not c or c.semFonte or not c.enquanto or (c.dela or 0) >= 0.5 * c.dps then return nil end
+  for _, y in ipairs(finais) do
+    if y ~= f and not y.ciclo and y.gema == c.enquanto.gema and (y.vida1 or false) == (f.vida1 or false) and (y.faltaAtributos or 0) <= 0.01 and y.nota >= f.nota then return y end
+  end
+end
+-- O que aconteceu com cada candidata: "impossivel" (não sai com esta classe e arma), "pendente" (a busca parou antes da conta inteira) ou "avaliada".
+function M.decisoes(triagem, finais, cortadas, impossiveis)
+  local l, visto = {}, {}
+  local function poe(x) visto[x.gema] = true l[#l + 1] = x end
+  for i, f in ipairs(finais) do if not (f.ciclo and f.ciclo.semFonte) then
+    local por = i == 1 and "campeã" or (f.faltaAtributos or 0) > 0.01 and "falta atributo para usar as peças" or f.nota > finais[1].nota and "nota maior, mas sem folga nos dois lados para recomendar 1 de vida" or "nota menor que a da campeã"
+    poe({ gema = f.gema, pacote = f.pacote, vida1 = f.vida1 or nil, estado = "avaliada", nota = f.nota, motivo = por })
+  end end
+  for _, x in ipairs(cortadas) do poe({ gema = x.f.gema, pacote = x.f.pacote, vida1 = x.f.vida1 or nil, estado = "avaliada", cortada = true, nota = x.f.nota, motivo = x.por.gema .. ", que junta a carga, sozinha rende igual ou mais (nota " .. string.format("%.3f", x.por.nota) .. ")" }) end
+  for i, t in ipairs(triagem) do if not visto[t.e.gema] then
+    local ruim = impossiveis[t.e.gema]
+    if ruim then poe({ gema = t.e.gema, estado = "impossivel", motivo = ruim == "semFonte" and "nada nesta classe com esta arma dá o recurso que ela gasta contra um chefe" or tostring(ruim) })
+    elseif t.notaP then poe({ gema = t.e.gema, estado = "pendente", notaPrevia = t.notaP, motivo = "só a prévia: a conta inteira ficou para as de prévia maior" })
+    else poe({ gema = t.e.gema, estado = "pendente", motivo = "só a triagem: a prévia vai até a 12ª" }) end
+  end end
+  return l
+end
+
 -- Mede a habilidade de verdade na build pronta v. A lista A tem as habilidades da mesma arma, para achar a que junta o recurso.
 function M.espirito(c) -- Espírito que as gemas que dão o recurso ocupam
   local t = 0 for _, f in ipairs(c.fontes or {}) do if f.naBuild and f.tipo == "gema" and (f.porSegundo or 0) > 0 then t = t + (f.espirito or 0) end end
