@@ -348,6 +348,77 @@
       }],
     "vale":false
   },
+  "decisoes":[{
+      "estado":"avaliada",
+      "gema":"Viper's Bite",
+      "motivo":"campeã",
+      "nota":19.476247453843
+    },{
+      "estado":"avaliada",
+      "gema":"Viper Strike",
+      "motivo":"nota menor que a da campeã",
+      "nota":19.41124355385
+    },{
+      "estado":"avaliada",
+      "gema":"Cobra Lash",
+      "motivo":"nota menor que a da campeã",
+      "nota":19.025229329337
+    },{
+      "estado":"avaliada",
+      "gema":"Dagger Stab",
+      "motivo":"nota menor que a da campeã",
+      "nota":18.778371494381,
+      "vida1":true
+    },{
+      "estado":"avaliada",
+      "gema":"Cobra Lash",
+      "motivo":"nota menor que a da campeã",
+      "nota":18.511357482106,
+      "vida1":true
+    },{
+      "estado":"avaliada",
+      "gema":"Dagger Stab",
+      "motivo":"nota menor que a da campeã",
+      "nota":18.481986979801,
+      "pacote":"maldicao"
+    },{
+      "estado":"avaliada",
+      "gema":"Dagger Stab",
+      "motivo":"falta atributo para usar as peças",
+      "nota":19.155797754632
+    },{
+      "estado":"pendente",
+      "gema":"Nightmare",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Shadow Extraction",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Shadow Assault",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Blade of Night",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Fire Trap",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Ethereal Knives",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Pestilent Volley",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Null Trap",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    }],
   "escolha":{
     "arma":"dagger",
     "gema":"*"
@@ -842,7 +913,7 @@
     }],
   "finais":[{
       "arma":"dagger",
-      "ascensao":[3084,57819,11641,30996,55582,34882,18146,60287],
+      "ascensao":[57819,30996,60287,18146,34882,11641,3084,55582],
       "atr":{
         "Dex":85,
         "Int":81,
@@ -1438,45 +1509,30 @@
             "slot":"Weapon 2"
           }],
         "pontos":[{
-            "abre":{
-              "dano":-18.5,
-              "defesa":-0.6,
-              "pontos":[30996,18146,57819]
-            },
-            "dano":0,
-            "defesa":0,
-            "id":3084,
-            "nome":"Reduced Attribute Requirements"
-          },{
             "dano":-18.5,
             "defesa":0,
             "id":57819,
             "nome":"Integrated Efficiency"
-          },{
-            "abre":{
-              "dano":-10.2,
-              "defesa":0,
-              "pontos":[55582,60287]
-            },
-            "dano":0,
-            "defesa":0,
-            "id":11641,
-            "nome":"Essence of Virtue"
           },{
             "dano":0,
             "defesa":-0.6,
             "id":30996,
             "nome":"Gem Studded"
           },{
+            "dano":-10.2,
+            "defesa":0,
+            "id":60287,
+            "nome":"Motoric Implants"
+          },{
             "abre":{
-              "dano":-10.2,
+              "dano":-18.5,
               "defesa":0,
-              "pontos":[60287]
+              "pontos":[57819]
             },
             "dano":0,
             "defesa":0,
-            "id":55582,
-            "nome":"Skill Gem Quality"
+            "id":18146,
+            "nome":"Reduced Attribute Requirements"
           },{
             "abre":{
               "dano":-10.2,
@@ -1489,19 +1545,34 @@
             "nome":"Skill Gem Quality"
           },{
             "abre":{
-              "dano":-18.5,
+              "dano":-10.2,
               "defesa":0,
-              "pontos":[57819]
+              "pontos":[55582,60287]
             },
             "dano":0,
             "defesa":0,
-            "id":18146,
+            "id":11641,
+            "nome":"Essence of Virtue"
+          },{
+            "abre":{
+              "dano":-18.5,
+              "defesa":-0.6,
+              "pontos":[30996,18146,57819]
+            },
+            "dano":0,
+            "defesa":0,
+            "id":3084,
             "nome":"Reduced Attribute Requirements"
           },{
-            "dano":-10.2,
+            "abre":{
+              "dano":-10.2,
+              "defesa":0,
+              "pontos":[60287]
+            },
+            "dano":0,
             "defesa":0,
-            "id":60287,
-            "nome":"Motoric Implants"
+            "id":55582,
+            "nome":"Skill Gem Quality"
           },{
             "dano":0,
             "defesa":-6,
@@ -1685,16 +1756,16 @@
       "vida1":false
     },{
       "arma":"dagger",
-      "ascensao":[30996,60287,18146,34882,11641,57819,3084,55582],
+      "ascensao":[30996,3084,57819,11641,34882,18146,60287,55582],
       "atr":{
         "Dex":81,
         "Int":82,
         "Str":96
       },
       "atributos":{
-        "Dex":8,
-        "Int":10,
-        "Str":11
+        "Dex":9,
+        "Int":15,
+        "Str":5
       },
       "atributosFim":true,
       "buffs":[{
@@ -1702,10 +1773,10 @@
           "gema":"Enfeeble",
           "id":"Metadata/Items/Gems/SkillGemEnfeeble",
           "nivel":6,
-          "nivelGema":12,
+          "nivelGema":16,
           "pede":{
             "Dex":0,
-            "Int":82,
+            "Int":116,
             "Str":0
           },
           "tags":"AoE, Duration, Curse, Repeatable"
@@ -1714,30 +1785,30 @@
           "gema":"Ravenous Swarm",
           "id":"Metadata/Items/Gems/SkillGemRavenousSwarm",
           "nivel":10,
-          "nivelGema":12,
+          "nivelGema":16,
           "pede":{
             "Dex":0,
-            "Int":82,
+            "Int":116,
             "Str":0
           },
           "tags":"Minion, Persistent, Physical, Chaos, Duration"
         },{
           "espirito":30,
-          "gema":"Overwhelming Presence",
-          "id":"Metadata/Items/Gems/SkillGemOverwhelmingPresence",
-          "nivel":26,
-          "nivelGema":14,
+          "gema":"Scavenged Plating",
+          "id":"Metadata/Items/Gems/SkillGemScavengedPlating",
+          "nivel":10,
+          "nivelGema":10,
           "pede":{
             "Dex":0,
             "Int":0,
-            "Str":103
+            "Str":65
           },
-          "tags":"Persistent, Aura"
+          "tags":"Persistent, Physical, Duration"
         }],
       "custoVida":0,
-      "dps":63436.936613178,
+      "dps":64035.067537863,
       "dpsComBuffs":58876.5626383,
-      "ehp":37015.166088989,
+      "ehp":33861.119296705,
       "ehpComBuffs":32012.867140574,
       "es":0,
       "espiritoLivre":40,
@@ -2075,7 +2146,7 @@
         "gema":"Uul-Netol's Embrace",
         "substitui":"Withering Touch"
       },
-      "nota":19.473105344789,
+      "nota":19.41124355385,
       "ordem":[{
           "alvo":44836,
           "caminho":[59779,11311,38057,34061,56910,47150,44836],
@@ -2117,12 +2188,6 @@
           "caminho":[61281,9217,16538,44330],
           "ganho":0.087355052045876,
           "nome":"Coated Arms",
-          "tipo":"Notable"
-        },{
-          "alvo":51850,
-          "caminho":[51850],
-          "ganho":0.08062321799342,
-          "nome":"Path of the Renegade",
           "tipo":"Notable"
         },{
           "alvo":10998,
@@ -2286,6 +2351,12 @@
           "ganho":0.024338798836492,
           "nome":"Tempered Defences",
           "tipo":"Notable"
+        },{
+          "alvo":50124,
+          "caminho":[50124],
+          "ganho":0.016229918178407,
+          "nome":"Armour and Evasion",
+          "tipo":"Normal"
         }],
       "ordemAsc":[{
           "alvo":57819,
@@ -2320,7 +2391,7 @@
           "suporte":"Freeze"
         }],
       "parte":1,
-      "principal":[38057,18496,2843,49657,37258,16744,63526,11786,7628,24748,31189,65324,21762,53386,9217,26319,56910,32314,21438,4377,18157,61657,47150,1019,1221,21755,61318,21274,43650,64665,31903,49952,45090,10998,51561,51847,62237,3446,2864,17750,45037,9863,48635,27435,14340,56608,33613,32354,28370,34061,63114,33974,9736,42169,18073,44330,11311,54818,3191,34291,13279,4716,37612,976,50273,35743,16538,21387,57388,24009,61309,7716,10247,658,26176,12751,35623,63267,65424,53719,24736,44836,3131,32555,19223,59779,34433,36170,18489,24963,28304,62498,58109,59281,18505,56978,53853,28510,10671,27082,51850,6229,45808,30990,36027,13856,61281,2394,29447,1861,15182,9535,45488],
+      "principal":[38057,18496,18157,53386,2843,49657,37258,16744,63526,11786,21274,7628,24748,34433,31189,65324,4716,13856,9217,56910,32314,21438,4377,61657,47150,1019,2864,43650,64665,31903,45488,21762,1221,51847,62237,1861,29447,54818,18073,9863,2394,27435,61281,56608,33613,32354,28370,34061,63114,36027,9736,42169,30990,45808,11311,6229,27082,10671,13279,976,37612,53853,50273,33974,16538,21387,56978,24009,18505,61309,7716,63267,658,26176,3191,58109,24736,65424,35623,28304,24963,44836,3131,32555,19223,59779,36170,10247,18489,57388,50124,62498,53719,59281,12751,35743,44330,28510,26319,49952,48635,14340,45037,51561,17750,45090,3446,10998,61318,21755,15182,9535,34291],
       "req":{
         "Dex":80,
         "Int":144,
@@ -2328,8 +2399,8 @@
       },
       "semBuffs":{
         "dps":54848.010857574,
-        "ehp":28704.084171343,
-        "nota":19.124203059859
+        "ehp":26868.933599023,
+        "nota":19.071350016281
       },
       "suportes":["Brutality II","Heft","Close Combat II","Escalating Poison","Withering Touch"],
       "tags":"Trigger, Melee, Strike, AoE, Chaos",
@@ -2340,7 +2411,7 @@
       "vida1":false
     },{
       "arma":"dagger",
-      "ascensao":[3084,57819,30996,60287,18146,34882,11641,55582],
+      "ascensao":[3084,57819,30996,11641,34882,18146,60287,55582],
       "atr":{
         "Dex":81,
         "Int":82,
@@ -2378,8 +2449,8 @@
           "tags":"AoE, Duration, Curse, Repeatable"
         },{
           "espirito":30,
-          "gema":"Alchemist's Boon",
-          "id":"Metadata/Items/Gems/SkillGemAlchemistsBoon",
+          "gema":"Plague Bearer",
+          "id":"Metadata/Items/Gems/SkillGemPlagueBearer",
           "nivel":10,
           "nivelGema":12,
           "pede":{
@@ -2387,7 +2458,7 @@
             "Int":0,
             "Str":0
           },
-          "tags":"Persistent, Aura"
+          "tags":"Persistent, AoE, Physical, Chaos, Nova"
         }],
       "custoVida":0,
       "dps":40640.077117721,
@@ -2457,6 +2528,12 @@
           "nome":"Deflection",
           "tipo":"Normal"
         },{
+          "alvo":50239,
+          "caminho":[20779,50239],
+          "ganho":0.075655600811803,
+          "nome":"Mutewind Agility",
+          "tipo":"Notable"
+        },{
           "alvo":51850,
           "caminho":[51850],
           "ganho":0.080623217993422,
@@ -2522,12 +2599,6 @@
           "ganho":0.022437225954085,
           "nome":"Critical Hit Damage against Bleeding Enemies",
           "tipo":"Normal"
-        },{
-          "alvo":50239,
-          "caminho":[20779,50239],
-          "ganho":0.075655600811803,
-          "nome":"Mutewind Agility",
-          "tipo":"Notable"
         },{
           "alvo":9020,
           "caminho":[58814,244,63731,37767,9020],
@@ -2720,7 +2791,7 @@
       "vida1":false
     },{
       "arma":"dagger",
-      "ascensao":[3084,57819,30996,58591,1442,53108,36822,18146],
+      "ascensao":[3084,57819,30996,36822,53108,1442,58591,18146],
       "atr":{
         "Dex":80,
         "Int":61,
@@ -3089,7 +3160,7 @@
       "vida1":true
     },{
       "arma":"dagger",
-      "ascensao":[57819,11641,30996,60287,55582,3084,34882,18146],
+      "ascensao":[57819,11641,30996,3084,55582,60287,34882,18146],
       "atr":{
         "Dex":221,
         "Int":82,
@@ -3127,8 +3198,8 @@
           "tags":"AoE, Duration, Curse, Repeatable"
         },{
           "espirito":30,
-          "gema":"Alchemist's Boon",
-          "id":"Metadata/Items/Gems/SkillGemAlchemistsBoon",
+          "gema":"Plague Bearer",
+          "id":"Metadata/Items/Gems/SkillGemPlagueBearer",
           "nivel":10,
           "nivelGema":12,
           "pede":{
@@ -3136,7 +3207,7 @@
             "Int":0,
             "Str":0
           },
-          "tags":"Persistent, Aura"
+          "tags":"Persistent, AoE, Physical, Chaos, Nova"
         }],
       "custoVida":0,
       "dps":47672.682505747,
@@ -3463,7 +3534,7 @@
       "vida1":true
     },{
       "arma":"dagger",
-      "ascensao":[36822,58591,30996,18146,57819,53108,1442,3084],
+      "ascensao":[36822,58591,30996,3084,1442,53108,57819,18146],
       "atr":{
         "Dex":80,
         "Int":61,
@@ -3749,8 +3820,8 @@
       },
       "semBuffs":{
         "dps":20862.62261727,
-        "ehp":22562.505903158,
-        "nota":17.794865206103
+        "ehp":23110.398120705,
+        "nota":17.842850672766
       },
       "suportes":["Brutality II","Rapid Attacks II","Heft","Close Combat II","Chaos Attunement"],
       "tags":"Melee, Strike, AoE",
@@ -3759,16 +3830,16 @@
       "vida1":false
     },{
       "arma":"dagger",
-      "ascensao":[36822,57819,30996,58591,1442,53108,18146,3084],
+      "ascensao":[36822,57819,30996,3084,18146,53108,1442,58591],
       "atr":{
         "Dex":80,
         "Int":61,
         "Str":86
       },
       "atributos":{
-        "Dex":6,
-        "Int":4,
-        "Str":18
+        "Dex":4,
+        "Int":2,
+        "Str":22
       },
       "atributosFim":true,
       "atributosItens":[{
@@ -3791,16 +3862,24 @@
           "linha":"+12 to Intelligence",
           "runa":"Greater Resolve Rune",
           "slot":"Body Armour"
+        },{
+          "linha":"+12 to Dexterity",
+          "runa":"Greater Adept Rune",
+          "slot":"Body Armour"
+        },{
+          "linha":"+12 to Intelligence",
+          "runa":"Greater Resolve Rune",
+          "slot":"Body Armour"
         }],
       "buffs":[{
           "espirito":30,
           "gema":"Ravenous Swarm",
           "id":"Metadata/Items/Gems/SkillGemRavenousSwarm",
           "nivel":10,
-          "nivelGema":16,
+          "nivelGema":18,
           "pede":{
             "Dex":0,
-            "Int":116,
+            "Int":137,
             "Str":0
           },
           "tags":"Minion, Persistent, Physical, Chaos, Duration"
@@ -3809,10 +3888,10 @@
           "gema":"Enfeeble",
           "id":"Metadata/Items/Gems/SkillGemEnfeeble",
           "nivel":6,
-          "nivelGema":16,
+          "nivelGema":18,
           "pede":{
             "Dex":0,
-            "Int":116,
+            "Int":137,
             "Str":0
           },
           "tags":"AoE, Duration, Curse, Repeatable"
@@ -3820,11 +3899,11 @@
       "custoVida":0,
       "dps":43935.100763125,
       "dpsComBuffs":44720.513387153,
-      "ehp":38246.869124976,
+      "ehp":39403.39710959,
       "ehpComBuffs":30423.146943438,
       "es":0,
       "espiritoLivre":70,
-      "faltaAtributos":7,
+      "faltaAtributos":4,
       "gema":"Dagger Stab",
       "id":"Metadata/Items/Gems/SkillGemPlayerDefaultDagger",
       "itens":[{
@@ -4128,7 +4207,7 @@
         "gema":"Uul-Netol's Embrace",
         "substitui":"Chaos Attunement"
       },
-      "nota":19.131966104813,
+      "nota":19.155797754632,
       "ordem":[{
           "alvo":44836,
           "caminho":[59779,11311,38057,34061,56910,47150,44836],
@@ -4177,6 +4256,12 @@
           "ganho":0.076587095032571,
           "nome":"Deflection",
           "tipo":"Normal"
+        },{
+          "alvo":50239,
+          "caminho":[20779,50239],
+          "ganho":0.030869588290969,
+          "nome":"Mutewind Agility",
+          "tipo":"Notable"
         },{
           "alvo":51850,
           "caminho":[51850],
@@ -4278,12 +4363,6 @@
           "caminho":[3131,2394],
           "ganho":0.036318161400327,
           "nome":"Blade Flurry",
-          "tipo":"Notable"
-        },{
-          "alvo":50239,
-          "caminho":[20779,50239],
-          "ganho":0.030869588290969,
-          "nome":"Mutewind Agility",
           "tipo":"Notable"
         },{
           "alvo":35359,
@@ -4405,8 +4484,8 @@
       },
       "semBuffs":{
         "dps":33319.780046214,
-        "ehp":29352.849625197,
-        "nota":18.64367969024
+        "ehp":30281.41077327,
+        "nota":18.668594363084
       },
       "suportes":["Brutality II","Heft","Close Combat II","Rapid Attacks II","Chaos Attunement"],
       "tags":"Melee, Strike, AoE",
@@ -4944,7 +5023,7 @@
     }],
   "vencedor":{
     "arma":"dagger",
-    "ascensao":[3084,57819,11641,30996,55582,34882,18146,60287],
+    "ascensao":[57819,30996,60287,18146,34882,11641,3084,55582],
     "atr":{
       "Dex":85,
       "Int":81,
@@ -5540,45 +5619,30 @@
           "slot":"Weapon 2"
         }],
       "pontos":[{
-          "abre":{
-            "dano":-18.5,
-            "defesa":-0.6,
-            "pontos":[30996,18146,57819]
-          },
-          "dano":0,
-          "defesa":0,
-          "id":3084,
-          "nome":"Reduced Attribute Requirements"
-        },{
           "dano":-18.5,
           "defesa":0,
           "id":57819,
           "nome":"Integrated Efficiency"
-        },{
-          "abre":{
-            "dano":-10.2,
-            "defesa":0,
-            "pontos":[55582,60287]
-          },
-          "dano":0,
-          "defesa":0,
-          "id":11641,
-          "nome":"Essence of Virtue"
         },{
           "dano":0,
           "defesa":-0.6,
           "id":30996,
           "nome":"Gem Studded"
         },{
+          "dano":-10.2,
+          "defesa":0,
+          "id":60287,
+          "nome":"Motoric Implants"
+        },{
           "abre":{
-            "dano":-10.2,
+            "dano":-18.5,
             "defesa":0,
-            "pontos":[60287]
+            "pontos":[57819]
           },
           "dano":0,
           "defesa":0,
-          "id":55582,
-          "nome":"Skill Gem Quality"
+          "id":18146,
+          "nome":"Reduced Attribute Requirements"
         },{
           "abre":{
             "dano":-10.2,
@@ -5591,19 +5655,34 @@
           "nome":"Skill Gem Quality"
         },{
           "abre":{
-            "dano":-18.5,
+            "dano":-10.2,
             "defesa":0,
-            "pontos":[57819]
+            "pontos":[55582,60287]
           },
           "dano":0,
           "defesa":0,
-          "id":18146,
+          "id":11641,
+          "nome":"Essence of Virtue"
+        },{
+          "abre":{
+            "dano":-18.5,
+            "defesa":-0.6,
+            "pontos":[30996,18146,57819]
+          },
+          "dano":0,
+          "defesa":0,
+          "id":3084,
           "nome":"Reduced Attribute Requirements"
         },{
-          "dano":-10.2,
+          "abre":{
+            "dano":-10.2,
+            "defesa":0,
+            "pontos":[60287]
+          },
+          "dano":0,
           "defesa":0,
-          "id":60287,
-          "nome":"Motoric Implants"
+          "id":55582,
+          "nome":"Skill Gem Quality"
         },{
           "dano":0,
           "defesa":-6,

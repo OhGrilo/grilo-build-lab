@@ -16,7 +16,7 @@ local SLOTS = { "Weapon 1", "Weapon 2", "Helmet", "Body Armour", "Gloves", "Boot
 
 local function abrir(arq)
   local f = assert(io.open(arq, "rb")) local xml = f:read("*a") f:close()
-  loadBuildFromXML(xml, "personagem")
+  loadBuildFromXML(xml, "personagem") X.travas(build.spec)
   reconstruir()
 end
 local function gemaAtiva(gr)
@@ -286,7 +286,7 @@ local function entregar(arq, obj) X.gravar(arq .. ".tmp", obj) os.rename(arq .. 
 -- Uma tentativa de trocar pontos da árvore, na build como o processo principal a deixou.
 function M.refino(pedido, saida)
   local e = X.ler(pedido.refino)
-  loadBuildFromXML(e.xml, "personagem")
+  loadBuildFromXML(e.xml, "personagem") X.travas(build.spec)
   X.nivelFim(build.characterLevel) X.danoPrimeiro() if e.vida1 then X.vida1(true) end
   build.mainSocketGroup = e.grupo
   local cfg = build.configTab.input for k in pairs(cfg) do cfg[k] = nil end for k, v in pairs(e.cfg) do cfg[k] = v end

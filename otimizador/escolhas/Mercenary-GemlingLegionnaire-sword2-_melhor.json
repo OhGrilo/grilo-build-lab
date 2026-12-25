@@ -383,6 +383,57 @@
       }],
     "vale":false
   },
+  "decisoes":[{
+      "estado":"avaliada",
+      "gema":"Perforate",
+      "motivo":"campeã",
+      "nota":19.58171826467
+    },{
+      "estado":"avaliada",
+      "gema":"Bloodied Blade",
+      "motivo":"nota menor que a da campeã",
+      "nota":19.406610151379
+    },{
+      "estado":"pendente",
+      "gema":"Eviscerate",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Sandblast",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Worldcutter",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Shock and Awe",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Rain of Steel",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Slicing Winds",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Engage",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Earthrend",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Blade Plunge",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Skewer",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    }],
   "escolha":{
     "arma":"sword2",
     "gema":"*"
@@ -622,10 +673,10 @@
       "habilidades":[{
           "arma":"sword2",
           "dps":6547.5382826193,
-          "ehp":2962.5874494625,
+          "ehp":2926.0543914701,
           "gema":"Perforate",
           "nivelGema":12,
-          "nota":13.887398102889,
+          "nota":13.862585206464,
           "suportes":["Brutality II","Deep Cuts I","Swift Affliction II","Withering Touch","Close Combat I"],
           "tags":"Sword, Melee, Strike, AoE, Sustained, Physical, Duration",
           "vida":1342
@@ -677,11 +728,11 @@
         }],
       "habilidades":[{
           "arma":"sword2",
-          "dps":23236.501179981,
-          "ehp":6523.2110306017,
+          "dps":17461.97534449,
+          "ehp":7378.8430209169,
           "gema":"Perforate",
           "nivelGema":15,
-          "nota":16.194801272571,
+          "nota":16.155602815031,
           "suportes":["Deep Cuts II","Brutality II","Heft","Swift Affliction II","Withering Touch"],
           "tags":"Sword, Melee, Strike, AoE, Sustained, Physical, Duration",
           "vida":1781
@@ -812,7 +863,7 @@
     }],
   "finais":[{
       "arma":"sword2",
-      "ascensao":[57819,30996,55582,34882,18146,60287,11641,3084],
+      "ascensao":[57819,30996,3084,11641,60287,18146,55582,34882],
       "atr":{
         "Dex":80,
         "Int":31,
@@ -1333,6 +1384,18 @@
           "nome":"Critical Bleeding Damage",
           "tipo":"Normal"
         },{
+          "alvo":50239,
+          "caminho":[20779,50239],
+          "ganho":0.073486932570534,
+          "nome":"Mutewind Agility",
+          "tipo":"Notable"
+        },{
+          "alvo":61309,
+          "caminho":[24963,42169,61309],
+          "ganho":0.070653651940057,
+          "nome":"Redblade Discipline",
+          "tipo":"Notable"
+        },{
           "alvo":51850,
           "caminho":[51850],
           "ganho":0.085867347172659,
@@ -1411,12 +1474,6 @@
           "nome":"Lasting Trauma",
           "tipo":"Notable"
         },{
-          "alvo":61309,
-          "caminho":[24963,42169,61309],
-          "ganho":0.070653651940057,
-          "nome":"Redblade Discipline",
-          "tipo":"Notable"
-        },{
           "alvo":24009,
           "caminho":[34433,24009],
           "ganho":0.075795653802828,
@@ -1440,12 +1497,6 @@
           "ganho":0.0249541923245,
           "nome":"Armour applies to Elemental Damage and Deflection",
           "tipo":"Normal"
-        },{
-          "alvo":50239,
-          "caminho":[20779,50239],
-          "ganho":0.073486932570534,
-          "nome":"Mutewind Agility",
-          "tipo":"Notable"
         },{
           "alvo":38779,
           "caminho":[44836,38779],
@@ -1586,6 +1637,41 @@
             "nome":"Gem Studded"
           },{
             "abre":{
+              "dano":-15.7,
+              "defesa":-1.4,
+              "pontos":[30996,18146,57819]
+            },
+            "dano":0,
+            "defesa":0,
+            "id":3084,
+            "nome":"Reduced Attribute Requirements"
+          },{
+            "abre":{
+              "dano":-9.4,
+              "defesa":0,
+              "pontos":[55582,60287]
+            },
+            "dano":0,
+            "defesa":0,
+            "id":11641,
+            "nome":"Essence of Virtue"
+          },{
+            "dano":-9.4,
+            "defesa":0,
+            "id":60287,
+            "nome":"Bolstering Implants"
+          },{
+            "abre":{
+              "dano":-15.7,
+              "defesa":0,
+              "pontos":[57819]
+            },
+            "dano":0,
+            "defesa":0,
+            "id":18146,
+            "nome":"Reduced Attribute Requirements"
+          },{
+            "abre":{
               "dano":-9.4,
               "defesa":0,
               "pontos":[60287]
@@ -1604,41 +1690,6 @@
             "defesa":0,
             "id":34882,
             "nome":"Skill Gem Quality"
-          },{
-            "abre":{
-              "dano":-15.7,
-              "defesa":0,
-              "pontos":[57819]
-            },
-            "dano":0,
-            "defesa":0,
-            "id":18146,
-            "nome":"Reduced Attribute Requirements"
-          },{
-            "dano":-9.4,
-            "defesa":0,
-            "id":60287,
-            "nome":"Bolstering Implants"
-          },{
-            "abre":{
-              "dano":-9.4,
-              "defesa":0,
-              "pontos":[55582,60287]
-            },
-            "dano":0,
-            "defesa":0,
-            "id":11641,
-            "nome":"Essence of Virtue"
-          },{
-            "abre":{
-              "dano":-15.7,
-              "defesa":-1.4,
-              "pontos":[30996,18146,57819]
-            },
-            "dano":0,
-            "defesa":0,
-            "id":3084,
-            "nome":"Reduced Attribute Requirements"
           },{
             "dano":-12.2,
             "defesa":0,
@@ -1817,7 +1868,7 @@
       "vida1":false
     },{
       "arma":"sword2",
-      "ascensao":[3084,57819,30996,55582,34882,18146,60287,11641],
+      "ascensao":[57819,30996,11641,60287,18146,3084,55582,34882],
       "atr":{
         "Dex":85,
         "Int":31,
@@ -1843,16 +1894,16 @@
           "tags":"AoE, Duration, Curse, Repeatable"
         },{
           "espirito":30,
-          "gema":"Overwhelming Presence",
-          "id":"Metadata/Items/Gems/SkillGemOverwhelmingPresence",
-          "nivel":26,
+          "gema":"Iron Ward",
+          "id":"Metadata/Items/Gems/SkillGemIronWard",
+          "nivel":10,
           "nivelGema":15,
           "pede":{
             "Dex":0,
             "Int":0,
             "Str":113
           },
-          "tags":"Persistent, Aura"
+          "tags":"Persistent, AoE, Physical, Nova"
         },{
           "espirito":30,
           "gema":"Scavenged Plating",
@@ -2677,7 +2728,7 @@
     }],
   "vencedor":{
     "arma":"sword2",
-    "ascensao":[57819,30996,55582,34882,18146,60287,11641,3084],
+    "ascensao":[57819,30996,3084,11641,60287,18146,55582,34882],
     "atr":{
       "Dex":80,
       "Int":31,
@@ -3198,6 +3249,18 @@
         "nome":"Critical Bleeding Damage",
         "tipo":"Normal"
       },{
+        "alvo":50239,
+        "caminho":[20779,50239],
+        "ganho":0.073486932570534,
+        "nome":"Mutewind Agility",
+        "tipo":"Notable"
+      },{
+        "alvo":61309,
+        "caminho":[24963,42169,61309],
+        "ganho":0.070653651940057,
+        "nome":"Redblade Discipline",
+        "tipo":"Notable"
+      },{
         "alvo":51850,
         "caminho":[51850],
         "ganho":0.085867347172659,
@@ -3276,12 +3339,6 @@
         "nome":"Lasting Trauma",
         "tipo":"Notable"
       },{
-        "alvo":61309,
-        "caminho":[24963,42169,61309],
-        "ganho":0.070653651940057,
-        "nome":"Redblade Discipline",
-        "tipo":"Notable"
-      },{
         "alvo":24009,
         "caminho":[34433,24009],
         "ganho":0.075795653802828,
@@ -3305,12 +3362,6 @@
         "ganho":0.0249541923245,
         "nome":"Armour applies to Elemental Damage and Deflection",
         "tipo":"Normal"
-      },{
-        "alvo":50239,
-        "caminho":[20779,50239],
-        "ganho":0.073486932570534,
-        "nome":"Mutewind Agility",
-        "tipo":"Notable"
       },{
         "alvo":38779,
         "caminho":[44836,38779],
@@ -3451,6 +3502,41 @@
           "nome":"Gem Studded"
         },{
           "abre":{
+            "dano":-15.7,
+            "defesa":-1.4,
+            "pontos":[30996,18146,57819]
+          },
+          "dano":0,
+          "defesa":0,
+          "id":3084,
+          "nome":"Reduced Attribute Requirements"
+        },{
+          "abre":{
+            "dano":-9.4,
+            "defesa":0,
+            "pontos":[55582,60287]
+          },
+          "dano":0,
+          "defesa":0,
+          "id":11641,
+          "nome":"Essence of Virtue"
+        },{
+          "dano":-9.4,
+          "defesa":0,
+          "id":60287,
+          "nome":"Bolstering Implants"
+        },{
+          "abre":{
+            "dano":-15.7,
+            "defesa":0,
+            "pontos":[57819]
+          },
+          "dano":0,
+          "defesa":0,
+          "id":18146,
+          "nome":"Reduced Attribute Requirements"
+        },{
+          "abre":{
             "dano":-9.4,
             "defesa":0,
             "pontos":[60287]
@@ -3469,41 +3555,6 @@
           "defesa":0,
           "id":34882,
           "nome":"Skill Gem Quality"
-        },{
-          "abre":{
-            "dano":-15.7,
-            "defesa":0,
-            "pontos":[57819]
-          },
-          "dano":0,
-          "defesa":0,
-          "id":18146,
-          "nome":"Reduced Attribute Requirements"
-        },{
-          "dano":-9.4,
-          "defesa":0,
-          "id":60287,
-          "nome":"Bolstering Implants"
-        },{
-          "abre":{
-            "dano":-9.4,
-            "defesa":0,
-            "pontos":[55582,60287]
-          },
-          "dano":0,
-          "defesa":0,
-          "id":11641,
-          "nome":"Essence of Virtue"
-        },{
-          "abre":{
-            "dano":-15.7,
-            "defesa":-1.4,
-            "pontos":[30996,18146,57819]
-          },
-          "dano":0,
-          "defesa":0,
-          "id":3084,
-          "nome":"Reduced Attribute Requirements"
         },{
           "dano":-12.2,
           "defesa":0,

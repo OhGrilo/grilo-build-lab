@@ -545,6 +545,9 @@
         "tags":"Melee, Slam, AoE, Duration, Payoff"
       }],
     "trocados":[{
+        "alvo":50239,
+        "nome":"Mutewind Agility"
+      },{
         "alvo":51850,
         "nome":"Path of the Renegade"
       },{
@@ -559,9 +562,6 @@
       },{
         "alvo":1861,
         "nome":"Knight of Tarcus"
-      },{
-        "alvo":50239,
-        "nome":"Mutewind Agility"
       },{
         "alvo":14254,
         "nome":"Attack Speed"
@@ -926,6 +926,71 @@
       }],
     "vale":false
   },
+  "decisoes":[{
+      "estado":"avaliada",
+      "gema":"Rolling Slam",
+      "motivo":"campeã",
+      "nota":20.288334138719
+    },{
+      "estado":"avaliada",
+      "gema":"Sunder",
+      "motivo":"nota menor que a da campeã",
+      "nota":20.227926660984
+    },{
+      "estado":"avaliada",
+      "gema":"Boneshatter",
+      "motivo":"nota menor que a da campeã",
+      "nota":20.129427685313
+    },{
+      "estado":"avaliada",
+      "gema":"Leap Slam",
+      "motivo":"nota menor que a da campeã",
+      "nota":19.798384475595
+    },{
+      "estado":"avaliada",
+      "gema":"Sunder",
+      "motivo":"nota menor que a da campeã",
+      "nota":19.507236685111,
+      "vida1":true
+    },{
+      "estado":"avaliada",
+      "gema":"Leap Slam",
+      "motivo":"nota menor que a da campeã",
+      "nota":19.15265789389,
+      "vida1":true
+    },{
+      "estado":"pendente",
+      "gema":"Hammer of the Gods",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Stampede",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Earthshatter",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Earthquake",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Perfect Strike",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Armour Breaker",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Shield Wall",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Shield Charge",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    }],
   "escolha":{
     "arma":"mace1",
     "gema":"*"
@@ -1368,7 +1433,7 @@
     }],
   "finais":[{
       "arma":"mace1",
-      "ascensao":[45394,1276,34463,34566,49874,42459,27144,18262,50042,30726],
+      "ascensao":[45394,42459,49874,34566,34463,1276,27144,18262,50042,30726],
       "atr":{
         "Dex":78,
         "Int":31,
@@ -1954,6 +2019,12 @@
           "nome":"Attack Speed",
           "tipo":"Normal"
         },{
+          "alvo":50239,
+          "caminho":[43431,20779,50239],
+          "ganho":0.026940107125585,
+          "nome":"Mutewind Agility",
+          "tipo":"Notable"
+        },{
           "alvo":51850,
           "caminho":[51850],
           "ganho":0.076082206111252,
@@ -1982,12 +2053,6 @@
           "caminho":[65324,1861],
           "ganho":0.044175054350259,
           "nome":"Knight of Tarcus",
-          "tipo":"Notable"
-        },{
-          "alvo":50239,
-          "caminho":[43431,20779,50239],
-          "ganho":0.026940107125585,
-          "nome":"Mutewind Agility",
           "tipo":"Notable"
         },{
           "alvo":14254,
@@ -2222,20 +2287,15 @@
             "id":45394,
             "nome":"Armour and Evasion"
           },{
-            "dano":0,
-            "defesa":-4,
-            "id":1276,
-            "nome":"Armour and Evasion"
-          },{
-            "abre":{
-              "dano":0,
-              "defesa":-27.5,
-              "pontos":[50042,18262]
-            },
-            "dano":0,
+            "dano":-3.1,
             "defesa":0,
-            "id":34463,
-            "nome":"Passive Points"
+            "id":42459,
+            "nome":"Attack Speed"
+          },{
+            "dano":0,
+            "defesa":-8.3,
+            "id":49874,
+            "nome":"Karui Artefacts"
           },{
             "abre":{
               "dano":0,
@@ -2247,15 +2307,20 @@
             "id":34566,
             "nome":"Traditions of Combat"
           },{
+            "abre":{
+              "dano":0,
+              "defesa":-27.5,
+              "pontos":[50042,18262]
+            },
             "dano":0,
-            "defesa":-8.3,
-            "id":49874,
-            "nome":"Karui Artefacts"
-          },{
-            "dano":-3.1,
             "defesa":0,
-            "id":42459,
-            "nome":"Attack Speed"
+            "id":34463,
+            "nome":"Passive Points"
+          },{
+            "dano":0,
+            "defesa":-4,
+            "id":1276,
+            "nome":"Armour and Evasion"
           },{
             "abre":{
               "dano":-3,
@@ -2455,9 +2520,9 @@
         "Str":157
       },
       "semBuffs":{
-        "dps":45497.421935428,
+        "dps":45497.726112212,
         "ehp":83512.088480763,
-        "nota":19.895134108378
+        "nota":19.895140793805
       },
       "statSet":3,
       "suportes":["Brutality II","Concentrated Area","Heavy Swing","Close Combat II","Heft"],
@@ -2469,7 +2534,7 @@
       "vida1":false
     },{
       "arma":"mace1",
-      "ascensao":[42459,27144,18262,50042,30726,45394,34463,1276,34566,49874],
+      "ascensao":[49874,34566,34463,45394,42459,27144,18262,50042,30726,1276],
       "atr":{
         "Dex":67,
         "Int":31,
@@ -2866,7 +2931,7 @@
       "vida1":false
     },{
       "arma":"mace1",
-      "ascensao":[42459,27144,18262,49874,34566,50042,30726,34463,1276,45394],
+      "ascensao":[45394,34463,34566,49874,42459,27144,18262,50042,30726,1276],
       "atr":{
         "Dex":70,
         "Int":31,
@@ -3265,7 +3330,7 @@
       "vida1":false
     },{
       "arma":"mace1",
-      "ascensao":[49874,34566,34463,45394,42459,27144,18262,50042,30726,1276],
+      "ascensao":[42459,45394,34463,34566,49874,27144,18262,50042,30726,1276],
       "atr":{
         "Dex":67,
         "Int":32,
@@ -3647,8 +3712,8 @@
       },
       "semBuffs":{
         "dps":31074.768026534,
-        "ehp":82434.755291133,
-        "nota":19.400003267501
+        "ehp":82762.397402783,
+        "nota":19.403176577154
       },
       "suportes":["Heavy Swing","Pure Brutality","Concentrated Area","Close Combat II","Heft"],
       "tags":"Melee, Slam, AoE, Travel, Payoff",
@@ -3659,7 +3724,7 @@
       "vida1":false
     },{
       "arma":"mace1",
-      "ascensao":[42459,18262,27144,34463,45394,50042,30726,635,1276],
+      "ascensao":[42459,50042,45394,34463,27144,18262,30726,635,1276],
       "atr":{
         "Dex":136,
         "Int":70,
@@ -3999,7 +4064,7 @@
       "vida1":true
     },{
       "arma":"mace1",
-      "ascensao":[42459,34566,1276,45394,34463,50042,27144,18262,30726,37],
+      "ascensao":[42459,27144,50042,34463,45394,1276,34566,18262,30726,37],
       "atr":{
         "Dex":71,
         "Int":70,
@@ -4443,13 +4508,6 @@
         "valor":0.036496644158603
       }],
     "ungidos":[{
-        "dano":33.1,
-        "defesa":0,
-        "id":6088,
-        "linhas":["50% chance to Poison on Hit against Enemies that are not Poisoned","30% increased Magnitude of Poison you inflict on targets that are not Poisoned"],
-        "nome":"First Sting",
-        "valor":0.28556217229353
-      },{
         "dano":10,
         "defesa":8.7,
         "id":29306,
@@ -4477,6 +4535,13 @@
         "linhas":["1% increased Damage per 1% Chance to Block"],
         "nome":"Lay Siege",
         "valor":0.094409897911952
+      },{
+        "dano":9.3,
+        "defesa":0,
+        "id":27513,
+        "linhas":["Gain 8% of Damage as Extra Physical Damage","15% increased effect of Fully Broken Armour"],
+        "nome":"Material Solidification",
+        "valor":0.089279967529826
       }],
     "unicos":{
       "combo":[{
@@ -4921,7 +4986,7 @@
     }],
   "vencedor":{
     "arma":"mace1",
-    "ascensao":[45394,1276,34463,34566,49874,42459,27144,18262,50042,30726],
+    "ascensao":[45394,42459,49874,34566,34463,1276,27144,18262,50042,30726],
     "atr":{
       "Dex":78,
       "Int":31,
@@ -5507,6 +5572,12 @@
         "nome":"Attack Speed",
         "tipo":"Normal"
       },{
+        "alvo":50239,
+        "caminho":[43431,20779,50239],
+        "ganho":0.026940107125585,
+        "nome":"Mutewind Agility",
+        "tipo":"Notable"
+      },{
         "alvo":51850,
         "caminho":[51850],
         "ganho":0.076082206111252,
@@ -5535,12 +5606,6 @@
         "caminho":[65324,1861],
         "ganho":0.044175054350259,
         "nome":"Knight of Tarcus",
-        "tipo":"Notable"
-      },{
-        "alvo":50239,
-        "caminho":[43431,20779,50239],
-        "ganho":0.026940107125585,
-        "nome":"Mutewind Agility",
         "tipo":"Notable"
       },{
         "alvo":14254,
@@ -5775,20 +5840,15 @@
           "id":45394,
           "nome":"Armour and Evasion"
         },{
-          "dano":0,
-          "defesa":-4,
-          "id":1276,
-          "nome":"Armour and Evasion"
-        },{
-          "abre":{
-            "dano":0,
-            "defesa":-27.5,
-            "pontos":[50042,18262]
-          },
-          "dano":0,
+          "dano":-3.1,
           "defesa":0,
-          "id":34463,
-          "nome":"Passive Points"
+          "id":42459,
+          "nome":"Attack Speed"
+        },{
+          "dano":0,
+          "defesa":-8.3,
+          "id":49874,
+          "nome":"Karui Artefacts"
         },{
           "abre":{
             "dano":0,
@@ -5800,15 +5860,20 @@
           "id":34566,
           "nome":"Traditions of Combat"
         },{
+          "abre":{
+            "dano":0,
+            "defesa":-27.5,
+            "pontos":[50042,18262]
+          },
           "dano":0,
-          "defesa":-8.3,
-          "id":49874,
-          "nome":"Karui Artefacts"
-        },{
-          "dano":-3.1,
           "defesa":0,
-          "id":42459,
-          "nome":"Attack Speed"
+          "id":34463,
+          "nome":"Passive Points"
+        },{
+          "dano":0,
+          "defesa":-4,
+          "id":1276,
+          "nome":"Armour and Evasion"
         },{
           "abre":{
             "dano":-3,
@@ -6008,9 +6073,9 @@
       "Str":157
     },
     "semBuffs":{
-      "dps":45497.421935428,
+      "dps":45497.726112212,
       "ehp":83512.088480763,
-      "nota":19.895134108378
+      "nota":19.895140793805
     },
     "statSet":3,
     "suportes":["Brutality II","Concentrated Area","Heavy Swing","Close Combat II","Heft"],

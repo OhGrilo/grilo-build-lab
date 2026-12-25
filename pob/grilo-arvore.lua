@@ -15,7 +15,73 @@ local function arruma(lista)
     end
   end end
 end
+-- Pontos que só abrem depois de outros (Path of the Renegade pede três): o Path of Building confere ao pegar, mas não ao tirar. Tirar um ponto do
+-- caminho até quem destrava deixava o trancado na árvore. Aqui, toda vez que ele refaz as dependências: o trancado sai, e quem o sustenta,
+-- mesmo de longe, passa a contar com ele. Assim a conta de "quanto perco se tirar" também fica certa.
+local function aberto(spec, n)
+  for _, id in ipairs(n.unlockConstraint and n.unlockConstraint.nodes or {}) do local u = spec.nodes[id] if not (u and u.alloc) then return false end end
+  return true
+end
+M.aberto = aberto
+-- A árvore como o jogo deixa montar: cresce do começo da classe, e o trancado só entra depois de quem o abre. "sem" é o ponto que sairia.
+local function cresce(spec, sem)
+  local tem, fila, espera = {}, {}, {}
+  for _, n in pairs(spec.allocNodes) do if n.type == "ClassStart" then tem[n] = true fila[#fila + 1] = n end end
+  local i = 1
+  while fila[i] do
+    for _, o in ipairs(fila[i].linked) do if o.alloc and o ~= sem and not tem[o] and not o.ascendancyName then
+      if o.unlockConstraint then espera[o] = true else tem[o] = true fila[#fila + 1] = o end
+    end end
+    i = i + 1
+    if not fila[i] then for o in pairs(espera) do
+      local pode = true
+      for _, id in ipairs(o.unlockConstraint.nodes) do local u = spec.nodes[id] if not (tem[u] or u and u.ascendancyName and u.alloc) then pode = false end end
+      if pode then espera[o] = nil tem[o] = true fila[#fila + 1] = o end
+    end end
+  end
+  return tem
+end
+function M.travas(spec)
+  if spec.griloTravas then return end
+  spec.griloTravas = true
+  local original = spec.BuildAllDependsAndPaths
+  spec.BuildAllDependsAndPaths = function(self, ...)
+    original(self, ...)
+    while true do
+      local caem = {}
+      for _, n in pairs(self.allocNodes) do if not aberto(self, n) then caem[#caem + 1] = n end end
+      if #caem == 0 then break end
+      for _, n in ipairs(caem) do n.alloc = false self.allocNodes[n.id] = nil end
+      original(self, ...)
+    end
+    local presos = {}
+    for _, n in pairs(self.allocNodes) do if n.unlockConstraint then presos[#presos + 1] = n end end
+    table.sort(presos, function(a, b) return a.id < b.id end)
+    local comum = false for _, p in ipairs(presos) do for _, id in ipairs(p.unlockConstraint.nodes) do if self.nodes[id] and not self.nodes[id].ascendancyName then comum = true end end end
+    local todos = comum and cresce(self) -- pontos fora daqui entraram por outra regra (começo de outra classe, joia): deles cuida só o Path of Building
+    for _, n in pairs(self.allocNodes) do
+      local lista, tem = {}, {}
+      local function poe(d) if d.alloc and not tem[d] then tem[d] = true lista[#lista + 1] = d end end
+      for _, d in ipairs(n.depends or {}) do poe(d) end
+      local mudou = #lista > 0 and #presos > 0
+      while mudou do
+        mudou = false
+        for _, p in ipairs(presos) do if not tem[p] then
+          for _, id in ipairs(p.unlockConstraint.nodes) do if tem[self.nodes[id]] then poe(p) for _, d in ipairs(p.depends or {}) do poe(d) end mudou = true break end end
+        end end
+      end
+      if comum and todos[n] and n.type ~= "ClassStart" then
+        local ficam, caem = cresce(self, n), {}
+        for d in pairs(todos) do if not ficam[d] and not tem[d] then caem[#caem + 1] = d end end
+        table.sort(caem, function(a, b) return a.id < b.id end)
+        for _, d in ipairs(caem) do poe(d) end
+      end
+      n.depends = lista
+    end
+  end
+end
 function M.aplicar(spec)
+  if spec.BuildAllDependsAndPaths then M.travas(spec) end
   for _, x in pairs(modLib.parseModCache) do if type(x) == "table" then arruma(x[1]) end end
   for _, ns in ipairs({ spec.tree.nodes, spec.nodes }) do for _, n in pairs(ns) do arruma(n.modList) end end
   for _, p in ipairs(CORTA) do for k = 1, 2 do

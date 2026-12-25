@@ -685,6 +685,58 @@
       }],
     "vale":false
   },
+  "decisoes":[{
+      "estado":"avaliada",
+      "gema":"Tempest Bell",
+      "motivo":"campeã",
+      "nota":19.62063958379
+    },{
+      "estado":"avaliada",
+      "gema":"Wind Blast",
+      "motivo":"nota menor que a da campeã",
+      "nota":19.517269562397
+    },{
+      "estado":"avaliada",
+      "gema":"Gathering Storm",
+      "motivo":"nota menor que a da campeã",
+      "nota":19.248895159095
+    },{
+      "estado":"pendente",
+      "gema":"Glacial Cascade",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Killing Palm",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Siphoning Strike",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Ice Strike",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Staggering Palm",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Flicker Strike",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Falling Thunder",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Charged Staff",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Vaulting Impact",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    }],
   "escolha":{
     "arma":"quarterstaff",
     "gema":"*"
@@ -893,12 +945,12 @@
         }],
       "habilidades":[{
           "arma":"quarterstaff",
-          "dps":3650.5113592365,
-          "ehp":3477.3953461684,
+          "dps":3263.3834734829,
+          "ehp":3640.5926261633,
           "gema":"Tempest Bell",
           "nivelGema":12,
-          "nota":14.796294983476,
-          "suportes":["Brutality II","Concentrated Area","Heavy Swing","Rapid Attacks II","Close Combat I"],
+          "nota":14.775917862575,
+          "suportes":["Brutality II","Concentrated Area","Heavy Swing","Heightened Accuracy I","Rapid Attacks II"],
           "tags":"Melee, AoE, Sustained, Duration, Conditional",
           "vida":1310
         }],
@@ -1084,7 +1136,7 @@
     }],
   "finais":[{
       "arma":"quarterstaff",
-      "ascensao":[42459,27144,18262,49874,50042,34463,30726,45394,1276,34566],
+      "ascensao":[42459,1276,34463,49874,27144,18262,50042,30726,45394,34566],
       "atr":{
         "Dex":105,
         "Int":86,
@@ -1397,6 +1449,12 @@
           "nome":"Strength",
           "tipo":"Normal"
         },{
+          "alvo":50239,
+          "caminho":[43431,20779,50239],
+          "ganho":0.024522016014079,
+          "nome":"Mutewind Agility",
+          "tipo":"Notable"
+        },{
           "alvo":51850,
           "caminho":[51850],
           "ganho":0.13411019049089,
@@ -1443,12 +1501,6 @@
           "caminho":[3191,24736],
           "ganho":0.031703051621747,
           "nome":"Knight of Chitus",
-          "tipo":"Notable"
-        },{
-          "alvo":50239,
-          "caminho":[43431,20779,50239],
-          "ganho":0.024522016014079,
-          "nome":"Mutewind Agility",
           "tipo":"Notable"
         },{
           "alvo":18923,
@@ -1714,6 +1766,26 @@
             "id":42459,
             "nome":"Attack Speed"
           },{
+            "dano":0,
+            "defesa":-4.8,
+            "id":1276,
+            "nome":"Armour and Evasion"
+          },{
+            "abre":{
+              "dano":0,
+              "defesa":-17,
+              "pontos":[50042,18262]
+            },
+            "dano":0,
+            "defesa":0,
+            "id":34463,
+            "nome":"Passive Points"
+          },{
+            "dano":0,
+            "defesa":-9.2,
+            "id":49874,
+            "nome":"Karui Artefacts"
+          },{
             "abre":{
               "dano":-2.9,
               "defesa":-9.2,
@@ -1729,11 +1801,6 @@
             "id":18262,
             "nome":"Weapon Mastery: Consideration"
           },{
-            "dano":0,
-            "defesa":-9.2,
-            "id":49874,
-            "nome":"Karui Artefacts"
-          },{
             "abre":{
               "dano":0,
               "defesa":-17,
@@ -1743,16 +1810,6 @@
             "defesa":0,
             "id":50042,
             "nome":"Manifold Master"
-          },{
-            "abre":{
-              "dano":0,
-              "defesa":-17,
-              "pontos":[50042,18262]
-            },
-            "dano":0,
-            "defesa":0,
-            "id":34463,
-            "nome":"Passive Points"
           },{
             "abre":{
               "dano":-2.9,
@@ -1772,11 +1829,6 @@
             "dano":0,
             "defesa":-4.8,
             "id":45394,
-            "nome":"Armour and Evasion"
-          },{
-            "dano":0,
-            "defesa":-4.8,
-            "id":1276,
             "nome":"Armour and Evasion"
           },{
             "abre":{
@@ -1951,7 +2003,7 @@
       "vida1":false
     },{
       "arma":"quarterstaff",
-      "ascensao":[42459,27144,18262,50042,49874,30726,45394,1276,34463,34566],
+      "ascensao":[42459,34463,1276,49874,50042,27144,18262,30726,45394,34566],
       "atr":{
         "Dex":105,
         "Int":86,
@@ -2338,7 +2390,7 @@
       "vida1":false
     },{
       "arma":"quarterstaff",
-      "ascensao":[42459,18262,27144,50042,45394,30726,34463,1276,34566,49874],
+      "ascensao":[49874,34463,45394,27144,18262,42459,50042,30726,1276,34566],
       "atr":{
         "Dex":105,
         "Int":86,
@@ -3135,7 +3187,7 @@
     }],
   "vencedor":{
     "arma":"quarterstaff",
-    "ascensao":[42459,27144,18262,49874,50042,34463,30726,45394,1276,34566],
+    "ascensao":[42459,1276,34463,49874,27144,18262,50042,30726,45394,34566],
     "atr":{
       "Dex":105,
       "Int":86,
@@ -3448,6 +3500,12 @@
         "nome":"Strength",
         "tipo":"Normal"
       },{
+        "alvo":50239,
+        "caminho":[43431,20779,50239],
+        "ganho":0.024522016014079,
+        "nome":"Mutewind Agility",
+        "tipo":"Notable"
+      },{
         "alvo":51850,
         "caminho":[51850],
         "ganho":0.13411019049089,
@@ -3494,12 +3552,6 @@
         "caminho":[3191,24736],
         "ganho":0.031703051621747,
         "nome":"Knight of Chitus",
-        "tipo":"Notable"
-      },{
-        "alvo":50239,
-        "caminho":[43431,20779,50239],
-        "ganho":0.024522016014079,
-        "nome":"Mutewind Agility",
         "tipo":"Notable"
       },{
         "alvo":18923,
@@ -3765,6 +3817,26 @@
           "id":42459,
           "nome":"Attack Speed"
         },{
+          "dano":0,
+          "defesa":-4.8,
+          "id":1276,
+          "nome":"Armour and Evasion"
+        },{
+          "abre":{
+            "dano":0,
+            "defesa":-17,
+            "pontos":[50042,18262]
+          },
+          "dano":0,
+          "defesa":0,
+          "id":34463,
+          "nome":"Passive Points"
+        },{
+          "dano":0,
+          "defesa":-9.2,
+          "id":49874,
+          "nome":"Karui Artefacts"
+        },{
           "abre":{
             "dano":-2.9,
             "defesa":-9.2,
@@ -3780,11 +3852,6 @@
           "id":18262,
           "nome":"Weapon Mastery: Consideration"
         },{
-          "dano":0,
-          "defesa":-9.2,
-          "id":49874,
-          "nome":"Karui Artefacts"
-        },{
           "abre":{
             "dano":0,
             "defesa":-17,
@@ -3794,16 +3861,6 @@
           "defesa":0,
           "id":50042,
           "nome":"Manifold Master"
-        },{
-          "abre":{
-            "dano":0,
-            "defesa":-17,
-            "pontos":[50042,18262]
-          },
-          "dano":0,
-          "defesa":0,
-          "id":34463,
-          "nome":"Passive Points"
         },{
           "abre":{
             "dano":-2.9,
@@ -3823,11 +3880,6 @@
           "dano":0,
           "defesa":-4.8,
           "id":45394,
-          "nome":"Armour and Evasion"
-        },{
-          "dano":0,
-          "defesa":-4.8,
-          "id":1276,
           "nome":"Armour and Evasion"
         },{
           "abre":{

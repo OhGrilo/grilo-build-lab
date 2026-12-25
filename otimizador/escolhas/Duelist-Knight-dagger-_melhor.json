@@ -348,6 +348,71 @@
       }],
     "vale":false
   },
+  "decisoes":[{
+      "estado":"avaliada",
+      "gema":"Dagger Stab",
+      "motivo":"campeã",
+      "nota":19.028370543187
+    },{
+      "estado":"avaliada",
+      "gema":"Viper's Bite",
+      "motivo":"nota menor que a da campeã",
+      "nota":19.022598296382
+    },{
+      "estado":"avaliada",
+      "gema":"Viper Strike",
+      "motivo":"nota menor que a da campeã",
+      "nota":18.990653458801
+    },{
+      "estado":"avaliada",
+      "gema":"Cobra Lash",
+      "motivo":"nota menor que a da campeã",
+      "nota":18.498190388344
+    },{
+      "estado":"avaliada",
+      "gema":"Dagger Stab",
+      "motivo":"nota menor que a da campeã",
+      "nota":18.410096894352,
+      "vida1":true
+    },{
+      "estado":"avaliada",
+      "gema":"Cobra Lash",
+      "motivo":"nota menor que a da campeã",
+      "nota":18.14530832988,
+      "vida1":true
+    },{
+      "estado":"pendente",
+      "gema":"Nightmare",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Shadow Assault",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Shadow Extraction",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Fire Trap",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Blade of Night",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Ethereal Knives",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Pestilent Volley",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    },{
+      "estado":"pendente",
+      "gema":"Null Trap",
+      "motivo":"só a triagem: a prévia vai até a 12ª"
+    }],
   "escolha":{
     "arma":"dagger",
     "gema":"*"
@@ -572,10 +637,10 @@
       "habilidades":[{
           "arma":"dagger",
           "dps":2540.0549639804,
-          "ehp":2881.8207181564,
+          "ehp":2943.9451898362,
           "gema":"Dagger Stab",
           "nivelGema":12,
-          "nota":12.885461668263,
+          "nota":12.928112402001,
           "suportes":["Brutality II","Chaos Attunement","Rapid Attacks II","Heightened Accuracy I","Close Combat I"],
           "tags":"Melee, Strike, AoE",
           "vida":1216
@@ -632,14 +697,14 @@
         }],
       "habilidades":[{
           "arma":"dagger",
-          "dps":6127.1842853105,
-          "ehp":7983.6021499109,
+          "dps":5736.6774317807,
+          "ehp":8565.3098313797,
           "gema":"Dagger Stab",
           "nivelGema":15,
-          "nota":15.265955868495,
+          "nota":15.340766255919,
           "suportes":["Brutality II","Heft","Close Combat II","Rapid Attacks II","Chaos Attunement"],
           "tags":"Melee, Strike, AoE",
-          "vida":1581
+          "vida":1571
         }],
       "itens":[{
           "base":"Parrying Dagger",
@@ -782,7 +847,7 @@
     }],
   "finais":[{
       "arma":"dagger",
-      "ascensao":[39210,60122,15395,55891,3731,14460,60949,7040],
+      "ascensao":[60949,14460,3731,55891,15395,60122,39210,7040],
       "atr":{
         "Dex":90,
         "Int":76,
@@ -1132,6 +1197,12 @@
           "nome":"Deflection",
           "tipo":"Normal"
         },{
+          "alvo":50239,
+          "caminho":[20779,50239],
+          "ganho":0.026434251843032,
+          "nome":"Mutewind Agility",
+          "tipo":"Notable"
+        },{
           "alvo":51850,
           "caminho":[51850],
           "ganho":0.1047673859957,
@@ -1238,12 +1309,6 @@
           "caminho":[43461,25990,25753],
           "ganho":0.028560391701878,
           "nome":"Blazing Arms",
-          "tipo":"Notable"
-        },{
-          "alvo":50239,
-          "caminho":[20779,50239],
-          "ganho":0.026434251843032,
-          "nome":"Mutewind Agility",
           "tipo":"Notable"
         },{
           "alvo":6596,
@@ -1418,28 +1483,23 @@
         "pontos":[{
             "abre":{
               "dano":0,
-              "defesa":-1.7,
-              "pontos":[60122,14460]
+              "defesa":0,
+              "pontos":[7040]
             },
             "dano":0,
             "defesa":0,
-            "id":39210,
-            "nome":"Honourbound"
-          },{
-            "abre":{
-              "dano":0,
-              "defesa":-1.7,
-              "pontos":[14460]
-            },
-            "dano":0,
-            "defesa":-1.7,
-            "id":60122,
-            "nome":"Armour and Evasion"
+            "id":60949,
+            "nome":"Glory Generation"
           },{
             "dano":0,
             "defesa":0,
-            "id":15395,
-            "nome":"Companion Damage"
+            "id":14460,
+            "nome":"Oathsworn"
+          },{
+            "dano":0,
+            "defesa":0,
+            "id":3731,
+            "nome":"Banner Duration"
           },{
             "abre":{
               "dano":0,
@@ -1453,23 +1513,28 @@
           },{
             "dano":0,
             "defesa":0,
-            "id":3731,
-            "nome":"Banner Duration"
-          },{
-            "dano":0,
-            "defesa":0,
-            "id":14460,
-            "nome":"Oathsworn"
+            "id":15395,
+            "nome":"Companion Damage"
           },{
             "abre":{
               "dano":0,
-              "defesa":0,
-              "pontos":[7040]
+              "defesa":-1.7,
+              "pontos":[14460]
+            },
+            "dano":0,
+            "defesa":-1.7,
+            "id":60122,
+            "nome":"Armour and Evasion"
+          },{
+            "abre":{
+              "dano":0,
+              "defesa":-1.7,
+              "pontos":[60122,14460]
             },
             "dano":0,
             "defesa":0,
-            "id":60949,
-            "nome":"Glory Generation"
+            "id":39210,
+            "nome":"Honourbound"
           },{
             "dano":0,
             "defesa":0,
@@ -1650,7 +1715,7 @@
       "vida1":false
     },{
       "arma":"dagger",
-      "ascensao":[60949,14460,60122,39210,15395,55891,7040,3731],
+      "ascensao":[3731,39210,60122,14460,60949,15395,55891,7040],
       "atr":{
         "Dex":90,
         "Int":86,
@@ -2041,7 +2106,7 @@
       "vida1":false
     },{
       "arma":"dagger",
-      "ascensao":[14460,3731,60949,60122,15395,39210,55891,7040],
+      "ascensao":[55891,39210,60122,60949,14460,3731,15395,7040],
       "atr":{
         "Dex":130,
         "Int":86,
@@ -2395,7 +2460,7 @@
       "vida1":false
     },{
       "arma":"dagger",
-      "ascensao":[14460,60122,3731,60949,39210,15395,55891,7040],
+      "ascensao":[14460,60949,3731,60122,39210,15395,55891,7040],
       "atr":{
         "Dex":91,
         "Int":87,
@@ -2743,7 +2808,7 @@
       "vida1":false
     },{
       "arma":"dagger",
-      "ascensao":[60949,7040,55891,39210,60122,3731,14460,15395],
+      "ascensao":[60949,14460,3731,60122,39210,55891,7040,15395],
       "atr":{
         "Dex":246,
         "Int":67,
@@ -3109,7 +3174,7 @@
       "vida1":true
     },{
       "arma":"dagger",
-      "ascensao":[60949,7040,15395,39210,55891,60122,3731,14460],
+      "ascensao":[60949,14460,3731,60122,55891,39210,15395,7040],
       "atr":{
         "Dex":221,
         "Int":90,
@@ -3564,13 +3629,6 @@
         "nome":"Chakra of Thought",
         "valor":0.15525484781175
       },{
-        "dano":14.7,
-        "defesa":0,
-        "id":6088,
-        "linhas":["50% chance to Poison on Hit against Enemies that are not Poisoned","30% increased Magnitude of Poison you inflict on targets that are not Poisoned"],
-        "nome":"First Sting",
-        "valor":0.13732700118308
-      },{
         "dano":11.1,
         "defesa":0,
         "id":53150,
@@ -3591,6 +3649,13 @@
         "linhas":["10% of Damage is taken from Mana before Life","+15 to Intelligence"],
         "nome":"Mental Perseverance",
         "valor":0.084286546272025
+      },{
+        "dano":8.6,
+        "defesa":0,
+        "id":27513,
+        "linhas":["Gain 8% of Damage as Extra Physical Damage","15% increased effect of Fully Broken Armour"],
+        "nome":"Material Solidification",
+        "valor":0.082044010618702
       }],
     "unicos":{
       "combo":[{
@@ -3998,7 +4063,7 @@
     }],
   "vencedor":{
     "arma":"dagger",
-    "ascensao":[39210,60122,15395,55891,3731,14460,60949,7040],
+    "ascensao":[60949,14460,3731,55891,15395,60122,39210,7040],
     "atr":{
       "Dex":90,
       "Int":76,
@@ -4348,6 +4413,12 @@
         "nome":"Deflection",
         "tipo":"Normal"
       },{
+        "alvo":50239,
+        "caminho":[20779,50239],
+        "ganho":0.026434251843032,
+        "nome":"Mutewind Agility",
+        "tipo":"Notable"
+      },{
         "alvo":51850,
         "caminho":[51850],
         "ganho":0.1047673859957,
@@ -4454,12 +4525,6 @@
         "caminho":[43461,25990,25753],
         "ganho":0.028560391701878,
         "nome":"Blazing Arms",
-        "tipo":"Notable"
-      },{
-        "alvo":50239,
-        "caminho":[20779,50239],
-        "ganho":0.026434251843032,
-        "nome":"Mutewind Agility",
         "tipo":"Notable"
       },{
         "alvo":6596,
@@ -4634,28 +4699,23 @@
       "pontos":[{
           "abre":{
             "dano":0,
-            "defesa":-1.7,
-            "pontos":[60122,14460]
+            "defesa":0,
+            "pontos":[7040]
           },
           "dano":0,
           "defesa":0,
-          "id":39210,
-          "nome":"Honourbound"
-        },{
-          "abre":{
-            "dano":0,
-            "defesa":-1.7,
-            "pontos":[14460]
-          },
-          "dano":0,
-          "defesa":-1.7,
-          "id":60122,
-          "nome":"Armour and Evasion"
+          "id":60949,
+          "nome":"Glory Generation"
         },{
           "dano":0,
           "defesa":0,
-          "id":15395,
-          "nome":"Companion Damage"
+          "id":14460,
+          "nome":"Oathsworn"
+        },{
+          "dano":0,
+          "defesa":0,
+          "id":3731,
+          "nome":"Banner Duration"
         },{
           "abre":{
             "dano":0,
@@ -4669,23 +4729,28 @@
         },{
           "dano":0,
           "defesa":0,
-          "id":3731,
-          "nome":"Banner Duration"
-        },{
-          "dano":0,
-          "defesa":0,
-          "id":14460,
-          "nome":"Oathsworn"
+          "id":15395,
+          "nome":"Companion Damage"
         },{
           "abre":{
             "dano":0,
-            "defesa":0,
-            "pontos":[7040]
+            "defesa":-1.7,
+            "pontos":[14460]
+          },
+          "dano":0,
+          "defesa":-1.7,
+          "id":60122,
+          "nome":"Armour and Evasion"
+        },{
+          "abre":{
+            "dano":0,
+            "defesa":-1.7,
+            "pontos":[60122,14460]
           },
           "dano":0,
           "defesa":0,
-          "id":60949,
-          "nome":"Glory Generation"
+          "id":39210,
+          "nome":"Honourbound"
         },{
           "dano":0,
           "defesa":0,
