@@ -2461,7 +2461,7 @@ local function porEscolha(classe, asc, arqA, saida, arma, gema, antes, completar
      local usa = false for _, f in ipairs(finais) do if not f.pacote and pk.precisa(f) then usa = true end end
      if not usa then log("pacote dispensado", pk.nome, "a build de base não usa") return end
    end
-   for _, x in ipairs(lista) do if x and not (completar and feitas[x.t.e.gema .. (pk and ("|" .. pk.chave) or "")]) then
+   for _, x in ipairs(lista) do if x and not (completar and not (pk and comRegra[pk.chave]) and feitas[x.t.e.gema .. (pk and ("|" .. pk.chave) or "")]) then -- com regra especial refaz sempre: a guardada foi escolhida pelo jeito antigo
     local cand, gasta = x.t.e, ciclo.exige(data.gems[x.t.e.id])
     if gasta then local c = {} for k, x in pairs(cand) do c[k] = x end c.proibe = { Hourglass = true } cand = c end
     PACOTE = pk
