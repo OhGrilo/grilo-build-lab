@@ -936,10 +936,10 @@
       h('ol', {},
         h('li', {}, h('b', {}, 'Farme com a build da campanha. '), `Pronta, ela faz ${par(m.farm)}. A partir daqui, não gaste mais na arma, nas gemas e nas joias dela: isso não vai para a build nova.`),
         K === 0 ? h('li', {}, h('b', {}, 'Já pode trocar. '), `Com peças raras comuns, a build nova faz ${par(m.nova)}.`)
-          : h('li', {}, h('b', {}, `Junte ${K === 1 ? 'a compra que libera' : `as ${K} compras que liberam`} a troca, nesta ordem:`), ja.length ? [h('p', {}, 'Compre e já use na build da campanha:'), h('ul', {}, ja.map(item))] : null, guarda.length ? [h('p', {}, 'Compre e guarde:'), h('ul', {}, guarda.map(item))] : null,
+          : h('li', {}, h('b', {}, `Junte ${K === 1 ? 'a compra que libera' : `as ${K} compras que liberam`} a troca:`), ja.length ? [h('p', {}, 'Compre e já use na build da campanha:'), h('ul', {}, ja.map(item))] : null, guarda.length ? [h('p', {}, 'Compre e guarde:'), h('ul', {}, guarda.map(item))] : null,
             h('p', {}, h('small', {}, soma > 0 ? `Reserva para os únicos desta lista: cerca de ${div(soma)}.${semPreco ? ` ${semPreco === 1 ? 'Outra peça não tem' : `Outras ${semPreco} peças não têm`} preço médio: veja no mercado.` : ''}` : 'Estas peças não têm preço médio: use a busca de cada uma, logo abaixo.'))),
         h('li', {}, h('b', {}, 'Separe o ouro. '), `São ${m.pontos.sai} pontos para devolver${m.pontos.voltam ? ` (${m.pontos.voltam} deles você pega de novo, porque o caminho muda)` : ''}. O custo por ponto sobe com o nível e aparece no NPC. O app não tem essa tabela, então não calcula o total.`),
-        h('li', {}, h('b', {}, 'Na cidade, devolva os pontos da ponta para dentro '), 'e pegue os novos na ordem da árvore desta aba.'),
+        h('li', {}, h('b', {}, 'Na cidade, devolva os pontos da ponta para dentro '), `e pegue os novos${m.pontos.ordem.length ? ' nesta ordem, com os pequenos do caminho' : ''}: `, m.pontos.ordem.length ? h('small', {}, m.pontos.ordem.join(', ') + '.') : 'os da lista acima.'),
         h('li', {}, h('b', {}, 'Acerte os pontos de atributo, '), `depois vista as peças nesta ordem: ${m.vestir.join(', ')}. As gemas entram por último. Onde você ainda não tem a peça de topo, use uma rara comum.`),
         h('li', {}, h('b', {}, 'Confira antes de sair: '), `${par(m.fim)}. Se der muito menos, alguma peça está desligada por falta de atributo.`)),
       antes ? h('p', {}, etiqueta('info', 'Dá para trocar antes'), ` Já com ${antes.nome}, a build nova rende mais no equilíbrio: ${par(antes.nova)}, contra ${par(antes.farm)}. Mas ainda perde defesa.`) : null,
@@ -1408,11 +1408,11 @@
       return r;
     };
     const pedir = async extra => {
-      const vez = ++eu.vez; guardar(); saida.replaceChildren(h('p', {}, 'Começando…'));
+      const vez = ++eu.vez, busca = pedido(); guardar(); saida.replaceChildren(h('p', {}, 'Começando…'));
       try {
         const r = await esperar(await falar('/api/ofertas', { ...pedido(), aceitou: aceitou(), ...extra }), vez); if (!r) return;
         if (r.estado === 'erro') { saida.replaceChildren(h('p', {}, etiqueta('erro', 'Não deu certo'), ' ', r.erro), h('button', { onclick: () => pedir(extra) }, 'Tentar de novo')); return; }
-        eu.r = r; mostrar();
+        eu.r = r; eu.busca = r.manual ? null : busca; mostrar();
       } catch (e) { if (vez === eu.vez) naoDeu(e instanceof TypeError ? 'Não consegui falar com o programa de cálculo.' : e.message); }
     };
     // Mudou só um limite: refaz a escolha com o que já foi medido, sem consultar o mercado.
@@ -1469,8 +1469,8 @@
       h('details', {}, h('summary', {}, 'Ver as duas peças'), p.pecas.map(x => [...pecaDe(x), linhasItem(x), abrir(x)])));
     const dobra = (t, l, f, explica) => l.length ? h('details', {}, h('summary', {}, `${t} (${l.length})`), explica ? h('p', {}, h('small', {}, explica)) : null, l.map(f)) : null;
     function mostrar() {
-      const r = eu.r; if (!r || r.estado !== 'pronto') return; const c = r.cobertura, tem = ['economica', 'intermediaria', 'maximo'].filter(f => r.cartoes[f]), nota = eu.nota; eu.nota = null;
-      saida.replaceChildren(...[nota ? h('p', {}, etiqueta('aviso', 'Mudou'), ' ', nota) : null, r.falhaConta ? h('p', {}, etiqueta('aviso', 'Parcial'), ' Parte dos anúncios não pôde ser medida e ficou de fora.') : null,
+      const r = eu.r; if (!r || r.estado !== 'pronto') return; const c = r.cobertura, tem = ['economica', 'intermediaria', 'maximo'].filter(f => r.cartoes[f]), nota = eu.nota, falta = [...new Set(Ofertas.semProcurar(eu.busca, pedido()).map(s => s === 'outras' ? 'as outras posições' : s === 'raros' ? 'os itens raros' : slotPt(s)))]; eu.nota = null;
+      saida.replaceChildren(...[nota ? h('p', {}, etiqueta('aviso', 'Mudou'), ' ', nota) : null, falta.length ? h('p', {}, etiqueta('aviso', 'Falta procurar'), ` Esta escolha usa a busca anterior, que não olhou: ${juntar(falta)}. Clique em "Achar as três melhores compras" para incluir.`) : null, r.falhaConta ? h('p', {}, etiqueta('aviso', 'Parcial'), ' Parte dos anúncios não pôde ser medida e ficou de fora.') : null,
         r.nenhuma ? h('p', {}, etiqueta('ok', 'Fique com o que você tem'), ' Nenhuma oferta avaliada melhora a sua build sem quebrar alguma coisa.') : null,
         r.avisos.map(t => h('p', {}, etiqueta('info', 'Atenção'), ' ', t)), h('div', { class: 'ofertas3' }, tem.map(f => cartao(f, r.cartoes[f]))),
         r.nenhuma ? null : Object.entries(r.lacunas).map(([f, t]) => h('p', {}, h('b', {}, FAIXAS[f] + ': '), t)), r.proxima ? h('div', {}, h('p', {}, h('b', {}, 'Próxima compra, em outra posição: '), h('small', {}, 'medida sozinha, com a build de hoje. Depois de comprar a primeira, calcule de novo.')), curta(r.proxima)) : null,
@@ -1706,7 +1706,7 @@
     const tira = nomesNo(new Set([...A0].filter(x => !A1.has(x)))), pega = nomesNo(new Set([...A1].filter(x => !A0.has(x))));
     return h('section', { class: 'painel' }, h('h2', {}, 'O que rende mais: um caminho só ou tudo junto?'),
       h('p', {}, h('b', {}, c.melhor === 'hoje' ? 'Ficar como está. ' : `${m.nome}. `), c.melhor === 'hoje' ? 'Nenhum caminho que o app calculou melhora o personagem.' : c.melhor === 'tudo' ? 'Fazer as três coisas rende mais do que qualquer uma sozinha.' : 'Aqui, somar as outras mudanças não compensa: elas atrapalham o que este caminho ganha.'),
-      h('table', { class: 'tabela' }, h('thead', {}, h('tr', {}, ['Caminho', 'Dano/s', 'Vida efetiva', 'Situação'].map(t => h('th', {}, t)))), h('tbody', {}, c.lista.map(x => h('tr', x.id === c.melhor ? { class: 'melhor' } : {}, h('td', {}, x.nome), h('td', {}, x.falhou ? '' : `${milhar(x.dps)}${x.id === 'hoje' ? '' : ` (${p(x.dano)})`}`), h('td', {}, x.falhou ? '' : `${milhar(x.ehp)}${x.id === 'hoje' ? '' : ` (${p(x.defesa)})`}`), h('td', {}, x.id === c.melhor ? 'recomendado' : x.motivo || (x.id === 'hoje' ? 'referência' : 'melhora, mas menos')))))),
+      h('div', { class: 'rola' }, h('table', { class: 'tabela' }, h('thead', {}, h('tr', {}, ['Caminho', 'Dano/s', 'Vida efetiva', 'Situação'].map(t => h('th', {}, t)))), h('tbody', {}, c.lista.map(x => h('tr', x.id === c.melhor ? { class: 'melhor' } : {}, h('td', {}, x.nome), h('td', {}, x.falhou ? '' : `${milhar(x.dps)}${x.id === 'hoje' ? '' : ` (${p(x.dano)})`}`), h('td', {}, x.falhou ? '' : `${milhar(x.ehp)}${x.id === 'hoje' ? '' : ` (${p(x.defesa)})`}`), h('td', {}, x.id === c.melhor ? 'recomendado' : x.motivo || (x.id === 'hoje' ? 'referência' : 'melhora, mas menos'))))))),
       sai.length || entra.length ? h('p', {}, h('b', {}, 'Só gemas: '), `sai ${juntar(sai) || 'nada'}; entra ${juntar(entra) || 'nada'}.`) : null, tira.length || pega.length ? h('p', {}, h('b', {}, 'Só árvore: '), `sai ${juntar(tira) || 'só pontos pequenos'}; entra ${juntar(pega) || 'só pontos pequenos'}.`) : null,
       c.parcial ? h('p', {}, etiqueta('aviso', 'Atenção'), ' Um dos caminhos não terminou. A escolha vale só entre os que aparecem com número.') : null);
   }

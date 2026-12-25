@@ -448,7 +448,33 @@
     "pontos": {
      "sai": 114,
      "entra": 114,
-     "voltam": 60
+     "voltam": 60,
+     "ordem": [
+      "Pure Energy",
+      "Blackflame Covenant",
+      "Draiocht Cleansing",
+      "Mind Over Matter",
+      "Heavy Buffer",
+      "Sacrificial Blood",
+      "Patient Barrier",
+      "Sudden Escalation",
+      "Melding",
+      "Enhanced Barrier",
+      "Void",
+      "Critical Overload",
+      "All Natural",
+      "Practiced Signs",
+      "Potent Incantation",
+      "Immolation",
+      "Dampening Shield",
+      "Barrier of Venarius",
+      "Insightfulness",
+      "Illuminated Crown",
+      "Desensitisation",
+      "Intense Flames",
+      "Whispers of Doom",
+      "Beidat's Hand"
+     ]
     },
     "vestir": [
      "Amuleto",
@@ -6871,7 +6897,11 @@
     "pontos": {
      "sai": 9,
      "entra": 9,
-     "voltam": 0
+     "voltam": 0,
+     "ordem": [
+      "Slow Burn",
+      "Direct Approach"
+     ]
     },
     "vestir": [
      "Amuleto",
@@ -10214,7 +10244,11 @@
     "pontos": {
      "sai": 9,
      "entra": 9,
-     "voltam": 0
+     "voltam": 0,
+     "ordem": [
+      "Slow Burn",
+      "Direct Approach"
+     ]
     },
     "vestir": [
      "Amuleto",
@@ -13611,7 +13645,25 @@
     "pontos": {
      "sai": 109,
      "entra": 109,
-     "voltam": 18
+     "voltam": 18,
+     "ordem": [
+      "Step Like Mist",
+      "Mindful Awareness",
+      "Spectral Ward",
+      "First Principle of the Hollow",
+      "Exposed to the Inferno",
+      "Flow Like Water",
+      "Crashing Wave",
+      "Careful Consideration",
+      "Exploit",
+      "Wasting",
+      "Patient Barrier",
+      "Blackflame Covenant",
+      "Void",
+      "Sudden Escalation",
+      "Potent Incantation",
+      "Chaos Inoculation"
+     ]
     },
     "vestir": [
      "Amuleto",
@@ -16982,7 +17034,28 @@
     "pontos": {
      "sai": 113,
      "entra": 113,
-     "voltam": 12
+     "voltam": 12,
+     "ordem": [
+      "Step Like Mist",
+      "Mindful Awareness",
+      "Crashing Wave",
+      "Blackflame Covenant",
+      "Mind Over Matter",
+      "Spiral into Insanity",
+      "Spectral Ward",
+      "Beastial Skin",
+      "Sacrificial Blood",
+      "Void",
+      "Sudden Escalation",
+      "Enhanced Reflexes",
+      "First Principle of the Hollow",
+      "Inner Faith",
+      "Flow Like Water",
+      "Shimmering",
+      "First Teachings of the Keeper",
+      "Event Horizon",
+      "Whispers of Doom"
+     ]
     },
     "vestir": [
      "Amuleto",
@@ -20479,7 +20552,28 @@
     "pontos": {
      "sai": 110,
      "entra": 110,
-     "voltam": 0
+     "voltam": 0,
+     "ordem": [
+      "Spectral Ward",
+      "Vile Wounds",
+      "First Principle of the Hollow",
+      "Crashing Wave",
+      "Flow Like Water",
+      "Mindful Awareness",
+      "Step Like Mist",
+      "Subterfuge Mask",
+      "High Alert",
+      "Patient Barrier",
+      "Blackflame Covenant",
+      "Spiral into Insanity",
+      "Mind Over Matter",
+      "Void",
+      "Pure Chaos",
+      "Sudden Escalation",
+      "First Teachings of the Keeper",
+      "Heavy Buffer",
+      "Chaos Inoculation"
+     ]
     },
     "vestir": [
      "Amuleto",
@@ -24139,7 +24233,27 @@
     "pontos": {
      "sai": 110,
      "entra": 110,
-     "voltam": 0
+     "voltam": 0,
+     "ordem": [
+      "Spectral Ward",
+      "Vile Wounds",
+      "First Principle of the Hollow",
+      "Crashing Wave",
+      "Flow Like Water",
+      "Mindful Awareness",
+      "Step Like Mist",
+      "Subterfuge Mask",
+      "High Alert",
+      "Patient Barrier",
+      "Blackflame Covenant",
+      "Mind Over Matter",
+      "First Teachings of the Keeper",
+      "Void",
+      "Pure Chaos",
+      "Sudden Escalation",
+      "Heavy Buffer",
+      "Chaos Inoculation"
+     ]
     },
     "vestir": [
      "Amuleto",
@@ -27663,7 +27777,15 @@
     "pontos": {
      "sai": 47,
      "entra": 47,
-     "voltam": 0
+     "voltam": 0,
+     "ordem": [
+      "Draiocht Cleansing",
+      "Shadewalk",
+      "Patient Barrier",
+      "All Natural",
+      "Melding",
+      "Spiral into Insanity"
+     ]
     },
     "vestir": [
      "Amuleto",
@@ -30996,7 +31118,31 @@
     "pontos": {
      "sai": 113,
      "entra": 113,
-     "voltam": 56
+     "voltam": 56,
+     "ordem": [
+      "Shadewalk",
+      "Melding",
+      "Mindful Awareness",
+      "Shimmering",
+      "Insightfulness",
+      "Sudden Escalation",
+      "Spectral Ward",
+      "First Principle of the Hollow",
+      "Beastial Skin",
+      "Blackflame Covenant",
+      "Enhanced Reflexes",
+      "Event Horizon",
+      "Void",
+      "First Teachings of the Keeper",
+      "Critical Overload",
+      "Practiced Signs",
+      "Spaghettification",
+      "Distant Dreamer",
+      "Pure Chaos",
+      "Nimble Hands",
+      "Raw Power",
+      "Lingering Horror"
+     ]
     },
     "vestir": [
      "Amuleto",
@@ -34434,7 +34580,29 @@
     "pontos": {
      "sai": 107,
      "entra": 107,
-     "voltam": 0
+     "voltam": 0,
+     "ordem": [
+      "Blackflame Covenant",
+      "Sudden Escalation",
+      "Mind Over Matter",
+      "Sacrificial Blood",
+      "Void",
+      "Ruinic Helm",
+      "Spiral into Depression",
+      "Spiral into Insanity",
+      "Barrier of Venarius",
+      "Spiral into Mania",
+      "Critical Overload",
+      "Devoted Protector",
+      "Voll's Protection",
+      "Bhatair's Storm",
+      "Dominus' Providence",
+      "Exploit the Elements",
+      "Direct Approach",
+      "Immolation",
+      "Whispers of Doom",
+      "Stone Skin"
+     ]
     },
     "vestir": [
      "Amuleto",
@@ -37769,7 +37937,32 @@
     "pontos": {
      "sai": 115,
      "entra": 115,
-     "voltam": 3
+     "voltam": 3,
+     "ordem": [
+      "Sudden Escalation",
+      "Blackflame Covenant",
+      "Mind Over Matter",
+      "Sacrificial Blood",
+      "Void",
+      "Spiral into Depression",
+      "Devoted Protector",
+      "Heavy Buffer",
+      "Enhanced Barrier",
+      "Spiral into Insanity",
+      "Brutal",
+      "Sturdy Metal",
+      "Relentless",
+      "Critical Overload",
+      "Barrier of Venarius",
+      "Ruinic Helm",
+      "Voll's Protection",
+      "All Natural",
+      "Bhatair's Storm",
+      "Dominus' Providence",
+      "Spiral into Mania",
+      "Whispers of Doom",
+      "Jade Heritage"
+     ]
     },
     "vestir": [
      "Amuleto",
@@ -41186,7 +41379,29 @@
     "pontos": {
      "sai": 105,
      "entra": 105,
-     "voltam": 0
+     "voltam": 0,
+     "ordem": [
+      "Sudden Escalation",
+      "Blackflame Covenant",
+      "Mind Over Matter",
+      "Sacrificial Blood",
+      "Void",
+      "Ruinic Helm",
+      "Spiral into Depression",
+      "Devoted Protector",
+      "Spiral into Insanity",
+      "Enhanced Barrier",
+      "Critical Overload",
+      "Practiced Signs",
+      "Barrier of Venarius",
+      "Heavy Buffer",
+      "Voll's Protection",
+      "Spiral into Mania",
+      "Draiocht Cleansing",
+      "Exploit the Elements",
+      "Whispers of Doom",
+      "Molten Symbol"
+     ]
     },
     "vestir": [
      "Amuleto",
@@ -47743,7 +47958,18 @@
     "pontos": {
      "sai": 43,
      "entra": 43,
-     "voltam": 7
+     "voltam": 7,
+     "ordem": [
+      "Volcanic Skin",
+      "Dampening Shield",
+      "Slow Burn",
+      "Sacrificial Blood",
+      "Mind Over Matter",
+      "Direct Approach",
+      "Spiral into Insanity",
+      "Spiral into Mania",
+      "Exploit the Elements"
+     ]
     },
     "vestir": [
      "Amuleto",
@@ -53813,7 +54039,32 @@
     "pontos": {
      "sai": 116,
      "entra": 116,
-     "voltam": 30
+     "voltam": 30,
+     "ordem": [
+      "Blur",
+      "Afterimage",
+      "Strong Chin",
+      "Careful Consideration",
+      "Enduring Deflection",
+      "Exploit",
+      "Exposed to the Inferno",
+      "Wasting",
+      "Incendiary",
+      "Smoke Inhalation",
+      "Inspiring Ally",
+      "Trained Deflection",
+      "The Wild Cat",
+      "Insulated Treads",
+      "Brinerot Ferocity",
+      "Redblade Discipline",
+      "Saqawal's Talon",
+      "Saqawal's Hide",
+      "Alchemical Oil",
+      "Tolerant Equipment",
+      "Catlike Agility",
+      "Fast Acting Toxins",
+      "Elemental Surge"
+     ]
     },
     "vestir": [
      "Amuleto",
@@ -57298,7 +57549,31 @@
     "pontos": {
      "sai": 109,
      "entra": 109,
-     "voltam": 8
+     "voltam": 8,
+     "ordem": [
+      "Step Like Mist",
+      "Mindful Awareness",
+      "Spectral Ward",
+      "First Principle of the Hollow",
+      "Beastial Skin",
+      "Inspiring Ally",
+      "Flow Like Water",
+      "Crashing Wave",
+      "Spell Haste",
+      "Subterfuge Mask",
+      "First Teachings of the Keeper",
+      "Harness the Elements",
+      "High Alert",
+      "Sweeping Flame",
+      "Nature's Bite",
+      "Shimmering",
+      "Honed Blade",
+      "Patient Barrier",
+      "Turn the Clock Forward",
+      "Turn the Clock Back",
+      "Enhanced Reflexes",
+      "Chaos Inoculation"
+     ]
     },
     "vestir": [
      "Amuleto",
@@ -60695,7 +60970,26 @@
     "pontos": {
      "sai": 109,
      "entra": 109,
-     "voltam": 7
+     "voltam": 7,
+     "ordem": [
+      "Step Like Mist",
+      "Mindful Awareness",
+      "Spectral Ward",
+      "Patient Barrier",
+      "Mind Over Matter",
+      "Blackflame Covenant",
+      "Flow Like Water",
+      "Crashing Wave",
+      "Enhanced Barrier",
+      "Pure Chaos",
+      "Void",
+      "Burnout",
+      "Sudden Escalation",
+      "Event Horizon",
+      "Spaghettification",
+      "Heavy Buffer",
+      "Chaos Inoculation"
+     ]
     },
     "vestir": [
      "Amuleto",
@@ -64083,7 +64377,33 @@
     "pontos": {
      "sai": 112,
      "entra": 112,
-     "voltam": 41
+     "voltam": 41,
+     "ordem": [
+      "Battle-hardened",
+      "Defiance",
+      "Strong Chin",
+      "Brinerot Ferocity",
+      "Redblade Discipline",
+      "Mutewind Agility",
+      "Path of the Renegade",
+      "Knight of Tarcus",
+      "Knight of Izaro",
+      "Backup Plan",
+      "Incendiary",
+      "Smoke Inhalation",
+      "Exposed to the Inferno",
+      "Deterioration",
+      "Exploit",
+      "Wasting",
+      "Blazing Arms",
+      "Stopping Power",
+      "Afterimage",
+      "Tolerant Equipment",
+      "Knight of Chitus",
+      "Alchemical Oil",
+      "Fast Acting Toxins",
+      "Searing Heat"
+     ]
     },
     "vestir": [
      "Amuleto",
@@ -67209,7 +67529,25 @@
     "pontos": {
      "sai": 113,
      "entra": 113,
-     "voltam": 0
+     "voltam": 0,
+     "ordem": [
+      "Spectral Ward",
+      "First Principle of the Hollow",
+      "Subterfuge Mask",
+      "Patient Barrier",
+      "Sudden Escalation",
+      "Blackflame Covenant",
+      "Mind Over Matter",
+      "Vile Wounds",
+      "Void",
+      "Heavy Buffer",
+      "Pure Chaos",
+      "Immolation",
+      "Crashing Wave",
+      "Flow Like Water",
+      "Mindful Awareness",
+      "Chaos Inoculation"
+     ]
     },
     "vestir": [
      "Amuleto",
@@ -76185,7 +76523,29 @@
     "pontos": {
      "sai": 113,
      "entra": 113,
-     "voltam": 37
+     "voltam": 37,
+     "ordem": [
+      "Step Like Mist",
+      "Melding",
+      "Mindful Awareness",
+      "Crashing Wave",
+      "Flow Like Water",
+      "Spectral Ward",
+      "First Principle of the Hollow",
+      "Exploit",
+      "Careful Consideration",
+      "Spell Haste",
+      "Wasting",
+      "Blackflame Covenant",
+      "First Teachings of the Keeper",
+      "Critical Overload",
+      "Sudden Escalation",
+      "Shimmering",
+      "Void",
+      "Practiced Signs",
+      "Fast Acting Toxins",
+      "Potent Incantation"
+     ]
     },
     "vestir": [
      "Amuleto",
@@ -79594,7 +79954,29 @@
     "pontos": {
      "sai": 115,
      "entra": 115,
-     "voltam": 19
+     "voltam": 19,
+     "ordem": [
+      "Pure Energy",
+      "Flow Like Water",
+      "Mindful Awareness",
+      "Crashing Wave",
+      "Melding",
+      "Sudden Escalation",
+      "Enhanced Barrier",
+      "Mind Over Matter",
+      "Heavy Buffer",
+      "Sacrificial Blood",
+      "All Natural",
+      "Shimmering",
+      "Patient Barrier",
+      "Critical Overload",
+      "Potent Incantation",
+      "Direct Approach",
+      "Spiral into Insanity",
+      "Step Like Mist",
+      "Ossification",
+      "Whispers of Doom"
+     ]
     },
     "vestir": [
      "Amuleto",
@@ -85734,7 +86116,31 @@
     "pontos": {
      "sai": 113,
      "entra": 113,
-     "voltam": 48
+     "voltam": 48,
+     "ordem": [
+      "Raw Power",
+      "Sudden Escalation",
+      "Patient Barrier",
+      "Bastion of the Forest",
+      "Ruinic Helm",
+      "Mind Over Matter",
+      "Sacrificial Blood",
+      "All Natural",
+      "Heavy Buffer",
+      "Spiral into Depression",
+      "Ancient Aegis",
+      "Natural Essence",
+      "Total Incineration",
+      "Immolation",
+      "Enhanced Barrier",
+      "Critical Overload",
+      "Arcane Nature",
+      "Cirel of Tarth's Light",
+      "Volcanic Skin",
+      "Cremation",
+      "Practiced Signs",
+      "Whispers of Doom"
+     ]
     },
     "vestir": [
      "Amuleto",

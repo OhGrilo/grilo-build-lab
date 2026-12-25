@@ -43,6 +43,18 @@
     return out;
   }
 
+  // A tela fala "Joia"; o personagem tem "Jewel 63132". Os dois são o mesmo lugar, para travar e para procurar.
+  const incluiLugar = (l, s) => lista(l).some(p => p === s || p === 'Joia' && /^Jewel/.test(s) || s === 'Joia' && /^Jewel/.test(p));
+
+  // A escolha é refeita na hora com o que já foi medido. Quando o pedido novo abre uma porta que a busca não olhou, devolve o que ficou sem procurar.
+  function semProcurar(busca, agora) {
+    if (!busca) return []; const b = lista(busca.posicoes), n = lista(agora.posicoes), t = [];
+    if (b.length && !n.length) t.push('outras'); else if (b.length) t.push(...n.filter(s => !incluiLugar(b, s)));
+    t.push(...lista(busca.travados).filter(s => !incluiLugar(agora.travados, s) && (!n.length || incluiLugar(n, s))));
+    if (busca.soUnicos && !agora.soUnicos) t.push('raros');
+    return [...new Set(t)];
+  }
+
   // ---------- uma peça numa posição ----------
   // hoje: números de hoje; e: fatos da troca; item: ficha; c: { nivel, falta0, objetivo, minimos, perdaVida, ganhoMinimo, build, travados }
   // Classes: equipar (entra hoje, sozinha), guardar (falta algo antes), testar (há efeito que a conta não prova), fora (não serve ou não melhora).
@@ -54,7 +66,7 @@
     const mov = razao((n.det || {}).movimento || 1, (hoje.det || {}).movimento || 1) || 1, area = hoje.area > 0 && n.area > 0 ? n.area / hoje.area : 1;
     const ganho = 100 * (obj.nota(rd === null ? 1 : rd, rv === null ? 1 : rv, mov, area) - 1);
     const r = { slot: e.slot, dps, ehp, dano: pct(rd), vida: pct(rv), ganho, difDano: dps - hoje.dps, difVida: ehp - hoje.ehp, motivos, depende, duvidas, riscos, res: {}, atributos: {}, numeros: n, antes: e.antes };
-    if (lista(c.travados).includes(e.slot)) motivos.push('Você travou esta posição.');
+    if (incluiLugar(c.travados, e.slot)) motivos.push('Você travou esta posição.');
     // o que falta para vestir
     if (item.nivel > c.nivel) depende.push({ tipo: 'nivel', texto: `Pede nível ${item.nivel}, e você está no ${c.nivel}.` });
     const semAtr = {};
@@ -225,7 +237,7 @@
   // cand: saída de "candidatos". Devolve as consultas em ordem de importância: { slot, raridade, faixa, nome, consulta, ordem }
   function consultas(cand, o) {
     const B = o.orcamento > 0 ? o.orcamento : null, pct = o.pct > 0 ? o.pct : PADRAO.pct, trav = lista(o.travados), nivel = cand.nivel;
-    const quer = s => !trav.includes(s) && (!lista(o.posicoes).length || o.posicoes.includes(s) || s === 'Joia' && o.posicoes.some(p => /^Jewel/.test(p)));
+    const quer = s => !incluiLugar(trav, s) && (!lista(o.posicoes).length || incluiLugar(o.posicoes, s));
     const base = teto => ({ status: { option: 'securable' }, stats: [{ type: 'and', filters: [] }], filters: { ...(teto ? { trade_filters: { filters: { price: tetoFiltro(teto, o.cambio) } } } : {}), req_filters: { filters: { lvl: { max: nivel } } }, misc_filters: { filters: { identified: { option: 'true' } } } } });
     const vistos = new Set(), raras = [];
     if (!o.soUnicos) for (const p of cand.posicoes) {
@@ -283,6 +295,6 @@
     const l = Object.values(t), s = k => l.reduce((n, x) => n + x[k], 0);
     return { linhas: l, achados: s('achados'), lidos: s('lidos'), simulados: s('simulados'), validos: s('validos'), pendentes: s('pendentes'), falhas: s('falhas'), parcial: s('pendentes') + s('falhas') > 0 || s('achados') > s('lidos'), semUnicos: feitas.some(q => q.raridade === 'unica') && feitas.filter(q => q.raridade === 'unica').every(q => q.estado === 'falhou') };
   }
-  const api = { PADRAO, OBJETIVOS, NOMES, emDivine, emChaos, percentil, elosPerdidos, avaliar, avaliarAnuncio, escolher, paresPara, ajudaPara, avaliarPar, consultas, cobertura };
+  const api = { PADRAO, OBJETIVOS, NOMES, emDivine, emChaos, percentil, elosPerdidos, avaliar, avaliarAnuncio, escolher, paresPara, ajudaPara, avaliarPar, consultas, cobertura, semProcurar };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else raiz.Ofertas = api;
 })(typeof window !== 'undefined' ? window : globalThis);

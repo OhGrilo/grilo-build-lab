@@ -62,6 +62,15 @@ Conferido em 22 de dezembro de 2026, relendo as mensagens desde 18 de dezembro. 
 - Os 18 conjuntos de testes passaram no resultado novo. Eles acharam três defeitos no guia (ponto grátis, caminho da Ritualist e alternativa inválida), já corrigidos.
 - Resultados postos no app e publicados na 0.3.3, por ordem do dono (24/12).
 
+## Mercado e migração (25/12/2026, pronto na branch, não publicado)
+
+- Relatório completo: `docs/relatorio-mercado-e-migracao.md`.
+- Três compras reais no "Melhorar", raros e únicos juntos. Testado com mercado simulado; falta o clique de verdade.
+- Peça que quebra a build vai para "Comprar e guardar" ou "A testar". Testes: `testar-ofertas.js` e `testar-ofertas-mercado.mjs`.
+- "Melhorar" compara cinco caminhos e pode mandar ficar como está. Teste: `testar-combinar.js`.
+- Rota da campanha ao endgame nas 21 ascensões que trocam de build. Teste: `testar-migracao.js`.
+- Falta autorização para refazer as 24 buscas que descartaram uma build mais forte.
+
 ## O que não dá para prometer
 
 - O Path of Building não calcula Squire e Impale. Nesses casos o app tem que avisar, não inventar número.
@@ -72,5 +81,5 @@ Conferido em 22 de dezembro de 2026, relendo as mensagens desde 18 de dezembro. 
 ## Ordem que falta
 
 1. Conferir no jogo o filtro de drops e a janelinha do Ctrl+C (publicados na 0.3.4).
-2. Juntar as correções da branch (pontos trancados e build descartada) e recalcular o endgame, quando o dono mandar.
+2. Fazer a primeira busca real das três compras. Depois, refazer as 24 buscas e publicar, quando o dono mandar.
 3. Depois, itens 11 e 12.

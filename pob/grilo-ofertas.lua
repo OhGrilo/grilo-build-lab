@@ -215,6 +215,15 @@ local function cabe(it, s)
   return ok and sim and not (s == "Weapon 2" and not O.original[s]) and not (s:find("^Weapon") and not O.original[s])
 end
 
+-- O personagem está como antes? Se uma medição parou no meio, veste tudo de novo e refaz a árvore. Devolve false só se nem assim voltou.
+local function igual() local ok, o = pcall(calcular, nil) return ok and math.abs(dps(o) - dps(O.o0)) < 0.01 * max(1, dps(O.o0)) and math.abs(ehp(o) - ehp(O.o0)) < 0.01 * max(1, ehp(O.o0)) end
+local function repor(quem)
+  if igual() then return true end
+  local o = calcular(nil) io.stderr:write("não voltou depois de " .. tostring(quem) .. ": " .. floor(dps(o)) .. "/" .. floor(ehp(o)) .. "\n")
+  vazias = {}
+  pcall(function() build.spec:RestoreUndoState(O.arvore) for s, it in pairs(O.original) do trocarDeVerdade(s, it) end build.spec:RestoreUndoState(O.arvore) build.spec:BuildAllDependsAndPaths() X.reconstruir() seguirPrincipal(O.principal, O.parte) end)
+  return igual()
+end
 -- pedido = { itens = { { topo, linhas, corrompido, slot ou nil } }, pares = { { i, j } } ou nil }
 function O.simular(pedido)
   fotografar()
@@ -234,6 +243,7 @@ function O.simular(pedido)
         if ok then r.espacos[#r.espacos + 1] = m else r.falhou = true io.stderr:write("oferta " .. i .. " " .. s .. ": " .. tostring(m) .. "\n") end
       end end
       if #r.espacos == 0 and not pedido.soPares then r.erro = r.falhou and "conta" or "espaco" end
+      if not repor(a.topo:match("\n([^\n]+)") .. " " .. tostring(a.slot)) then r.erro = "conta" end
       out[i] = r
     end
   end
@@ -267,6 +277,7 @@ function O.simular(pedido)
       trocarDeVerdade(p.slotA, O.original[p.slotA]) trocarDeVerdade(p.slotB, O.original[p.slotB])
       return t
     end)
+    if not repor("par " .. k) then ok = false r = "não voltou" end
     pares[k] = ok and r or { erro = true, a = p.a, b = p.b }
     if not ok then io.stderr:write("par " .. k .. ": " .. tostring(r) .. "\n") end
   end

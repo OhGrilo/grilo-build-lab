@@ -71,7 +71,23 @@ node testes/testar-coadjuvante.js
 node testes/testar-ordem-troca.js
 node testes/testar-travas.js
 node testes/testar-melhorar.js
+node testes/testar-mercado.mjs
+node testes/testar-ofertas.js
+node testes/testar-ofertas-mercado.mjs a
+node testes/testar-ofertas-mercado.mjs b
+node testes/testar-combinar.js
+node testes/testar-migracao.js
 ```
+
+Antes de cada versão, rode também "Melhorar" com personagens reais de pelo menos três classes. Dois defeitos só apareceram assim.
+
+### Três compras, cinco caminhos e troca de build
+
+- **Três compras:** `pob/grilo-ofertas.lua` mede, `motor/ofertas.js` decide (sem rede, testável), `scripts/ofertas.mjs` busca e guarda, `blocoOfertas` em `app/app.js` mostra. A tela diz "Joia" e o motor usa "Jewel N": compare sempre com `incluiLugar`.
+- **Mercado em teste:** use `testes/mercado-falso.mjs`. Nunca teste no mercado oficial por conta própria: só o clique do jogador consulta.
+- **Cinco caminhos:** `motor/combinar.js` compara ficar como está, itens, gemas, árvore e tudo junto. Não recomenda caminho que só perde.
+- **Troca de build:** `node otimizador/migrar.js` (cerca de 70 segundos) grava `otimizador/migracao/`. Rode depois de mudar o endgame ou a build da campanha e gere os guias de novo.
+- **Endgame antigo em motor novo:** só abre pela lista de `otimizador/compativel.json` e se passar em `otimizador/ordem.js`.
 
 O esperado é zero falhas, com 345 builds conferidas no segundo.
 

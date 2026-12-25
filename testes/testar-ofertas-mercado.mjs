@@ -52,7 +52,7 @@ try {
   const [, r0] = S.ver(r.id, D(0)); teste('zero: vira meta, sem inventar que dá para pagar', r0.origem === 'zero' && Object.values(r0.cartoes).every(x => x.foraDoOrcamento) && r0.avisos.some(x => /metas/.test(x)));
   const [, rn] = S.ver(r.id, { orcamento: null }); teste('sem dinheiro informado: tetos vêm da amostra', rn.origem === 'amostra' && rn.tetos.economica < rn.tetos.intermediaria && rn.avisos.some(x => /não informou/.test(x)));
   const [, ru] = S.ver(r.id, { ...D(10), soUnicos: true }); teste('"somente únicos" só mostra únicos', Object.values(ru.cartoes).length > 0 && Object.values(ru.cartoes).every(x => x.item.raridade === 'UNIQUE'));
-  const [, rt] = S.ver(r.id, { ...D(10), travados: ['Weapon 1', 'Weapon 2', 'Joia', c.maximo.slot] }); teste('posição travada fica fora', Object.values(rt.cartoes).every(x => !/^Weapon/.test(x.slot) && x.slot !== c.maximo.slot), Object.values(rt.cartoes).map(x => x.slot));
+  const [, rt] = S.ver(r.id, { ...D(10), travados: ['Weapon 1', 'Weapon 2', 'Joia', c.maximo.slot] }); teste('posição travada fica fora', Object.values(rt.cartoes).every(x => !/^(?:Weapon|Jewel)/.test(x.slot) && x.slot !== c.maximo.slot), Object.values(rt.cartoes).map(x => x.slot));
   const [, rd] = S.ver(r.id, { ...D(10), objetivo: 'defesa' }); teste('objetivo defesa não aceita perder vida efetiva', Object.values(rd.cartoes).every(x => x.ehp >= r.hoje.ehp - 0.01));
   // vendida e preço novo
   m.estado.itens = m.estado.itens.filter(x => x.id !== c.maximo.id); const [, v] = await S.conferir(r.id, c.maximo.id);

@@ -24,3 +24,15 @@
 | Oraclesword1 | Eviscerate | 42% | 39448 / 40513 | Sword Slash | 38463 / 40680 | +0.02 | não descarta: nenhuma outra rendeu igual ou mais |
 | Witchhuntersword1d | Sandblast | 20% | 69033 / 31284 | Gladiator's Prowess | 68571 / 31197 | +0.01 | não descarta: nenhuma outra rendeu igual ou mais |
 | Ritualistsword1d | Sandblast | 19% | 71774 / 29131 | Gladiator's Prowess | 72979 / 28324 | +0.01 | não descarta: nenhuma outra rendeu igual ou mais |
+
+## Três buscas refeitas com a regra nova (25/12/2026, fora do projeto)
+
+Números da campeã de cada busca. Os resultados publicados no app não foram trocados.
+
+| Busca | Publicada | Dano x vida efetiva | Refeita | Dano x vida efetiva | Vantagem na nota | Leitura |
+|---|---|---|---|---|---|---|
+| Warbringer, espada de duas mãos | Eviscerate | 44.460 / 25.563 | Sandblast | 61.936 / 26.305 | +0,37 | Melhora clara: dano +39%, defesa +3% |
+| Master at Arms, espada de duas mãos | Skewer | 47.406 / 38.832 | Eviscerate | 66.600 / 28.386 | +0,09 | Troca: dano +40%, defesa -27% |
+| Assassin, espada de duas mãos | Worldcutter | 57.251 / 25.590 | Sandblast | 57.228 / 26.012 | +0,03 | Empate na prática |
+
+A regra não cita classe nem habilidade. O ganho varia: descartar era erro, mas nem toda build descartada muda o resultado de forma relevante.
