@@ -48,6 +48,18 @@ montar(); teste('não promove sem ficha', /falta a ficha/.test(lanca(lote(EG({ f
 montar(); { const f = lote(); grava('pob/Data/Gems.lua', 'y = 3\n'); teste('não promove se o motor mudou durante o cálculo', /motor mudou/.test(lanca(f))); teste('e o que existia não foi tocado', !fs.existsSync(SAIDA)); }
 montar(); { const f = lote(); grava(path.relative(T, ARMAS[0]), { vencedor: { dps: 1 } }); teste('não promove se uma entrada mudou durante o cálculo', /mudou durante/.test(lanca(f))); }
 montar(); lote()(); const antes = fs.readFileSync(SAIDA, 'utf8'); lanca(lote('{')); teste('lote ruim não estraga o anterior', fs.readFileSync(SAIDA, 'utf8') === antes && ver().ok, ver().motivo);
+// motor mudou, mas há declaração escrita de que o resultado antigo vale: só passa o que confere, um a um
+{ const novo = () => grava('pob/grilo-ciclo.lua', 'local PESO_EHP = 0.8\n-- mudou\n'), O = require('../otimizador/ordem.js'), [id, t] = [...O.TRAVAS].find(([, x]) => x.nos.length === 3);
+  const par = (x = {}) => { const de = V.lerManifesto(DIR).ascensoes['Witch|Lich'].motor.regras; novo(); grava('otimizador/compativel.json', { pares: [{ de, para: V.motorAtual(T, true).regras, nota: 'antigo', ...x }] }); };
+  const passo = (...c) => ({ alvo: c[c.length - 1], caminho: c }), eg = (principal, ordem) => EG({ vencedor: { topo: { dps: 100, ehp: 50 }, principal, ordem } });
+  montar(); lote()(); par(); teste('par declarado: aberto, com o aviso', ver().ok && ver().eg.aproveitado === 'antigo', ver().motivo);
+  montar(); lote()(); par({ para: 'outro' }); teste('par de outro motor: fechado', !ver().ok);
+  montar(); lote()(); par(); grava('pob/grilo-ligar.lua', '-- mudou de novo\n'); teste('mudou outra vez: fechado de novo', !ver().ok);
+  montar(); lote(eg([id, ...t.nos.slice(1)], []))(); par(); teste('árvore com ponto trancado: fechado', !ver().ok && /trancado/.test(ver().motivo), ver().motivo);
+  montar(); lote(eg([id, ...t.nos], [passo(t.nos[0]), passo(id), passo(t.nos[1]), passo(t.nos[2])]))(); par(); { const r = ver(), o = r.ok && r.eg.vencedor.ordem.map(p => p.alvo); teste('ordem errada: mostra a acertada, com os mesmos pontos', o && o[3] === id && o.length === 4 && r.eg.ordemAcertada, r.motivo || o); }
+  montar(); lote(eg([id, ...t.nos], [passo(t.nos[0]), passo(id)]))(); par(); teste('ordem sem conserto: fechado', !ver().ok, ver().motivo);
+  montar(); lote()(); par(); grava(path.relative(T, ARMAS[1]), { vencedor: { gema: 'Snipe', dps: 91 } }); teste('arma refeita que a declaração não conhece: fechado', !ver().ok && /recalculada depois/.test(ver().motivo));
+  montar(); lote()(); par(); grava(path.relative(T, ARMAS[1]), { vencedor: { gema: 'Snipe', dps: 91 } }); { const f = p('otimizador/compativel.json'), c = JSON.parse(fs.readFileSync(f)); c.pares[0].entradas = { [path.basename(ARMAS[1])]: V.resumoArq(ARMAS[1]) }; fs.writeFileSync(f, JSON.stringify(c)); teste('arma refeita e declarada: aberto e avisado', ver().ok && /refeita/.test(ver().eg.aproveitado), ver().motivo); } }
 // cálculo em partes: a melhor de todas é a melhor entre as partes, e um registro sozinho nunca vira resultado
 { const cd = (gema, nota, x = {}) => ({ gema, arma: 'bow', nota, dps: nota, ehp: 1, ...x }), parte = (...l) => ({ vencedor: { gema: l[0].gema, arma: 'bow', topo: { nota: l[0].nota } }, ficha: { de: l[0].gema }, candidatas: l });
   const j = V.juntarPartes([parte(cd('A', 20), cd('B', 19)), { erro: 'nenhuma' }, parte(cd('C', 22)), { medidas: [cd('D', 21)] }]);

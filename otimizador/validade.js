@@ -39,6 +39,17 @@ function defeito(eg) {
   if ((f.espiritoLivre || 0) < 0) return 'a build reserva mais Espírito do que tem';
   return null;
 }
+// Mudou uma regra da busca, mas o resultado antigo ainda vale? Só com declaração escrita (otimizador/compativel.json), que amarra o motor de antes ao de
+// agora, e só para o resultado que passa, um a um, nas regras novas. Qualquer outra mudança no motor fecha tudo de novo. Quem não passa continua fechado.
+function aproveita(e, a, eg, raiz, novas) {
+  let l; try { l = JSON.parse(fs.readFileSync(path.join(raiz, 'otimizador/compativel.json'), 'utf8')).pares; } catch { return null; }
+  const c = (l || []).find(x => x.de === e.motor.regras && x.para === a.regras); if (!c || !eg || !eg.vencedor) return null;
+  const estranha = novas.find(([f, h]) => (c.entradas || {})[f] !== h); if (estranha) return { nao: 'uma build por arma foi recalculada depois: ' + estranha[0] };
+  const O = require('./ordem.js'), v = eg.vencedor, asc = Array.isArray(v.ascensao) ? v.ascensao : [];
+  if (!O.fimLegal(v)) return { nao: 'a árvore deste resultado tem um ponto trancado' };
+  const ordem = O.religar(v.ordem || [], asc); if (!ordem) return { nao: 'a ordem de subida deste resultado não fecha com as regras de agora' };
+  return { eg: { ...eg, vencedor: { ...v, ordem }, ordemAcertada: ordem !== v.ordem || undefined, aproveitado: c.nota + (novas.length ? ` ${novas.length === 1 ? 'Uma build por arma foi refeita' : novas.length + ' builds por arma foram refeitas'} depois e ainda não ${novas.length === 1 ? 'entrou' : 'entraram'} nesta disputa.` : '') } };
+}
 // Confere uma ascensão. { ok, motivo, eg }. m: { dir, saida, armas: arquivos esperados }
 function conferir(m, classe, asc, raiz = RAIZ) {
   const nao = motivo => ({ ok: false, motivo, eg: null });
@@ -49,13 +60,16 @@ function conferir(m, classe, asc, raiz = RAIZ) {
   const a = motorAtual(raiz);
   if (e.motor.patch !== a.patch) return nao(`calculado no patch ${e.motor.patch}, e os dados de agora são do ${a.patch}`);
   if (e.motor.pob !== a.pob) return nao('o motor de cálculo mudou depois deste resultado');
-  if (e.motor.regras !== a.regras) return nao('as regras de cálculo mudaram depois deste resultado');
+  const mudou = e.motor.regras !== a.regras, novas = []; // novas: builds por arma refeitas depois deste resultado
   for (const f of m.armas) if (!e.entradas[path.basename(f)]) return nao('faltou uma arma na conta: ' + path.basename(f));
-  for (const [f, h] of Object.entries(e.entradas)) { const x = resumoArq(path.join(m.dir, f)); if (x !== h) return nao(x ? 'uma build por arma foi recalculada depois: ' + f : 'falta a build por arma ' + f); }
+  for (const [f, h] of Object.entries(e.entradas)) { const x = resumoArq(path.join(m.dir, f)); if (x !== h && x && mudou) novas.push([f, x]); else if (x !== h) return nao(x ? 'uma build por arma foi recalculada depois: ' + f : 'falta a build por arma ' + f); }
   let b; try { b = fs.readFileSync(m.saida); } catch { return nao('falta o arquivo do resultado'); }
   if (resumo(b) !== e.saida) return nao('o arquivo do resultado não é o do lote');
   let eg; try { eg = JSON.parse(b.toString('utf8')); } catch { return nao('o arquivo do resultado está corrompido'); }
-  const d = defeito(eg); return d ? nao(d) : { ok: true, motivo: null, eg };
+  const d = defeito(eg); if (d) return nao(d);
+  if (!mudou) return { ok: true, motivo: null, eg };
+  const x = aproveita(e, a, eg, raiz, novas); if (!x) return nao('as regras de cálculo mudaram depois deste resultado');
+  return x.nao ? nao(x.nao) : { ok: true, motivo: null, eg: x.eg };
 }
 // Põe um lote no lugar: primeiro os resultados, por último o manifesto. Se parar no meio, o manifesto velho não bate com os arquivos novos e eles ficam fechados.
 // itens: [{ classe, asc, tmp, saida, entradas: { arquivo: resumo no começo do cálculo } }]; motor: o do começo do cálculo.

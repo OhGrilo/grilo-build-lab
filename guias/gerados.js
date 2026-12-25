@@ -427,6 +427,7 @@
      "ehp": 94987
     }
    ],
+   "aviso": "Calculado antes das últimas correções da busca. A build foi conferida nas regras de agora; uma busca nova pode achar outra melhor.",
    "calculadoEm": "2026-12-24"
   },
   "atributos": {
@@ -3407,6 +3408,7 @@
      "ehp": 110363
     }
    ],
+   "aviso": "Calculado antes das últimas correções da busca. A build foi conferida nas regras de agora; uma busca nova pode achar outra melhor.",
    "calculadoEm": "2026-12-24"
   },
   "atributos": {
@@ -6650,6 +6652,7 @@
      "ehp": 122672
     }
    ],
+   "aviso": "Calculado antes das últimas correções da busca. A build foi conferida nas regras de agora; uma busca nova pode achar outra melhor.",
    "calculadoEm": "2026-12-24"
   },
   "atributos": {
@@ -9794,6 +9797,7 @@
      "ehp": 122672
     }
    ],
+   "aviso": "Calculado antes das últimas correções da busca. A build foi conferida nas regras de agora; uma busca nova pode achar outra melhor.",
    "calculadoEm": "2026-12-24"
   },
   "atributos": {
@@ -12992,6 +12996,7 @@
      "ehp": 110811
     }
    ],
+   "aviso": "Calculado antes das últimas correções da busca. A build foi conferida nas regras de agora; uma busca nova pode achar outra melhor.",
    "calculadoEm": "2026-12-24"
   },
   "atributos": {
@@ -16164,6 +16169,7 @@
      "ehp": 103291
     }
    ],
+   "aviso": "Calculado antes das últimas correções da busca. A build foi conferida nas regras de agora; uma busca nova pode achar outra melhor. Uma build por arma foi refeita depois e ainda não entrou nesta disputa.",
    "calculadoEm": "2026-12-24"
   },
   "atributos": {
@@ -19462,6 +19468,7 @@
      "ehp": 163165
     }
    ],
+   "aviso": "Calculado antes das últimas correções da busca. A build foi conferida nas regras de agora; uma busca nova pode achar outra melhor. 5 builds por arma foram refeitas depois e ainda não entraram nesta disputa.",
    "calculadoEm": "2026-12-24"
   },
   "atributos": {
@@ -19904,15 +19911,6 @@
    ],
    "ungidos": [
     {
-     "nome": "First Sting",
-     "linhas": [
-      "50% chance to Poison on Hit against Enemies that are not Poisoned",
-      "30% increased Magnitude of Poison you inflict on targets that are not Poisoned"
-     ],
-     "dano": 33.1,
-     "defesa": 0
-    },
-    {
      "nome": "Chakra of Thought",
      "linhas": [
       "8% of Damage is taken from Mana before Life",
@@ -19944,6 +19942,15 @@
       "1% increased Damage per 1% Chance to Block"
      ],
      "dano": 9.9,
+     "defesa": 0
+    },
+    {
+     "nome": "Material Solidification",
+     "linhas": [
+      "Gain 8% of Damage as Extra Physical Damage",
+      "15% increased effect of Fully Broken Armour"
+     ],
+     "dano": 9.3,
      "defesa": 0
     }
    ],
@@ -20426,16 +20433,6 @@
        "sem": "Sem ela, você perde 3% do dano."
       },
       {
-       "id": 34463,
-       "nome": "Passive Points",
-       "papel": "Apoio",
-       "faz": [
-        "Dá 1 ponto extra de árvore."
-       ],
-       "porque": "O ganho está no que esse ponto a mais compra na árvore. É o caminho para Manifold Master e Weapon Mastery: Consideration.",
-       "sem": "Sem ele, você perde também o que ele abre: 27,5% do que aguenta."
-      },
-      {
        "id": 34566,
        "nome": "Traditions of Combat",
        "papel": "Apoio",
@@ -20444,6 +20441,16 @@
        ],
        "porque": "É a porta das três culturas. O valor está na que você escolhe. É o caminho para Karui Artefacts.",
        "sem": "Sem ele, você perde também o que ele abre: 8,3% do que aguenta."
+      },
+      {
+       "id": 34463,
+       "nome": "Passive Points",
+       "papel": "Apoio",
+       "faz": [
+        "Dá 1 ponto extra de árvore."
+       ],
+       "porque": "O ganho está no que esse ponto a mais compra na árvore. É o caminho para Manifold Master e Weapon Mastery: Consideration.",
+       "sem": "Sem ele, você perde também o que ele abre: 27,5% do que aguenta."
       },
       {
        "id": 50042,
@@ -22240,6 +22247,16 @@
       "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+2.4% por ponto)."
      },
      {
+      "id": 50239,
+      "caminho": [
+       "43431",
+       "20779",
+       "50239"
+      ],
+      "nome": "Mutewind Agility",
+      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+2.7% por ponto)."
+     },
+     {
       "id": 51850,
       "caminho": [
        "51850"
@@ -22282,16 +22299,6 @@
       ],
       "nome": "Knight of Tarcus",
       "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+4.5% por ponto)."
-     },
-     {
-      "id": 50239,
-      "caminho": [
-       "43431",
-       "20779",
-       "50239"
-      ],
-      "nome": "Mutewind Agility",
-      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+2.7% por ponto)."
      },
      {
       "id": 14254,
@@ -22923,6 +22930,7 @@
      "ehp": 109578
     }
    ],
+   "aviso": "Calculado antes das últimas correções da busca. A build foi conferida nas regras de agora; uma busca nova pode achar outra melhor. 7 builds por arma foram refeitas depois e ainda não entraram nesta disputa.",
    "calculadoEm": "2026-12-24"
   },
   "atributos": {
@@ -23814,13 +23822,13 @@
        "sem": "O efeito dele não entra no número de dano nem no de defesa."
       },
       {
-       "id": 3731,
-       "nome": "Banner Duration",
+       "id": 14460,
+       "nome": "Oathsworn",
        "papel": "Apoio",
        "faz": [
-        "Seus estandartes: mais 25% de duração."
+        "Ao entrar no estado Honourbound, você ganha um bônus de santuário sorteado por 20 segundos."
        ],
-       "porque": "Faz o efeito durar mais tempo. É um ponto pequeno da ascensão, e o que ele soma é pouco.",
+       "porque": "Cada vez que você entra em Honourbound, ganha um bônus sorteado. Nenhum deles é de dano, por isso o número não muda.",
        "sem": "O efeito dele não entra no número de dano nem no de defesa."
       },
       {
@@ -23836,6 +23844,16 @@
        "sem": "Sem ele, você perde também o que ele abre: 4,2% do que aguenta."
       },
       {
+       "id": 3731,
+       "nome": "Banner Duration",
+       "papel": "Apoio",
+       "faz": [
+        "Seus estandartes: mais 25% de duração."
+       ],
+       "porque": "Faz o efeito durar mais tempo. É um ponto pequeno da ascensão, e o que ele soma é pouco.",
+       "sem": "O efeito dele não entra no número de dano nem no de defesa."
+      },
+      {
        "id": 7040,
        "nome": "Glorious Entrance",
        "papel": "Apoio",
@@ -23843,16 +23861,6 @@
         "Dá a habilidade Liberator's Chariot, sem precisar de gema."
        ],
        "porque": "Dá uma carruagem que atropela e derruba os inimigos. Serve para chegar na luta e atordoar, não para o dano principal.",
-       "sem": "O efeito dele não entra no número de dano nem no de defesa."
-      },
-      {
-       "id": 14460,
-       "nome": "Oathsworn",
-       "papel": "Apoio",
-       "faz": [
-        "Ao entrar no estado Honourbound, você ganha um bônus de santuário sorteado por 20 segundos."
-       ],
-       "porque": "Cada vez que você entra em Honourbound, ganha um bônus sorteado. Nenhum deles é de dano, por isso o número não muda.",
        "sem": "O efeito dele não entra no número de dano nem no de defesa."
       }
      ]
@@ -26248,6 +26256,7 @@
      "ehp": 98596
     }
    ],
+   "aviso": "Calculado antes das últimas correções da busca. A build foi conferida nas regras de agora; uma busca nova pode achar outra melhor.",
    "calculadoEm": "2026-12-24"
   },
   "atributos": {
@@ -29382,6 +29391,7 @@
      "ehp": 103569
     }
    ],
+   "aviso": "Calculado antes das últimas correções da busca. A build foi conferida nas regras de agora; uma busca nova pode achar outra melhor.",
    "calculadoEm": "2026-12-24"
   },
   "atributos": {
@@ -32621,6 +32631,7 @@
      "ehp": 74876
     }
    ],
+   "aviso": "Calculado antes das últimas correções da busca. A build foi conferida nas regras de agora; uma busca nova pode achar outra melhor. 2 builds por arma foram refeitas depois e ainda não entraram nesta disputa.",
    "calculadoEm": "2026-12-24"
   },
   "atributos": {
@@ -35757,6 +35768,7 @@
      "ehp": 98205
     }
    ],
+   "aviso": "Calculado antes das últimas correções da busca. A build foi conferida nas regras de agora; uma busca nova pode achar outra melhor. Uma build por arma foi refeita depois e ainda não entrou nesta disputa.",
    "calculadoEm": "2026-12-24"
   },
   "atributos": {
@@ -38975,6 +38987,7 @@
      "ehp": 102839
     }
    ],
+   "aviso": "Calculado antes das últimas correções da busca. A build foi conferida nas regras de agora; uma busca nova pode achar outra melhor.",
    "calculadoEm": "2026-12-24"
   },
   "atributos": {
@@ -42217,6 +42230,7 @@
      "ehp": 125403
     }
    ],
+   "aviso": "Calculado antes das últimas correções da busca. A build foi conferida nas regras de agora; uma busca nova pode achar outra melhor.",
    "calculadoEm": "2026-12-24"
   },
   "atributos": {
@@ -45332,6 +45346,7 @@
      "ehp": 107744
     }
    ],
+   "aviso": "Calculado antes das últimas correções da busca. A build foi conferida nas regras de agora; uma busca nova pode achar outra melhor.",
    "calculadoEm": "2026-12-24"
   },
   "atributos": {
@@ -48307,6 +48322,7 @@
      "ehp": 135421
     }
    ],
+   "aviso": "Calculado antes das últimas correções da busca. A build foi conferida nas regras de agora; uma busca nova pode achar outra melhor.",
    "calculadoEm": "2026-12-24"
   },
   "atributos": {
@@ -51202,6 +51218,7 @@
      "ehp": 105484
     }
    ],
+   "aviso": "Calculado antes das últimas correções da busca. A build foi conferida nas regras de agora; uma busca nova pode achar outra melhor. 2 builds por arma foram refeitas depois e ainda não entraram nesta disputa.",
    "calculadoEm": "2026-12-24"
   },
   "atributos": {
@@ -54505,6 +54522,7 @@
      "ehp": 147033
     }
    ],
+   "aviso": "Calculado antes das últimas correções da busca. A build foi conferida nas regras de agora; uma busca nova pode achar outra melhor. Uma build por arma foi refeita depois e ainda não entrou nesta disputa.",
    "calculadoEm": "2026-12-24"
   },
   "atributos": {
@@ -57703,6 +57721,7 @@
      "ehp": 101488
     }
    ],
+   "aviso": "Calculado antes das últimas correções da busca. A build foi conferida nas regras de agora; uma busca nova pode achar outra melhor.",
    "calculadoEm": "2026-12-24"
   },
   "atributos": {
@@ -60481,30 +60500,30 @@
   "gema": "Sunder",
   "conjunto2": {
    "vale": false,
-   "referencia": 100554,
+   "referencia": 104788,
    "testadas": [
     {
      "gema": "Oil Barrage",
      "arma": "Talismã",
-     "dps": 53686,
+     "dps": 55390,
      "atributosOk": false
     },
     {
      "gema": "Boneshatter",
      "arma": "Duas maças de uma mão",
-     "dps": 47189,
+     "dps": 48093,
      "atributosOk": true
     },
     {
      "gema": "Snipe",
      "arma": "Arco e aljava",
-     "dps": 41482,
+     "dps": 42799,
      "atributosOk": false
     },
     {
      "gema": "Wind Blast",
      "arma": "Bastão de combate (quarterstaff)",
-     "dps": 37073,
+     "dps": 38249,
      "atributosOk": false
     }
    ]
@@ -60542,13 +60561,13 @@
     "Giant's Blood",
     "Crushing Verdict",
     "Clawed Hammer",
-    "Behemoth",
     "Insulated Treads",
+    "Behemoth",
     "Resolute Technique",
-    "Giantslayer",
+    "Quick Sand",
     "Split the Earth",
     "Feel no Pain",
-    "Quick Sand"
+    "Giantslayer"
    ],
    "por": [
     "Tolerant Equipment",
@@ -60564,9 +60583,10 @@
     "Fast Acting Toxins",
     "Wasting",
     "Stopping Power",
+    "Path of the Renegade",
     "Smoke Inhalation"
    ],
-   "pontosMudam": 70,
+   "pontosMudam": 71,
    "ascTirar": [],
    "ascPor": [],
    "escada": [
@@ -60874,6 +60894,7 @@
      "ehp": 92882
     }
    ],
+   "aviso": "Calculado antes das últimas correções da busca. A build foi conferida nas regras de agora; uma busca nova pode achar outra melhor. 4 builds por arma foram refeitas depois e ainda não entraram nesta disputa.",
    "calculadoEm": "2026-12-24"
   },
   "atributos": {
@@ -60889,20 +60910,20 @@
      "base": "Utility Belt",
      "espaco": "Cinto",
      "nivel": 55,
-     "dano": 38.9,
-     "defesa": 17.5,
+     "dano": 37.4,
+     "defesa": 25.1,
      "linhas": [
       "Has 2 Charm Slot",
       "20% of Flask Recovery applied Instantly",
       "All Mage's Legacies have 38% increased effect per duplicate Mage's Legacy you have",
-      "Legacy of Diamond",
+      "Legacy of Amethyst",
       "Legacy of Granite",
       "Legacy of Silver"
      ],
      "busca": [
       {
-       "id": "explicit.stat_264262054|4",
-       "linha": "Legacy of Diamond",
+       "id": "explicit.stat_264262054|1",
+       "linha": "Legacy of Amethyst",
        "versao": true,
        "vezes": 2
       },
@@ -60924,8 +60945,8 @@
        "min": 35
       }
      ],
-     "dpsTotal": 176395,
-     "ehpTotal": 41731
+     "dpsTotal": 181741,
+     "ehpTotal": 39571
     }
    ],
    "porEspaco": [
@@ -60934,20 +60955,20 @@
      "base": "Utility Belt",
      "espaco": "Cinto",
      "nivel": 55,
-     "dano": 38.9,
-     "defesa": 17.5,
+     "dano": 37.4,
+     "defesa": 25.1,
      "linhas": [
       "Has 2 Charm Slot",
       "20% of Flask Recovery applied Instantly",
       "All Mage's Legacies have 38% increased effect per duplicate Mage's Legacy you have",
-      "Legacy of Diamond",
+      "Legacy of Amethyst",
       "Legacy of Granite",
       "Legacy of Silver"
      ],
      "busca": [
       {
-       "id": "explicit.stat_264262054|4",
-       "linha": "Legacy of Diamond",
+       "id": "explicit.stat_264262054|1",
+       "linha": "Legacy of Amethyst",
        "versao": true,
        "vezes": 2
       },
@@ -60975,8 +60996,8 @@
      "base": "Abyssal Signet",
      "espaco": "Anel",
      "nivel": 0,
-     "dano": 18.9,
-     "defesa": 9,
+     "dano": 18.2,
+     "defesa": 5,
      "linhas": [
       "Inflict Abyssal Wasting on Hit",
       "12% of Damage is taken from Mana before Life",
@@ -61020,8 +61041,8 @@
      "base": "Iron Ring",
      "espaco": "Anel",
      "nivel": 36,
-     "dano": 27.8,
-     "defesa": -16.1,
+     "dano": 26.9,
+     "defesa": -18.3,
      "linhas": [
       "Adds 1 to 4 Physical Damage to Attacks",
       "Adds 6 to 11 Physical Damage to Attacks",
@@ -61043,37 +61064,9 @@
        "min": 19
       },
       {
-       "id": "explicit.stat_3032590688",
-       "linha": "Adds 6 to 11 Physical Damage to Attacks",
-       "min": 8.5
-      }
-     ]
-    },
-    {
-     "nome": "Ryslatha's Coil",
-     "base": "Ornate Belt",
-     "espaco": "Cinto",
-     "nivel": 31,
-     "dano": 12.6,
-     "defesa": -8.6,
-     "linhas": [
-      "Has 2 Charm Slot",
-      "13% reduced Charm Charges used",
-      "+90 to maximum Life",
-      "40% increased Flask Life Recovery rate",
-      "35% more maximum Physical Attack Damage",
-      "30% less minimum Physical Attack Damage"
-     ],
-     "busca": [
-      {
-       "id": "explicit.stat_3735888493",
-       "linha": "34% more maximum Physical Attack Damage",
-       "min": 34
-      },
-      {
-       "id": "explicit.stat_3299347043",
-       "linha": "+88 to maximum Life",
-       "min": 88
+       "id": "explicit.stat_4080418644",
+       "linha": "+24 to Strength",
+       "min": 24
       }
      ]
     }
@@ -61085,7 +61078,7 @@
       "8% of Damage is taken from Mana before Life",
       "15% increased Attack Speed while not on Low Mana"
      ],
-     "dano": 14.7,
+     "dano": 14.1,
      "defesa": 8.7
     },
     {
@@ -61115,13 +61108,13 @@
      "defesa": 0
     },
     {
-     "nome": "Battle Fever",
+     "nome": "Path of the Renegade",
      "linhas": [
-      "4% increased Skill Speed",
-      "25% increased Physical Damage"
+      "+8% to Chaos Resistance",
+      "+20% of Armour also applies to Chaos Damage"
      ],
-     "dano": 9.5,
-     "defesa": 0
+     "dano": 0,
+     "defesa": 12.3
     }
    ],
    "joias": [
@@ -61129,7 +61122,7 @@
      "nome": "Heart of the Well",
      "base": "Diamond",
      "espaco": "",
-     "dano": 32.2,
+     "dano": 31,
      "defesa": 3.1,
      "linhas": [
       "6% increased Skill Speed",
@@ -61211,22 +61204,23 @@
      "base": "Time-Lost Diamond",
      "espaco": "",
      "dano": 0,
-     "defesa": 5.2,
+     "defesa": 6.3,
      "linhas": [
-      "Small Passive Skills in Radius also grant +3% to Cold Resistance",
-      "Small Passive Skills in Radius also grant 1% increased maximum Life"
+      "Small Passive Skills in Radius also grant +3% to Chaos Resistance",
+      "Small Passive Skills in Radius also grant +3% to Cold Resistance"
      ],
      "busca": [
       {
-       "id": "explicit.stat_2884937919",
-       "linha": "Small Passive Skills in Radius also grant +3% to Cold Resistance",
-       "min": 3,
+       "id": "explicit.stat_2264240911",
+       "linha": "Small Passive Skills in Radius also grant +2% to Chaos Resistance",
+       "min": 2,
        "versao": true,
        "vezes": 1
       },
       {
-       "id": "explicit.stat_1809641701",
-       "linha": "Small Passive Skills in Radius also grant 1% increased maximum Life",
+       "id": "explicit.stat_2884937919",
+       "linha": "Small Passive Skills in Radius also grant +3% to Cold Resistance",
+       "min": 3,
        "versao": true,
        "vezes": 1
       }
@@ -61250,8 +61244,15 @@
     "nome": "Velocidade de ataque",
     "onde": "luvas, arma",
     "linha": "12% increased Attack Speed",
-    "dano": 11.6,
+    "dano": 11.1,
     "defesa": 0
+   },
+   {
+    "nome": "Resistência a caos",
+    "onde": "anéis, cinto, botas",
+    "linha": "+20% to Chaos Resistance",
+    "dano": 0,
+    "defesa": 6.7
    },
    {
     "nome": "Dano físico adicionado aos ataques",
@@ -61272,14 +61273,7 @@
     "onde": "armaduras, cinto",
     "linha": "+200 to Armour",
     "dano": 0,
-    "defesa": 2.6
-   },
-   {
-    "nome": "Resistência a caos",
-    "onde": "anéis, cinto, botas",
-    "linha": "+20% to Chaos Resistance",
-    "dano": 0,
-    "defesa": 1.6
+    "defesa": 2.1
    },
    {
     "nome": "Evasão",
@@ -61297,7 +61291,7 @@
   "gerado": true,
   "patch": "1.0 (Path of Building 0.26.0)",
   "revisadoEm": "2026-12-24",
-  "resumo": "Sunder com maça de duas mãos em cada mão (Giant's Blood). No nível 90 chega a 126.951 de dano por segundo contra chefe e 35.519 de vida efetiva, com itens raros comuns e os efeitos de Espírito ligados.",
+  "resumo": "Sunder com maça de duas mãos em cada mão (Giant's Blood). No nível 90 chega a 132.296 de dano por segundo contra chefe e 31.640 de vida efetiva, com itens raros comuns e os efeitos de Espírito ligados.",
   "arma": "Maça de duas mãos em cada mão (Giant's Blood)",
   "armaTipos": [
    "One Hand Mace, Two Hand Mace"
@@ -61371,7 +61365,16 @@
      "titulo": "A sua armadura serve para mais de uma coisa",
      "faz": "Quanto mais armadura, mais as outras peças rendem.",
      "quem": "Insulated Treads, Strong Chin, Defiance, Feel no Pain, Backup Plan e Battle-hardened",
-     "usa": "Armour applies to Elemental Damage and Deflection (5 pontos), Knight of Tarcus, Armour (3 pontos), Brinerot Ferocity, Knight of Izaro, Tempered Defences, Path of the Renegade e Redblade Discipline",
+     "usa": "Armour applies to Elemental Damage and Deflection (5 pontos), Knight of Tarcus, Armour (3 pontos), Brinerot Ferocity, Knight of Izaro, Tempered Defences e Redblade Discipline",
+     "cuida": null,
+     "vale": null
+    },
+    {
+     "id": "evasao",
+     "titulo": "A sua evasão serve para mais de uma coisa",
+     "faz": "Quanto mais evasão, mais as outras peças rendem.",
+     "quem": "Afterimage, Insulated Treads, Strong Chin, Defiance, Feel no Pain, Backup Plan e Battle-hardened",
+     "usa": "Armour applies to Elemental Damage and Deflection (5 pontos), Knight of Izaro, Deflection (3 pontos) e Polish That Gear",
      "cuida": null,
      "vale": null
     },
@@ -61426,7 +61429,7 @@
        "faz": [
         "Golpes mais lentos e bem mais fortes."
        ],
-       "sem": "Sem ela, você perde 17,9% do dano."
+       "sem": "Sem ela, você perde 18,2% do dano."
       },
       {
        "nome": "Pure Brutality",
@@ -61476,7 +61479,7 @@
         "Preço: sua chance de evadir nunca passa de 50%.",
         "Reduz no máximo 50% do dano físico."
        ],
-       "sem": "Sem ela, você aguenta 15,9% menos."
+       "sem": "Sem ela, você aguenta 12,8% menos."
       },
       {
        "id": 44371,
@@ -61495,7 +61498,7 @@
        "faz": [
         "Mais 15% de armadura e evasão."
        ],
-       "sem": "Sem ela, você aguenta 3,7% menos."
+       "sem": "Sem ela, você aguenta 3,4% menos."
       },
       {
        "id": 54892,
@@ -61504,7 +61507,7 @@
        "faz": [
         "Mais 15% de armadura e evasão."
        ],
-       "sem": "Sem ela, você aguenta 3,7% menos."
+       "sem": "Sem ela, você aguenta 3,4% menos."
       },
       {
        "id": 12054,
@@ -61517,13 +61520,13 @@
        "sem": "O efeito dele não entra no número de dano nem no de defesa."
       },
       {
-       "id": 762,
-       "nome": "Minion Damage",
+       "id": 29162,
+       "nome": "Spirit",
        "papel": "Apoio",
        "faz": [
-        "Seus lacaios: mais 20% de dano."
+        "Mais 8% de Spirit (energia para efeitos ligados)."
        ],
-       "porque": "Fala de criaturas, e a conta mede só o seu dano. É o caminho para Unleash Hell!.",
+       "porque": "É um ponto pequeno da ascensão, e o que ele soma é pouco.",
        "sem": "O efeito dele não entra no número de dano nem no de defesa."
       },
       {
@@ -61537,13 +61540,13 @@
        "sem": "O efeito dele não entra no número de dano nem no de defesa."
       },
       {
-       "id": 29162,
-       "nome": "Spirit",
+       "id": 762,
+       "nome": "Minion Damage",
        "papel": "Apoio",
        "faz": [
-        "Mais 8% de Spirit (energia para efeitos ligados)."
+        "Seus lacaios: mais 20% de dano."
        ],
-       "porque": "É um ponto pequeno da ascensão, e o que ele soma é pouco.",
+       "porque": "Fala de criaturas, e a conta mede só o seu dano. É o caminho para Unleash Hell!.",
        "sem": "O efeito dele não entra no número de dano nem no de defesa."
       }
      ]
@@ -61562,16 +61565,6 @@
        ],
        "original": true,
        "sem": "Sem ela, você perde 42,7% do dano, mas aguentaria 21,7% a mais."
-      },
-      {
-       "id": 51850,
-       "nome": "Path of the Renegade",
-       "papel": "Defesa",
-       "faz": [
-        "Você leva menos dano de caos (+8% de resistência).",
-        "20% da sua armadura também protege contra dano de caos, não só contra pancada."
-       ],
-       "sem": "Sem ela, você aguenta 10,3% menos."
       },
       {
        "id": 13980,
@@ -61601,7 +61594,7 @@
         "Você leva menos dano de raio (+8% de resistência).",
         "30% da sua armadura também protege contra dano de raio, não só contra pancada."
        ],
-       "sem": "Sem ela, você perde 3,2% do dano e 5% do que aguenta."
+       "sem": "Sem ela, você perde 4% do dano e 4,5% do que aguenta."
       },
       {
        "id": 5642,
@@ -61615,15 +61608,15 @@
        "sem": "Sem ela, você perde 4,5% do dano e 2,7% do que aguenta."
       },
       {
-       "id": 53853,
-       "nome": "Backup Plan",
-       "papel": "Defesa",
+       "id": 18505,
+       "nome": "Crushing Verdict",
+       "papel": "Dano",
        "faz": [
-        "Mais 20% de armadura e evasão.",
-        "Mais 40% de evasão se levou golpe nos últimos 4 segundos.",
-        "Mais 40% de armadura se não levou golpe nos últimos 4 segundos."
+        "Você ataca 5% mais devagar.",
+        "Mais 30% de atordoamento causado por golpe.",
+        "Mais 50% de dano de ataque."
        ],
-       "sem": "Sem ela, você aguenta 6,5% menos."
+       "sem": "Sem ela, você perde 6,7% do dano."
       },
       {
        "id": 9020,
@@ -61643,7 +61636,7 @@
         "Resistência extra a queimadura, choque e congelamento, igual à menor defesa (evasão ou armadura) das botas.",
         "Mais 25% de armadura e evasão."
        ],
-       "sem": "Sem ela, você aguenta 6% menos."
+       "sem": "Sem ela, você aguenta 5,8% menos."
       },
       {
        "id": 10998,
@@ -61653,7 +61646,18 @@
         "Resistência extra a ser atordoado, igual à menor defesa (evasão ou armadura) do capacete.",
         "Mais 25% de armadura e evasão."
        ],
-       "sem": "Sem ela, você aguenta 6% menos."
+       "sem": "Sem ela, você aguenta 5,8% menos."
+      },
+      {
+       "id": 53853,
+       "nome": "Backup Plan",
+       "papel": "Defesa",
+       "faz": [
+        "Mais 20% de armadura e evasão.",
+        "Mais 40% de evasão se levou golpe nos últimos 4 segundos.",
+        "Mais 40% de armadura se não levou golpe nos últimos 4 segundos."
+       ],
+       "sem": "Sem ela, você aguenta 5,8% menos."
       },
       {
        "id": 18157,
@@ -61663,18 +61667,7 @@
         "Mais 25% de armadura.",
         "15% da sua armadura também protege contra dano de fogo, frio e raio, não só contra pancada."
        ],
-       "sem": "Sem ela, você aguenta 5,8% menos."
-      },
-      {
-       "id": 18505,
-       "nome": "Crushing Verdict",
-       "papel": "Dano",
-       "faz": [
-        "Você ataca 5% mais devagar.",
-        "Mais 30% de atordoamento causado por golpe.",
-        "Mais 50% de dano de ataque."
-       ],
-       "sem": "Sem ela, você perde 5,6% do dano."
+       "sem": "Sem ela, você aguenta 5,1% menos."
       },
       {
        "id": 1861,
@@ -61685,18 +61678,7 @@
         "Mais 30% de alcance da sua presença.",
         "Mais 15% de ganho de Glory."
        ],
-       "sem": "Sem ela, você aguenta 5,2% menos."
-      },
-      {
-       "id": 61309,
-       "nome": "Redblade Discipline",
-       "papel": "Defesa",
-       "faz": [
-        "Você leva menos dano de fogo (+8% de resistência).",
-        "Mais 20% de resistência a ser atordoado.",
-        "30% da sua armadura também protege contra dano de fogo, não só contra pancada."
-       ],
-       "sem": "Sem ela, você aguenta 5% menos."
+       "sem": "Sem ela, você aguenta 4,7% menos."
       },
       {
        "id": 9863,
@@ -61708,18 +61690,7 @@
         "Menos 25% de quebra da sua armadura.",
         "Seus estandartes: mais 15% de força das auras."
        ],
-       "sem": "Sem ela, você aguenta 4,9% menos."
-      },
-      {
-       "id": 56910,
-       "nome": "Battle-hardened",
-       "papel": "Defesa",
-       "faz": [
-        "Golpes contra você: menos 20% de dano dos críticos.",
-        "Mais 20% de armadura e evasão.",
-        "Mais 5 de Força e Destreza."
-       ],
-       "sem": "Sem ela, você aguenta 4,5% menos."
+       "sem": "Sem ela, você aguenta 4,6% menos."
       },
       {
        "id": 1466,
@@ -61732,22 +61703,24 @@
        "sem": "Sem ela, você perde 4,5% do dano."
       },
       {
-       "id": 32354,
-       "nome": "Defiance",
+       "id": 61309,
+       "nome": "Redblade Discipline",
        "papel": "Defesa",
        "faz": [
-        "Mais 20% de armadura e evasão.",
-        "Mais 80% de armadura e evasão com pouca vida."
+        "Você leva menos dano de fogo (+8% de resistência).",
+        "Mais 20% de resistência a ser atordoado.",
+        "30% da sua armadura também protege contra dano de fogo, não só contra pancada."
        ],
-       "sem": "Sem ela, você aguenta 4,2% menos."
+       "sem": "Sem ela, você aguenta 4,5% menos."
       },
       {
-       "id": 44836,
-       "nome": "Feel no Pain",
+       "id": 56910,
+       "nome": "Battle-hardened",
        "papel": "Defesa",
        "faz": [
-        "Mais 20% de resistência a ser atordoado.",
-        "Mais 20% de armadura e evasão."
+        "Golpes contra você: menos 20% de dano dos críticos.",
+        "Mais 20% de armadura e evasão.",
+        "Mais 5 de Força e Destreza."
        ],
        "sem": "Sem ela, você aguenta 4,2% menos."
       },
@@ -61770,6 +61743,26 @@
         "Mais 20% de dano físico."
        ],
        "sem": "Sem ela, você perde 4,1% do dano."
+      },
+      {
+       "id": 32354,
+       "nome": "Defiance",
+       "papel": "Defesa",
+       "faz": [
+        "Mais 20% de armadura e evasão.",
+        "Mais 80% de armadura e evasão com pouca vida."
+       ],
+       "sem": "Sem ela, você aguenta 3,9% menos."
+      },
+      {
+       "id": 44836,
+       "nome": "Feel no Pain",
+       "papel": "Defesa",
+       "faz": [
+        "Mais 20% de resistência a ser atordoado.",
+        "Mais 20% de armadura e evasão."
+       ],
+       "sem": "Sem ela, você aguenta 3,9% menos."
       },
       {
        "id": 44017,
@@ -61851,13 +61844,13 @@
       {
        "nome": "3 pontos",
        "faz": [
-        "Transforma 8% da sua evasão em desvio: parte dos golpes passa de raspão e dói menos."
+        "Mais 26% de dano em área dos ataques."
        ]
       },
       {
        "nome": "3 pontos",
        "faz": [
-        "Mais 26% de dano em área dos ataques."
+        "Transforma 8% da sua evasão em desvio: parte dos golpes passa de raspão e dói menos."
        ]
       },
       {
@@ -61869,19 +61862,25 @@
       {
        "nome": "2 pontos",
        "faz": [
+        "Você ataca 8% mais rápido com um chefe ou inimigo raro por perto."
+       ]
+      },
+      {
+       "nome": "2 pontos",
+       "faz": [
         "Transforma 5% da sua evasão em desvio: parte dos golpes passa de raspão e dói menos."
        ]
       },
       {
        "nome": "2 pontos",
        "faz": [
-        "Transforma 4% da sua evasão em desvio: parte dos golpes passa de raspão e dói menos."
+        "Suas pancadas no chão têm 16% de chance de causar um segundo tremor."
        ]
       },
       {
        "nome": "2 pontos",
        "faz": [
-        "Suas pancadas no chão têm 16% de chance de causar um segundo tremor."
+        "Transforma 4% da sua evasão em desvio: parte dos golpes passa de raspão e dói menos."
        ]
       },
       {
@@ -61899,13 +61898,13 @@
       {
        "nome": "1 ponto",
        "faz": [
-        "Você ataca 4% mais rápido com um chefe ou inimigo raro por perto."
+        "Transforma 6% da sua evasão em desvio: parte dos golpes passa de raspão e dói menos."
        ]
       },
       {
        "nome": "1 ponto",
        "faz": [
-        "Mais 4% de tamanho da área atingida nos ataques."
+        "Suas pancadas no chão têm 8% de chance de causar um segundo tremor."
        ]
       },
       {
@@ -61923,13 +61922,7 @@
       {
        "nome": "1 ponto",
        "faz": [
-        "Suas pancadas no chão têm 8% de chance de causar um segundo tremor."
-       ]
-      },
-      {
-       "nome": "1 ponto",
-       "faz": [
-        "Transforma 6% da sua evasão em desvio: parte dos golpes passa de raspão e dói menos."
+        "Mais 4% de tamanho da área atingida nos ataques."
        ]
       }
      ]
@@ -61952,7 +61945,7 @@
         "Mais 33 de Força.",
         "Mais 12 de Força."
        ],
-       "sem": "Com o espaço vazio, você aguenta 44,8% menos."
+       "sem": "Com o espaço vazio, você aguenta 42,7% menos."
       },
       {
        "slot": "Body Armour",
@@ -61967,7 +61960,7 @@
         "Mais 12 de Destreza.",
         "Mais 12 de Destreza."
        ],
-       "sem": "Com o espaço vazio, você aguenta 42% menos."
+       "sem": "Com o espaço vazio, você aguenta 40,3% menos."
       },
       {
        "slot": "Gloves",
@@ -61983,7 +61976,7 @@
         "Mais 33 de Força.",
         "Mais 12 de Destreza."
        ],
-       "sem": "Com o espaço vazio, você aguenta 37,1% menos."
+       "sem": "Com o espaço vazio, você aguenta 35,1% menos."
       },
       {
        "slot": "Boots",
@@ -61997,7 +61990,7 @@
         "Mais 80% de armadura e evasão.",
         "Mais 33 de Força."
        ],
-       "sem": "Com o espaço vazio, você aguenta 36,4% menos."
+       "sem": "Com o espaço vazio, você aguenta 34,4% menos."
       },
       {
        "slot": "Amulet",
@@ -62009,7 +62002,7 @@
         "Mais 24 de todos os atributos.",
         "Mais 33 de Força."
        ],
-       "sem": "Com o espaço vazio, você aguenta 15,2% menos."
+       "sem": "Com o espaço vazio, você aguenta 14,3% menos."
       },
       {
        "slot": "Ring 1",
@@ -62021,7 +62014,7 @@
         "Você leva menos dano de caos (+20% de resistência).",
         "Mais 33 de Força."
        ],
-       "sem": "Com o espaço vazio, você aguenta 17,6% menos."
+       "sem": "Com o espaço vazio, você aguenta 19,5% menos."
       },
       {
        "slot": "Ring 2",
@@ -62033,7 +62026,7 @@
         "Você leva menos dano de caos (+15% de resistência).",
         "Mais 33 de Força."
        ],
-       "sem": "Com o espaço vazio, você aguenta 18,5% menos."
+       "sem": "Com o espaço vazio, você aguenta 19,5% menos."
       },
       {
        "slot": "Belt",
@@ -62045,7 +62038,7 @@
         "Mais 100 de armadura.",
         "Mais 33 de Força."
        ],
-       "sem": "Com o espaço vazio, você aguenta 12,4% menos."
+       "sem": "Com o espaço vazio, você aguenta 15,9% menos."
       },
       {
        "slot": "Weapon 1",
@@ -62148,8 +62141,8 @@
    ]
   },
   "calculo": {
-   "dps": 126951,
-   "ehp": 35519,
+   "dps": 132296,
+   "ehp": 31640,
    "vida": 2463,
    "escudo": 0,
    "vida1": null,
@@ -62159,8 +62152,8 @@
     "ehp": 25519,
     "perto": false,
     "esta": {
-     "dps": 126951,
-     "ehp": 35519
+     "dps": 132296,
+     "ehp": 31640
     }
    },
    "pontos": 113,
@@ -62171,16 +62164,16 @@
      "vida1": false,
      "pacote": "gigante",
      "arma": "Maça de duas mãos em cada mão (Giant's Blood)",
-     "dps": 126951,
-     "ehp": 35519
+     "dps": 132296,
+     "ehp": 31640
     },
     {
      "gema": "Supercharged Slam",
      "vida1": false,
      "pacote": "gigante",
      "arma": "Maça de duas mãos em cada mão (Giant's Blood)",
-     "dps": 118691,
-     "ehp": 34572
+     "dps": 121055,
+     "ehp": 30796
     },
     {
      "gema": "Rolling Slam",
@@ -62295,25 +62288,25 @@
     {
      "gema": "Oil Barrage",
      "arma": "Talismã",
-     "dps": 53686,
+     "dps": 55390,
      "mesmaArma": false
     },
     {
      "gema": "Boneshatter",
      "arma": "Duas maças de uma mão",
-     "dps": 47189,
+     "dps": 48093,
      "mesmaArma": false
     },
     {
      "gema": "Snipe",
      "arma": "Arco e aljava",
-     "dps": 41482,
+     "dps": 42799,
      "mesmaArma": false
     },
     {
      "gema": "Wind Blast",
      "arma": "Bastão de combate (quarterstaff)",
-     "dps": 37073,
+     "dps": 38249,
      "mesmaArma": false
     }
    ],
@@ -62352,7 +62345,7 @@
         "tipo": "ponto"
        }
       ],
-      "forca": 6,
+      "forca": 14,
       "id": "armadura",
       "nome": "Armour",
       "porque": "a armadura protege também de outros tipos de dano",
@@ -62409,13 +62402,104 @@
         "tipo": "ponto"
        },
        {
-        "id": 51850,
-        "nome": "Path of the Renegade",
+        "id": 61309,
+        "nome": "Redblade Discipline",
         "tipo": "ponto"
        },
        {
-        "id": 61309,
-        "nome": "Redblade Discipline",
+        "id": 61657,
+        "nome": "Armour applies to Elemental Damage and Deflection",
+        "tipo": "ponto"
+       },
+       {
+        "id": 65324,
+        "nome": "Armour applies to Elemental Damage and Deflection",
+        "tipo": "ponto"
+       }
+      ]
+     },
+     {
+      "cria": [
+       {
+        "id": 4716,
+        "nome": "Afterimage",
+        "tipo": "ponto"
+       },
+       {
+        "id": 9736,
+        "nome": "Insulated Treads",
+        "tipo": "ponto"
+       },
+       {
+        "id": 10998,
+        "nome": "Strong Chin",
+        "tipo": "ponto"
+       },
+       {
+        "id": 32354,
+        "nome": "Defiance",
+        "tipo": "ponto"
+       },
+       {
+        "id": 44836,
+        "nome": "Feel no Pain",
+        "tipo": "ponto"
+       },
+       {
+        "id": 53853,
+        "nome": "Backup Plan",
+        "tipo": "ponto"
+       },
+       {
+        "id": 56910,
+        "nome": "Battle-hardened",
+        "tipo": "ponto"
+       }
+      ],
+      "forca": 6,
+      "id": "evasao",
+      "nome": "Evasion",
+      "porque": "a evasão vira desvio, armadura ou Spirit",
+      "recurso": true,
+      "usa": [
+       {
+        "id": 658,
+        "nome": "Armour applies to Elemental Damage and Deflection",
+        "tipo": "ponto"
+       },
+       {
+        "id": 9863,
+        "nome": "Knight of Izaro",
+        "tipo": "ponto"
+       },
+       {
+        "id": 17750,
+        "nome": "Armour applies to Elemental Damage and Deflection",
+        "tipo": "ponto"
+       },
+       {
+        "id": 24963,
+        "nome": "Deflection",
+        "tipo": "ponto"
+       },
+       {
+        "id": 32555,
+        "nome": "Deflection",
+        "tipo": "ponto"
+       },
+       {
+        "id": 42169,
+        "nome": "Deflection",
+        "tipo": "ponto"
+       },
+       {
+        "id": 44371,
+        "nome": "Polish That Gear",
+        "tipo": "ascensao"
+       },
+       {
+        "id": 45808,
+        "nome": "Armour applies to Elemental Damage and Deflection",
         "tipo": "ponto"
        },
        {
@@ -62454,39 +62538,13 @@
     "pares": [
      {
       "a": {
-       "id": 4716,
-       "nome": "Afterimage",
+       "id": 9535,
+       "nome": "Brinerot Ferocity",
        "tipo": "ponto"
       },
       "b": {
-       "id": 10998,
-       "nome": "Strong Chin",
-       "tipo": "ponto"
-      },
-      "forca": 1.3
-     },
-     {
-      "a": {
-       "id": 4716,
-       "nome": "Afterimage",
-       "tipo": "ponto"
-      },
-      "b": {
-       "id": 9736,
-       "nome": "Insulated Treads",
-       "tipo": "ponto"
-      },
-      "forca": 1.3
-     },
-     {
-      "a": {
-       "id": 10998,
-       "nome": "Strong Chin",
-       "tipo": "ponto"
-      },
-      "b": {
-       "id": 9736,
-       "nome": "Insulated Treads",
+       "id": 18505,
+       "nome": "Crushing Verdict",
        "tipo": "ponto"
       },
       "forca": 1.2
@@ -62495,7 +62553,7 @@
    },
    "conjunto": null,
    "linhagem": {
-    "dps": 113772.85438972,
+    "dps": 118563.29036403,
     "ganho": 13,
     "gema": "Uul-Netol's Embrace",
     "substitui": "Pure Brutality"
@@ -62962,14 +63020,6 @@
       "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+6.8% por ponto)."
      },
      {
-      "id": 51850,
-      "caminho": [
-       "51850"
-      ],
-      "nome": "Path of the Renegade",
-      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+16.8% por ponto)."
-     },
-     {
       "id": 31189,
       "caminho": [
        "64665",
@@ -63046,7 +63096,7 @@
      65,
      79
     ],
-    "objetivo": "Subir até o nível 79 com Sunder (37.573 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "objetivo": "Subir até o nível 79 com Sunder (38.713 de dano por segundo no cálculo, com itens comuns deste nível).",
     "habilidades": [
      {
       "gema": "Sunder",
@@ -63059,7 +63109,7 @@
        "Rapid Attacks II"
       ],
       "como": "Sua habilidade principal: é a que mais dá dano nesta altura, pelo cálculo. Golpe no chão: acerte em área à sua frente. Corpo a corpo: fique perto do alvo. O efeito dura alguns segundos: renove quando acabar.",
-      "dps": 37573
+      "dps": 38713
      },
      {
       "gema": "Ravenous Swarm",
@@ -63180,7 +63230,7 @@
      80,
      90
     ],
-    "objetivo": "Subir até o nível 90 com Sunder (100.554 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "objetivo": "Subir até o nível 90 com Sunder (104.788 de dano por segundo no cálculo, com itens comuns deste nível).",
     "habilidades": [
      {
       "gema": "Sunder",
@@ -63193,7 +63243,7 @@
        "Close Combat II"
       ],
       "como": "Sua habilidade principal: é a que mais dá dano nesta altura, pelo cálculo. Golpe no chão: acerte em área à sua frente. Corpo a corpo: fique perto do alvo. O efeito dura alguns segundos: renove quando acabar.",
-      "dps": 100554
+      "dps": 104788
      },
      {
       "gema": "Ravenous Swarm",
@@ -63258,6 +63308,14 @@
       ],
       "nome": "Attack Damage",
       "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+2.1% por ponto)."
+     },
+     {
+      "id": 6596,
+      "caminho": [
+       "6596"
+      ],
+      "nome": "Attack Speed",
+      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+4.2% por ponto)."
      },
      {
       "id": 32349,
@@ -63781,6 +63839,7 @@
      "ehp": 172337
     }
    ],
+   "aviso": "Calculado antes das últimas correções da busca. A build foi conferida nas regras de agora; uma busca nova pode achar outra melhor. 2 builds por arma foram refeitas depois e ainda não entraram nesta disputa.",
    "calculadoEm": "2026-12-24"
   },
   "atributos": {
@@ -66579,6 +66638,8 @@
      "ehp": 124724
     }
    ],
+   "aviso": "Calculado antes das últimas correções da busca. A build foi conferida nas regras de agora; uma busca nova pode achar outra melhor. 4 builds por arma foram refeitas depois e ainda não entraram nesta disputa.",
+   "ordemAcertada": true,
    "calculadoEm": "2026-12-24"
   },
   "atributos": {
@@ -67417,16 +67478,6 @@
        "sem": "Ajuda pouco sozinho: menos de 0,5%."
       },
       {
-       "id": 3084,
-       "nome": "Reduced Attribute Requirements",
-       "papel": "Apoio",
-       "faz": [
-        "Itens e gemas: menos 4% de atributos exigidos."
-       ],
-       "porque": "É um ponto pequeno da ascensão, e o que ele soma é pouco.",
-       "sem": "O efeito dele não entra no número de dano nem no de defesa."
-      },
-      {
        "id": 11641,
        "nome": "Essence of Virtue",
        "papel": "Apoio",
@@ -67435,6 +67486,16 @@
        ],
        "porque": "Dá uma barreira de pedras preciosas que fica mais forte com o tempo e perde uma pedra a cada golpe que você leva. É o caminho para Implanted Gems e Advanced Thaumaturgy.",
        "sem": "Sem ele, você perde também o que ele abre: 63,4% do dano."
+      },
+      {
+       "id": 3084,
+       "nome": "Reduced Attribute Requirements",
+       "papel": "Apoio",
+       "faz": [
+        "Itens e gemas: menos 4% de atributos exigidos."
+       ],
+       "porque": "É um ponto pequeno da ascensão, e o que ele soma é pouco.",
+       "sem": "O efeito dele não entra no número de dano nem no de defesa."
       }
      ]
     },
@@ -68905,12 +68966,13 @@
       "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+6.5% por ponto)."
      },
      {
-      "id": 51850,
+      "id": 61309,
       "caminho": [
-       "51850"
+       "42169",
+       "61309"
       ],
-      "nome": "Path of the Renegade",
-      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+11.9% por ponto)."
+      "nome": "Redblade Discipline",
+      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+7.5% por ponto)."
      }
     ],
     "ascensao": [
@@ -68986,6 +69048,24 @@
     ],
     "passivas": [
      {
+      "id": 50239,
+      "caminho": [
+       "43431",
+       "20779",
+       "50239"
+      ],
+      "nome": "Mutewind Agility",
+      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+6.3% por ponto)."
+     },
+     {
+      "id": 51850,
+      "caminho": [
+       "51850"
+      ],
+      "nome": "Path of the Renegade",
+      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+11.9% por ponto)."
+     },
+     {
       "id": 18496,
       "caminho": [
        "21387",
@@ -69018,15 +69098,6 @@
       "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+10% por ponto)."
      },
      {
-      "id": 61309,
-      "caminho": [
-       "42169",
-       "61309"
-      ],
-      "nome": "Redblade Discipline",
-      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+7.5% por ponto)."
-     },
-     {
       "id": 4716,
       "caminho": [
        "16744",
@@ -69035,15 +69106,6 @@
       ],
       "nome": "Afterimage",
       "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+7.3% por ponto)."
-     },
-     {
-      "id": 9736,
-      "caminho": [
-       "45037",
-       "9736"
-      ],
-      "nome": "Insulated Treads",
-      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+7.5% por ponto)."
      }
     ],
     "ascensao": [
@@ -69126,6 +69188,15 @@
     ],
     "passivas": [
      {
+      "id": 9736,
+      "caminho": [
+       "45037",
+       "9736"
+      ],
+      "nome": "Insulated Treads",
+      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+7.5% por ponto)."
+     },
+     {
       "id": 59589,
       "caminho": [
        "10362",
@@ -69134,16 +69205,6 @@
       ],
       "nome": "Heavy Armour",
       "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+6.7% por ponto)."
-     },
-     {
-      "id": 50239,
-      "caminho": [
-       "43431",
-       "20779",
-       "50239"
-      ],
-      "nome": "Mutewind Agility",
-      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+6.3% por ponto)."
      },
      {
       "id": 38779,
@@ -69598,6 +69659,7 @@
      "ehp": 112659
     }
    ],
+   "aviso": "Calculado antes das últimas correções da busca. A build foi conferida nas regras de agora; uma busca nova pode achar outra melhor.",
    "calculadoEm": "2026-12-24"
   },
   "atributos": {
@@ -72555,6 +72617,7 @@
      "ehp": 155879
     }
    ],
+   "aviso": "Calculado antes das últimas correções da busca. A build foi conferida nas regras de agora; uma busca nova pode achar outra melhor.",
    "calculadoEm": "2026-12-24"
   },
   "atributos": {
@@ -75765,6 +75828,7 @@
      "ehp": 97027
     }
    ],
+   "aviso": "Calculado antes das últimas correções da busca. A build foi conferida nas regras de agora; uma busca nova pode achar outra melhor.",
    "calculadoEm": "2026-12-24"
   },
   "atributos": {
@@ -78598,6 +78662,7 @@
      "ehp": 109843
     }
    ],
+   "aviso": "Calculado antes das últimas correções da busca. A build foi conferida nas regras de agora; uma busca nova pode achar outra melhor.",
    "calculadoEm": "2026-12-24"
   },
   "atributos": {
@@ -81705,6 +81770,7 @@
      "ehp": 97177
     }
    ],
+   "aviso": "Calculado antes das últimas correções da busca. A build foi conferida nas regras de agora; uma busca nova pode achar outra melhor.",
    "calculadoEm": "2026-12-24"
   },
   "atributos": {

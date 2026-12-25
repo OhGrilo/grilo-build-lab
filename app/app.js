@@ -948,6 +948,7 @@
           x.unico ? buscarItem(x.slotEn, { nome: x.unico, base: x.base, linhas: x.linhas, busca: x.busca, nivelBusca: 90, valorInicial: precoDe({ nome: x.unico }) === null ? 500 : 0 }, false, precoDe({ nome: x.unico }) || 0, null, 'endgame-' + x.slotEn)
             : buscarItem(x.slotEn, { nome: x.base, base: x.base, tipo: x.tipo, sub: x.sub, linhas: x.linhas.slice(0, 3), nivelBusca: 90 }, true, 0, null, 'endgame-' + x.slotEn))))) : null,
       e.linhagem ? h('section', { class: 'painel' }, h('h2', {}, 'Suportes de linhagem'), h('p', {}, `Por último, troque estes suportes de ${e.gema}. São raros e caros, e só cabe um de cada. Juntos somam ${e.linhagem.dano}% de dano.`), h('ul', {}, e.linhagem.trocas.map(t => h('li', {}, h('b', {}, t.entra), ' no lugar de ', t.sai)))) : null,
+      e.aviso ? h('p', {}, etiqueta('info', 'Atenção'), ' ', e.aviso, e.ordemAcertada ? ' A ordem dos pontos foi acertada: a árvore final é a mesma.' : '') : null,
       e.ranking.length ? h('section', { class: 'painel' }, h('h2', {}, 'As mais fortes desta ascensão no endgame'),
         h('table', { class: 'tabela' }, h('thead', {}, h('tr', {}, ['Habilidade', 'Arma', 'Dano/s', 'Vida efetiva'].map(t => h('th', {}, t)))),
           h('tbody', {}, e.ranking.map(r => h('tr', {}, [r.gema, r.arma, num(r.dps), num(r.ehp)].map(t => h('td', {}, t))))))) : null

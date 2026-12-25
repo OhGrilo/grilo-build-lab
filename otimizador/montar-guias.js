@@ -199,6 +199,7 @@ function montarEndgame(eg, v, nosClasse) {
     ascTirar: mesma ? [] : nomesAsc(av, aw), ascPor: mesma ? [] : nomesAsc(aw, av),
     escada: ((eg.escada || {}).passos || []).map(x => ({ slot: SLOT[x.slot] || x.slot, slotEn: x.slot, base: x.base, tipo: x.tipo || null, sub: x.sub || null, unico: x.unico || null, busca: Array.isArray(x.busca) ? x.busca : [], naoLidas: Array.isArray(x.naoLidas) ? x.naoLidas : [], linhas: Array.isArray(x.linhas) ? x.linhas : [], dano: x.dano, defesa: x.defesa })),
     ranking: (eg.candidatas || []).slice(0, 6).map(f => ({ gema: f.gema, arma: nomeArma(f), dps: Math.round(f.dps), ehp: Math.round(f.ehp) })),
+    aviso: eg.aproveitado || undefined, ordemAcertada: eg.ordemAcertada || undefined,
     calculadoEm: eg.calculadoEm
   };
 }
