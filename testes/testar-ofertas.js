@@ -32,6 +32,10 @@ const venceu = (r, f) => Object.values(r.cartoes).find(x => x.faixas.includes(f)
   const s = escolher([oferta('so', 50, 1)]); teste('um só: diz por que faltam os outros', Object.keys(s.cartoes).length === 1 && s.lacunas.economica && s.lacunas.intermediaria);
   const v = escolher([{ ...oferta('v', 50, 1), vendida: true }, oferta('w', 9, 1)]); teste('vendida não aparece', v.cartoes.maximo.id === 'w'); teste('substituta indicada', escolher([oferta('a', 9, 1), oferta('b', 8, 1.5), oferta('c', 7, 0.2), oferta('d', 6, 0.1)]).cartoes.maximo.substituta !== undefined);
 }
+{ // uma só leva tudo: diz a próxima, noutra posição
+  const r = escolher([oferta('joia', 30, 1), oferta('luva', 10, 5, { slot: 'Gloves' }), oferta('mesma', 9, 2)]); teste('próxima compra em outra posição, dentro do que sobra', r.proxima && r.proxima.id === 'luva' && Object.keys(r.cartoes).length === 1, [r.proxima?.id, Object.keys(r.cartoes)]);
+  teste('próxima não passa do que sobra', escolher([oferta('joia', 30, 1), oferta('luva', 10, 50, { slot: 'Gloves' })]).proxima === null);
+}
 { // orçamento ausente, zero, sem cotação, nada
   const l = [1, 2, 3, 4, 5].map(i => oferta('o' + i, i * 5, i)), n = escolher(l, { orcamento: null });
   teste('sem orçamento: P25 e P60 dos preços', n.origem === 'amostra' && n.tetos.economica === 2 && Math.abs(n.tetos.intermediaria - 3.4) < 1e-9 && n.avisos.some(t => /não informou/.test(t)), n.tetos);

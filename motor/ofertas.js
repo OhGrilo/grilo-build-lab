@@ -163,8 +163,11 @@
       }
       const sub = (faixa === 'economica' ? lEco : faixa === 'intermediaria' ? lMed : lMax).find(y => !usados.has(y.id)); x.substituta = sub ? sub.id : null;
     }
+    // Uma oferta levou quase tudo: qual é a compra seguinte, noutra posição? Medida sozinha: a soma das duas não é prometida.
+    const ocupa = new Set(Object.values(cartoes).map(x => x.slot)), resto = B > 0 && lEco[0] ? B - Math.min(...Object.values(cartoes).map(x => x.custo)) : Infinity;
+    const proxima = Object.keys(cartoes).length && Object.keys(cartoes).length < 3 ? lMax.find(x => !usados.has(x.id) && !ocupa.has(x.slot) && x.custo <= resto) || null : null;
     const unicos = ofertas.filter(x => (x.item || {}).raridade === 'UNIQUE').map(x => { const c = emDivine(x.preco, o.cambio), g = Object.values(cartoes).find(y => y.id === x.id); return { id: x.id, nome: (x.item || {}).nome, slot: x.slot, custo: c, preco: x.preco, dano: x.dano, vida: x.vida, ganho: x.ganho, classe: x.classe, venceu: g ? g.faixas : null, motivo: g ? null : porqueNao(x, c, tetos, cartoes) }; }).sort((a, b) => (b.ganho ?? -1e9) - (a.ganho ?? -1e9));
-    return { cartoes, lacunas, avisos, tetos, origem, orcamento: B, unicos, validas: comPreco.length, semCambio, semPreco, nenhuma: !comPreco.length, manter: !comPreco.length };
+    return { cartoes, proxima, lacunas, avisos, tetos, origem, orcamento: B, unicos, validas: comPreco.length, semCambio, semPreco, nenhuma: !comPreco.length, manter: !comPreco.length };
   }
   const NOMES = { economica: 'Econômica', intermediaria: 'Intermediária', maximo: 'Máximo desempenho' };
   function porqueNao(x, custo, tetos, cartoes) {
