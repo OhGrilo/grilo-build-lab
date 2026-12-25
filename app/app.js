@@ -1346,7 +1346,7 @@
     if (!mudancas.has(k)) { mudancas.set(k, { estado: 'carregando' }); consultarMudanca(m, false); }
     const d = mudancas.get(k), nomeGema = m.gema === '*' ? 'a melhor habilidade' : m.gema, sec = m.sec && m.sec !== 'auto' ? OPC.armas[m.sec].nome.toLowerCase() : null;
     const titulo = igual ? (sec ? `${hp.gema}, com ${sec} no conjunto II` : `Melhorar a sua ${nomeGema}`) : `${hp.gema} (${meu.ascensao || 'sem ascensão'}) → ${nomeGema} (${m.asc})${sec ? `, com ${sec} no conjunto II` : ''}`;
-    if (d.estado !== 'pronto') return [h('section', { class: 'painel destaque' }, h('h1', {}, titulo),
+    if (d.estado !== 'pronto') return [melhorar ? blocoOfertas() : null, h('section', { class: 'painel destaque' }, h('h1', {}, titulo),
       d.estado === 'carregando' ? h('p', {}, 'Abrindo…')
         : d.estado === 'fila' || d.estado === 'calculando' ? [h('h3', {}, d.estado === 'fila' ? 'Na fila para calcular…' : `Calculando há ${d.segundos} segundos…`), h('progress', { max: melhorar ? 150 : 360, value: Math.min(melhorar ? 145 : 350, d.segundos || 0), 'aria-label': 'Progresso estimado' }), h('p', {}, (melhorar ? 'Costuma levar uns 2 minutos; com pouca memória livre no computador, até 7.' : 'Leva de 3 a 7 minutos.') + ' O app parte dos seus itens, joias e árvore de verdade e mede cada troca.')]
         : [d.estado === 'erro' ? h('p', {}, etiqueta('erro', 'Não deu certo'), ' ', d.erro) : h('p', {}, melhorar ? 'O app lê itens, árvore, ascensão, gemas e as ligações entre eles. Depois traz, para cada espaço, uma peça de custo-benefício e uma de alto investimento, com o dano em primeiro lugar.' : igual ? `O app mede as habilidades de ${sec} na sua árvore e diz o que melhorar no resto da build.` : 'O app parte da sua build real, testa gemas, ascensão, árvore, itens e joias, e compara com só melhorar a atual.'),
@@ -1354,8 +1354,134 @@
     if (!abas.some(([id]) => id === estado.abaLido)) estado.abaLido = 'resumo';
     const FN = { resumo: lidoResumo, fazer: lidoFazer, itens: lidoItens, numeros: lidoNumeros };
     $('abas').replaceChildren(...abas.map(([id, nome]) => h('button', { role: 'tab', 'aria-selected': estado.abaLido === id ? 'true' : 'false', onclick: () => { estado.abaLido = id; desenhar(); } }, nome)),
-      botaoPdf(() => ({ titulo: `${meu.nome} · ${titulo}`, abas: abas.map(([id, nome]) => [nome, () => FN[id](d.mudanca, igual, titulo)]) })));
+      botaoPdf(() => ({ titulo: `${meu.nome} · ${titulo}`, abas: abas.map(([id, nome]) => [nome, () => FN[id](d.mudanca, igual, titulo, true)]) })));
     return { resumo: lidoResumo, fazer: lidoFazer, itens: lidoItens, numeros: lidoNumeros }[estado.abaLido](d.mudanca, igual, titulo);
+  }
+  // ---------- as três ofertas ----------
+  // Uma pergunta só: "o que eu compro agora?". O servidor busca, mede cada anúncio no personagem inteiro e devolve três ofertas reais (motor/ofertas.js escolhe).
+  let caixaOfertas = null;
+  const FAIXAS = { economica: 'Econômica', intermediaria: 'Intermediária', maximo: 'Máximo desempenho' };
+  const PASSOS_OF = { candidatos: 'Vendo quais posições limitam a sua build e quais únicos disputam…', mercado: 'Consultando o mercado…', medindo: 'Medindo cada anúncio no seu personagem inteiro…', pacotes: 'Vendo se duas trocas juntas rendem mais…' };
+  const slotPt = s => /^Jewel/.test(s) ? 'Joia' : s === 'Weapon 2' ? 'Mão secundária' : ESPACO_PT[s] || s;
+  function blocoOfertas() {
+    if (caixaOfertas && caixaOfertas.id === meu.id) return caixaOfertas.el;
+    const eu = caixaOfertas = { id: meu.id, r: null, vez: 0 }, CH = 'pqpOfertas';
+    const o = Object.assign({ valor: '', moeda: 'divine', pct: 25, tetoMedio: '', objetivo: 'dano', ganhoMinimo: 1, extraMinimo: 3, perdaVida: 10, soUnicos: false, onde: '', travados: {} }, (() => { try { return JSON.parse(localStorage.getItem(CH)) || {}; } catch { return {}; } })());
+    const guardar = () => { try { localStorage.setItem(CH, JSON.stringify(o)); } catch { /* sem armazenamento */ } };
+    const travados = () => lista(o.travados && o.travados[meu.id]), aceitou = () => { try { return localStorage.getItem('griloMercadoOk') === '1'; } catch { return false; } };
+    const numero = v => v === '' || v === null || v === undefined || !Number.isFinite(Number(v)) ? null : Number(v);
+    const pedido = () => ({ id: meu.id, orcamento: numero(o.valor) === null ? null : { valor: numero(o.valor), moeda: o.moeda }, pct: numero(o.pct) ?? 25, tetoMedio: numero(o.tetoMedio), objetivo: o.objetivo, ganhoMinimo: numero(o.ganhoMinimo) ?? 1, extraMinimo: numero(o.extraMinimo) ?? 3, perdaVida: numero(o.perdaVida) ?? 10, soUnicos: o.soUnicos, travados: travados(), posicoes: o.onde === 'Anel' ? ['Ring 1', 'Ring 2', 'Ring 3'] : o.onde ? [o.onde] : [] });
+    const saida = h('div', { 'aria-live': 'polite' }), pct = v => v === null ? 'era zero, sem percentual' : sinal(Math.round(v * 10) / 10);
+    const falar = async (rota, corpo) => { const r = await fetch(rota, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) }), j = await r.json(); if (!r.ok) throw new Error(j.erro || 'Tente de novo.'); return j; };
+    const naoDeu = t => saida.replaceChildren(h('p', {}, etiqueta('erro', 'Não deu certo'), ' ', t));
+    const esperar = async (r, vez) => {
+      while (vez === eu.vez && r.estado === 'calculando') {
+        const total = { candidatos: 5, mercado: 15 + 50 * (r.aFazer ? r.feitas / r.aFazer : 0), medindo: 75, pacotes: 90 }[r.passo] || 3;
+        saida.replaceChildren(h('p', {}, h('b', {}, PASSOS_OF[r.passo] || 'Começando…'), r.passo === 'mercado' && r.aFazer ? ` busca ${Math.min(r.feitas + 1, r.aFazer)} de ${r.aFazer}` : '', ` · ${r.segundos} segundos`), h('progress', { max: 100, value: total, 'aria-label': 'Andamento' }), h('p', {}, h('small', {}, 'Costuma levar de 1 a 3 minutos. O mercado limita quantas buscas dá para fazer por minuto.')));
+        await new Promise(x => setTimeout(x, 1000)); if (vez !== eu.vez) return null; r = await falar('/api/ofertas', { ...pedido(), ver: r.id });
+      }
+      return r;
+    };
+    const pedir = async extra => {
+      const vez = ++eu.vez; guardar(); saida.replaceChildren(h('p', {}, 'Começando…'));
+      try {
+        const r = await esperar(await falar('/api/ofertas', { ...pedido(), aceitou: aceitou(), ...extra }), vez); if (!r) return;
+        if (r.estado === 'erro') { saida.replaceChildren(h('p', {}, etiqueta('erro', 'Não deu certo'), ' ', r.erro), h('button', { onclick: () => pedir(extra) }, 'Tentar de novo')); return; }
+        eu.r = r; mostrar();
+      } catch (e) { if (vez === eu.vez) naoDeu(e instanceof TypeError ? 'Não consegui falar com o programa de cálculo.' : e.message); }
+    };
+    // Mudou só um limite: refaz a escolha com o que já foi medido, sem consultar o mercado.
+    const refazer = async () => { guardar(); if (!eu.r) return; const vez = ++eu.vez; try { const r = await falar('/api/ofertas', { ...pedido(), ver: eu.r.id }); if (vez === eu.vez && r.estado === 'pronto') { eu.r = r; mostrar(); } } catch { /* mantém o que está na tela */ } };
+    const comConsulta = f => {
+      if (aceitou()) return f();
+      saida.replaceChildren(h('div', { class: 'aviso-mercado' }, h('p', {}, h('b', {}, 'Antes de buscar: '), 'este botão consulta o mercado oficial (pathofexile.com) direto do seu computador, sem login. A Grinding Gear Games diz que programas de fora não devem usar essa parte do site. O app respeita o limite de buscas do site e para se ele pedir. O risco de bloqueio temporário existe, e a decisão é sua.'),
+        h('p', {}, 'O app não compra, não fala com vendedor, não entra na sua conta e não envia o seu personagem para ninguém. Se preferir não arriscar, use "Ou cole a página do mercado": a conta é a mesma.'),
+        h('button', { type: 'button', class: 'principal', onclick: () => { try { localStorage.setItem('griloMercadoOk', '1'); } catch { /* sem armazenamento */ } f(); } }, 'Entendi, pode buscar'), ' ', h('button', { type: 'button', onclick: () => saida.replaceChildren() }, 'Agora não')));
+    };
+    const precoDaOferta = x => x.preco ? `${fmt(x.preco.valor)} ${x.preco.moeda === 'outra' ? x.preco.nome : MOEDAS[x.preco.moeda]}` : 'sem preço';
+    const convertido = x => { const c = eu.r.cambio; return x.custo === null || x.custo === undefined ? 'sem cotação confiável' : [x.preco && x.preco.moeda !== 'divine' ? `${fmt(x.custo)} Div` : null, c && c.chaos && !(x.preco && x.preco.moeda === 'chaos') ? `${fmt(Math.round(x.custo * c.chaos))} Chaos` : null].filter(Boolean).join(' · '); };
+    const abrir = x => {
+      const aviso = h('small', { 'aria-live': 'polite' }), a = h('a', { class: 'botao', target: '_blank', rel: 'noopener noreferrer' }, 'Conferir e abrir o anúncio ↗');
+      const unicoX = x.item && x.item.raridade === 'UNIQUE';
+      linkMercado({ status: { option: 'securable' }, ...(unicoX ? { name: x.nome } : {}), type: x.base, stats: [{ type: 'and', filters: [] }], filters: x.vendedor ? { trade_filters: { filters: { account: { input: x.vendedor } } } } : {} }).then(l => a.setAttribute('href', l));
+      a.addEventListener('click', async e => {
+        e.preventDefault(); const link = a.href; if (!link) return;
+        if (!eu.r.manual) {
+          aviso.textContent = ' Conferindo se ainda está à venda…';
+          try {
+            const r = await falar('/api/oferta', { trabalho: eu.r.id, oferta: x.id });
+            if (r.existe === false) { eu.r = r; await refazer(); eu.nota = `"${x.nome}" não está mais à venda. Refiz a escolha com as outras ofertas já medidas.`; mostrar(); return; }
+            if (r.mudouPreco) { eu.r = r; await refazer(); eu.nota = `O vendedor mudou o preço de "${x.nome}". Refiz a escolha com o preço novo; confira antes de abrir.`; mostrar(); return; }
+          } catch (err) { aviso.textContent = ' ' + err.message; }
+        }
+        try { const r = await fetch('/api/abrir', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ link }) }); aviso.textContent = r.ok ? ' Aberto no seu navegador.' : ' Não consegui abrir o navegador.'; } catch { aviso.textContent = ' Não consegui abrir o navegador.'; }
+      });
+      return h('p', {}, a, aviso, x.vendedor ? null : h('small', {}, ' O vendedor não apareceu: o link leva à busca por este item.'));
+    };
+    const linhaNum = (nome, a, d, un = '', casas = 0) => { const f = v => Number(v || 0).toLocaleString('pt-BR', { maximumFractionDigits: casas }), dif = (d || 0) - (a || 0); return h('tr', {}, h('td', {}, nome), h('td', {}, f(a) + un), h('td', {}, f(d) + un), h('td', { class: dif < -0.01 ? 'sai' : dif > 0.01 ? 'entra' : '' }, Math.abs(dif) < 0.01 ? 'igual' : `${dif > 0 ? '+' : ''}${f(dif)}${un ? ' pontos' : ''}`)); };
+    const numerosDe = x => { const t = eu.r.hoje, n = x.numeros || {}, R = { fogo: 'fogo', frio: 'frio', raio: 'raio', caos: 'caos' }; return h('div', { class: 'rola' }, h('table', { class: 'tabela' }, h('thead', {}, h('tr', {}, ['', 'Hoje', 'Com esta', 'Diferença'].map(c => h('th', {}, c)))), h('tbody', {},
+      linhaNum('Dano por segundo', t.dps, x.dps), linhaNum('Vida efetiva', t.ehp, x.ehp), linhaNum('Vida', t.vida, n.vida), t.es > 1 || n.es > 1 ? linhaNum('Escudo de energia', t.es, n.es) : null, linhaNum('Força', t.forca, n.forca), linhaNum('Destreza', t.destreza, n.destreza), linhaNum('Inteligência', t.inteligencia, n.inteligencia),
+      Object.keys(R).map(k => linhaNum(`Resistência a ${R[k]} (o que vale)`, x.res[k].antes, x.res[k].depois, '%')), Object.keys(R).map(k => linhaNum(`Resistência a ${R[k]} (antes do teto)`, x.res[k].totalAntes, x.res[k].totalDepois, '%'))))); };
+    const pecaDe = x => [h('p', {}, imagemPeca({ nome: x.nome, base: x.base }), h('b', {}, x.nome), ` (${x.base})`, x.item && x.item.raridade === 'UNIQUE' ? [' ', etiqueta('info', 'único')] : null, x.corrompido ? [' ', etiqueta('aviso', 'corrompido')] : null),
+      h('p', {}, 'Vai em: ', h('b', {}, slotPt(x.slot)), x.antes ? [' no lugar de ', h('b', {}, x.antes.nome)] : ' (hoje vazio)')];
+    const linhasItem = x => h('ul', { class: 'linhas' }, lista(x.linhas).map(l => h('li', { lang: 'en' }, l)));
+    const pontos = x => [...lista(x.motivos), ...lista(x.depende).map(d => d.texto), ...lista(x.duvidas)];
+    const cartao = (faixa, x) => {
+      const B = eu.r.orcamento, sub = x.substituta;
+      return h('section', { class: 'painel oferta', 'data-faixa': faixa, 'data-oferta': x.id }, h('h3', {}, FAIXAS[faixa]), x.faixas.length > 1 ? h('p', {}, h('small', {}, `Também é a melhor da faixa ${juntar(x.faixas.slice(1).map(f => FAIXAS[f].toLowerCase()))}.`)) : null, ...pecaDe(x),
+        h('div', { class: 'numeros' }, h('div', {}, h('small', {}, 'Dano'), h('b', {}, pct(x.dano)), `${milhar(eu.r.hoje.dps)} → ${milhar(x.dps)}`), h('div', {}, h('small', {}, 'Vida efetiva'), h('b', {}, pct(x.vida)), `${milhar(eu.r.hoje.ehp)} → ${milhar(x.ehp)}`)),
+        h('p', {}, h('b', {}, precoDaOferta(x)), ' ', h('small', {}, convertido(x)), h('br'), h('small', {}, `Vendedor: ${x.vendedor || 'não apareceu'}${x.online ? ' · online' : ''} · lido às ${new Date(x.visto).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`)),
+        B > 0 || B === 0 ? h('p', {}, x.foraDoOrcamento ? [etiqueta('aviso', 'Passa do seu dinheiro'), ` Faltam ${fmt(x.falta)} Div.`] : h('small', {}, `Sobram ${fmt(x.saldo)} Div.`)) : null,
+        h('p', {}, x.porque), x.conselho ? h('p', {}, etiqueta(x.valeADiferenca ? 'ok' : 'aviso', x.valeADiferenca ? 'Vale a diferença?' : 'Economize'), ' ', x.conselho) : null, faixa === 'economica' && x.porDivine ? h('p', {}, h('small', {}, `Rende ${fmt(x.porDivine)} pontos por Divine.`)) : null,
+        lista(x.riscos).length ? h('ul', { class: 'linhas' }, x.riscos.map(t => h('li', { class: 'sai' }, t))) : null, abrir(x),
+        h('details', {}, h('summary', {}, 'Atributos, resistências e o item'), numerosDe(x), linhasItem(x), lista(x.extra).length ? h('p', {}, h('small', {}, `Tem ainda, fora da conta: ${x.extra.join(' · ')}`)) : null, x.antes ? h('p', {}, h('small', {}, `Sai: ${x.antes.nome}. ${lista(x.antes.linhas).join(' · ')}`)) : null),
+        sub ? h('p', {}, h('small', {}, `Se já tiver sido vendida: ${sub.nome} (${slotPt(sub.slot)}), ${precoDaOferta(sub)}, ${pct(sub.dano)} de dano.`)) : null);
+    };
+    const curta = x => h('div', { class: 'gema' }, ...pecaDe(x), h('p', {}, efeito({ dano: Math.round(x.dano * 10) / 10, defesa: Math.round(x.vida * 10) / 10 }), h('b', {}, precoDaOferta(x)), ' ', h('small', {}, convertido(x))), pontos(x).length ? h('ul', { class: 'linhas' }, pontos(x).map(t => h('li', { class: 'sai' }, t))) : null, h('details', {}, h('summary', {}, 'Ver o item'), linhasItem(x), lista(x.riscos).length ? h('ul', { class: 'linhas' }, x.riscos.map(t => h('li', { class: 'sai' }, t))) : null), abrir(x));
+    const pacote = p => h('div', { class: 'gema' }, h('p', {}, h('b', {}, `Duas trocas juntas: ${pct(p.dano)} de dano, ${pct(p.vida)} de vida efetiva`), p.custo !== null ? ` · ${fmt(p.custo)} Div pelas duas` : ''),
+      h('ol', {}, p.ordem.map(s => { const x = p.pecas[p.slotA === s ? 0 : 1]; return h('li', {}, 'Vista ', h('b', {}, x.nome), ` em ${slotPt(s)} (${precoDaOferta(x)}).`); })),
+      h('p', {}, h('small', {}, `O ganho é do par. Compre as duas antes de trocar e troque na cidade, nesta ordem. ${p.meio && p.meio.falta > 0 ? 'Entre uma e outra, alguma peça fica desligada: não entre em luta. ' : ''}Para desfazer, vista as antigas na ordem contrária: não venda nada antes de testar.`)),
+      h('details', {}, h('summary', {}, 'Ver as duas peças'), p.pecas.map(x => [...pecaDe(x), linhasItem(x), abrir(x)])));
+    const dobra = (t, l, f, explica) => l.length ? h('details', {}, h('summary', {}, `${t} (${l.length})`), explica ? h('p', {}, h('small', {}, explica)) : null, l.map(f)) : null;
+    function mostrar() {
+      const r = eu.r; if (!r || r.estado !== 'pronto') return; const c = r.cobertura, tem = ['economica', 'intermediaria', 'maximo'].filter(f => r.cartoes[f]), nota = eu.nota; eu.nota = null;
+      saida.replaceChildren(...[nota ? h('p', {}, etiqueta('aviso', 'Mudou'), ' ', nota) : null, r.falhaConta ? h('p', {}, etiqueta('aviso', 'Parcial'), ' Parte dos anúncios não pôde ser medida e ficou de fora.') : null,
+        r.nenhuma ? h('p', {}, etiqueta('ok', 'Fique com o que você tem'), ' Nenhuma oferta avaliada melhora a sua build sem quebrar alguma coisa.') : null,
+        r.avisos.map(t => h('p', {}, etiqueta('info', 'Atenção'), ' ', t)), h('div', { class: 'ofertas3' }, tem.map(f => cartao(f, r.cartoes[f]))),
+        r.nenhuma ? null : Object.entries(r.lacunas).map(([f, t]) => h('p', {}, h('b', {}, FAIXAS[f] + ': '), t)), r.nenhuma ? null : h('p', {}, h('b', {}, 'Ou não compre nada: '), `hoje você tem ${milhar(r.hoje.dps)} de dano por segundo e ${milhar(r.hoje.ehp)} de vida efetiva.`),
+        lista(r.pacotes).length ? h('div', {}, h('h3', {}, 'Comprar e guardar: duas trocas que se completam'), r.pacotes.map(pacote)) : null,
+        dobra('Comprar e guardar: boas, mas falta algo antes', r.guardar, curta, 'Não vista ainda: sozinhas elas desligam alguma coisa. Veja o que precisa vir antes.'),
+        dobra('A testar: a conta não prova', r.testar, curta, 'O número pode subir, mas a peça mexe no que faz a sua build funcionar. Só teste se puder voltar atrás.'),
+        dobra('Únicos à venda: por que venceram ou não', lista(r.unicos), u => h('p', {}, h('b', {}, u.nome), u.slot ? ` · ${slotPt(u.slot)}` : '', ` · ${precoDaOferta(u)} · ${u.dano === undefined ? '' : pct(u.dano) + ' de dano'} · `, u.venceu ? etiqueta('ok', u.venceu.map(f => FAIXAS[f]).join(' e ')) : u.motivo)),
+        dobra('Outros únicos que medi, pelo preço médio', lista(r.unicosAvaliados).filter(u => !u.buscado), u => h('p', {}, h('b', {}, u.nome), ` · ${slotPt(u.slot)} · ~${div(u.preco)} · ${pct(Math.round(u.dano))} de dano, ${pct(Math.round(u.vida))} de vida efetiva${u.falta > 0 ? ' · faltaria atributo' : u.faltaRes > 0 ? ' · baixaria resistência' : ''}`), 'Conta feita com um exemplar comum. Não é um anúncio: por isso não entra nas três ofertas.'),
+        Object.keys(r.porPosicao).length ? h('details', {}, h('summary', {}, 'Ver por posição'), Object.entries(r.porPosicao).map(([s, l]) => [h('h4', {}, slotPt(s)), l.map(curta)])) : null,
+        h('details', {}, h('summary', {}, `Melhor entre ${c.simulados} anúncios medidos${c.parcial ? ' (busca parcial)' : ''}`), c.linhas.length ? h('table', { class: 'tabela' }, h('thead', {}, h('tr', {}, ['', 'Buscas', 'Existem', 'Lidos', 'Medidos', 'Servem', 'Falharam ou faltam'].map(t => h('th', {}, t)))), h('tbody', {}, c.linhas.map(x => h('tr', {}, h('td', {}, `${x.raridade === 'unica' ? 'Únicos' : 'Raros'}, ${(FAIXAS[x.faixa] || 'pelo mecanismo').toLowerCase()}`), [x.consultas, x.achados, x.lidos, x.simulados, x.validos, x.falhas + x.pendentes].map(v => h('td', {}, v)))))) : null,
+          h('p', {}, h('small', {}, `Critério: ${r.objetivo.criterio} Mercado de ${r.plataforma}. Cotação do ${r.cotacao.fonte}${r.cambio ? `: 1 Divine = ${fmt(r.cambio.exalted)} Exalted = ${fmt(r.cambio.chaos)} Chaos, lida às ${new Date(r.cotacao.em).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}` : ' indisponível agora'}. Medido contra um chefe, com a build como está hoje. A taxa em ouro o mercado não informa.`))),
+        c.semUnicos ? h('p', {}, etiqueta('aviso', 'Busca parcial'), ' O mercado não respondeu pelos itens únicos. ', h('button', { onclick: () => comConsulta(() => pedir({ ampliar: true })) }, 'Tentar os únicos de novo')) : null,
+        r.pausa ? h('p', {}, etiqueta('aviso', 'Parei no meio'), r.pausa.verificacao ? ' O mercado pediu verificação de humano. Isso só você pode fazer, no site. Use a opção de colar a página.' : ` O mercado pediu para esperar ${r.pausa.segundos} segundos. Mostrei o que já tinha.`) : null,
+        !r.manual && (r.restantes || r.pausa) ? h('p', {}, h('button', { onclick: () => comConsulta(() => pedir({ ampliar: true })) }, `Procurar mais (${r.restantes} buscas que faltam)`)) : null].flat(Infinity).filter(Boolean));
+    }
+    const colar = async texto => {
+      if (/^\s*https?:\/\/\S+\s*$/.test(texto)) return naoDeu('O link leva só à busca, sem os anúncios dentro. Abra ele, aperte Ctrl+A e Ctrl+C na página e cole aqui.');
+      await Promise.all([carregarValor(), carregarBases()]); const ps = [false, true].map(u => Anuncios.ler(texto, window.BASES, window.MERCADO_TUDO, Valor.achar, u)), an = ps.flatMap((l, i) => l.anuncios.map(a => ({ ...a, u: i }))).filter(a => (/^Rarity: Unique/.test(a.topo) ? 1 : 0) === a.u).slice(0, 120);
+      if (!an.length) return naoDeu('Não achei anúncios neste texto. Espere os itens aparecerem na página do mercado, em inglês, aperte Ctrl+A, depois Ctrl+C, e cole aqui.');
+      return pedir({ anuncios: an.map(a => ({ topo: a.topo, linhas: a.linhas, corrompido: a.corrompido, nome: a.nome, base: a.base, vendedor: a.vendedor, preco: a.preco })), total: Math.max(...ps.map(l => l.total || 0)) });
+    };
+    const campoCola = h('textarea', { rows: 2, spellcheck: 'false', 'aria-label': 'Página de resultados do mercado para as três ofertas', placeholder: 'Clique aqui e aperte Ctrl+V' });
+    campoCola.addEventListener('paste', e => { const t = e.clipboardData && e.clipboardData.getData('text/plain'); if (!t) return; e.preventDefault(); campoCola.value = ''; colar(t).catch(() => naoDeu('Não consegui ler este texto.')); });
+    const campoN = (rot, k, x = {}) => h('label', {}, rot, h('input', { type: 'number', min: 0, step: 'any', value: o[k], ...x, onchange: e => { o[k] = e.currentTarget.value; refazer(); } }));
+    const troca = (k, v) => { o[k] = v; guardar(); };
+    const espacos = ['Weapon 1', 'Weapon 2', 'Helmet', 'Body Armour', 'Gloves', 'Boots', 'Amulet', 'Ring 1', 'Ring 2', ...(lista(meu.itens).some(i => i.slot === 'Ring 3') ? ['Ring 3'] : []), 'Belt', 'Joia'];
+    eu.el = h('section', { class: 'painel destaque', id: 'ofertas' }, h('h2', {}, 'O que comprar agora'), h('p', {}, 'O app compara todas as posições, com raros e únicos juntos, mede cada anúncio no seu personagem e traz três ofertas de verdade.'),
+      h('div', { class: 'ajustes-of' }, campoN('Quanto você tem', 'valor', { placeholder: 'ex.: 10' }), h('label', {}, 'Moeda', h('select', { onchange: e => { troca('moeda', e.currentTarget.value); refazer(); } }, Object.entries(MOEDAS).map(([k, v]) => h('option', { value: k, selected: o.moeda === k }, v)))),
+        h('label', {}, 'Objetivo', h('select', { onchange: e => { troca('objetivo', e.currentTarget.value); refazer(); } }, [['dano', 'Dano contra chefe'], ['mapas', 'Limpar mapas'], ['defesa', 'Sobreviver mais'], ['equilibrio', 'Equilíbrio']].map(([k, v]) => h('option', { value: k, selected: o.objetivo === k }, v)))),
+        h('label', {}, 'Onde procurar', h('select', { onchange: e => troca('onde', e.currentTarget.value) }, h('option', { value: '' }, 'Onde mais limita a build'), [...espacos.filter(s => !/^Ring/.test(s)), 'Anel'].map(s => h('option', { value: s, selected: o.onde === s }, s === 'Anel' ? 'Anéis' : slotPt(s)))))),
+      h('details', {}, h('summary', {}, 'Mais ajustes'), h('div', { class: 'ajustes-of' }, campoN('Econômica: até % do que você tem', 'pct', { max: 100 }), campoN('Intermediária: até (Div)', 'tetoMedio', { placeholder: 'tudo o que você tem' }), campoN('Ganho mínimo (%)', 'ganhoMinimo'), campoN('Diferença que compensa pagar mais (pontos)', 'extraMinimo'), campoN('Aceito perder de vida efetiva até (%)', 'perdaVida', { max: 90 })),
+        h('label', { class: 'linha' }, h('input', { type: 'checkbox', checked: o.soUnicos, onchange: e => { troca('soUnicos', e.currentTarget.checked); refazer(); } }), 'Somente únicos'), h('p', {}, h('small', {}, 'Não mexa nestas posições:')),
+        h('div', { class: 'travas' }, espacos.map(s => h('label', { class: 'linha' }, h('input', { type: 'checkbox', checked: travados().includes(s), onchange: e => { const t = new Set(travados()); if (e.currentTarget.checked) t.add(s); else t.delete(s); o.travados = { ...o.travados, [meu.id]: [...t] }; refazer(); } }), slotPt(s))))),
+      h('p', {}, h('button', { type: 'button', class: 'principal', onclick: () => comConsulta(() => pedir({})) }, 'Achar as três melhores compras'), h('small', {}, ' De 1 a 3 minutos.')),
+      h('details', {}, h('summary', {}, 'Ou cole a página do mercado'), h('small', {}, 'Na página de resultados, aperte Ctrl+A e Ctrl+C e cole aqui. Nada é consultado: o app mede só o que você colou.'), campoCola), saida);
+    return eu.el;
   }
   // Peça copiada do jogo ou do mercado: o programa de cálculo mede na build de hoje. O campo é um só, para não perder o texto quando a tela se redesenha.
   let campoPeca = null;
@@ -1543,11 +1669,11 @@
     if (v.testado) return h('section', { class: 'painel' }, h('h2', {}, 'E com 1 de vida (Chaos Inoculation)?'), h('p', {}, `O app montou o pacote inteiro: ${linha(v.testado)}. Com vida: ${linha(f)}. ${v.perto ? porPouco : 'No equilíbrio entre dano e defesa, ficou a versão com vida.'}`));
     return null;
   }
-  function lidoResumo(r, igual, titulo) {
+  function lidoResumo(r, igual, titulo, pdf) {
     const a = r.antes, f = r.depoisDeTudo, si = estado.modo === 'melhorar' ? r.soItens : null, hp = habPrincipal(meu), pc = (x, y) => y > 0 ? ` (${x >= y ? '+' : ''}${Math.round(100 * (x / y - 1))}%)` : '';
     const eb = igual || si ? null : estadoBase(), rb = eb && eb.estado === 'pronto' ? eb.mudanca : null, b = rb ? rb.depoisDeTudo : null, ve = veredito(a, f, b, r.habilidade, igual, hp.gema);
     const colunas = [['Hoje', a], ...(r.planos ? [['Itens custo-benefício', r.planos.custo.depois], ['Itens de alto investimento', r.planos.alto.depois]] : si ? [['Só com itens e joias', si]] : []), [r.planos ? 'Custo-benefício, com joias, passivas e suportes' : si ? 'Com passivas e suportes também' : 'Depois de tudo', f], ...(b ? [[`Só melhorando ${hp.gema}`, b]] : [])];
-    return [h('section', { class: 'painel destaque veredito' }, h('small', { class: 'ouro' }, titulo.toUpperCase()), h('h2', {}, etiqueta(ve.tipo, { ok: 'Sim', aviso: 'Atenção', erro: 'Não' }[ve.tipo]), ' ', ve.titulo),
+    return [estado.modo === 'melhorar' && !pdf ? blocoOfertas() : null, h('section', { class: 'painel destaque veredito' }, h('small', { class: 'ouro' }, titulo.toUpperCase()), h('h2', {}, etiqueta(ve.tipo, { ok: 'Sim', aviso: 'Atenção', erro: 'Não' }[ve.tipo]), ' ', ve.titulo),
       h('div', { class: 'numeros' }, colunas.map(([n, x], i) => h('div', {}, h('small', {}, n), h('b', {}, milhar(x.dps)), 'dano/s' + (i ? pc(x.dps, a.dps) : ''), h('b', {}, milhar(x.ehp)), 'vida efetiva' + (i ? pc(x.ehp, a.ehp) : '')))),
       ve.porque.slice(1).map(t => h('p', {}, t)), r.planos ? h('button', { class: 'principal', onclick: () => { estado.abaLido = 'itens'; desenhar(); window.scrollTo(0, 0); } }, 'Comparar os itens') : null,
       eb && !b ? (eb.estado === 'fila' || eb.estado === 'calculando' ? h('p', {}, `Ainda calculando quanto renderia só melhorar ${hp.gema}; a resposta pode mudar quando terminar.`) : eb.estado === 'carregando' ? null : h('button', { onclick: () => { mudancas.delete(chaveMudanca(pedidoBase())); pedirBase(); desenhar(); } }, `Comparar com só melhorar ${hp.gema}`)) : null),
