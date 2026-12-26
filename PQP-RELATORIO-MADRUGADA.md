@@ -1,6 +1,6 @@
 # PQP: relatório da madrugada (25 para 26/12/2026)
 
-**Nada foi publicado nem enviado ao GitHub.** O app na internet continua na 0.3.4. Nenhuma consulta foi feita ao mercado real. Tudo está na branch local `mercado-e-migracao`.
+**Nenhuma versão foi publicada.** O app na internet continua na 0.3.4. A branch foi enviada ao GitHub só para auditoria independente, com autorização do dono. Nenhuma consulta foi feita ao mercado real. Tudo está na branch `mercado-e-migracao`, sem merge na principal.
 
 **Resumo**
 - Recálculo geral completo: 390 buscas, a campanha de todas e o endgame das 26 ascensões, sem falhas.
@@ -261,7 +261,7 @@ Em relação à 0.3.4: 548 arquivos.
 
 ## 10. Commit
 
-Branch `mercado-e-migracao`, só neste computador. Commit do resultado conferido: `ff24695`. A branch principal não foi tocada.
+Branch `mercado-e-migracao`. Commit do resultado conferido: `ff24695`. A branch principal não foi tocada.
 
 ## 11. Recomendações
 
