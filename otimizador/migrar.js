@@ -6,7 +6,7 @@ const PASTA = path.join(__dirname, 'migracao'), nome = (c, a) => path.basename(L
 const ler = f => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return null; } };
 const igual = (a, b) => a.arma === b.arma && a.gema === b.gema && !!a.vida1 === !!b.vida1 && (a.pacote || '') === (b.pacote || '');
 // A build que o guia mostra: a de maior nota entre as armas.
-function campanha(c, a) { return Object.keys(L.ARMA_NOME).map(w => ({ f: L.arquivo(c, a, w, '*'), r: ler(L.arquivo(c, a, w, '*')) })).filter(x => x.r && x.r.vencedor).sort((x, y) => L.comNota(y.r.vencedor) - L.comNota(x.r.vencedor))[0]; }
+function campanha(c, a) { return L.doGuia(c, a, Object.keys(L.ARMA_NOME).map(w => ({ f: L.arquivo(c, a, w, '*'), r: ler(L.arquivo(c, a, w, '*')) })).filter(x => x.r && x.r.vencedor), x => x.r.vencedor)[0]; }
 // O caminho calculado serve para os dois resultados de hoje? Se um deles mudou, não mostra.
 function lerMigracao(c, a) { const m = ler(path.join(PASTA, nome(c, a))), g = campanha(c, a); return m && g && m.entradas && m.entradas.campanha === V.resumoArq(g.f) && m.entradas.endgame === V.resumoArq(L.arquivoEndgame(c, a)) ? m : null; }
 module.exports = { campanha, igual, lerMigracao, PASTA };

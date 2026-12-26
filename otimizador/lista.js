@@ -44,10 +44,17 @@ const MALDICOES = new Set(['Elemental Weakness', 'Despair', 'Temporal Chains', '
 // A mesma nota do otimizador no nível 90. comNota: a nota da build com os efeitos de Espírito e a maldição, para comparar armas na mesma régua.
 const notaDe = o => Math.log(o.dps + 1) + 0.8 * Math.log(Math.min(o.ehp, 100000) + 1) + 0.2 * Math.log(Math.max(1, o.ehp / 100000)) + 1.2 * Math.log(Math.min(o.ehp, 26000) / 26000);
 const comNota = v => v.nota + notaDe(comEfeitos(v)) - notaDe(v);
+// Arma do guia principal quando duas builds empatam na nota: o dono escolheu a lança na Amazon (mais dano sustentado). Só vale no empate, até 0,01 da melhor.
+const PREFERIDA = { 'Huntress/Amazon': 'spear' }, EMPATE = 0.01;
+const doGuia = (classe, asc, lista, vencedor = r => r.vencedor) => {
+  const l = [...lista].sort((a, b) => comNota(vencedor(b)) - comNota(vencedor(a))), i = l.findIndex(r => vencedor(r).arma === PREFERIDA[classe + '/' + asc]);
+  if (i > 0 && comNota(vencedor(l[0])) - comNota(vencedor(l[i])) <= EMPATE) l.unshift(...l.splice(i, 1));
+  return l;
+};
 // O Endgame só entra em guia, servidor ou tela se passar pelo mesmo controle (validade.js): motor, patch, entradas e arquivo do lote. Refazer: node otimizador/rodar-armas.js --so-endgame
 const conferirEndgame = (classe, asc) => require('./validade.js').conferir({ dir: DIR, saida: arquivoEndgame(classe, asc), armas: Object.keys(ARMA_NOME).map(w => arquivo(classe, asc, w, '*')) }, classe, ascCalculo(asc));
 const lerEndgame = (classe, asc) => conferirEndgame(classe, asc).eg;
 // O "outro caminho" (com ou sem Chaos Inoculation) só é oferecido se a build dele fecha: com atributo faltando ela não funciona no jogo.
 const falta = f => (f.faltaAtributos || 0) > 0.01;
 const outroCaminho = res => { const o = res.outroCaminho; if (!o) return null; return (res.finais || []).some(f => f.gema === o.gema && !!f.vida1 === !!o.vida1 && Math.abs(f.dps - o.dps) < 1 && falta(f)) ? null : o; };
-module.exports = { outroCaminho, falta, conferirEndgame, lerEndgame, comEfeitos, notaDe, comNota, MALDICOES, ASCENSOES, ARMA_NOME, LUAJIT, POB, ETAPA_A, DIR, ascCalculo, arquivo, argumentos, arquivoEndgame, argumentosEndgame };
+module.exports = { doGuia, PREFERIDA, outroCaminho, falta, conferirEndgame, lerEndgame, comEfeitos, notaDe, comNota, MALDICOES, ASCENSOES, ARMA_NOME, LUAJIT, POB, ETAPA_A, DIR, ascCalculo, arquivo, argumentos, arquivoEndgame, argumentosEndgame };

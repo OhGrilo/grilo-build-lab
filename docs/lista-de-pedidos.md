@@ -89,6 +89,7 @@ Conferido em 22 de dezembro de 2026, relendo as mensagens desde 18 de dezembro. 
 - Recálculo só entra no app onde rende mais. A antiga melhor fica: `otimizador/aplicar-recalculo.js`.
 - Build nova que só ganha com o chefe atordoado, com menos dano e quase a mesma vida, não entra. A regra está em `otimizador/aplicar-recalculo.js`; ainda não tem teste próprio.
 - O app diz quem faz a maior parte do dano quando há um efeito sempre ligado (Sandblast). Teste: `testar-janelas.js`.
+- Guia principal da Amazon é a lança, enquanto ela empatar na nota com a maça. A maça continua na lista de armas. Teste: `testar-caminho.js`.
 - Proibido nesta noite: publicar versão e consultar o mercado real por conta própria.
 
 ## O que não dá para prometer

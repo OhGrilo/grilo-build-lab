@@ -6,7 +6,7 @@ const falta = { 'estado de partida é a build da campanha': 0, 'etapa de farm ca
 let mudam = 0, ok = 0;
 for (const [c, a] of L.ASCENSOES) {
   const eg = ler(L.arquivoEndgame(c, a)); if (!eg || !eg.vencedor) continue; // direto do arquivo: mudar o motor fecha a aba, mas não muda o que foi calculado
-  const g = Object.keys(L.ARMA_NOME).map(w => ler(L.arquivo(c, a, w, '*'))).filter(r => r && r.vencedor).sort((x, y) => L.comNota(y.vencedor) - L.comNota(x.vencedor))[0];
+  const g = L.doGuia(c, a, Object.keys(L.ARMA_NOME).map(w => ler(L.arquivo(c, a, w, '*'))).filter(r => r && r.vencedor))[0];
   if (igual(g.vencedor, eg.vencedor)) { ok++; continue; }
   mudam++; const e = eg.escada, m = lerMigracao(c, a), t = m ? { farm: m.farm, passos: m.fecha ? [{ falta: 0 }] : null, guardar: m.compras && m.compras.guardar || (Array.isArray(m.compras) ? m.compras : null) } : {};
   if (!e.inicio.de || !igual(e.inicio.de, g.vencedor)) falta['estado de partida é a build da campanha']++;

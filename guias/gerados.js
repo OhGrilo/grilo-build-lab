@@ -56438,35 +56438,35 @@
   }
  },
  {
-  "id": "calc-huntress-amazon-mace2-rolling-slam",
-  "armaId": "mace2",
-  "gema": "Rolling Slam",
+  "id": "calc-huntress-amazon-spear-rapid-assault",
+  "armaId": "spear",
+  "gema": "Rapid Assault",
   "conjunto2": {
    "vale": false,
-   "referencia": 89136,
+   "referencia": 121982,
    "testadas": [
     {
      "gema": "Oil Barrage",
      "arma": "Talismã",
-     "dps": 51987,
+     "dps": 53250,
      "atributosOk": false
     },
     {
      "gema": "Snipe",
      "arma": "Arco e aljava",
-     "dps": 38756,
+     "dps": 41783,
      "atributosOk": false
     },
     {
-     "gema": "Boneshatter",
-     "arma": "Duas maças de uma mão",
-     "dps": 36612,
-     "atributosOk": true
+     "gema": "Worldcutter",
+     "arma": "Espada de duas mãos",
+     "dps": 39955,
+     "atributosOk": false
     },
     {
-     "gema": "Wind Blast",
-     "arma": "Bastão de combate (quarterstaff)",
-     "dps": 31140,
+     "gema": "Viper's Bite",
+     "arma": "Duas adagas",
+     "dps": 33201,
      "atributosOk": false
     }
    ]
@@ -56499,43 +56499,47 @@
    "dps": 2544260,
    "ehp": 118588,
    "esta": {
-    "dps": 331196,
-    "ehp": 94471
+    "dps": 679461,
+    "ehp": 124643
    },
    "tirar": [
-    "Cruel Methods",
-    "Blade Flurry",
-    "Giant's Blood",
-    "Overwhelm",
-    "Unnatural Resilience",
-    "Glancing Deflection",
-    "Knight of Chitus",
-    "Split the Earth",
-    "Curved Weapon",
-    "Knight of Izaro",
-    "Giantslayer",
-    "Backup Plan"
+    "Non Lethal",
+    "Strike Fast",
+    "Perfectly Placed Knife",
+    "Honed Blade",
+    "Enhanced Reflexes",
+    "Primal Instinct",
+    "Beastial Skin",
+    "Maiming Strike",
+    "Escape Velocity",
+    "Staggering Palm",
+    "First Principle of the Hollow",
+    "Material Solidification",
+    "First Teachings of the Keeper",
+    "Crimson Assault",
+    "Intense Dose",
+    "Staggering Wounds"
    ],
    "por": [
     "Incendiary",
     "Tolerant Equipment",
+    "Afterimage",
+    "Catlike Agility",
     "Smoke Inhalation",
     "Saqawal's Talon",
-    "Trained Deflection",
-    "Wasting",
+    "Blur",
     "Insulated Treads",
     "Strong Chin",
     "Saqawal's Hide",
-    "Fast Acting Toxins",
     "Redblade Discipline",
     "Alchemical Oil",
+    "Enduring Deflection",
     "Exposed to the Inferno",
-    "Inspiring Ally",
     "The Wild Cat",
     "Exploit",
     "Brinerot Ferocity"
    ],
-   "pontosMudam": 78,
+   "pontosMudam": 83,
    "ascTirar": [
     "Accuracy",
     "Accuracy",
@@ -56851,16 +56855,16 @@
    ],
    "migracao": {
     "antes": {
-     "dps": 114027,
-     "ehp": 32573,
-     "fogo": 73,
-     "frio": 73,
-     "raio": 73,
-     "caos": 60,
-     "Str": 494,
-     "Dex": 128,
+     "dps": 128853,
+     "ehp": 31817,
+     "fogo": 70,
+     "frio": 70,
+     "raio": 70,
+     "caos": 65,
+     "Str": 71,
+     "Dex": 157,
      "Int": 31,
-     "espirito": 70
+     "espirito": 0
     },
     "depois": {
      "dps": 365289,
@@ -56876,10 +56880,10 @@
     },
     "fecha": true,
     "pendente": [],
-    "conferencias": 41,
+    "conferencias": 17,
     "farm": {
-     "dps": 114027,
-     "ehp": 32573
+     "dps": 128853,
+     "ehp": 31817
     },
     "nova": {
      "dps": 110463,
@@ -56892,12 +56896,14 @@
     "trocarDepois": 1,
     "melhorDesde": 1,
     "pontos": {
-     "sai": 92,
-     "entra": 92,
-     "voltam": 11,
+     "sai": 116,
+     "entra": 116,
+     "voltam": 30,
      "ordem": [
+      "Blur",
       "Afterimage",
       "Strong Chin",
+      "Careful Consideration",
       "Enduring Deflection",
       "Exploit",
       "Exposed to the Inferno",
@@ -56914,6 +56920,7 @@
       "Saqawal's Hide",
       "Alchemical Oil",
       "Tolerant Equipment",
+      "Catlike Agility",
       "Fast Acting Toxins",
       "Elemental Surge"
      ]
@@ -56938,8 +56945,8 @@
       "motivo": "é a arma da build nova",
       "soCom": null,
       "farm": {
-       "dps": 114027,
-       "ehp": 32573
+       "dps": 128853,
+       "ehp": 31817
       },
       "nova": {
        "dps": 365289,
@@ -56950,12 +56957,12 @@
       "slot": "Amuleto",
       "nome": "Corona Amulet",
       "unico": null,
-      "usarJa": false,
-      "motivo": "na build de farm faltaria atributo ou Espírito",
+      "usarJa": true,
+      "motivo": null,
       "soCom": null,
       "farm": {
-       "dps": 114027,
-       "ehp": 32573
+       "dps": 128853,
+       "ehp": 37026
       },
       "nova": {
        "dps": 626652,
@@ -56966,12 +56973,12 @@
       "slot": "Cinto",
       "nome": "Mageblood",
       "unico": "Mageblood",
-      "usarJa": false,
-      "motivo": "na build de farm faltaria atributo ou Espírito",
+      "usarJa": true,
+      "motivo": null,
       "soCom": null,
       "farm": {
-       "dps": 114027,
-       "ehp": 32573
+       "dps": 160339,
+       "ehp": 38208
       },
       "nova": {
        "dps": 867778,
@@ -56983,11 +56990,11 @@
       "nome": "Grip of Kulemak",
       "unico": "Grip of Kulemak",
       "usarJa": false,
-      "motivo": "na build de farm faltaria atributo ou Espírito",
+      "motivo": "na build de farm perde defesa",
       "soCom": null,
       "farm": {
-       "dps": 114027,
-       "ehp": 32573
+       "dps": 160339,
+       "ehp": 38208
       },
       "nova": {
        "dps": 1318993,
@@ -56999,11 +57006,11 @@
       "nome": "Kalandra's Touch",
       "unico": "Kalandra's Touch",
       "usarJa": false,
-      "motivo": "na build de farm perde defesa",
+      "motivo": "na build de farm faltaria atributo ou Espírito",
       "soCom": 6,
       "farm": {
-       "dps": 114027,
-       "ehp": 32573
+       "dps": 160339,
+       "ehp": 38208
       },
       "nova": {
        "dps": 2205180,
@@ -57018,8 +57025,8 @@
       "motivo": null,
       "soCom": null,
       "farm": {
-       "dps": 114027,
-       "ehp": 38236
+       "dps": 161818,
+       "ehp": 47982
       },
       "nova": {
        "dps": 2205180,
@@ -57030,12 +57037,12 @@
       "slot": "Botas",
       "nome": "Drakeskin Boots",
       "unico": null,
-      "usarJa": false,
-      "motivo": "na build de farm faltaria atributo ou Espírito",
+      "usarJa": true,
+      "motivo": null,
       "soCom": null,
       "farm": {
-       "dps": 114027,
-       "ehp": 38236
+       "dps": 161818,
+       "ehp": 59716
       },
       "nova": {
        "dps": 2205180,
@@ -57046,12 +57053,12 @@
       "slot": "Capacete",
       "nome": "Freebooter Cap",
       "unico": null,
-      "usarJa": false,
-      "motivo": "na build de farm faltaria atributo ou Espírito",
+      "usarJa": true,
+      "motivo": null,
       "soCom": null,
       "farm": {
-       "dps": 114027,
-       "ehp": 38236
+       "dps": 165501,
+       "ehp": 69842
       },
       "nova": {
        "dps": 2288610,
@@ -57062,12 +57069,12 @@
       "slot": "Luvas",
       "nome": "Polished Bracers",
       "unico": null,
-      "usarJa": false,
-      "motivo": "na build de farm faltaria atributo ou Espírito",
+      "usarJa": true,
+      "motivo": null,
       "soCom": null,
       "farm": {
-       "dps": 114027,
-       "ehp": 38236
+       "dps": 169170,
+       "ehp": 79987
       },
       "nova": {
        "dps": 2367694,
@@ -57079,32 +57086,32 @@
    "calculadoEm": "2026-12-26"
   },
   "atributos": {
-   "Dex": 0,
+   "Dex": 18,
    "Int": 0,
-   "Str": 44
+   "Str": 8
   },
   "itensUnicos": {
-   "testados": 286,
+   "testados": 314,
    "combo": [
     {
      "nome": "Mageblood",
      "base": "Utility Belt",
      "espaco": "Cinto",
      "nivel": 55,
-     "dano": 30.8,
-     "defesa": 66.7,
+     "dano": 7,
+     "defesa": 72.6,
      "linhas": [
       "Has 2 Charm Slot",
       "20% of Flask Recovery applied Instantly",
       "All Mage's Legacies have 38% increased effect per duplicate Mage's Legacy you have",
-      "Legacy of Granite",
+      "Legacy of Diamond",
       "Legacy of Jade",
-      "Legacy of Silver"
+      "Legacy of Stibnite"
      ],
      "busca": [
       {
-       "id": "explicit.stat_264262054|6",
-       "linha": "Legacy of Granite",
+       "id": "explicit.stat_264262054|4",
+       "linha": "Legacy of Diamond",
        "versao": true,
        "vezes": 2
       },
@@ -57115,8 +57122,8 @@
        "vezes": 1
       },
       {
-       "id": "explicit.stat_264262054|11",
-       "linha": "Legacy of Silver",
+       "id": "explicit.stat_264262054|12",
+       "linha": "Legacy of Stibnite",
        "versao": true,
        "vezes": 1
       },
@@ -57126,94 +57133,77 @@
        "min": 35
       }
      ],
-     "dpsTotal": 149185,
-     "ehpTotal": 54299
-    }
-   ],
-   "porEspaco": [
-    {
-     "nome": "Mageblood",
-     "base": "Utility Belt",
-     "espaco": "Cinto",
-     "nivel": 55,
-     "dano": 30.8,
-     "defesa": 66.7,
-     "linhas": [
-      "Has 2 Charm Slot",
-      "20% of Flask Recovery applied Instantly",
-      "All Mage's Legacies have 38% increased effect per duplicate Mage's Legacy you have",
-      "Legacy of Granite",
-      "Legacy of Jade",
-      "Legacy of Silver"
-     ],
-     "busca": [
-      {
-       "id": "explicit.stat_264262054|6",
-       "linha": "Legacy of Granite",
-       "versao": true,
-       "vezes": 2
-      },
-      {
-       "id": "explicit.stat_264262054|7",
-       "linha": "Legacy of Jade",
-       "versao": true,
-       "vezes": 1
-      },
-      {
-       "id": "explicit.stat_264262054|11",
-       "linha": "Legacy of Silver",
-       "versao": true,
-       "vezes": 1
-      },
-      {
-       "id": "explicit.stat_3874491706",
-       "linha": "All Mage's Legacies have 35% increased effect per duplicate Mage's Legacy you have",
-       "min": 35
-      }
-     ]
+     "dpsTotal": 137870,
+     "ehpTotal": 54926
     },
     {
-     "nome": "Hyrri's Ire",
-     "base": "Adorned Coat",
+     "nome": "Loreweave",
+     "base": "Ornate Ringmail",
      "espaco": "Peitoral",
-     "nivel": 73,
-     "dano": 1,
-     "defesa": 46.7,
+     "nivel": 43,
+     "dano": 40.3,
+     "defesa": -2.7,
      "linhas": [
-      "You are Immune to Bleeding",
-      "125% increased Evasion Rating",
-      "Gain 15% of Damage as Extra Cold Damage",
-      "+35 to Dexterity",
-      "25% increased Freeze Duration on Enemies",
-      "Evasion Rating is doubled if you have not been Hit Recently"
+      "Adds 3 to 12 Physical Damage to Attacks",
+      "+100 to Accuracy Rating",
+      "+15 to maximum Mana",
+      "0% reduced Rarity of Items found",
+      "+4% to Quality of all Skills",
+      "0% reduced Cast Speed",
+      "Your Maximum Resistances are 66%",
+      "Attacks have added Physical damage equal to 3% of maximum Life",
+      "Attacks have added Physical damage equal to 3% of maximum Life",
+      "You and Allies in your Presence have 10% increased Attack Speed"
      ],
      "busca": [
       {
-       "id": "explicit.stat_2505884597",
-       "linha": "Gain 14% of Damage as Extra Cold Damage",
-       "min": 14
+       "id": "explicit.stat_2723294374",
+       "linha": "Attacks have added Physical damage equal to 3% of maximum Life",
+       "versao": true,
+       "vezes": 1
       },
       {
-       "id": "explicit.stat_3261801346",
-       "linha": "+34 to Dexterity",
-       "min": 34
+       "id": "explicit.stat_2723294374",
+       "linha": "Attacks have added Physical damage equal to 3% of maximum Life",
+       "min": 3,
+       "versao": true,
+       "vezes": 1
+      },
+      {
+       "id": "explicit.stat_3408222535",
+       "linha": "You and Allies in your Presence have 9% increased Attack Speed",
+       "min": 9,
+       "versao": true,
+       "vezes": 1
+      },
+      {
+       "id": "explicit.stat_3032590688",
+       "linha": "Adds 2 to 11 Physical Damage to Attacks",
+       "min": 6.5
+      },
+      {
+       "id": "explicit.stat_691932474",
+       "linha": "+220 to Accuracy Rating",
+       "min": 220
       }
-     ]
+     ],
+     "dpsTotal": 193415,
+     "ehpTotal": 53432
     },
     {
      "nome": "Grip of Kulemak",
      "base": "Abyssal Signet",
      "espaco": "Anel",
      "nivel": 0,
-     "dano": 8.3,
-     "defesa": 18.3,
+     "dano": 0.1,
+     "defesa": 20,
      "linhas": [
       "Inflict Abyssal Wasting on Hit",
+      "35% increased Evasion Rating",
+      "Gain Deflection Rating equal to 15% of Evasion Rating",
       "12% of Damage is taken from Mana before Life",
       "Targets affected by Abyssal Wasting you inflict are Blinded",
-      "Targets affected by Abyssal Wasting you inflict are Debilitated",
-      "Gain Onslaught for 4 seconds when a Minion Dies",
-      "You and Allies in your Presence have 10% increased Attack Speed"
+      "Targets affected by Abyssal Wasting you inflict are Debilitated"
      ],
      "busca": [
       {
@@ -57234,47 +57224,240 @@
        "linha": "Targets affected by Abyssal Wasting you inflict are Debilitated",
        "versao": true,
        "vezes": 1
+      }
+     ],
+     "dpsTotal": 193541,
+     "ehpTotal": 64099
+    },
+    {
+     "nome": "Doomgate",
+     "base": "Braced Tower Shield",
+     "espaco": "Mão secundária",
+     "nivel": 12,
+     "dano": -1.3,
+     "defesa": 19.7,
+     "linhas": [
+      "Grants Skill: Raise Shield",
+      "90% increased Block chance",
+      "125% increased Armour",
+      "+15% to Chaos Resistance",
+      "You take 33% of damage from Blocked Hits",
+      "Enemies are Culled on Block"
+     ],
+     "busca": [
+      {
+       "id": "explicit.stat_2481353198",
+       "linha": "88% increased Block chance",
+       "min": 88
       },
       {
-       "id": "explicit.stat_3408222535",
-       "linha": "You and Allies in your Presence have 9% increased Attack Speed",
-       "min": 9,
+       "id": "explicit.stat_2923486259",
+       "linha": "+15% to Chaos Resistance",
+       "min": 15
+      }
+     ],
+     "dpsTotal": 191074,
+     "ehpTotal": 76728
+    }
+   ],
+   "porEspaco": [
+    {
+     "nome": "Mageblood",
+     "base": "Utility Belt",
+     "espaco": "Cinto",
+     "nivel": 55,
+     "dano": 7,
+     "defesa": 72.6,
+     "linhas": [
+      "Has 2 Charm Slot",
+      "20% of Flask Recovery applied Instantly",
+      "All Mage's Legacies have 38% increased effect per duplicate Mage's Legacy you have",
+      "Legacy of Diamond",
+      "Legacy of Jade",
+      "Legacy of Stibnite"
+     ],
+     "busca": [
+      {
+       "id": "explicit.stat_264262054|4",
+       "linha": "Legacy of Diamond",
+       "versao": true,
+       "vezes": 2
+      },
+      {
+       "id": "explicit.stat_264262054|7",
+       "linha": "Legacy of Jade",
+       "versao": true,
+       "vezes": 1
+      },
+      {
+       "id": "explicit.stat_264262054|12",
+       "linha": "Legacy of Stibnite",
+       "versao": true,
+       "vezes": 1
+      },
+      {
+       "id": "explicit.stat_3874491706",
+       "linha": "All Mage's Legacies have 35% increased effect per duplicate Mage's Legacy you have",
+       "min": 35
+      }
+     ]
+    },
+    {
+     "nome": "Hyrri's Ire",
+     "base": "Adorned Coat",
+     "espaco": "Peitoral",
+     "nivel": 73,
+     "dano": 0.5,
+     "defesa": 60.9,
+     "linhas": [
+      "You are Immune to Bleeding",
+      "125% increased Evasion Rating",
+      "Gain 15% of Damage as Extra Cold Damage",
+      "+35 to Dexterity",
+      "25% increased Freeze Duration on Enemies",
+      "Evasion Rating is doubled if you have not been Hit Recently"
+     ],
+     "busca": []
+    },
+    {
+     "nome": "Morior Invictus",
+     "base": "Grand Regalia",
+     "espaco": "Peitoral",
+     "nivel": 65,
+     "dano": 0,
+     "defesa": 47.2,
+     "linhas": [
+      "350% increased Armour, Evasion and Energy Shield",
+      "+53 to maximum Life per Socket filled",
+      "11% increased Global Armour, Evasion and Energy Shield per Socket filled",
+      "+9% to all Elemental Resistances per Socket filled"
+     ],
+     "busca": [
+      {
+       "id": "explicit.stat_150391334",
+       "linha": "+51 to maximum Life per Socket filled",
+       "min": 51,
+       "versao": true,
+       "vezes": 1
+      },
+      {
+       "id": "explicit.stat_933768533",
+       "linha": "10% increased Global Armour, Evasion and Energy Shield per Socket filled",
+       "min": 10,
+       "versao": true,
+       "vezes": 1
+      },
+      {
+       "id": "explicit.stat_2593651571",
+       "linha": "+9% to all Elemental Resistances per Socket filled",
+       "versao": true,
+       "vezes": 1
+      },
+      {
+       "id": "explicit.stat_3523867985",
+       "linha": "340% increased Armour, Evasion and Energy Shield",
+       "min": 340
+      }
+     ]
+    },
+    {
+     "nome": "Grip of Kulemak",
+     "base": "Abyssal Signet",
+     "espaco": "Anel",
+     "nivel": 0,
+     "dano": 0.7,
+     "defesa": 38.8,
+     "linhas": [
+      "Inflict Abyssal Wasting on Hit",
+      "35% increased Evasion Rating",
+      "Gain Deflection Rating equal to 15% of Evasion Rating",
+      "12% of Damage is taken from Mana before Life",
+      "Targets affected by Abyssal Wasting you inflict are Blinded",
+      "Targets affected by Abyssal Wasting you inflict are Debilitated"
+     ],
+     "busca": [
+      {
+       "id": "explicit.stat_2106365538",
+       "linha": "35% increased Evasion Rating",
+       "versao": true,
+       "vezes": 1
+      },
+      {
+       "id": "explicit.stat_3033371881",
+       "linha": "Gain Deflection Rating equal to 14% of Evasion Rating",
+       "min": 14,
+       "versao": true,
+       "vezes": 1
+      },
+      {
+       "id": "explicit.stat_458438597",
+       "linha": "12% of Damage is taken from Mana before Life",
+       "min": 12,
+       "versao": true,
+       "vezes": 1
+      },
+      {
+       "id": "explicit.stat_3963171183",
+       "linha": "Targets affected by Abyssal Wasting you inflict are Blinded",
+       "versao": true,
+       "vezes": 1
+      },
+      {
+       "id": "explicit.stat_2668499289",
+       "linha": "Targets affected by Abyssal Wasting you inflict are Debilitated",
        "versao": true,
        "vezes": 1
       }
      ]
     },
     {
-     "nome": "Venopuncture",
-     "base": "Iron Ring",
-     "espaco": "Anel",
-     "nivel": 36,
-     "dano": 28.1,
-     "defesa": -20.1,
+     "nome": "Eyes of the Runefather",
+     "base": "Venerable Defender",
+     "espaco": "Mão secundária",
+     "nivel": 62,
+     "dano": 0,
+     "defesa": 18.1,
      "linhas": [
-      "Adds 1 to 4 Physical Damage to Attacks",
-      "Adds 6 to 11 Physical Damage to Attacks",
-      "+25 to Strength",
-      "15% chance to inflict Bleeding",
-      "20% increased Magnitude of Bleeding you inflict",
-      "All Damage taken from Hits while Bleeding Contributes to Magnitude of Chill on you",
-      "All Damage from Hits against Bleeding targets Contributes to Chill Magnitude"
+      "Grants Skill: Parry",
+      "350% increased Armour and Evasion",
+      "+45% to Cold Resistance",
+      "Off-hand Hits inflict Runefather's Challenge",
+      "Inflicts Runefather's Challenge on enemies 6 metres in front of you when Raised, no more than once every 2 seconds",
+      "Gain 1 Runefather's Boast per Power of targets affected by Runefather's Challenge you kill"
      ],
      "busca": [
       {
-       "id": "explicit.stat_2174054121",
-       "linha": "14% chance to inflict Bleeding",
-       "min": 14
+       "id": "explicit.stat_2451402625",
+       "linha": "340% increased Armour and Evasion",
+       "min": 340
+      }
+     ]
+    },
+    {
+     "nome": "Doomgate",
+     "base": "Braced Tower Shield",
+     "espaco": "Mão secundária",
+     "nivel": 12,
+     "dano": 0,
+     "defesa": 12.3,
+     "linhas": [
+      "Grants Skill: Raise Shield",
+      "90% increased Block chance",
+      "125% increased Armour",
+      "+15% to Chaos Resistance",
+      "You take 33% of damage from Blocked Hits",
+      "Enemies are Culled on Block"
+     ],
+     "busca": [
+      {
+       "id": "explicit.stat_2481353198",
+       "linha": "88% increased Block chance",
+       "min": 88
       },
       {
-       "id": "explicit.stat_3166958180",
-       "linha": "19% increased Magnitude of Bleeding you inflict",
-       "min": 19
-      },
-      {
-       "id": "explicit.stat_4080418644",
-       "linha": "+24 to Strength",
-       "min": 24
+       "id": "explicit.stat_1062208444",
+       "linha": "120% increased Armour",
+       "min": 120
       }
      ]
     },
@@ -57283,8 +57466,8 @@
      "base": "Ornate Belt",
      "espaco": "Cinto",
      "nivel": 31,
-     "dano": 12.6,
-     "defesa": -6.5,
+     "dano": 10.3,
+     "defesa": -5,
      "linhas": [
       "Has 2 Charm Slot",
       "13% reduced Charm Charges used",
@@ -57309,99 +57492,59 @@
    ],
    "ungidos": [
     {
+     "nome": "Scent of Blood",
+     "linhas": [
+      "5% increased Movement Speed",
+      "20% increased Bleeding Duration",
+      "40% increased Magnitude of Bleeding you inflict with Critical Hits"
+     ],
+     "dano": 17.6,
+     "defesa": 0
+    },
+    {
+     "nome": "Lasting Trauma",
+     "linhas": [
+      "5% reduced Attack Speed",
+      "30% increased Magnitude of Ailments you inflict",
+      "20% increased Duration of Damaging Ailments on Enemies"
+     ],
+     "dano": 12.8,
+     "defesa": 0
+    },
+    {
      "nome": "Chakra of Thought",
      "linhas": [
       "8% of Damage is taken from Mana before Life",
       "15% increased Attack Speed while not on Low Mana"
      ],
-     "dano": 10.8,
+     "dano": 4.5,
      "defesa": 8.7
     },
     {
-     "nome": "Honed Blade",
+     "nome": "Captivating Companionship",
      "linhas": [
-      "15% increased Accuracy Rating",
-      "50% increased Damage with Hits against Rare and Unique Enemies"
+      "5% of Damage from Hits is taken from your Damageable Companion's Life before you",
+      "20% increased Armour, Evasion and Energy Shield while your Companion is in your Presence"
      ],
-     "dano": 13.9,
-     "defesa": 0
+     "dano": 0,
+     "defesa": 11.9
     },
     {
-     "nome": "In Your Face",
+     "nome": "Dangerous Blossom",
      "linhas": [
-      "40% increased Melee Damage with Hits on targets within 2 metres"
+      "Gain 10% of Damage as Extra Physical Damage"
      ],
-     "dano": 10.9,
-     "defesa": 0
-    },
-    {
-     "nome": "Deadly Thorns",
-     "linhas": [
-      "35% increased Physical Damage"
-     ],
-     "dano": 9.5,
-     "defesa": 0
-    },
-    {
-     "nome": "Battle Fever",
-     "linhas": [
-      "4% increased Skill Speed",
-      "25% increased Physical Damage"
-     ],
-     "dano": 9.5,
+     "dano": 9.3,
      "defesa": 0
     }
    ],
    "joias": [
     {
-     "nome": "Heart of the Well",
-     "base": "Diamond",
-     "espaco": "",
-     "dano": 29.7,
-     "defesa": 3.1,
-     "linhas": [
-      "6% increased Skill Speed",
-      "8% chance to inflict Bleeding",
-      "3% of Damage is taken from Mana before Life",
-      "8% chance to Poison on Hit"
-     ],
-     "busca": [
-      {
-       "id": "explicit.stat_970213192",
-       "linha": "6% increased Skill Speed",
-       "min": 6,
-       "versao": true,
-       "vezes": 1
-      },
-      {
-       "id": "explicit.stat_2174054121",
-       "linha": "7% chance to inflict Bleeding",
-       "min": 7,
-       "versao": true,
-       "vezes": 1
-      },
-      {
-       "id": "explicit.stat_458438597",
-       "linha": "2% of Damage is taken from Mana before Life",
-       "min": 2,
-       "versao": true,
-       "vezes": 1
-      },
-      {
-       "id": "explicit.stat_795138349",
-       "linha": "7% chance to Poison on Hit",
-       "min": 7,
-       "versao": true,
-       "vezes": 1
-      }
-     ]
-    },
-    {
      "nome": "Flesh Crucible",
      "base": "Diamond",
      "espaco": "",
-     "dano": 7.9,
-     "defesa": 19.8,
+     "dano": 6.5,
+     "defesa": 22.4,
      "linhas": [
       "Dance with Death",
       "Mind Over Matter"
@@ -57421,18 +57564,61 @@
      ]
     },
     {
-     "nome": "Prism of Belief",
+     "nome": "Heart of the Well",
      "base": "Diamond",
      "espaco": "",
-     "dano": 13.7,
-     "defesa": 0,
+     "dano": 8.4,
+     "defesa": 3.1,
      "linhas": [
-      "+2 to Level of all Rolling Slam Skills"
+      "Damaging Ailments deal damage 3% faster",
+      "3% of Damage is taken from Mana before Life",
+      "7% increased Attack Speed while a Rare or Unique Enemy is in your Presence",
+      "20% increased Damage while your Companion is in your Presence"
      ],
      "busca": [
       {
-       "id": "explicit.stat_448592698|164",
-       "linha": "+2 to Level of all Rolling Slam Skills",
+       "id": "explicit.stat_538241406",
+       "linha": "Damaging Ailments deal damage 3% faster",
+       "min": 3,
+       "versao": true,
+       "vezes": 1
+      },
+      {
+       "id": "explicit.stat_458438597",
+       "linha": "2% of Damage is taken from Mana before Life",
+       "min": 2,
+       "versao": true,
+       "vezes": 1
+      },
+      {
+       "id": "explicit.stat_314741699",
+       "linha": "6% increased Attack Speed while a Rare or Unique Enemy is in your Presence",
+       "min": 6,
+       "versao": true,
+       "vezes": 1
+      },
+      {
+       "id": "explicit.stat_693180608",
+       "linha": "19% increased Damage while your Companion is in your Presence",
+       "min": 19,
+       "versao": true,
+       "vezes": 1
+      }
+     ]
+    },
+    {
+     "nome": "Prism of Belief",
+     "base": "Diamond",
+     "espaco": "",
+     "dano": 10.3,
+     "defesa": 0,
+     "linhas": [
+      "+2 to Level of all Rapid Assault Skills"
+     ],
+     "busca": [
+      {
+       "id": "explicit.stat_448592698|176",
+       "linha": "+2 to Level of all Rapid Assault Skills",
        "min": 2,
        "versao": true,
        "vezes": 1
@@ -57444,7 +57630,7 @@
      "base": "Sapphire",
      "espaco": "",
      "dano": 0,
-     "defesa": 3,
+     "defesa": 7.6,
      "linhas": [
       "+6% to all Elemental Resistances per socketed Grand Spectrum"
      ],
@@ -57452,8 +57638,8 @@
     }
    ],
    "encaixe": {
-    "id": 11753,
-    "pontos": 1
+    "id": 28475,
+    "pontos": 3
    }
   },
   "prioridades": [
@@ -57461,70 +57647,21 @@
     "nome": "+2 níveis de habilidades corpo a corpo",
     "onde": "amuleto, luvas",
     "linha": "+2 to Level of all Melee Skills",
-    "dano": 14,
-    "defesa": 0
-   },
-   {
-    "nome": "Velocidade de ataque",
-    "onde": "luvas, arma",
-    "linha": "12% increased Attack Speed",
-    "dano": 9.2,
+    "dano": 10.3,
     "defesa": 0
    },
    {
     "nome": "Dano físico adicionado aos ataques",
     "onde": "anéis, luvas",
     "linha": "Adds 15 to 28 Physical Damage to Attacks",
-    "dano": 4.2,
+    "dano": 6.1,
     "defesa": 0
    },
    {
-    "nome": "Vida máxima",
-    "onde": "todas as peças",
-    "linha": "+100 to maximum Life",
-    "dano": 0,
-    "defesa": 4.4
-   },
-   {
-    "nome": "Resistência a caos",
-    "onde": "anéis, cinto, botas",
-    "linha": "+20% to Chaos Resistance",
-    "dano": 0,
-    "defesa": 3
-   },
-   {
-    "nome": "Chance de crítico",
-    "onde": "capacete, amuleto",
-    "linha": "30% increased Critical Hit Chance",
-    "dano": 1.8,
-    "defesa": 0
-   },
-   {
-    "nome": "Bônus de dano crítico",
-    "onde": "luvas, amuleto",
-    "linha": "30% increased Critical Damage Bonus",
-    "dano": 1.8,
-    "defesa": 0
-   },
-   {
-    "nome": "Dano de raio adicionado aos ataques",
-    "onde": "anéis, luvas",
-    "linha": "Adds 3 to 50 Lightning Damage to Attacks",
-    "dano": 1.7,
-    "defesa": 0
-   },
-   {
-    "nome": "Dano de fogo adicionado aos ataques",
-    "onde": "anéis, luvas",
-    "linha": "Adds 20 to 34 Fire Damage to Attacks",
-    "dano": 1.7,
-    "defesa": 0
-   },
-   {
-    "nome": "Dano de frio adicionado aos ataques",
-    "onde": "anéis, luvas",
-    "linha": "Adds 17 to 28 Cold Damage to Attacks",
-    "dano": 1.4,
+    "nome": "Velocidade de ataque",
+    "onde": "luvas, arma",
+    "linha": "12% increased Attack Speed",
+    "dano": 4,
     "defesa": 0
    },
    {
@@ -57532,35 +57669,68 @@
     "onde": "armaduras, anéis",
     "linha": "+200 to Evasion Rating",
     "dano": 0,
-    "defesa": 1.4
+    "defesa": 5
    },
    {
-    "nome": "Precisão",
-    "onde": "anéis, luvas, capacete",
-    "linha": "+300 to Accuracy Rating",
-    "dano": 0.7,
+    "nome": "Vida máxima",
+    "onde": "todas as peças",
+    "linha": "+100 to maximum Life",
+    "dano": 0,
+    "defesa": 5
+   },
+   {
+    "nome": "Chance de crítico",
+    "onde": "capacete, amuleto",
+    "linha": "30% increased Critical Hit Chance",
+    "dano": 2,
+    "defesa": 0
+   },
+   {
+    "nome": "Bônus de dano crítico",
+    "onde": "luvas, amuleto",
+    "linha": "30% increased Critical Damage Bonus",
+    "dano": 2,
+    "defesa": 0
+   },
+   {
+    "nome": "Resistência a caos",
+    "onde": "anéis, cinto, botas",
+    "linha": "+20% to Chaos Resistance",
+    "dano": 0,
+    "defesa": 1.9
+   },
+   {
+    "nome": "Dano de fogo adicionado aos ataques",
+    "onde": "anéis, luvas",
+    "linha": "Adds 20 to 34 Fire Damage to Attacks",
+    "dano": 0.6,
+    "defesa": 0
+   },
+   {
+    "nome": "Dano de raio adicionado aos ataques",
+    "onde": "anéis, luvas",
+    "linha": "Adds 3 to 50 Lightning Damage to Attacks",
+    "dano": 0.6,
     "defesa": 0
    }
   ],
   "classe": "Huntress",
   "ascensao": "Amazon",
   "ascensaoId": "Huntress1",
-  "nome": "Rolling Slam · Maça de duas mãos em cada mão (Giant's Blood)",
+  "nome": "Rapid Assault · Lança e broquel",
   "status": "calculado",
   "gerado": true,
   "patch": "1.0 (Path of Building 0.26.0)",
-  "revisadoEm": "2026-12-25",
-  "resumo": "Rolling Slam com maça de duas mãos em cada mão (Giant's Blood). No nível 90 chega a 114.027 de dano por segundo contra chefe e 32.573 de vida efetiva, com itens raros comuns e os efeitos de Espírito ligados.",
-  "arma": "Maça de duas mãos em cada mão (Giant's Blood)",
+  "revisadoEm": "2026-12-24",
+  "resumo": "Rapid Assault com lança e broquel. No nível 90 chega a 128.853 de dano por segundo contra chefe e 31.817 de vida efetiva, com itens raros comuns e os efeitos de Espírito ligados.",
+  "arma": "Lança e broquel",
   "armaTipos": [
-   "Spear",
-   "Two Hand Mace",
-   "One Hand Mace, Two Hand Mace"
+   "Spear"
   ],
   "necessidades": {},
   "arvoreSoma": {
    "pontos": 121,
-   "desvio": 84,
+   "desvio": 82,
    "serve": {
     "Armour": false,
     "Evasion": true,
@@ -57569,35 +57739,47 @@
    "investe": true,
    "dano": [
     {
+     "nome": "dano contínuo",
+     "soma": 153
+    },
+    {
      "nome": "dano físico",
-     "soma": 105
+     "soma": 107
+    },
+    {
+     "nome": "dano de ataque",
+     "soma": 93
+    },
+    {
+     "nome": "velocidade de ataque",
+     "soma": 22
     }
    ],
    "defesa": [
     {
      "id": "Evasion",
      "nome": "evasão",
-     "soma": 530
+     "soma": 462
     },
     {
      "id": "Armour",
      "nome": "armadura",
-     "soma": 84
+     "soma": 100
     },
     {
      "id": "EnergyShield",
      "nome": "escudo de energia",
-     "soma": 0
+     "soma": 56
     }
    ]
   },
   "explica": {
-   "frase": "Você luta de perto com maça de duas mãos em cada mão (giant's blood) e usa Rolling Slam o tempo todo.",
-   "defesa": "Você aguenta os golpes com 2.405 de vida, mais a defesa dos itens e da árvore.",
+   "frase": "Você luta de perto com lança e broquel e usa Rapid Assault o tempo todo.",
+   "defesa": "Você aguenta os golpes com 2.121 de vida, mais a defesa dos itens e da árvore.",
    "passos": [
     {
      "titulo": "Antes de lutar",
-     "texto": "Deixe ligado: Ravenous Swarm, Enfeeble. São efeitos permanentes: você liga uma vez e eles ficam."
+     "texto": "Deixe ligado: Enfeeble, Rhoa Mount. São efeitos permanentes: você liga uma vez e eles ficam."
     },
     {
      "titulo": "Chegue na distância certa",
@@ -57605,7 +57787,7 @@
     },
     {
      "titulo": "Use a habilidade principal",
-     "texto": "Use Rolling Slam: dá uma pancada no chão, acertando todos na área. Repita sempre: é ela que mata."
+     "texto": "Use Rapid Assault: golpeia de perto, acertando todos na área, com dano físico. Repita sempre: é ela que mata."
     },
     {
      "titulo": "Saia dos golpes grandes",
@@ -57614,31 +57796,40 @@
    ],
    "correntes": [
     {
-     "id": "derruba",
-     "titulo": "O inimigo é derrubado de tempos em tempos",
-     "faz": "Caído, ele não faz nada.",
-     "quem": "Rolling Slam",
-     "usa": null,
-     "cuida": null,
-     "vale": "Enquanto dura, seu dano sobe até 51%."
-    },
-    {
      "id": "evasao",
      "titulo": "A sua evasão serve para mais de uma coisa",
      "faz": "Quanto mais evasão, mais as outras peças rendem.",
-     "quem": "Afterimage, Careful Consideration, Catlike Agility, Blur, Enduring Deflection, Backup Plan e Stalking Panther",
-     "usa": "Deflection and Evasion (2 pontos), Armour applies to Elemental Damage and Deflection (4 pontos), Knight of Izaro, Deflection (4 pontos) e Knight of Chitus",
+     "quem": "Escape Velocity, Careful Consideration, First Principle of the Hollow, Beastial Skin e Stalking Panther",
+     "usa": "Deflection (7 pontos), Deflection and Evasion (2 pontos), Deflection and Energy Shield Delay, Enhanced Reflexes e First Teachings of the Keeper",
      "cuida": null,
      "vale": null
     },
     {
-     "id": "precisao",
-     "titulo": "A sua precisão serve para mais de uma coisa",
-     "faz": "Quanto mais precisão, mais as outras peças rendem.",
-     "quem": "Curved Weapon",
-     "usa": "Critical Strike",
+     "id": "wither",
+     "titulo": "O inimigo definha (Wither)",
+     "faz": "Cada marca de Wither faz ele receber mais dano de caos.",
+     "quem": "Withering Touch",
+     "usa": null,
      "cuida": null,
-     "vale": null
+     "vale": "Com isso, seu dano sobe 22%."
+    },
+    {
+     "id": "sangra",
+     "titulo": "O inimigo fica sangrando",
+     "faz": "O corte continua tirando vida dele depois do golpe.",
+     "quem": "Rapid Assault",
+     "usa": "Crimson Assault, Critical Bleeding Damage (3 pontos), Bleeding Damage (4 pontos), Critical Bleeding Damage and Bleeding Damage, Non Lethal, Perfectly Placed Knife, Wasting, Staggering Wounds e Strike Fast",
+     "cuida": null,
+     "vale": "Com isso, seu dano sobe 12%."
+    },
+    {
+     "id": "maim",
+     "titulo": "O inimigo fica aleijado (Maim)",
+     "faz": "Aleijado, ele anda mais devagar.",
+     "quem": "Rapid Assault",
+     "usa": "Attack Damage against Maimed Enemies (2 pontos)",
+     "cuida": null,
+     "vale": "Com isso, seu dano sobe 6%."
     }
    ],
    "grupos": [
@@ -57647,20 +57838,12 @@
      "intro": "Os botões que você aperta (ou deixa ligados).",
      "pecas": [
       {
-       "nome": "Rolling Slam",
+       "nome": "Rapid Assault",
        "papel": "Quem mata",
        "faz": [
-        "Dá uma pancada no chão, acertando todos na área."
+        "Golpeia de perto, acertando todos na área, com dano físico."
        ],
        "porque": "Tudo na build foi escolhido para fortalecer esta habilidade."
-      },
-      {
-       "nome": "Ravenous Swarm",
-       "papel": "Efeito ligado",
-       "faz": [
-        "Solta enxames que atacam sozinhos, envenenam e quebram a armadura dos inimigos."
-       ],
-       "porque": "Fica ligado o tempo todo e gasta Spirit, não mana."
       },
       {
        "nome": "Enfeeble",
@@ -57669,6 +57852,14 @@
         "Maldição: o inimigo causa menos dano."
        ],
        "porque": "Você lança no inimigo e repete quando acabar. Não gasta Spirit."
+      },
+      {
+       "nome": "Rhoa Mount",
+       "papel": "Efeito ligado",
+       "faz": [
+        "Uma Rhoa que luta ao seu lado e conta como companheiro. Só dá para montar nela com arco ou lança."
+       ],
+       "porque": "Fica ligado o tempo todo e gasta Spirit, não mana."
       }
      ]
     },
@@ -57678,43 +57869,43 @@
      "pecas": [
       {
        "nome": "Concentrated Area",
-       "papel": "Encaixado em Rolling Slam",
+       "papel": "Encaixado em Rapid Assault",
        "faz": [
         "O golpe pega uma área menor, mas bate bem mais forte."
        ],
-       "sem": "Sem ela, você perde 22,8% do dano."
+       "sem": "Sem ela, você perde 23,2% do dano."
       },
       {
-       "nome": "Brutality II",
-       "papel": "Encaixado em Rolling Slam",
+       "nome": "Pure Brutality",
+       "papel": "Encaixado em Rapid Assault",
        "faz": [
         "Muito mais dano físico, em troca de enfraquecer os outros tipos."
        ],
-       "sem": "Sem ela, você perde 23,5% do dano."
+       "sem": "Sem ela, você perde 23,4% do dano."
       },
       {
        "nome": "Heavy Swing",
-       "papel": "Encaixado em Rolling Slam",
+       "papel": "Encaixado em Rapid Assault",
        "faz": [
         "Golpes mais lentos e bem mais fortes."
        ],
-       "sem": "Sem ela, você perde 18,4% do dano."
+       "sem": "Sem ela, você perde 23,1% do dano."
       },
       {
-       "nome": "Heft",
-       "papel": "Encaixado em Rolling Slam",
+       "nome": "Deep Cuts II",
+       "papel": "Encaixado em Rapid Assault",
        "faz": [
-        "Aumenta o maior dano físico que cada golpe pode dar."
+        "O sangramento que você causa fica mais forte. Em troca, o golpe bate um pouco menos."
        ],
-       "sem": "Sem ela, você perde 15,4% do dano."
+       "sem": "Sem ela, você perde 22,4% do dano."
       },
       {
-       "nome": "Close Combat II",
-       "papel": "Encaixado em Rolling Slam",
+       "nome": "Withering Touch",
+       "papel": "Encaixado em Rapid Assault",
        "faz": [
-        "Quanto mais perto do inimigo você estiver, mais forte bate."
+        "Seus golpes têm chance de deixar marcas de Wither, que fazem o inimigo receber mais dano de caos."
        ],
-       "sem": "Sem ela, você perde 15,2% do dano."
+       "sem": "Sem ela, você perde 18,3% do dano."
       }
      ]
     },
@@ -57730,7 +57921,7 @@
         "A evasão de capacete, luvas e botas vale o dobro.",
         "A evasão do peitoral vale a metade."
        ],
-       "sem": "Sem ela, você aguenta 23% menos."
+       "sem": "Sem ela, você aguenta 16,6% menos."
       },
       {
        "id": 6109,
@@ -57739,7 +57930,7 @@
        "faz": [
         "Mais 20% de evasão."
        ],
-       "sem": "Sem ela, você aguenta 4,1% menos."
+       "sem": "Sem ela, você aguenta 3,9% menos."
       },
       {
        "id": 43095,
@@ -57748,7 +57939,7 @@
        "faz": [
         "Você usa habilidades 4% mais rápido."
        ],
-       "sem": "Sem ela, você perde 3,3% do dano."
+       "sem": "Sem ela, você perde 3,6% do dano."
       },
       {
        "id": 35033,
@@ -57757,7 +57948,7 @@
        "faz": [
         "Você usa habilidades 4% mais rápido."
        ],
-       "sem": "Sem ela, você perde 3,3% do dano."
+       "sem": "Sem ela, você perde 3,6% do dano."
       },
       {
        "id": 9294,
@@ -57766,25 +57957,27 @@
        "faz": [
         "Precisão que sobra não se perde: 25% do que passar de 100% vira chance de crítico."
        ],
-       "sem": "Sem ela, você perde 1,2% do dano."
-      },
-      {
-       "id": 528,
-       "nome": "Accuracy",
-       "papel": "Dano",
-       "faz": [
-        "Mais 12% de precisão (chance de acertar)."
-       ],
-       "sem": "Sem ela, você perde 0,5% do dano."
+       "sem": "Sem ela, você perde 2,1% do dano."
       },
       {
        "id": 46071,
        "nome": "Accuracy",
-       "papel": "Dano",
+       "papel": "Apoio",
        "faz": [
         "Mais 12% de precisão (chance de acertar)."
        ],
-       "sem": "Sem ela, você perde 0,5% do dano."
+       "porque": "Ajuda a acertar, e a conta não mudou com isso. É o caminho para Critical Strike.",
+       "sem": "Sem ele, você perde também o que ele abre: 2,1% do dano."
+      },
+      {
+       "id": 528,
+       "nome": "Accuracy",
+       "papel": "Apoio",
+       "faz": [
+        "Mais 12% de precisão (chance de acertar)."
+       ],
+       "porque": "Ajuda a acertar, e a conta não mudou com isso. É um ponto pequeno da ascensão, e o que ele soma é pouco.",
+       "sem": "Ajuda pouco sozinho: menos de 0,5%."
       },
       {
        "id": 55796,
@@ -57795,7 +57988,7 @@
         "Acertar o ponto fraco faz o inimigo levar 25% mais dano."
        ],
        "porque": "Mostra pontos fracos em chefes. Acerte um deles e o chefe leva 25% mais dano. O cálculo não conta isso, porque depende da sua mira.",
-       "sem": "Sem ele, você perde também o que ele abre: 3,3% do dano."
+       "sem": "Sem ele, você perde também o que ele abre: 3,6% do dano."
       }
      ]
     },
@@ -57804,15 +57997,23 @@
      "intro": "Os mais valiosos primeiro. O número diz quanto a build perde sem o ponto.",
      "pecas": [
       {
-       "id": 32349,
-       "nome": "Giant's Blood",
+       "id": 9085,
+       "nome": "Crimson Assault",
        "papel": "Dano",
        "chave": true,
        "faz": [
-        "You can wield Two-Handed Axes, Maces and Swords in one hand Triple Attribute requirements of Martial Weapons Inherent Life granted by Strength is halved"
+        "O sangramento que você causa dói sempre o máximo. Em troca, ele dura só 1 segundo. Mais 50% de força de sangramento (multiplica tudo)."
        ],
-       "original": true,
-       "sem": "Sem ela, você perde 50,2% do dano, mas aguentaria 21,5% a mais."
+       "sem": "Sem ela, você perde 41,9% do dano."
+      },
+      {
+       "id": 16150,
+       "nome": "Inspiring Ally",
+       "papel": "Dano",
+       "faz": [
+        "O que aumenta o dano do seu animal também aumenta o seu."
+       ],
+       "sem": "Sem ela, você perde 19,8% do dano."
       },
       {
        "id": 17955,
@@ -57822,160 +58023,194 @@
         "Menos 30% de evasão se levou golpe nos últimos 4 segundos.",
         "Mais 100% de evasão se não levou golpe nos últimos 4 segundos."
        ],
-       "sem": "Sem ela, você aguenta 16,5% menos."
+       "sem": "Sem ela, você aguenta 19,5% menos."
       },
       {
-       "id": 4716,
-       "nome": "Afterimage",
-       "papel": "Defesa",
-       "faz": [
-        "Mais 60% de evasão se acertou um inimigo nos últimos 4 segundos.",
-        "Menos 5% de lentidão ao usar habilidade andando."
-       ],
-       "sem": "Sem ela, você aguenta 12,1% menos."
-      },
-      {
-       "id": 13980,
-       "nome": "Split the Earth",
+       "id": 49661,
+       "nome": "Perfectly Placed Knife",
        "papel": "Dano",
        "faz": [
-        "Suas pancadas no chão têm 20% de chance de causar um segundo tremor."
+        "Mais 30% de dano de ataque contra inimigos sangrando.",
+        "Mais 30% de força de sangramento com golpes críticos."
        ],
-       "sem": "Sem ela, você perde 9,8% do dano."
+       "sem": "Sem ela, você perde 15,2% do dano."
       },
       {
-       "id": 9020,
-       "nome": "Giantslayer",
+       "id": 51213,
+       "nome": "Wasting",
        "papel": "Dano",
        "faz": [
-        "Mais 30% de dano contra inimigos raros e chefes.",
-        "Mais 30% de chance de causar efeitos como queimadura e choque contra inimigos raros e chefes."
+        "Mais 15% de duração de queimadura, veneno e sangramento nos inimigos.",
+        "Mais 30% de dano contra inimigos com efeitos ruins."
        ],
-       "sem": "Sem ela, você perde 8,3% do dano."
+       "sem": "Sem ela, você perde 13,1% do dano."
       },
       {
-       "id": 42103,
-       "nome": "Enduring Deflection",
+       "id": 36630,
+       "nome": "Non Lethal",
+       "papel": "Dano",
+       "faz": [
+        "10% chance for Attacks to Maim on Hit against Bleeding Enemies",
+        "Mais 20% de duração de sangramento."
+       ],
+       "original": true,
+       "sem": "Sem ela, você perde 10,7% do dano."
+      },
+      {
+       "id": 53150,
+       "nome": "Honed Blade",
+       "papel": "Dano",
+       "faz": [
+        "Mais 15% de precisão (chance de acertar).",
+        "Mais 50% de dano contra inimigos raros e chefes."
+       ],
+       "sem": "Sem ela, você perde 9,6% do dano."
+      },
+      {
+       "id": 49356,
+       "nome": "First Principle of the Hollow",
        "papel": "Defesa",
        "faz": [
         "Mais 20% de evasão.",
-        "Golpes desviados doem mais 3% a menos."
+        "Mais 20% de escudo de energia.",
+        "Você leva menos dano de frio (+5% de resistência).",
+        "Você leva menos dano de raio (+5% de resistência)."
        ],
-       "sem": "Sem ela, você aguenta 7,8% menos."
+       "sem": "Sem ela, você aguenta 8,2% menos."
       },
       {
-       "id": 25513,
-       "nome": "Overwhelm",
+       "id": 46182,
+       "nome": "Intense Dose",
        "papel": "Dano",
        "faz": [
-        "Mais 15% de atordoamento causado por golpe.",
-        "Mais 25% de dano com armas de duas mãos."
+        "Mais 20% de chance de causar efeitos como queimadura e choque.",
+        "Mais 15% de duração de queimadura, veneno e sangramento nos inimigos."
        ],
-       "sem": "Sem ela, você perde 6,9% do dano."
+       "sem": "Sem ela, você perde 8% do dano."
       },
       {
-       "id": 2394,
-       "nome": "Blade Flurry",
+       "id": 27513,
+       "nome": "Material Solidification",
        "papel": "Dano",
        "faz": [
-        "Você ataca 8% mais rápido com uma arma em cada mão."
+        "Soma ao golpe mais 8% do dano, na forma de dano físico.",
+        "Mais 15% de efeito da armadura quebrada."
        ],
-       "sem": "Sem ela, você perde 5,8% do dano."
+       "sem": "Sem ela, você perde 7,4% do dano."
       },
       {
-       "id": 20831,
-       "nome": "Catlike Agility",
+       "id": 52180,
+       "nome": "Trained Deflection",
        "papel": "Defesa",
        "faz": [
-        "Mais 25% de evasão.",
-        "Mais 40% de evasão depois de rolar para esquivar.",
-        "Menos 3% de lentidão ao usar habilidade andando."
+        "Golpes desviados doem mais 6% a menos."
        ],
-       "sem": "Sem ela, você aguenta 4,8% menos."
+       "sem": "Sem ela, você aguenta 6,8% menos."
       },
       {
-       "id": 35987,
-       "nome": "Blur",
-       "papel": "Defesa",
+       "id": 28992,
+       "nome": "Primal Instinct",
+       "papel": "Dano",
        "faz": [
-        "Você anda 4% mais rápido.",
-        "Mais 20% de evasão.",
+        "Você ataca 8% mais rápido.",
+        "Mais 6% de tamanho da área atingida.",
         "Mais 10 de Destreza."
        ],
-       "sem": "Sem ela, você aguenta 4,1% menos."
+       "sem": "Sem ela, você perde 6,6% do dano."
       },
       {
-       "id": 4547,
-       "nome": "Unnatural Resilience",
+       "id": 51707,
+       "nome": "Enhanced Reflexes",
        "papel": "Defesa",
        "faz": [
-        "Você leva menos dano de fogo, frio e raio (+3% de resistência).",
-        "Com 5 suportes da cor vermelha, o limite da resistência a fogo sobe 2%."
+        "Mais 20% de evasão.",
+        "Transforma 5% da sua evasão em desvio: parte dos golpes passa de raspão e dói menos.",
+        "Mais 8% de Destreza."
        ],
-       "sem": "Sem ela, você aguenta 4,2% menos."
+       "sem": "Sem ela, você aguenta 5,9% menos."
       },
       {
-       "id": 42981,
-       "nome": "Cruel Methods",
+       "id": 55,
+       "nome": "Fast Acting Toxins",
        "papel": "Dano",
        "faz": [
-        "Quebra a armadura do inimigo 40% mais rápido.",
-        "Mais 15% de dano físico."
+        "Queimadura, veneno e sangramento que você causa agem 12% mais rápido."
        ],
-       "sem": "Sem ela, você perde 4,1% do dano."
+       "sem": "Sem ela, você perde 6% do dano."
       },
       {
-       "id": 53853,
-       "nome": "Backup Plan",
+       "id": 59657,
+       "nome": "First Teachings of the Keeper",
        "papel": "Defesa",
        "faz": [
-        "Mais 20% de armadura e evasão.",
-        "Mais 40% de evasão se levou golpe nos últimos 4 segundos.",
-        "Mais 40% de armadura se não levou golpe nos últimos 4 segundos."
+        "Você leva menos dano de fogo (+5% de resistência).",
+        "Você leva menos dano de caos (+5% de resistência).",
+        "Transforma 8% da sua evasão em desvio: parte dos golpes passa de raspão e dói menos.",
+        "O escudo de energia começa a voltar 10% mais cedo."
        ],
-       "sem": "Sem ela, você aguenta 4,1% menos."
+       "sem": "Sem ela, você aguenta 5,9% menos."
       },
       {
-       "id": 24736,
-       "nome": "Knight of Chitus",
+       "id": 61104,
+       "nome": "Staggering Wounds",
+       "papel": "Dano",
+       "faz": [
+        "Mais 15% de força de sangramento.",
+        "50% chance to Knock Back Bleeding Enemies with Hits"
+       ],
+       "original": true,
+       "sem": "Sem ela, você perde 5,1% do dano."
+      },
+      {
+       "id": 41580,
+       "nome": "Maiming Strike",
+       "papel": "Dano",
+       "faz": [
+        "Mais 25% de dano de ataque.",
+        "Seus ataques: 25% de chance de causar lentidão (Maim) ao acertar."
+       ],
+       "sem": "Sem ela, você perde 4,6% do dano."
+      },
+      {
+       "id": 17854,
+       "nome": "Escape Velocity",
        "papel": "Defesa",
        "faz": [
-        "Transforma 12% da sua evasão em desvio: parte dos golpes passa de raspão e dói menos.",
-        "Mais 15% de chance de bloquear.",
-        "Mais 15% de efeito de aparar um golpe (Parry)."
+        "Você anda 3% mais rápido.",
+        "Mais 30% de evasão."
+       ],
+       "sem": "Sem ela, você aguenta 4,6% menos."
+      },
+      {
+       "id": 39881,
+       "nome": "Staggering Palm",
+       "papel": "Dano",
+       "faz": [
+        "Mais 25% de distância que empurra inimigos.",
+        "Mais 25% de força de Daze (atordoamento leve).",
+        "Mais 25% de dano físico."
+       ],
+       "sem": "Sem ela, você perde 4,6% do dano."
+      },
+      {
+       "id": 59720,
+       "nome": "Beastial Skin",
+       "papel": "Defesa",
+       "faz": [
+        "Mais 100% de evasão do peitoral."
        ],
        "sem": "Sem ela, você aguenta 3,9% menos."
       },
       {
-       "id": 9863,
-       "nome": "Knight of Izaro",
-       "papel": "Defesa",
-       "faz": [
-        "12% da sua armadura também protege contra dano de fogo, frio e raio, não só contra pancada.",
-        "Transforma 10% da sua evasão em desvio: parte dos golpes passa de raspão e dói menos.",
-        "Menos 25% de quebra da sua armadura.",
-        "Seus estandartes: mais 15% de força das auras."
-       ],
-       "sem": "Sem ela, você aguenta 2,7% menos."
-      },
-      {
-       "id": 56488,
-       "nome": "Glancing Deflection",
-       "papel": "Defesa",
-       "faz": [
-        "Mais 10% de desvio (parte do golpe que passa de raspão)."
-       ],
-       "sem": "Sem ela, você aguenta 2% menos."
-      },
-      {
-       "id": 13708,
-       "nome": "Curved Weapon",
+       "id": 63086,
+       "nome": "Strike Fast",
        "papel": "Dano",
        "faz": [
-        "Mais 15% de precisão (chance de acertar).",
-        "Mais 10 de Destreza."
+        "Você ataca 3% mais rápido.",
+        "5% increased Magnitude of Bleeding for each time you have Hit an Enemy Recently, up to 50%"
        ],
-       "sem": "Sem ela, você perde 0,7% do dano."
+       "original": true,
+       "sem": "Sem ela, você perde 2,7% do dano."
       }
      ]
     },
@@ -57984,51 +58219,87 @@
      "intro": "São o caminho entre os importantes. Aqui estão somados.",
      "pecas": [
       {
-       "nome": "44 pontos",
+       "nome": "26 pontos",
        "faz": [
-        "Mais 220 de um atributo à sua escolha (Força, Destreza ou Inteligência)."
+        "Mais 130 de um atributo à sua escolha (Força, Destreza ou Inteligência)."
        ]
       },
       {
-       "nome": "12 pontos",
+       "nome": "13 pontos",
        "faz": [
-        "Mais 161% de evasão."
+        "Mais 172% de evasão."
        ]
       },
       {
-       "nome": "8 pontos",
+       "nome": "9 pontos",
        "faz": [
-        "Mais 90% de dano físico."
+        "Seu animal companheiro: mais 12% de dano."
        ]
       },
       {
-       "nome": "5 pontos",
-       "faz": [
-        "Mais 50% de dano com armas de duas mãos."
-       ]
-      },
-      {
-       "nome": "4 pontos",
+       "nome": "7 pontos",
        "faz": [
         "Transforma 8% da sua evasão em desvio: parte dos golpes passa de raspão e dói menos."
        ]
       },
       {
+       "nome": "7 pontos",
+       "faz": [
+        "Mais 68% de dano de ataque."
+       ]
+      },
+      {
+       "nome": "6 pontos",
+       "faz": [
+        "Mais 58% de dano físico."
+       ]
+      },
+      {
+       "nome": "5 pontos",
+       "faz": [
+        "Mais 48% de força de sangramento."
+       ]
+      },
+      {
        "nome": "4 pontos",
        "faz": [
-        "18% da sua armadura também protege contra dano de fogo, frio e raio, não só contra pancada."
+        "Mais 22% de duração de queimadura, veneno e sangramento nos inimigos."
+       ]
+      },
+      {
+       "nome": "4 pontos",
+       "faz": [
+        "Mais 55% de força de sangramento com golpes críticos."
+       ]
+      },
+      {
+       "nome": "4 pontos",
+       "faz": [
+        "Mais 32% de chance de causar efeitos como queimadura e choque."
        ]
       },
       {
        "nome": "3 pontos",
        "faz": [
-        "Mais 48% de dano de ataque contra inimigos raros e chefes."
+        "Mais 30% de dano com o seu animal companheiro por perto."
        ]
       },
       {
        "nome": "3 pontos",
        "faz": [
-        "Você ataca 9% mais rápido com uma arma em cada mão."
+        "Mais 36% de escudo de energia."
+       ]
+      },
+      {
+       "nome": "3 pontos",
+       "faz": [
+        "Mais 20% de força de efeitos ruins."
+       ]
+      },
+      {
+       "nome": "2 pontos",
+       "faz": [
+        "Quebra a armadura do inimigo 10% mais rápido."
        ]
       },
       {
@@ -58040,85 +58311,49 @@
       {
        "nome": "2 pontos",
        "faz": [
-        "Você ataca 8% mais rápido com um chefe ou inimigo raro por perto."
+        "Mais 30% de dano de ataque contra inimigos com Maim (lentos)."
        ]
       },
       {
        "nome": "2 pontos",
+       "faz": [
+        "Queimadura, veneno e sangramento que você causa agem 5% mais rápido."
+       ]
+      },
+      {
+       "nome": "2 pontos",
+       "faz": [
+        "Seu animal companheiro: mais 12% de vida máxima."
+       ]
+      },
+      {
+       "nome": "2 pontos",
+       "faz": [
+        "Mais 24% de dano físico dos ataques."
+       ]
+      },
+      {
+       "nome": "1 ponto",
        "faz": [
         "Transforma 5% da sua evasão em desvio: parte dos golpes passa de raspão e dói menos."
        ]
       },
       {
-       "nome": "2 pontos",
+       "nome": "1 ponto",
        "faz": [
-        "Transforma 6% da sua evasão em desvio: parte dos golpes passa de raspão e dói menos."
-       ]
-      },
-      {
-       "nome": "2 pontos",
-       "faz": [
-        "Suas pancadas no chão têm 16% de chance de causar um segundo tremor."
-       ]
-      },
-      {
-       "nome": "2 pontos",
-       "faz": [
-        "Mais 24% de armadura e evasão."
+        "O escudo de energia começa a voltar 4% mais cedo."
        ]
       },
       {
        "nome": "1 ponto",
        "faz": [
-        "Você leva menos dano de fogo (+5% de resistência)."
+        "Você ataca 3% mais rápido."
        ]
       },
       {
        "nome": "1 ponto",
        "faz": [
-        "Mais 16 de evasão."
-       ]
-      },
-      {
-       "nome": "1 ponto",
-       "faz": [
-        "Você leva menos dano de frio (+5% de resistência)."
-       ]
-      },
-      {
-       "nome": "1 ponto",
-       "faz": [
-        "Mais 12% de dano contra inimigos com queimadura, choque, lentidão ou congelamento."
-       ]
-      },
-      {
-       "nome": "1 ponto",
-       "faz": [
-        "Quebra a armadura do inimigo 10% mais rápido."
-       ]
-      },
-      {
-       "nome": "1 ponto",
-       "faz": [
-        "Mais 10% de dano de ataque com uma arma em cada mão."
-       ]
-      },
-      {
-       "nome": "1 ponto",
-       "faz": [
-        "Suas pancadas no chão têm 8% de chance de causar um segundo tremor."
-       ]
-      },
-      {
-       "nome": "1 ponto",
-       "faz": [
-        "Menos 2% de lentidão ao usar habilidade andando."
-       ]
-      },
-      {
-       "nome": "1 ponto",
-       "faz": [
-        "Você leva menos dano de raio (+5% de resistência)."
+        "Você anda 2% mais rápido."
        ]
       }
      ]
@@ -58130,31 +58365,26 @@
       {
        "slot": "Helmet",
        "nome": "Capacete: Freebooter Cap",
-       "papel": "Dano e defesa",
+       "papel": "Defesa",
        "faz": [
         "Mais 90 de vida máxima.",
         "Você leva menos dano de fogo (+40% de resistência).",
         "Você leva menos dano de frio (+40% de resistência).",
         "Mais 70 de evasão.",
-        "Mais 80% de evasão.",
-        "Mais 33 de Destreza.",
-        "Mais 12 de Força."
+        "Mais 80% de evasão."
        ],
-       "sem": "Com o espaço vazio, você perde 0,7% do dano e 54,9% do que aguenta."
+       "sem": "Com o espaço vazio, você aguenta 52,2% menos."
       },
       {
        "slot": "Body Armour",
        "nome": "Peitoral: Slipstrike Vest",
-       "papel": "Dano e defesa",
+       "papel": "Defesa",
        "faz": [
         "Mais 120 de vida máxima.",
         "Mais 140 de evasão.",
-        "Mais 100% de evasão.",
-        "Mais 33 de Força.",
-        "Mais 12 de Destreza.",
-        "Mais 12 de Destreza."
+        "Mais 100% de evasão."
        ],
-       "sem": "Com o espaço vazio, você perde 0,5% do dano e 22,1% do que aguenta."
+       "sem": "Com o espaço vazio, você aguenta 21,6% menos."
       },
       {
        "slot": "Gloves",
@@ -58165,11 +58395,9 @@
         "Você leva menos dano de frio (+40% de resistência).",
         "Você leva menos dano de raio (+40% de resistência).",
         "Mais 60 de evasão.",
-        "Mais 80% de evasão.",
-        "Mais 33 de Força.",
-        "Mais 12 de Destreza."
+        "Mais 80% de evasão."
        ],
-       "sem": "Com o espaço vazio, você aguenta 45,3% menos."
+       "sem": "Com o espaço vazio, você aguenta 41,8% menos."
       },
       {
        "slot": "Boots",
@@ -58180,10 +58408,9 @@
         "Você leva menos dano de fogo (+40% de resistência).",
         "Você leva menos dano de raio (+40% de resistência).",
         "Você anda 25% mais rápido.",
-        "Mais 80% de evasão.",
-        "Mais 33 de Força."
+        "Mais 80% de evasão."
        ],
-       "sem": "Com o espaço vazio, você aguenta 47,3% menos."
+       "sem": "Com o espaço vazio, você aguenta 43,8% menos."
       },
       {
        "slot": "Amulet",
@@ -58192,10 +58419,9 @@
        "faz": [
         "Mais 70 de vida máxima.",
         "Você leva menos dano de raio (+35% de resistência).",
-        "Mais 24 de todos os atributos.",
-        "Mais 33 de Força."
+        "Mais 24 de todos os atributos."
        ],
-       "sem": "Com o espaço vazio, você perde 0,5% do dano e 19,3% do que aguenta."
+       "sem": "Com o espaço vazio, você perde 0,5% do dano e 19,1% do que aguenta."
       },
       {
        "slot": "Ring 1",
@@ -58205,9 +58431,9 @@
         "Mais 70 de vida máxima.",
         "Você leva menos dano de fogo (+35% de resistência).",
         "Você leva menos dano de caos (+20% de resistência).",
-        "Mais 33 de Força."
+        "Mais 6 de Destreza."
        ],
-       "sem": "Com o espaço vazio, você aguenta 21% menos."
+       "sem": "Com o espaço vazio, você aguenta 19,7% menos."
       },
       {
        "slot": "Ring 2",
@@ -58216,10 +58442,9 @@
        "faz": [
         "Mais 70 de vida máxima.",
         "Você leva menos dano de frio (+35% de resistência).",
-        "Você leva menos dano de caos (+15% de resistência).",
-        "Mais 33 de Força."
+        "Você leva menos dano de caos (+15% de resistência)."
        ],
-       "sem": "Com o espaço vazio, você aguenta 20,4% menos."
+       "sem": "Com o espaço vazio, você aguenta 19,1% menos."
       },
       {
        "slot": "Belt",
@@ -58227,15 +58452,14 @@
        "papel": "Defesa",
        "faz": [
         "Mais 100 de vida máxima.",
-        "Você leva menos dano de caos (+25% de resistência).",
-        "Mais 33 de Força."
+        "Você leva menos dano de caos (+25% de resistência)."
        ],
-       "sem": "Com o espaço vazio, você aguenta 10,2% menos."
+       "sem": "Com o espaço vazio, você aguenta 9,2% menos."
       },
       {
        "slot": "Weapon 1",
-       "nome": "Arma: Massive Greathammer",
-       "papel": "Dano e defesa",
+       "nome": "Arma: Grand Spear",
+       "papel": "Dano",
        "faz": [
         "Mais 160% de dano físico.",
         "Soma de 30 a 56 de dano físico a cada golpe.",
@@ -58246,15 +58470,12 @@
       },
       {
        "slot": "Weapon 2",
-       "nome": "Mão secundária: Massive Greathammer",
-       "papel": "Dano",
+       "nome": "Mão secundária: Desert Buckler",
+       "papel": "Defesa",
        "faz": [
-        "Mais 160% de dano físico.",
-        "Soma de 30 a 56 de dano físico a cada golpe.",
-        "Você ataca 13% mais rápido.",
-        "Todas as suas habilidades corpo a corpo sobem 3 níveis: batem bem mais forte."
+        "Mais 80 de vida máxima."
        ],
-       "sem": "Com o espaço vazio, você perde 50,2% do dano."
+       "sem": "Com o espaço vazio, você aguenta 26,7% menos."
       }
      ]
     }
@@ -58287,6 +58508,10 @@
      "quer": "Energia separada da mana. Ela fica reservada enquanto um efeito permanente está ligado."
     },
     {
+     "nome": "Escudo de energia",
+     "quer": "Uma segunda barra por cima da vida. Leva o dano primeiro e volta sozinha se você passar alguns segundos sem apanhar."
+    },
+    {
      "nome": "Armadura",
      "quer": "Reduz o dano de pancadas físicas. Protege muito de golpes pequenos e menos de golpes enormes."
     },
@@ -58313,378 +58538,209 @@
     {
      "nome": "Queimadura (Ignite)",
      "quer": "Efeito do fogo: o inimigo perde vida aos poucos."
-    },
-    {
-     "nome": "Heavy Stun (derrubar)",
-     "quer": "Depois de muita pancada, o inimigo cai e fica alguns segundos sem reagir."
-    },
-    {
-     "nome": "Aparar (Parry)",
-     "quer": "Usar o broquel na hora certa para rebater um golpe e abrir a guarda do inimigo."
     }
    ]
   },
   "calculo": {
-   "dps": 114027,
-   "ehp": 32573,
-   "vida": 2405,
+   "dps": 128853,
+   "ehp": 31817,
+   "vida": 2121,
    "escudo": 0,
    "vida1": null,
    "semVida1": {
-    "gema": "Supercharged Slam",
-    "dps": 83161,
-    "ehp": 31795,
+    "gema": "Whirlwind Lance",
+    "dps": 52492,
+    "ehp": 60656,
     "perto": false,
     "esta": {
-     "dps": 114027,
-     "ehp": 32573
+     "dps": 128853,
+     "ehp": 31817
     }
    },
    "pontos": 113,
    "nivel": 90,
    "finais": [
     {
-     "gema": "Rolling Slam",
-     "vida1": false,
-     "pacote": "gigante",
-     "arma": "Maça de duas mãos em cada mão (Giant's Blood)",
-     "dps": 114027,
-     "ehp": 32573
-    },
-    {
-     "gema": "Supercharged Slam",
-     "vida1": false,
-     "pacote": "gigante",
-     "arma": "Maça de duas mãos em cada mão (Giant's Blood)",
-     "dps": 109595,
-     "ehp": 31180
-    },
-    {
-     "gema": "Supercharged Slam",
+     "gema": "Rapid Assault",
      "vida1": false,
      "pacote": null,
-     "arma": "Maça de duas mãos",
-     "dps": 103326,
-     "ehp": 32501
+     "arma": "Lança e broquel",
+     "dps": 128853,
+     "ehp": 31817
     },
     {
-     "gema": "Supercharged Slam",
+     "gema": "Explosive Spear",
+     "vida1": false,
+     "pacote": null,
+     "arma": "Lança e broquel",
+     "dps": 115903,
+     "ehp": 37211
+    },
+    {
+     "gema": "Rapid Assault",
      "vida1": false,
      "pacote": "parceria",
-     "arma": "Maça de duas mãos com dois companheiros (Trusted Kinship)",
-     "dps": 91315,
-     "ehp": 35330
+     "arma": "Lança e broquel com dois companheiros (Trusted Kinship)",
+     "dps": 109310,
+     "ehp": 35863
     },
     {
-     "gema": "Rolling Slam",
+     "gema": "Whirlwind Lance",
      "vida1": false,
      "pacote": null,
-     "arma": "Maça de duas mãos",
-     "dps": 84529,
-     "ehp": 32769
+     "arma": "Lança e broquel",
+     "dps": 66289,
+     "ehp": 54533
     },
     {
-     "gema": "Supercharged Slam",
+     "gema": "Explosive Spear",
+     "vida1": false,
+     "pacote": "parceria",
+     "arma": "Lança e broquel com dois companheiros (Trusted Kinship)",
+     "dps": 87711,
+     "ehp": 37175
+    },
+    {
+     "gema": "Whirlwind Lance",
+     "vida1": true,
+     "pacote": null,
+     "arma": "Lança e broquel",
+     "dps": 52492,
+     "ehp": 60656
+    },
+    {
+     "gema": "Rapid Assault",
+     "vida1": true,
+     "pacote": null,
+     "arma": "Lança e broquel",
+     "dps": 85638,
+     "ehp": 32639
+    },
+    {
+     "gema": "Explosive Spear",
+     "vida1": true,
+     "pacote": null,
+     "arma": "Lança e broquel",
+     "dps": 88573,
+     "ehp": 30339
+    },
+    {
+     "gema": "Whirlwind Lance",
      "vida1": false,
      "pacote": "maldicao",
-     "arma": "Maça de duas mãos com duas maldições (Whispers of Doom)",
-     "dps": 84411,
-     "ehp": 34103
+     "arma": "Lança e broquel com duas maldições (Whispers of Doom)",
+     "dps": 51278,
+     "ehp": 54702
     },
     {
-     "gema": "Supercharged Slam",
-     "vida1": true,
-     "pacote": null,
-     "arma": "Maça de duas mãos",
-     "dps": 83161,
-     "ehp": 31795
-    },
-    {
-     "gema": "Sunder",
+     "gema": "Cull The Weak",
      "vida1": false,
      "pacote": null,
-     "arma": "Maça de duas mãos",
-     "dps": 76016,
-     "ehp": 32054
+     "arma": "Lança e broquel",
+     "dps": 60759,
+     "ehp": 32367
     },
     {
-     "gema": "Sunder",
+     "gema": "Cull The Weak",
      "vida1": true,
      "pacote": null,
-     "arma": "Maça de duas mãos",
-     "dps": 60587,
-     "ehp": 29171
-    },
-    {
-     "gema": "Sunder",
-     "vida1": false,
-     "pacote": "gigante",
-     "arma": "Maça de duas mãos em cada mão (Giant's Blood)",
-     "dps": 124355,
-     "ehp": 31846
+     "arma": "Lança e broquel",
+     "dps": 51915,
+     "ehp": 25798
     }
    ],
-   "decisoes": [
-    {
-     "gema": "Rolling Slam",
-     "estado": "avaliada",
-     "motivo": "campeã",
-     "pacote": "gigante"
-    },
-    {
-     "gema": "Supercharged Slam",
-     "estado": "avaliada",
-     "motivo": "nota menor que a da campeã",
-     "pacote": "gigante"
-    },
-    {
-     "gema": "Supercharged Slam",
-     "estado": "avaliada",
-     "motivo": "nota menor que a da campeã"
-    },
-    {
-     "gema": "Supercharged Slam",
-     "estado": "avaliada",
-     "motivo": "nota menor que a da campeã",
-     "pacote": "parceria"
-    },
-    {
-     "gema": "Rolling Slam",
-     "estado": "avaliada",
-     "motivo": "nota menor que a da campeã"
-    },
-    {
-     "gema": "Supercharged Slam",
-     "estado": "avaliada",
-     "motivo": "nota menor que a da campeã",
-     "pacote": "maldicao"
-    },
-    {
-     "gema": "Supercharged Slam",
-     "estado": "avaliada",
-     "motivo": "nota menor que a da campeã",
-     "vida1": true
-    },
-    {
-     "gema": "Sunder",
-     "estado": "avaliada",
-     "motivo": "nota menor que a da campeã"
-    },
-    {
-     "gema": "Sunder",
-     "estado": "avaliada",
-     "motivo": "nota menor que a da campeã",
-     "vida1": true
-    },
-    {
-     "gema": "Sunder",
-     "estado": "avaliada",
-     "motivo": "falta atributo para usar as peças",
-     "pacote": "gigante"
-    },
-    {
-     "gema": "Hammer of the Gods",
-     "estado": "avaliada",
-     "motivo": "Rolling Slam, que junta a carga, sozinha rende igual ou mais (nota 19.721)"
-    },
-    {
-     "gema": "Boneshatter",
-     "estado": "pendente",
-     "motivo": "só a prévia: ficou 0.07 abaixo da melhor com a mesma regra",
-     "testar": true
-    },
-    {
-     "gema": "Fire Trap",
-     "estado": "pendente",
-     "motivo": "só a prévia: ficou 0.45 abaixo da melhor"
-    },
-    {
-     "gema": "Leap Slam",
-     "estado": "pendente",
-     "motivo": "só a prévia: ficou 0.37 abaixo da melhor com a mesma regra"
-    },
-    {
-     "gema": "Earthshatter",
-     "estado": "pendente",
-     "motivo": "só a prévia: ficou 0.68 abaixo da melhor"
-    },
-    {
-     "gema": "Perfect Strike",
-     "estado": "pendente",
-     "motivo": "só a prévia: ficou 0.70 abaixo da melhor com a mesma regra"
-    },
-    {
-     "gema": "Stampede",
-     "estado": "pendente",
-     "motivo": "só a prévia: ficou 0.40 abaixo da melhor com a mesma regra"
-    },
-    {
-     "gema": "Earthquake",
-     "estado": "pendente",
-     "motivo": "só a prévia: ficou 0.65 abaixo da melhor com a mesma regra"
-    },
-    {
-     "gema": "Molten Blast",
-     "estado": "pendente",
-     "motivo": "só a prévia: ficou 0.92 abaixo da melhor"
-    },
-    {
-     "gema": "Volcanic Fissure",
-     "estado": "pendente",
-     "motivo": "só a prévia: ficou 1.00 abaixo da melhor"
-    },
-    {
-     "gema": "Armour Breaker",
-     "estado": "pendente",
-     "motivo": "só a prévia: ficou 1.02 abaixo da melhor com a mesma regra"
-    },
-    {
-     "gema": "Null Trap",
-     "estado": "pendente",
-     "motivo": "só a prévia: ficou 2.11 abaixo da melhor"
-    },
-    {
-     "gema": "Forge Hammer",
-     "estado": "pendente",
-     "motivo": "só a prévia: ficou 2.04 abaixo da melhor com a mesma regra"
-    },
-    {
-     "gema": "Electrocution Trap",
-     "estado": "pendente",
-     "motivo": "só a prévia: ficou 2.45 abaixo da melhor"
-    },
-    {
-     "gema": "Molten Forge",
-     "estado": "pendente",
-     "motivo": "só a prévia: ficou 2.36 abaixo da melhor com a mesma regra"
-    },
-    {
-     "gema": "Freezing Trap",
-     "estado": "pendente",
-     "motivo": "só a prévia: ficou 3.15 abaixo da melhor"
-    },
-    {
-     "gema": "Concussive Trap",
-     "estado": "pendente",
-     "motivo": "só a prévia: ficou 3.18 abaixo da melhor"
-    },
-    {
-     "gema": "Shrapnel Trap",
-     "estado": "pendente",
-     "motivo": "só a prévia: ficou 3.26 abaixo da melhor"
-    },
-    {
-     "gema": "Poison Trap",
-     "estado": "pendente",
-     "motivo": "só a prévia: ficou 3.70 abaixo da melhor"
-    },
-    {
-     "gema": "Cluster Trap",
-     "estado": "pendente",
-     "motivo": "só a prévia: ficou 3.80 abaixo da melhor"
-    },
-    {
-     "gema": "Shockwave Totem",
-     "estado": "pendente",
-     "motivo": "só a prévia: ficou 3.95 abaixo da melhor"
-    },
-    {
-     "gema": "Seismic Cry",
-     "estado": "pendente",
-     "motivo": "só a prévia: ficou 4.64 abaixo da melhor"
-    }
-   ],
+   "decisoes": [],
    "triagem": [
     {
-     "gema": "Supercharged Slam",
-     "arma": "Maça de duas mãos",
-     "dps": 28917
+     "gema": "Explosive Spear",
+     "arma": "Lança e broquel",
+     "dps": 26943
     },
     {
-     "gema": "Rolling Slam",
-     "arma": "Maça de duas mãos",
-     "dps": 21919
+     "gema": "Rapid Assault",
+     "arma": "Lança e broquel",
+     "dps": 23357
     },
     {
-     "gema": "Hammer of the Gods",
-     "arma": "Maça de duas mãos",
-     "dps": 22440
+     "gema": "Whirling Slash",
+     "arma": "Lança e broquel",
+     "dps": 11603
     },
     {
-     "gema": "Sunder",
-     "arma": "Maça de duas mãos",
-     "dps": 22078
+     "gema": "Whirlwind Lance",
+     "arma": "Lança e broquel",
+     "dps": 14966
     },
     {
-     "gema": "Boneshatter",
-     "arma": "Maça de duas mãos",
-     "dps": 20809
+     "gema": "Spear Throw",
+     "arma": "Lança e broquel",
+     "dps": 18144
     },
     {
-     "gema": "Fire Trap",
-     "arma": "Maça de duas mãos",
-     "dps": 10776
+     "gema": "Wind Serpent's Fury",
+     "arma": "Lança e broquel",
+     "dps": 18216
     },
     {
-     "gema": "Leap Slam",
-     "arma": "Maça de duas mãos",
-     "dps": 15524
+     "gema": "Spear of Solaris",
+     "arma": "Lança e broquel",
+     "dps": 17864
     },
     {
-     "gema": "Earthshatter",
-     "arma": "Maça de duas mãos",
-     "dps": 14676
+     "gema": "Spearfield",
+     "arma": "Lança e broquel",
+     "dps": 11889
     },
     {
-     "gema": "Perfect Strike",
-     "arma": "Maça de duas mãos",
-     "dps": 12032
+     "gema": "Blood Hunt",
+     "arma": "Lança e broquel",
+     "dps": 15387
     },
     {
-     "gema": "Stampede",
-     "arma": "Maça de duas mãos",
-     "dps": 13667
+     "gema": "Fangs of Frost",
+     "arma": "Lança e broquel",
+     "dps": 10884
     },
     {
-     "gema": "Earthquake",
-     "arma": "Maça de duas mãos",
-     "dps": 12350
+     "gema": "Cull The Weak",
+     "arma": "Lança e broquel",
+     "dps": 10741
     },
     {
-     "gema": "Molten Blast",
-     "arma": "Maça de duas mãos",
-     "dps": 7517
+     "gema": "Glacial Lance",
+     "arma": "Lança e broquel",
+     "dps": 11503
     }
    ],
    "alternativas": [
     {
-     "gema": "Supercharged Slam",
-     "arma": "Maça de duas mãos",
-     "dps": 68324,
-     "mesmaArma": true
-    },
-    {
      "gema": "Oil Barrage",
      "arma": "Talismã",
-     "dps": 51987,
+     "dps": 53250,
      "mesmaArma": false
+    },
+    {
+     "gema": "Explosive Spear",
+     "arma": "Lança e broquel",
+     "dps": 41915,
+     "mesmaArma": true
     },
     {
      "gema": "Snipe",
      "arma": "Arco e aljava",
-     "dps": 38756,
+     "dps": 41783,
      "mesmaArma": false
     },
     {
-     "gema": "Boneshatter",
-     "arma": "Duas maças de uma mão",
-     "dps": 36612,
+     "gema": "Worldcutter",
+     "arma": "Espada de duas mãos",
+     "dps": 39955,
      "mesmaArma": false
     },
     {
-     "gema": "Wind Blast",
-     "arma": "Bastão de combate (quarterstaff)",
-     "dps": 31140,
+     "gema": "Viper's Bite",
+     "arma": "Duas adagas",
+     "dps": 33201,
      "mesmaArma": false
     }
    ],
@@ -58693,22 +58749,8 @@
      {
       "cria": [
        {
-        "nome": "Rolling Slam",
-        "tipo": "habilidade"
-       }
-      ],
-      "ganho": 51,
-      "id": "derruba",
-      "nome": "Heavy Stun",
-      "porque": "derruba o alvo de tempos em tempos",
-      "rajada": true,
-      "usa": []
-     },
-     {
-      "cria": [
-       {
-        "id": 4716,
-        "nome": "Afterimage",
+        "id": 17854,
+        "nome": "Escape Velocity",
         "tipo": "ponto"
        },
        {
@@ -58717,23 +58759,13 @@
         "tipo": "ponto"
        },
        {
-        "id": 20831,
-        "nome": "Catlike Agility",
+        "id": 49356,
+        "nome": "First Principle of the Hollow",
         "tipo": "ponto"
        },
        {
-        "id": 35987,
-        "nome": "Blur",
-        "tipo": "ponto"
-       },
-       {
-        "id": 42103,
-        "nome": "Enduring Deflection",
-        "tipo": "ponto"
-       },
-       {
-        "id": 53853,
-        "nome": "Backup Plan",
+        "id": 59720,
+        "nome": "Beastial Skin",
         "tipo": "ponto"
        },
        {
@@ -58742,70 +58774,70 @@
         "tipo": "ascensao"
        }
       ],
-      "forca": 33,
+      "forca": 23,
       "id": "evasao",
       "nome": "Evasion",
       "porque": "a evasão vira desvio, armadura ou Spirit",
       "recurso": true,
       "usa": [
        {
-        "id": 331,
+        "id": 2560,
+        "nome": "Deflection",
+        "tipo": "ponto"
+       },
+       {
+        "id": 3994,
+        "nome": "Deflection",
+        "tipo": "ponto"
+       },
+       {
+        "id": 14539,
         "nome": "Deflection and Evasion",
         "tipo": "ponto"
        },
        {
-        "id": 3191,
-        "nome": "Armour applies to Elemental Damage and Deflection",
-        "tipo": "ponto"
-       },
-       {
-        "id": 9863,
-        "nome": "Knight of Izaro",
-        "tipo": "ponto"
-       },
-       {
-        "id": 22329,
+        "id": 20044,
         "nome": "Deflection",
         "tipo": "ponto"
        },
        {
-        "id": 24736,
-        "nome": "Knight of Chitus",
+        "id": 26556,
+        "nome": "Deflection and Energy Shield Delay",
         "tipo": "ponto"
        },
        {
-        "id": 32891,
+        "id": 30736,
+        "nome": "Deflection",
+        "tipo": "ponto"
+       },
+       {
+        "id": 37951,
+        "nome": "Deflection",
+        "tipo": "ponto"
+       },
+       {
+        "id": 38728,
         "nome": "Deflection and Evasion",
         "tipo": "ponto"
        },
        {
-        "id": 35623,
-        "nome": "Armour applies to Elemental Damage and Deflection",
-        "tipo": "ponto"
-       },
-       {
-        "id": 40632,
+        "id": 41020,
         "nome": "Deflection",
         "tipo": "ponto"
        },
        {
-        "id": 45808,
-        "nome": "Armour applies to Elemental Damage and Deflection",
+        "id": 51707,
+        "nome": "Enhanced Reflexes",
         "tipo": "ponto"
        },
        {
-        "id": 48889,
+        "id": 53272,
         "nome": "Deflection",
         "tipo": "ponto"
        },
        {
-        "id": 49993,
-        "nome": "Deflection",
-        "tipo": "ponto"
-       },
-       {
-        "id": 61657,
-        "nome": "Armour applies to Elemental Damage and Deflection",
+        "id": 59657,
+        "nome": "First Teachings of the Keeper",
         "tipo": "ponto"
        }
       ]
@@ -58813,21 +58845,121 @@
      {
       "cria": [
        {
-        "id": 13708,
-        "nome": "Curved Weapon",
-        "tipo": "ponto"
+        "nome": "Withering Touch",
+        "tipo": "suporte"
        }
       ],
-      "forca": 1,
-      "id": "precisao",
-      "nome": "Accuracy",
-      "porque": "a precisão que sobra vira crítico",
-      "recurso": true,
+      "ganho": 22,
+      "id": "wither",
+      "nome": "Wither",
+      "porque": "cada Wither aumenta o dano de caos",
+      "usa": []
+     },
+     {
+      "cria": [
+       {
+        "nome": "Rapid Assault",
+        "tipo": "habilidade"
+       }
+      ],
+      "ganho": 12,
+      "id": "sangra",
+      "nome": "Bleeding",
+      "porque": "o alvo fica sangrando",
       "usa": [
        {
-        "id": 9294,
-        "nome": "Critical Strike",
-        "tipo": "ascensao"
+        "id": 9085,
+        "nome": "Crimson Assault",
+        "tipo": "ponto"
+       },
+       {
+        "id": 23786,
+        "nome": "Critical Bleeding Damage",
+        "tipo": "ponto"
+       },
+       {
+        "id": 28268,
+        "nome": "Bleeding Damage",
+        "tipo": "ponto"
+       },
+       {
+        "id": 33391,
+        "nome": "Critical Bleeding Damage and Bleeding Damage",
+        "tipo": "ponto"
+       },
+       {
+        "id": 36630,
+        "nome": "Non Lethal",
+        "tipo": "ponto"
+       },
+       {
+        "id": 39570,
+        "nome": "Critical Bleeding Damage",
+        "tipo": "ponto"
+       },
+       {
+        "id": 49394,
+        "nome": "Critical Bleeding Damage",
+        "tipo": "ponto"
+       },
+       {
+        "id": 49661,
+        "nome": "Perfectly Placed Knife",
+        "tipo": "ponto"
+       },
+       {
+        "id": 51213,
+        "nome": "Wasting",
+        "tipo": "ponto"
+       },
+       {
+        "id": 56330,
+        "nome": "Bleeding Damage",
+        "tipo": "ponto"
+       },
+       {
+        "id": 57517,
+        "nome": "Bleeding Damage",
+        "tipo": "ponto"
+       },
+       {
+        "id": 61104,
+        "nome": "Staggering Wounds",
+        "tipo": "ponto"
+       },
+       {
+        "id": 63086,
+        "nome": "Strike Fast",
+        "tipo": "ponto"
+       },
+       {
+        "id": 65059,
+        "nome": "Bleeding Damage",
+        "tipo": "ponto"
+       }
+      ]
+     },
+     {
+      "cria": [
+       {
+        "nome": "Rapid Assault",
+        "tipo": "habilidade"
+       }
+      ],
+      "ganho": 6,
+      "id": "maim",
+      "nome": "Maim",
+      "porque": "o alvo fica lento por Maim",
+      "usa": [
+       {
+        "id": 24525,
+        "nome": "Attack Damage against Maimed Enemies",
+        "tipo": "ponto"
+       },
+       {
+        "id": 56270,
+        "nome": "Attack Damage against Maimed Enemies",
+        "tipo": "ponto"
        }
       ]
      }
@@ -58835,52 +58967,112 @@
     "pares": [
      {
       "a": {
-       "id": 4716,
-       "nome": "Afterimage",
+       "id": 9085,
+       "nome": "Crimson Assault",
        "tipo": "ponto"
       },
       "b": {
-       "id": 35987,
-       "nome": "Blur",
+       "id": 36630,
+       "nome": "Non Lethal",
        "tipo": "ponto"
       },
-      "forca": 0.7
+      "forca": 8.5
      },
      {
       "a": {
-       "id": 4716,
-       "nome": "Afterimage",
+       "id": 9085,
+       "nome": "Crimson Assault",
        "tipo": "ponto"
       },
       "b": {
-       "id": 53853,
-       "nome": "Backup Plan",
+       "id": 46182,
+       "nome": "Intense Dose",
        "tipo": "ponto"
       },
-      "forca": 0.7
+      "forca": 6.3
      },
      {
       "a": {
-       "id": 9294,
-       "nome": "Critical Strike",
-       "tipo": "ascensao"
-      },
-      "b": {
-       "id": 13708,
-       "nome": "Curved Weapon",
+       "id": 46182,
+       "nome": "Intense Dose",
        "tipo": "ponto"
       },
-      "forca": 0.7
+      "b": {
+       "id": 55,
+       "nome": "Fast Acting Toxins",
+       "tipo": "ponto"
+      },
+      "forca": 6.2
+     },
+     {
+      "a": {
+       "id": 51213,
+       "nome": "Wasting",
+       "tipo": "ponto"
+      },
+      "b": {
+       "id": 55,
+       "nome": "Fast Acting Toxins",
+       "tipo": "ponto"
+      },
+      "forca": 6.2
+     },
+     {
+      "a": {
+       "id": 36630,
+       "nome": "Non Lethal",
+       "tipo": "ponto"
+      },
+      "b": {
+       "id": 55,
+       "nome": "Fast Acting Toxins",
+       "tipo": "ponto"
+      },
+      "forca": 6.2
+     },
+     {
+      "a": {
+       "id": 9085,
+       "nome": "Crimson Assault",
+       "tipo": "ponto"
+      },
+      "b": {
+       "id": 51213,
+       "nome": "Wasting",
+       "tipo": "ponto"
+      },
+      "forca": 6.2
+     },
+     {
+      "a": {
+       "id": 28992,
+       "nome": "Primal Instinct",
+       "tipo": "ponto"
+      },
+      "b": {
+       "id": 55,
+       "nome": "Fast Acting Toxins",
+       "tipo": "ponto"
+      },
+      "forca": 4.9
+     },
+     {
+      "a": {
+       "id": 9085,
+       "nome": "Crimson Assault",
+       "tipo": "ponto"
+      },
+      "b": {
+       "id": 28992,
+       "nome": "Primal Instinct",
+       "tipo": "ponto"
+      },
+      "forca": 3.6
      }
     ]
    },
    "conjunto": null,
-   "linhagem": {
-    "dps": 108792.9552996,
-    "ganho": 22,
-    "gema": "Uul-Netol's Embrace",
-    "substitui": "Heft"
-   }
+   "linhagem": null
   },
   "fases": [
    {
@@ -58890,14 +59082,10 @@
      1,
      12
     ],
-    "objetivo": "Subir até o nível 12 com Explosive Spear (98 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "objetivo": "Subir até o nível 12 com Explosive Spear (109 de dano por segundo no cálculo, com itens comuns deste nível).",
     "arma": "Lança e broquel",
-    "ehp": 463,
+    "ehp": 431,
     "pontosAsc": 0,
-    "contra": {
-     "dps": 33,
-     "ehp": 347
-    },
     "habilidades": [
      {
       "gema": "Explosive Spear",
@@ -58908,7 +59096,7 @@
        "Elemental Armament I"
       ],
       "como": "Sua habilidade principal: é a que mais dá dano nesta altura, pelo cálculo. Atira projéteis: dá para lutar de longe. O efeito dura alguns segundos: renove quando acabar.",
-      "dps": 98
+      "dps": 109
      },
      {
       "gema": "Enfeeble",
@@ -58921,7 +59109,30 @@
      "Explosive Spear no alvo principal",
      "Mantenha ligado: Enfeeble"
     ],
-    "passivas": [],
+    "passivas": [
+     {
+      "id": 56651,
+      "caminho": [
+       "56651"
+      ],
+      "nome": "Attack Damage",
+      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+10.8% por ponto)."
+     },
+     {
+      "id": 63888,
+      "caminho": [
+       "38143",
+       "43746",
+       "16460",
+       "6772",
+       "60505",
+       "28050",
+       "63888"
+      ],
+      "nome": "Dexterity",
+      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+2% por ponto)."
+     }
+    ],
     "ascensao": [],
     "itens": [
      {
@@ -58948,41 +59159,21 @@
      13,
      24
     ],
-    "objetivo": "Subir até o nível 24 com Explosive Spear (368 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "objetivo": "Subir até o nível 24 com Rapid Assault (924 de dano por segundo no cálculo, com itens comuns deste nível).",
     "arma": "Lança e broquel",
-    "ehp": 1003,
+    "ehp": 856,
     "pontosAsc": 0,
-    "contra": {
-     "dps": 188,
-     "ehp": 767
-    },
     "habilidades": [
      {
-      "gema": "Explosive Spear",
+      "gema": "Rapid Assault",
       "papel": "Dano principal",
       "suportes": [
-       "Elemental Penetration",
-       "Concentrated Area",
-       "Elemental Armament II"
-      ],
-      "como": "Sua habilidade principal: é a que mais dá dano nesta altura, pelo cálculo. Atira projéteis: dá para lutar de longe. O efeito dura alguns segundos: renove quando acabar.",
-      "dps": 368
-     },
-     {
-      "gema": "Rapid Assault",
-      "papel": "Alternativa",
-      "suportes": [
        "Brutality II",
-       "Withering Touch"
+       "Concentrated Area",
+       "Heightened Accuracy I"
       ],
-      "como": "Opção quase tão forte quanto a principal nesta altura. Use se preferir o estilo dela. Corpo a corpo: fique perto do alvo. O efeito dura alguns segundos: renove quando acabar. Alguns suportes desta habilidade já estão na principal (cada suporte só pode ser usado uma vez); preencha os soquetes livres com outro suporte que você tiver.",
-      "dps": 371
-     },
-     {
-      "gema": "Ravenous Swarm",
-      "papel": "Buff de Espírito",
-      "suportes": [],
-      "como": "O cálculo mostrou ganho com este buff ligado. Suba o nível dela só até onde seus atributos permitirem."
+      "como": "Sua habilidade principal: é a que mais dá dano nesta altura, pelo cálculo. Corpo a corpo: fique perto do alvo. O efeito dura alguns segundos: renove quando acabar.",
+      "dps": 924
      },
      {
       "gema": "Enfeeble",
@@ -58992,71 +59183,63 @@
      }
     ],
     "combo": [
-     "Explosive Spear no alvo principal",
-     "Mantenha ligado: Ravenous Swarm, Enfeeble"
+     "Rapid Assault no alvo principal",
+     "Mantenha ligado: Enfeeble"
     ],
     "passivas": [
      {
-      "id": 3446,
+      "id": 1773,
       "caminho": [
-       "13828",
-       "1140",
-       "15507",
-       "48401",
-       "10909",
-       "16489",
-       "28556",
-       "59881",
-       "54417",
-       "49657",
-       "63526",
-       "28370",
-       "7628",
-       "41646",
-       "48670",
-       "51299",
-       "35265",
-       "31903",
-       "37258",
-       "28304",
-       "21762",
-       "51561",
-       "62498",
-       "3446"
+       "11882",
+       "42460",
+       "46182",
+       "33838",
+       "64747",
+       "51213",
+       "1773"
       ],
-      "nome": "Strength",
-      "motivo": "Sem ganho medido: completa o caminho ou usa ponto que sobrou."
+      "nome": "Ailment Effect and Duration",
+      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+4.1% por ponto)."
      },
      {
-      "id": 32314,
+      "id": 9085,
       "caminho": [
-       "32314"
+       "40918",
+       "36298",
+       "61976",
+       "18923",
+       "9085"
       ],
-      "nome": "Physical Damage",
-      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+13.2% por ponto)."
+      "nome": "Crimson Assault",
+      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+8.5% por ponto)."
      },
      {
-      "id": 35987,
+      "id": 17955,
       "caminho": [
-       "35987"
+       "46402",
+       "37220",
+       "17955"
       ],
-      "nome": "Blur",
-      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+13.1% por ponto)."
+      "nome": "Careful Consideration",
+      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+25.1% por ponto)."
      },
      {
-      "id": 34291,
+      "id": 49661,
       "caminho": [
-       "34291"
+       "39570",
+       "56330",
+       "33391",
+       "49661"
       ],
-      "nome": "Physical Damage",
-      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+11.7% por ponto)."
+      "nome": "Perfectly Placed Knife",
+      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+12.8% por ponto)."
      }
     ],
     "ascensao": [],
     "itens": [
      {
       "slot": "Arma",
-      "o_que": "Lança e broquel. Até o fim desta fase, chegue em War Spear (pede nível 21); antes disso, use a melhor que encontrar. Procure: 84% increased Physical Damage; Adds 11 to 19 Fire Damage; 7% increased Attack Speed; +1 to Level of all Projectile Skills."
+      "o_que": "Lança e broquel. Até o fim desta fase, chegue em War Spear (pede nível 21); antes disso, use a melhor que encontrar. Procure: 84% increased Physical Damage; Adds 9 to 16 Physical Damage; 7% increased Attack Speed; +1 to Level of all Melee Skills."
      },
      {
       "slot": "Mão secundária",
@@ -59078,32 +59261,22 @@
      25,
      36
     ],
-    "objetivo": "Subir até o nível 36 com Explosive Spear (1.016 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "objetivo": "Subir até o nível 36 com Rapid Assault (2.781 de dano por segundo no cálculo, com itens comuns deste nível).",
     "arma": "Lança e broquel",
-    "ehp": 2141,
+    "ehp": 1932,
     "pontosAsc": 2,
-    "contra": {
-     "dps": 794,
-     "ehp": 1631
-    },
     "habilidades": [
      {
-      "gema": "Explosive Spear",
+      "gema": "Rapid Assault",
       "papel": "Dano principal",
       "suportes": [
-       "Elemental Penetration",
+       "Brutality II",
        "Concentrated Area",
-       "Elemental Armament II",
-       "Fire Attunement"
+       "Deep Cuts I",
+       "Withering Touch"
       ],
-      "como": "Sua habilidade principal: é a que mais dá dano nesta altura, pelo cálculo. Atira projéteis: dá para lutar de longe. O efeito dura alguns segundos: renove quando acabar.",
-      "dps": 1016
-     },
-     {
-      "gema": "Ravenous Swarm",
-      "papel": "Buff de Espírito",
-      "suportes": [],
-      "como": "O cálculo mostrou ganho com este buff ligado. Suba o nível dela só até onde seus atributos permitirem."
+      "como": "Sua habilidade principal: é a que mais dá dano nesta altura, pelo cálculo. Corpo a corpo: fique perto do alvo. O efeito dura alguns segundos: renove quando acabar.",
+      "dps": 2781
      },
      {
       "gema": "Enfeeble",
@@ -59113,67 +59286,60 @@
      }
     ],
     "combo": [
-     "Explosive Spear no alvo principal",
-     "Mantenha ligado: Ravenous Swarm, Enfeeble"
+     "Rapid Assault no alvo principal",
+     "Mantenha ligado: Enfeeble"
     ],
     "passivas": [
      {
-      "id": 20831,
+      "id": 50342,
       "caminho": [
-       "29843",
-       "20831"
+       "50342"
       ],
-      "nome": "Catlike Agility",
-      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+11.4% por ponto)."
+      "nome": "Evasion",
+      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+10.1% por ponto)."
      },
      {
-      "id": 53853,
+      "id": 23786,
       "caminho": [
-       "36170",
-       "53853"
+       "23786"
       ],
-      "nome": "Backup Plan",
-      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+8.2% por ponto)."
-     },
-     {
-      "id": 14997,
-      "caminho": [
-       "14997"
-      ],
-      "nome": "Two Handed Damage",
-      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+8.1% por ponto)."
-     },
-     {
-      "id": 4716,
-      "caminho": [
-       "48635",
-       "21755",
-       "24009",
-       "16744",
-       "24748",
-       "4716"
-      ],
-      "nome": "Afterimage",
-      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+7% por ponto)."
-     },
-     {
-      "id": 4547,
-      "caminho": [
-       "41363",
-       "62518",
-       "41414",
-       "4547"
-      ],
-      "nome": "Unnatural Resilience",
+      "nome": "Critical Bleeding Damage",
       "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+5.7% por ponto)."
      },
      {
-      "id": 37612,
+      "id": 49394,
       "caminho": [
-       "37612"
+       "49394"
       ],
-      "nome": "Strength",
-      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+5.5% por ponto)."
+      "nome": "Critical Bleeding Damage",
+      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+5.4% por ponto)."
+     },
+     {
+      "id": 55275,
+      "caminho": [
+       "35901",
+       "62464",
+       "17854",
+       "55275"
+      ],
+      "nome": "Evasion",
+      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+6.4% por ponto)."
+     },
+     {
+      "id": 20044,
+      "caminho": [
+       "27500",
+       "11825",
+       "54984",
+       "34015",
+       "48116",
+       "2582",
+       "53272",
+       "2560",
+       "20044"
+      ],
+      "nome": "Deflection",
+      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+2% por ponto)."
      }
     ],
     "ascensao": [
@@ -59184,13 +59350,13 @@
        "63254"
       ],
       "nome": "Stalking Panther",
-      "motivo": "Escolhido pelo cálculo (+16.3% por ponto)."
+      "motivo": "Escolhido pelo cálculo (+16.8% por ponto)."
      }
     ],
     "itens": [
      {
       "slot": "Arma",
-      "o_que": "Lança e broquel. Até o fim desta fase, chegue em Barbed Spear (pede nível 33); antes disso, use a melhor que encontrar. Procure: 100% increased Physical Damage; Adds 18 to 29 Fire Damage; 8% increased Attack Speed; +2 to Level of all Projectile Skills."
+      "o_que": "Lança e broquel. Até o fim desta fase, chegue em Barbed Spear (pede nível 33); antes disso, use a melhor que encontrar. Procure: 100% increased Physical Damage; Adds 12 to 21 Physical Damage; 8% increased Attack Speed; +2 to Level of all Melee Skills."
      },
      {
       "slot": "Mão secundária",
@@ -59213,33 +59379,23 @@
      37,
      50
     ],
-    "objetivo": "Subir até o nível 50 com Explosive Spear (2.263 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "objetivo": "Subir até o nível 50 com Rapid Assault (11.733 de dano por segundo no cálculo, com itens comuns deste nível).",
     "arma": "Lança e broquel",
-    "ehp": 6034,
+    "ehp": 4144,
     "pontosAsc": 4,
-    "contra": {
-     "dps": 2345,
-     "ehp": 4278
-    },
     "habilidades": [
      {
-      "gema": "Explosive Spear",
+      "gema": "Rapid Assault",
       "papel": "Dano principal",
       "suportes": [
-       "Elemental Penetration",
+       "Brutality II",
        "Concentrated Area",
-       "Elemental Armament II",
-       "Fire Attunement",
-       "Deliberation"
+       "Heavy Swing",
+       "Deep Cuts I",
+       "Withering Touch"
       ],
-      "como": "Sua habilidade principal: é a que mais dá dano nesta altura, pelo cálculo. Atira projéteis: dá para lutar de longe. O efeito dura alguns segundos: renove quando acabar.",
-      "dps": 2263
-     },
-     {
-      "gema": "Ravenous Swarm",
-      "papel": "Buff de Espírito",
-      "suportes": [],
-      "como": "O cálculo mostrou ganho com este buff ligado. Suba o nível dela só até onde seus atributos permitirem."
+      "como": "Sua habilidade principal: é a que mais dá dano nesta altura, pelo cálculo. Corpo a corpo: fique perto do alvo. O efeito dura alguns segundos: renove quando acabar.",
+      "dps": 11733
      },
      {
       "gema": "Enfeeble",
@@ -59249,73 +59405,84 @@
      }
     ],
     "combo": [
-     "Explosive Spear no alvo principal",
-     "Mantenha ligado: Ravenous Swarm, Enfeeble"
+     "Rapid Assault no alvo principal",
+     "Mantenha ligado: Enfeeble"
     ],
     "passivas": [
      {
-      "id": 50437,
+      "id": 44776,
       "caminho": [
-       "50437"
+       "27705",
+       "48773",
+       "44776"
       ],
       "nome": "Evasion",
-      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+5.7% por ponto)."
+      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+4.6% por ponto)."
      },
      {
-      "id": 24736,
+      "id": 16150,
       "caminho": [
-       "13279",
-       "61657",
-       "45808",
-       "35623",
-       "24736"
+       "39495",
+       "46386",
+       "39986",
+       "57933",
+       "16150"
       ],
-      "nome": "Knight of Chitus",
-      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+5.8% por ponto)."
+      "nome": "Inspiring Ally",
+      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+4.2% por ponto)."
      },
      {
-      "id": 9863,
+      "id": 52180,
       "caminho": [
-       "3191",
-       "9863"
+       "30736",
+       "52180"
       ],
-      "nome": "Knight of Izaro",
-      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+5.9% por ponto)."
+      "nome": "Trained Deflection",
+      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+7.5% por ponto)."
      },
      {
-      "id": 31409,
+      "id": 51707,
       "caminho": [
-       "31409"
+       "14539",
+       "38728",
+       "51707"
       ],
-      "nome": "Evasion",
-      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+6.9% por ponto)."
+      "nome": "Enhanced Reflexes",
+      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+7.2% por ponto)."
      },
      {
-      "id": 17955,
+      "id": 56270,
       "caminho": [
-       "48568",
-       "26786",
-       "42250",
-       "16484",
-       "18923",
-       "46402",
-       "37220",
-       "17955"
+       "65059",
+       "57517",
+       "56270"
       ],
-      "nome": "Careful Consideration",
-      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+5.3% por ponto)."
+      "nome": "Attack Damage against Maimed Enemies",
+      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+4.1% por ponto)."
      },
      {
-      "id": 3893,
+      "id": 8789,
       "caminho": [
-       "61976",
-       "7526",
-       "49993",
-       "64434",
-       "3893"
+       "8789"
       ],
-      "nome": "Evasion",
-      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+3.1% por ponto)."
+      "nome": "Companion Damage and Companion Life",
+      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+3.6% por ponto)."
+     },
+     {
+      "id": 28992,
+      "caminho": [
+       "28992"
+      ],
+      "nome": "Primal Instinct",
+      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+3.3% por ponto)."
+     },
+     {
+      "id": 8510,
+      "caminho": [
+       "8510"
+      ],
+      "nome": "Faster Ailments",
+      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+2.9% por ponto)."
      }
     ],
     "ascensao": [
@@ -59325,7 +59492,7 @@
        "35033"
       ],
       "nome": "Skill Speed",
-      "motivo": "Escolhido pelo cálculo (+4.4% por ponto)."
+      "motivo": "Escolhido pelo cálculo (+2.6% por ponto)."
      },
      {
       "id": 46071,
@@ -59333,13 +59500,13 @@
        "46071"
       ],
       "nome": "Accuracy",
-      "motivo": "Escolhido pelo cálculo (+3.7% por ponto)."
+      "motivo": "Escolhido pelo cálculo (+2.5% por ponto)."
      }
     ],
     "itens": [
      {
       "slot": "Arma",
-      "o_que": "Lança e broquel. Até o fim desta fase, chegue em Coursing Spear (pede nível 48); antes disso, use a melhor que encontrar. Procure: 116% increased Physical Damage; Adds 23 to 37 Fire Damage; 9% increased Attack Speed; +2 to Level of all Projectile Skills."
+      "o_que": "Lança e broquel. Até o fim desta fase, chegue em Coursing Spear (pede nível 48); antes disso, use a melhor que encontrar. Procure: 116% increased Physical Damage; Adds 15 to 26 Physical Damage; 9% increased Attack Speed; +2 to Level of all Melee Skills."
      },
      {
       "slot": "Mão secundária",
@@ -59362,14 +59529,10 @@
      51,
      64
     ],
-    "objetivo": "Subir até o nível 64 com Rapid Assault (8.269 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "objetivo": "Subir até o nível 64 com Rapid Assault (43.722 de dano por segundo no cálculo, com itens comuns deste nível).",
     "arma": "Lança e broquel",
-    "ehp": 12302,
+    "ehp": 7219,
     "pontosAsc": 6,
-    "contra": {
-     "dps": 10738,
-     "ehp": 8928
-    },
     "habilidades": [
      {
       "gema": "Rapid Assault",
@@ -59377,83 +59540,99 @@
       "suportes": [
        "Brutality II",
        "Concentrated Area",
-       "Heft",
-       "Close Combat II",
-       "Rapid Attacks II"
+       "Deep Cuts II",
+       "Withering Touch",
+       "Heavy Swing"
       ],
       "como": "Sua habilidade principal: é a que mais dá dano nesta altura, pelo cálculo. Corpo a corpo: fique perto do alvo. O efeito dura alguns segundos: renove quando acabar.",
-      "dps": 8269
-     },
-     {
-      "gema": "Supercharged Slam",
-      "papel": "Alternativa",
-      "suportes": [
-       "Heavy Swing",
-       "Pure Brutality",
-       "Deliberation"
-      ],
-      "como": "Opção quase tão forte quanto a principal nesta altura. Use se preferir o estilo dela. Segure o botão para canalizar. Golpe no chão: acerte em área à sua frente. Corpo a corpo: fique perto do alvo. Alguns suportes desta habilidade já estão na principal (cada suporte só pode ser usado uma vez); preencha os soquetes livres com outro suporte que você tiver.",
-      "dps": 14766
-     },
-     {
-      "gema": "Ravenous Swarm",
-      "papel": "Buff de Espírito",
-      "suportes": [],
-      "como": "O cálculo mostrou ganho com este buff ligado. Suba o nível dela só até onde seus atributos permitirem."
+      "dps": 43722
      },
      {
       "gema": "Enfeeble",
       "papel": "Maldição",
       "suportes": [],
       "como": "Lance no chefe no começo da luta e de novo quando ela acabar. O dano com ela só vale enquanto o inimigo está amaldiçoado. Suba o nível dela só até onde seus atributos permitirem."
+     },
+     {
+      "gema": "Rhoa Mount",
+      "papel": "Buff de Espírito",
+      "suportes": [],
+      "como": "O cálculo mostrou ganho com este buff ligado. Suba o nível dela só até onde seus atributos permitirem."
      }
     ],
     "combo": [
      "Rapid Assault no alvo principal",
-     "Mantenha ligado: Ravenous Swarm, Enfeeble"
+     "Mantenha ligado: Enfeeble, Rhoa Mount"
     ],
     "passivas": [
      {
-      "id": 49379,
+      "id": 53150,
       "caminho": [
-       "24922",
-       "34201",
-       "20952",
-       "35359",
-       "49379"
+       "15671",
+       "14262",
+       "41017",
+       "45012",
+       "64462",
+       "53150"
       ],
-      "nome": "Physical Damage",
+      "nome": "Honed Blade",
       "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+2.8% por ponto)."
      },
      {
-      "id": 9020,
+      "id": 35173,
       "caminho": [
-       "17702",
-       "51048",
-       "58814",
-       "244",
-       "63731",
-       "37767",
-       "9020"
+       "12253",
+       "32183",
+       "49996",
+       "33463",
+       "31286",
+       "1599",
+       "35173"
       ],
-      "nome": "Giantslayer",
-      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+4% por ponto)."
+      "nome": "Physical Damage",
+      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+1.1% por ponto)."
      },
      {
-      "id": 28038,
+      "id": 41877,
       "caminho": [
-       "28038"
+       "41877"
       ],
-      "nome": "Evasion",
-      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+8.5% por ponto)."
+      "nome": "Dexterity",
+      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+0.6% por ponto)."
      },
      {
-      "id": 40632,
+      "id": 39881,
       "caminho": [
-       "40632"
+       "39881"
       ],
-      "nome": "Deflection",
-      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+6.8% por ponto)."
+      "nome": "Staggering Palm",
+      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+4.8% por ponto)."
+     },
+     {
+      "id": 13030,
+      "caminho": [
+       "13030"
+      ],
+      "nome": "Faster Ailments",
+      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+2.7% por ponto)."
+     },
+     {
+      "id": 28268,
+      "caminho": [
+       "60735",
+       "61104",
+       "28268"
+      ],
+      "nome": "Bleeding Damage",
+      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+2.6% por ponto)."
+     },
+     {
+      "id": 24525,
+      "caminho": [
+       "24525"
+      ],
+      "nome": "Attack Damage against Maimed Enemies",
+      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+3.5% por ponto)."
      }
     ],
     "ascensao": [
@@ -59464,7 +59643,7 @@
        "43095"
       ],
       "nome": "Skill Speed",
-      "motivo": "Escolhido pelo cálculo (+1.6% por ponto)."
+      "motivo": "Escolhido pelo cálculo (+1.2% por ponto)."
      }
     ],
     "itens": [
@@ -59493,151 +59672,129 @@
      65,
      79
     ],
-    "objetivo": "Subir até o nível 79 com Rolling Slam (25.548 de dano por segundo no cálculo, com itens comuns deste nível).",
-    "arma": "Maça de duas mãos",
-    "ehp": 18102,
+    "objetivo": "Subir até o nível 79 com Rapid Assault (102.341 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Lança e broquel",
+    "ehp": 17718,
     "pontosAsc": 8,
     "habilidades": [
      {
-      "gema": "Rolling Slam",
+      "gema": "Rapid Assault",
       "papel": "Dano principal",
       "suportes": [
-       "Brutality II",
-       "Concentrated Area",
        "Heavy Swing",
-       "Close Combat II",
-       "Heft"
-      ],
-      "como": "Sua habilidade principal: é a que mais dá dano nesta altura, pelo cálculo. Golpe no chão: acerte em área à sua frente. Corpo a corpo: fique perto do alvo.",
-      "dps": 25548
-     },
-     {
-      "gema": "Supercharged Slam",
-      "papel": "Alternativa",
-      "suportes": [
        "Pure Brutality",
-       "Deliberation"
+       "Concentrated Area",
+       "Deep Cuts II",
+       "Withering Touch"
       ],
-      "como": "Opção quase tão forte quanto a principal nesta altura. Use se preferir o estilo dela. Segure o botão para canalizar. Golpe no chão: acerte em área à sua frente. Corpo a corpo: fique perto do alvo. Alguns suportes desta habilidade já estão na principal (cada suporte só pode ser usado uma vez); preencha os soquetes livres com outro suporte que você tiver.",
-      "dps": 31988
-     },
-     {
-      "gema": "Ravenous Swarm",
-      "papel": "Buff de Espírito",
-      "suportes": [],
-      "como": "O cálculo mostrou ganho com este buff ligado. Suba o nível dela só até onde seus atributos permitirem."
+      "como": "Sua habilidade principal: é a que mais dá dano nesta altura, pelo cálculo. Corpo a corpo: fique perto do alvo. O efeito dura alguns segundos: renove quando acabar.",
+      "dps": 102341
      },
      {
       "gema": "Enfeeble",
       "papel": "Maldição",
       "suportes": [],
       "como": "Lance no chefe no começo da luta e de novo quando ela acabar. O dano com ela só vale enquanto o inimigo está amaldiçoado. Suba o nível dela só até onde seus atributos permitirem."
+     },
+     {
+      "gema": "Rhoa Mount",
+      "papel": "Buff de Espírito",
+      "suportes": [],
+      "como": "O cálculo mostrou ganho com este buff ligado. Suba o nível dela só até onde seus atributos permitirem."
      }
     ],
     "combo": [
-     "Rolling Slam no alvo principal",
-     "Mantenha ligado: Ravenous Swarm, Enfeeble"
+     "Rapid Assault no alvo principal",
+     "Mantenha ligado: Enfeeble, Rhoa Mount"
     ],
     "passivas": [
      {
-      "id": 42103,
+      "id": 41580,
       "caminho": [
-       "38463",
-       "22329",
-       "32891",
-       "331",
-       "42103"
+       "36576",
+       "25055",
+       "41580"
       ],
-      "nome": "Enduring Deflection",
-      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+5.6% por ponto)."
+      "nome": "Maiming Strike",
+      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+3.1% por ponto)."
      },
      {
-      "id": 2394,
+      "id": 49356,
       "caminho": [
-       "57774",
-       "47893",
-       "50273",
-       "3131",
-       "2394"
+       "58593",
+       "18314",
+       "60239",
+       "49356"
       ],
-      "nome": "Blade Flurry",
+      "nome": "First Principle of the Hollow",
+      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+2.9% por ponto)."
+     },
+     {
+      "id": 26556,
+      "caminho": [
+       "26556"
+      ],
+      "nome": "Deflection and Energy Shield Delay",
+      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+3.1% por ponto)."
+     },
+     {
+      "id": 36630,
+      "caminho": [
+       "36630"
+      ],
+      "nome": "Non Lethal",
+      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+2.8% por ponto)."
+     },
+     {
+      "id": 27513,
+      "caminho": [
+       "7294",
+       "39307",
+       "37026",
+       "27513"
+      ],
+      "nome": "Material Solidification",
+      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+2.6% por ponto)."
+     },
+     {
+      "id": 59657,
+      "caminho": [
+       "59657"
+      ],
+      "nome": "First Teachings of the Keeper",
+      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+13.7% por ponto)."
+     },
+     {
+      "id": 37951,
+      "caminho": [
+       "37951"
+      ],
+      "nome": "Deflection",
+      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+6.8% por ponto)."
+     },
+     {
+      "id": 3994,
+      "caminho": [
+       "3994"
+      ],
+      "nome": "Deflection",
       "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+3.5% por ponto)."
      },
      {
-      "id": 21572,
+      "id": 16938,
       "caminho": [
-       "21572"
+       "16938"
       ],
-      "nome": "Damage against Ailments",
-      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+12.6% por ponto)."
+      "nome": "Damage and Companion Damage",
+      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+2.7% por ponto)."
      },
      {
-      "id": 52354,
+      "id": 34702,
       "caminho": [
-       "52354"
+       "34702"
       ],
-      "nome": "Attack Damage",
-      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+7.1% por ponto)."
-     },
-     {
-      "id": 48889,
-      "caminho": [
-       "48889"
-      ],
-      "nome": "Deflection",
-      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+5.4% por ponto)."
-     },
-     {
-      "id": 976,
-      "caminho": [
-       "976"
-      ],
-      "nome": "Physical Damage",
-      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+5% por ponto)."
-     },
-     {
-      "id": 16452,
-      "caminho": [
-       "16452"
-      ],
-      "nome": "Physical Damage",
-      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+4.8% por ponto)."
-     },
-     {
-      "id": 25513,
-      "caminho": [
-       "47856",
-       "32561",
-       "51825",
-       "9164",
-       "25513"
-      ],
-      "nome": "Overwhelm",
-      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+4.5% por ponto)."
-     },
-     {
-      "id": 13708,
-      "caminho": [
-       "13708"
-      ],
-      "nome": "Curved Weapon",
-      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+4.5% por ponto)."
-     },
-     {
-      "id": 56488,
-      "caminho": [
-       "56488"
-      ],
-      "nome": "Glancing Deflection",
-      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+4.1% por ponto)."
-     },
-     {
-      "id": 6596,
-      "caminho": [
-       "6596"
-      ],
-      "nome": "Attack Speed",
-      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+3.4% por ponto)."
+      "nome": "Damage and Companion Damage",
+      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+2.6% por ponto)."
      }
     ],
     "ascensao": [
@@ -59648,13 +59805,17 @@
        "528"
       ],
       "nome": "Accuracy",
-      "motivo": "Escolhido pelo cálculo (+1.2% por ponto)."
+      "motivo": "Escolhido pelo cálculo (+0.8% por ponto)."
      }
     ],
     "itens": [
      {
       "slot": "Arma",
-      "o_que": "Maça de duas mãos. Até o fim desta fase, chegue em Massive Greathammer (pede nível 77); antes disso, use a melhor que encontrar. Procure: 148% increased Physical Damage; Adds 27 to 50 Physical Damage; 12% increased Attack Speed; +3 to Level of all Melee Skills."
+      "o_que": "Lança e broquel. Até o fim desta fase, chegue em Grand Spear (pede nível 79); antes disso, use a melhor que encontrar. Procure: 148% increased Physical Damage; Adds 27 to 50 Physical Damage; 12% increased Attack Speed; +3 to Level of all Melee Skills."
+     },
+     {
+      "slot": "Mão secundária",
+      "o_que": "Ancient Buckler (pede nível 75). Procure: +73 to maximum Life."
      },
      {
       "slot": "Armaduras e joias",
@@ -59673,84 +59834,121 @@
      80,
      90
     ],
-    "objetivo": "Subir até o nível 90 com Rolling Slam (89.136 de dano por segundo no cálculo, com itens comuns deste nível).",
-    "arma": "Maça de duas mãos",
-    "ehp": 32573,
+    "objetivo": "Subir até o nível 90 com Rapid Assault (121.982 de dano por segundo no cálculo, com itens comuns deste nível).",
+    "arma": "Lança e broquel",
+    "ehp": 31817,
     "pontosAsc": 8,
     "habilidades": [
      {
-      "gema": "Rolling Slam",
+      "gema": "Rapid Assault",
       "papel": "Dano principal",
       "suportes": [
        "Concentrated Area",
-       "Brutality II",
+       "Pure Brutality",
        "Heavy Swing",
-       "Heft",
-       "Close Combat II"
+       "Deep Cuts II",
+       "Withering Touch"
       ],
-      "como": "Sua habilidade principal: é a que mais dá dano nesta altura, pelo cálculo. Golpe no chão: acerte em área à sua frente. Corpo a corpo: fique perto do alvo.",
-      "dps": 89136
-     },
-     {
-      "gema": "Ravenous Swarm",
-      "papel": "Buff de Espírito",
-      "suportes": [],
-      "como": "O cálculo mostrou ganho com este buff ligado. Deixe esta gema no nível 5: é o máximo que os atributos desta build permitem, e o cálculo já usou esse nível."
+      "como": "Sua habilidade principal: é a que mais dá dano nesta altura, pelo cálculo. Corpo a corpo: fique perto do alvo. O efeito dura alguns segundos: renove quando acabar.",
+      "dps": 121982
      },
      {
       "gema": "Enfeeble",
       "papel": "Maldição",
       "suportes": [],
       "como": "Lance no chefe no começo da luta e de novo quando ela acabar. O dano com ela só vale enquanto o inimigo está amaldiçoado. Deixe esta gema no nível 5: é o máximo que os atributos desta build permitem, e o cálculo já usou esse nível."
+     },
+     {
+      "gema": "Rhoa Mount",
+      "papel": "Buff de Espírito",
+      "suportes": [],
+      "como": "O cálculo mostrou ganho com este buff ligado."
      }
     ],
     "combo": [
-     "Rolling Slam no alvo principal",
-     "Mantenha ligado: Ravenous Swarm, Enfeeble"
+     "Rapid Assault no alvo principal",
+     "Mantenha ligado: Enfeeble, Rhoa Mount"
     ],
     "passivas": [
      {
-      "id": 42981,
+      "id": 59720,
       "caminho": [
-       "14091",
-       "23993",
-       "42981"
+       "1841",
+       "9405",
+       "59720"
       ],
-      "nome": "Cruel Methods",
-      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+3.2% por ponto)."
+      "nome": "Beastial Skin",
+      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+2.6% por ponto)."
      },
      {
-      "id": 12276,
+      "id": 29930,
       "caminho": [
-       "27082",
-       "53719",
-       "59777",
-       "13937",
-       "14693",
-       "13980",
-       "12276"
+       "29930"
       ],
-      "nome": "Mace Aftershock Chance",
-      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+3.2% por ponto)."
+      "nome": "Companion Damage and Companion Life",
+      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+2.5% por ponto)."
      },
      {
-      "id": 32349,
+      "id": 32943,
       "caminho": [
-       "32349"
+       "32943"
       ],
-      "nome": "Giant's Blood",
-      "motivo": "Sem ganho medido: completa o caminho ou usa ponto que sobrou."
+      "nome": "Damage and Companion Damage",
+      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+2.4% por ponto)."
+     },
+     {
+      "id": 41020,
+      "caminho": [
+       "41020"
+      ],
+      "nome": "Deflection",
+      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+2.3% por ponto)."
+     },
+     {
+      "id": 46874,
+      "caminho": [
+       "26068",
+       "37389",
+       "37644",
+       "46874"
+      ],
+      "nome": "Physical Attack Damage",
+      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+2.1% por ponto)."
+     },
+     {
+      "id": 55,
+      "caminho": [
+       "55"
+      ],
+      "nome": "Fast Acting Toxins",
+      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+2% por ponto)."
+     },
+     {
+      "id": 18548,
+      "caminho": [
+       "18548"
+      ],
+      "nome": "Attack Speed",
+      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+2.9% por ponto)."
+     },
+     {
+      "id": 63086,
+      "caminho": [
+       "63086"
+      ],
+      "nome": "Strike Fast",
+      "motivo": "Escolhido pelo cálculo: maior ganho de dano e defesa por ponto (+2.8% por ponto)."
      }
     ],
     "ascensao": [],
     "itens": [
      {
       "slot": "Arma",
-      "o_que": "Maça de duas mãos. Até o fim desta fase, chegue em Massive Greathammer (pede nível 77); antes disso, use a melhor que encontrar. Procure: 160% increased Physical Damage; Adds 30 to 56 Physical Damage; 13% increased Attack Speed; +3 to Level of all Melee Skills."
+      "o_que": "Lança e broquel. Até o fim desta fase, chegue em Grand Spear (pede nível 79); antes disso, use a melhor que encontrar. Procure: 160% increased Physical Damage; Adds 30 to 56 Physical Damage; 13% increased Attack Speed; +3 to Level of all Melee Skills."
      },
      {
-      "slot": "Segunda arma (Giant's Blood)",
-      "o_que": "Massive Greathammer (pede nível 77). Procure: 160% increased Physical Damage; Adds 30 to 56 Physical Damage; 13% increased Attack Speed; +3 to Level of all Melee Skills."
+      "slot": "Mão secundária",
+      "o_que": "Desert Buckler (pede nível 80). Procure: +80 to maximum Life."
      },
      {
       "slot": "Armaduras e joias",
@@ -59759,36 +59957,30 @@
     ],
     "dicas": [
      "Gema principal no nível 20 (o máximo liberado neste nível do personagem).",
-     "Giant's Blood, linha 1: você segura uma arma de duas mãos em cada mão. Os bônus das duas valem juntos: dano, velocidade e os \"+N níveis\" de habilidade de cada uma. É daqui que vem o dano.",
-     "Giant's Blood, linha 2: os atributos que as armas pedem triplicam. A build junta Força nos itens e nos pontos de atributo para não desligar as armas: confira antes de trocar qualquer peça.",
-     "Giant's Blood, linha 3: a Força dá metade da vida que daria. Por isso a vida vem dos itens e da árvore, não da Força.",
-     "Pegue o Giant's Blood só quando já tiver Força para segurar as duas armas. Antes disso, jogue com uma arma de duas mãos.",
-     "Nós \"Atributo\" do caminho: 44 em Força. Cada um dá +5. Assim os requisitos das gemas e dos itens fecham.",
-     "Ainda faltava atributo para fechar os requisitos: encaixe 3 Greater Adept Rune e 1 Greater Robust Rune nas armaduras (+12 cada). Sem isso a arma fica desligada.",
-     "Os pontos de atributo da árvore não bastam para as armas: o resto vem dos itens. Procure +33 de Força em anel, +33 de Força em segundo anel, +33 de Força em amuleto, +33 de Força em cinto, +33 de Força em botas, +33 de Força em luvas, +33 de Destreza em capacete, +33 de Força em peitoral. Sem isso a arma fica desligada.",
-     "Melhoria cara: troque Heft por Uul-Netol's Embrace (suporte de linhagem, raro): +22% de dano no cálculo.",
+     "Nós \"Atributo\" do caminho: 8 em Força, 18 em Destreza. Cada um dá +5. Assim os requisitos das gemas e dos itens fecham.",
+     "Os pontos de atributo da árvore não bastam para as armas: o resto vem dos itens. Procure +6 de Destreza em anel. Sem isso a arma fica desligada.",
      "Set secundário: o app testou as outras armas e nenhuma rendeu 10% a mais. Use uma arma só."
     ]
    }
   ],
   "alcance": {
    "hoje": {
-    "dps": 89135.664108329,
-    "ehp": 28989.71124945
+    "dps": 121982.18096014,
+    "ehp": 28317.136434244
    },
    "joias": [],
    "melhor": {
-    "dano": 2.3,
-    "defesa": -19.1,
-    "nome": "Controlled Metamorphosis",
+    "dano": -8.1,
+    "defesa": 4.3,
+    "nome": "From Nothing",
     "pontos": 7,
-    "valor": -0.27087335952609,
-    "versao": "Large Ring"
+    "valor": -0.050504631512549,
+    "versao": "Iron Reflexes"
    },
    "testadas": 169,
-   "entrada": "b2993fa383ce3f7eb7b17d42a5fd0f11",
-   "gema": "Rolling Slam",
-   "arma": "mace2"
+   "entrada": "448c29e2c25934db83607677b3342cff",
+   "gema": "Rapid Assault",
+   "arma": "spear"
   }
  },
  {

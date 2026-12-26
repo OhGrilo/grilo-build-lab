@@ -492,7 +492,7 @@ const lerJson = a => { try { return JSON.parse(fs.readFileSync(a, 'utf8')); } ca
 function main() {
   const extras = gemasExtras(), G = gemasDoApp(), guias = [], melhores = {}, objetivos = {};
   for (const [classe, asc] of ASCENSOES) {
-    const porArma = Object.keys(ARMA_NOME).map(arma => lerJson(arquivo(classe, asc, arma, '*'))).filter(r => r && r.vencedor).sort((a, b) => L.comNota(b.vencedor) - L.comNota(a.vencedor));
+    const porArma = L.doGuia(classe, asc, Object.keys(ARMA_NOME).map(arma => lerJson(arquivo(classe, asc, arma, '*'))).filter(r => r && r.vencedor));
     let res = porArma[0];
     if (!res) res = lerJson(path.join(__dirname, 'resultados', `${classe}-${ascCalculo(asc).replace(/[^A-Za-z]/g, '')}.json`));
     if (!res || !res.vencedor) { console.log('sem resultado', classe, asc); continue; }
