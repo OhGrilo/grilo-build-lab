@@ -87,6 +87,8 @@ Conferido em 22 de dezembro de 2026, relendo as mensagens desde 18 de dezembro. 
 - O "hoje" e o "depois" usam a mesma régua: remontar a build sem trocar nada tem de dar 0% de ganho. Teste: `testar-casos.mjs`.
 - Único que existe mas está sem preço aparece com o motivo, não some calado. Teste: `testar-pedidos.mjs`.
 - Recálculo só entra no app onde rende mais. A antiga melhor fica: `otimizador/aplicar-recalculo.js`.
+- Build nova que só ganha com o chefe atordoado, com menos dano e quase a mesma vida, não entra. Teste: `testar-validade.js` confere as que ficaram.
+- O app diz quem faz a maior parte do dano quando há um efeito sempre ligado (Sandblast). Teste: `testar-janelas.js`.
 - Proibido nesta noite: publicar versão e consultar o mercado real por conta própria.
 
 ## O que não dá para prometer
@@ -99,5 +101,5 @@ Conferido em 22 de dezembro de 2026, relendo as mensagens desde 18 de dezembro. 
 ## Ordem que falta
 
 1. Conferir no jogo o filtro de drops e a janelinha do Ctrl+C (publicados na 0.3.4).
-2. Repetir a busca real com a correção, resolver os outros três pontos que ela mostrou, refazer as 24 buscas e publicar, quando o dono mandar.
+2. Repetir a busca real com a correção (as 24 buscas já foram refeitas) e publicar, quando o dono mandar.
 3. Depois, itens 11 e 12.
