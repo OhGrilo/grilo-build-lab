@@ -19,11 +19,26 @@ local function abrir(arq)
   loadBuildFromXML(xml, "personagem") X.travas(build.spec)
   reconstruir()
 end
+-- Gema de gatilho (Cast on X, Spellslinger, Blasphemy) só dispara: quem age é a gema que está dentro dela. Devolve a de dentro, e o gatilho em terceiro.
 local function gemaAtiva(gr)
+  local meta, im
   for i, g in ipairs(gr.gemList or {}) do
     local ge = g.gemData and g.gemData.grantedEffect or g.grantedEffect
-    if ge and not ge.support and g.enabled ~= false then return g, i end
+    if ge and not ge.support and g.enabled ~= false then
+      if meta then return g, i, meta end
+      if g.gemData and g.gemData.tags and g.gemData.tags.meta then meta, im = g, i else return g, i end
+    end
   end
+  return meta, im
+end
+-- A mesma habilidade pode estar em dois grupos (ex.: Living Bomb em dois gatilhos). Vale o grupo que mais causa dano.
+local function usarPrincipal(nome)
+  if not nome then return end
+  local l = {} for i, gr in ipairs(build.skillsTab.socketGroupList) do local g = gemaAtiva(gr) if g and g.gemData and g.gemData.name == nome then l[#l + 1] = i end end
+  if #l == 0 then return end
+  local melhor, md = l[1], -1
+  if #l > 1 then for _, i in ipairs(l) do build.mainSocketGroup = i reconstruir() local ok, d = pcall(function() return dps(build.calcsTab.mainOutput) end) if ok and d > md then melhor, md = i, d end end end
+  build.mainSocketGroup = melhor reconstruir()
 end
 local function suportesDe(gr)
   local t = {}
@@ -155,11 +170,11 @@ function M.personagem(arq, saida)
   local principal = build.mainSocketGroup
   local habs = {}
   for i, gr in ipairs(build.skillsTab.socketGroupList) do
-    local g = gemaAtiva(gr)
+    local g, _, gat = gemaAtiva(gr)
     if g and g.gemData then
       build.mainSocketGroup = i reconstruir()
       local ok, d = pcall(function() return dps(build.calcsTab.mainOutput) end)
-      habs[#habs + 1] = { gema = g.gemData.name, nivel = g.level, qualidade = g.quality, suportes = nomes(suportesDe(gr)), dps = ok and d or 0, grupo = i, tipo = g.gemData.gemType, tags = g.gemData.tagString }
+      habs[#habs + 1] = { gema = g.gemData.name, gatilho = gat and gat.gemData.name or nil, nivel = g.level, qualidade = g.quality, suportes = nomes(suportesDe(gr)), dps = ok and d or 0, grupo = i, tipo = g.gemData.gemType, tags = g.gemData.tagString }
     end
   end
   -- O site marca uma habilidade qualquer como principal. Vale a que mais causa dano, se ganhar com folga.
@@ -170,6 +185,8 @@ function M.personagem(arq, saida)
   if melhor and (not doSite or melhor.dps > 1.3 * doSite.dps) then principal = melhor.grupo end
   build.mainSocketGroup = principal reconstruir()
   local desl = M.desligadas(build.skillsTab.socketGroupList[principal])
+  -- com gema desligada, o que se lê de cada habilidade mudou: mede de novo
+  if #desl > 0 then for _, x in ipairs(habs) do build.mainSocketGroup = x.grupo reconstruir() local ok, d = pcall(function() return dps(build.calcsTab.mainOutput) end) x.dps = ok and d or 0 end build.mainSocketGroup = principal reconstruir() end
   local impale
   for _, x in ipairs(habs) do
     local gr = build.skillsTab.socketGroupList[x.grupo]
@@ -198,7 +215,7 @@ function M.personagem(arq, saida)
   local comum, asc = nos()
   local pts, ptsAsc = pontosComuns()
   local certoR, rot = pcall(function() return assert(loadfile("grilo-rotacao.lua"))(X, { itemNoSlot = itemNoSlot }).medir() end) if not certoR then log("parried", tostring(rot)) rot = nil end
-  X.gravar(saida, { v = 10, desligadas = desl, parried = rot, atributos = atributosDasPecas(build.calcsTab.mainOutput), naoMede = naoMede(), itens2 = itens2, joias = joias, classe = build.spec.curClassName, ascensao = build.spec.curAscendClassName, nivel = build.characterLevel, atual = resumo(build.calcsTab.mainOutput),
+  X.gravar(saida, { v = 11, desligadas = desl, parried = rot, atributos = atributosDasPecas(build.calcsTab.mainOutput), naoMede = naoMede(), itens2 = itens2, joias = joias, classe = build.spec.curClassName, ascensao = build.spec.curAscendClassName, nivel = build.characterLevel, atual = resumo(build.calcsTab.mainOutput),
     arma = armaDoItem(itemNoSlot("Weapon 1")), habilidades = habs, impale = impale, itens = itens, nos = comum, ascensaoNos = asc, pontos = pts, pontosAsc = ptsAsc })
 end
 
@@ -328,7 +345,7 @@ function M.mudar(arq, pedido, saida)
   if pedido.refino then return M.refino(pedido, saida) end
   local precos, porItem = pedido.precos or {}, tonumber(pedido.porItem) or 10 -- teto em Divines de cada item sugerido
   abrir(arq)
-  if pedido.principal then for i, gr in ipairs(build.skillsTab.socketGroupList) do local g = gemaAtiva(gr) if g and g.gemData and g.gemData.name == pedido.principal then build.mainSocketGroup = i reconstruir() break end end end
+  usarPrincipal(pedido.principal)
   local L = build.characterLevel
   X.nivelFim(L)
   local res = { atual = resumo(build.calcsTab.mainOutput), etapas = {}, nivel = L, porItem = porItem }
@@ -780,7 +797,7 @@ end
 -- Peça copiada do jogo ou do mercado: quanto ela muda na build como está hoje, em cada espaço onde cabe.
 local function prepararPeca(arq, pedido)
   abrir(arq)
-  if pedido.principal then for i, gr in ipairs(build.skillsTab.socketGroupList) do local g = gemaAtiva(gr) if g and g.gemData and g.gemData.name == pedido.principal then build.mainSocketGroup = i break end end end
+  usarPrincipal(pedido.principal)
   local cfg = build.configTab.input cfg.conditionMoving = nil cfg.conditionBeenHitRecently = true -- a mesma régua da análise
   build.configTab:BuildModList() reconstruir()
   M.desligadas(build.skillsTab.socketGroupList[build.mainSocketGroup]) -- a mesma regra em toda conta: o que o jogo desliga não soma

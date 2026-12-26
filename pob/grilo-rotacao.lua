@@ -16,7 +16,7 @@ end
 function M.medir()
   local o = X.calcular(nil)
   local gr = build.skillsTab.socketGroupList[build.mainSocketGroup]
-  local ge for _, g in ipairs(gr and gr.gemList or {}) do local e = g.gemData and g.gemData.grantedEffect if e and not e.support then ge = e break end end
+  local ge for _, g in ipairs(gr and gr.gemList or {}) do local e = g.gemData and g.gemData.grantedEffect if e and not e.support and not (g.gemData.tags and g.gemData.tags.meta) then ge = e break end end
   if not ge or not (ge.skillTypes and ge.skillTypes[SkillType.Attack]) then return nil end
   -- quem aplica: linha de peça, em qualquer conjunto de armas, ou habilidade do personagem
   local fontes, soma, visto, naMao = {}, 0, {}, false
