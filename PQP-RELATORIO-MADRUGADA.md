@@ -77,7 +77,7 @@ As runas dependem de haver encaixe livre. Congelamento (Freeze) e lentidão do f
 
 ## 4. Testes
 
-Rodados depois do resultado final. **Nenhum teste foi afrouxado.** Ganharam casos novos: casos no personagem, pedidos, janelas de dano e caminho.
+Rodados depois do resultado final. A exceção é a busca completa: ela começou antes de eu trocar as duas últimas builds e uns textos, mas testa o motor, que não mudou. **Nenhum teste foi afrouxado.** Ganharam casos novos: casos no personagem, pedidos, janelas de dano e caminho.
 
 | Teste | Resultado |
 |---|---|
@@ -251,7 +251,7 @@ Em `docs/evidencias-mercado/`:
 
 ## 9. Arquivos modificados
 
-Em relação à 0.3.4: 548 arquivos.
+Em relação à 0.3.4: 547 arquivos.
 
 - **Resultados e dados do motor:** 465 arquivos em `otimizador/`.
 - **Testes:** 24 arquivos.
