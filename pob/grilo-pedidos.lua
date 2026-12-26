@@ -133,6 +133,8 @@ function P.responder(pedido)
   end
   local function copiasDe(titulo, fora) local n = 0 for s, x in pairs(O.original) do if s ~= fora and x and x.title == titulo then n = n + 1 end end return n end
   local function preco(u) local p = pedido.precos and (pedido.precos[(u.title or "") .. "|" .. (u.baseName or "")] or pedido.precos[u.title or ""]) return p end
+  -- Runa "Legacy of X" é forjada: um Aldur's Legacy e o único X. Sem preço pronto, vale a soma dos dois.
+  local function precoRuna(nome) local p = pedido.precos or {} if p[nome] then return p[nome] end local x = nome:match("^Legacy of (.+)$") return x and p["Aldur's Legacy"] and p[x] and p["Aldur's Legacy"] + p[x] or nil end
   local function comRuna(it, i, nome) local c = copia(it) c.runes[i] = nome c:UpdateRunes() c:BuildAndParseRaw() c:BuildModList() return c end
   local function comUncao(it, no) local c = copia(it) c.enchantModLines = { { enchant = true, line = "Allocates " .. no.dn } } c:BuildAndParseRaw() c:BuildModList() return c end
   local function fontesDe(e)
@@ -170,7 +172,7 @@ function P.responder(pedido)
                   local certo, novo = pcall(comRuna, it, k, nome)
                   if certo and novo then local ok, o = pcall(calcular, { repSlotName = s, repItem = novo }) local v = ok and o and valor(o) if v and (not melhor or v > melhor.v) then melhor = { v = v, item = novo, tira = it.runes and it.runes[k] } end end
                 end
-                if melhor then provar(e, { tipo = "runa", slot = s, item = melhor.item, nome = nome, linha = l, tira = melhor.tira and melhor.tira ~= "None" and melhor.tira or nil, naPeca = it.title or it.name, preco = pedido.precos and pedido.precos[nome] or nil }, { repSlotName = s, repItem = melhor.item }, t) end
+                if melhor then provar(e, { tipo = "runa", slot = s, item = melhor.item, nome = nome, linha = l, tira = melhor.tira and melhor.tira ~= "None" and melhor.tira or nil, naPeca = it.title or it.name, preco = precoRuna(nome), presa = x.isSocketBound or nil, feita = nome:match("^Legacy of (.+)$") }, { repSlotName = s, repItem = melhor.item }, t) end
               end
             end
           end
@@ -414,7 +416,7 @@ function P.responder(pedido)
         restaurar(mexe) -- daqui em diante, o personagem de antes: é com ele que cada peça nova tem de ser vestida
         for _, x in ipairs(lista) do
           local it = x.item local de = x.slot and O.original[x.slot]
-          r.trocas[#r.trocas + 1] = { tipo = x.tipo, slot = x.slot, nome = x.nome, base = x.base, linha = x.linha, linhas = x.linhas, total = x.total, texto = x.texto, condicao = x.condicao, preco = x.preco, cru = it and it:BuildRaw() or nil, tira = x.tira, naPeca = x.naPeca, no = x.no, pontos = x.pontos, sai = x.sai, antes = I.ficha(de), depois = I.ficha(it),
+          r.trocas[#r.trocas + 1] = { tipo = x.tipo, slot = x.slot, nome = x.nome, base = x.base, linha = x.linha, linhas = x.linhas, total = x.total, texto = x.texto, condicao = x.condicao, preco = x.preco, cru = it and it:BuildRaw() or nil, tira = x.tira, presa = x.presa, feita = x.feita, naPeca = x.naPeca, no = x.no, pontos = x.pontos, sai = x.sai, antes = I.ficha(de), depois = I.ficha(it),
             naoVeste = it and (function() local certo, v = pcall(I.vestindo, x.slot) if not certo then return nil end local e2 = I.exigencia(it, v.mult, nil, x.slot) for _, k in ipairs({ "Str", "Dex", "Int" }) do if e2[k] > v.atr[k] + 0.01 then return { atributo = k, pede = e2[k], tem = floor(v.atr[k]) } end end end)() or nil,
             perdeHabilidades = de and it and (function() local tem2, t2 = {}, {} for _, h in ipairs(I.concede(it)) do tem2[h] = true end for _, h in ipairs(I.concede(de)) do if not tem2[h] then t2[#t2 + 1] = h end end return #t2 > 0 and t2 or nil end)() or nil }
         end

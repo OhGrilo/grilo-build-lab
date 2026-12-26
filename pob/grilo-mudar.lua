@@ -168,10 +168,13 @@ function M.personagem(arq, saida)
     -- ataque básico que vem com a arma (sem suportes) não é a build de ninguém
     if ((x.tipo == "Attack" or x.tipo == "Spell") and #x.suportes >= 2 or x.grupo == principal) and (not melhor or x.dps > melhor.dps) then melhor = x end end
   if melhor and (not doSite or melhor.dps > 1.3 * doSite.dps) then principal = melhor.grupo end
+  build.mainSocketGroup = principal reconstruir()
+  local desl = M.desligadas(build.skillsTab.socketGroupList[principal])
   local impale
   for _, x in ipairs(habs) do
     local gr = build.skillsTab.socketGroupList[x.grupo]
-    x.principal = x.grupo == principal x.papel, x.papelItem = papel(x.grupo, gr, (gemaAtiva(gr)), principal, x.dps)
+    local ativa = gemaAtiva(gr) x.principal = x.grupo == principal
+    if ativa then x.papel, x.papelItem = papel(x.grupo, gr, ativa, principal, x.dps) else x.papel, x.desligada, x.dps = "apoio", true, 0 end -- o jogo não deixa usar: falta atributo
   end
   build.mainSocketGroup = principal reconstruir()
   do local g = gemaAtiva(build.skillsTab.socketGroupList[principal] or {}) local i = g and g.gemData and X.IMPALE.da(g.gemData.grantedEffect, g.quality)
@@ -194,7 +197,8 @@ function M.personagem(arq, saida)
   table.sort(joias, function(a, b) return a.no < b.no end)
   local comum, asc = nos()
   local pts, ptsAsc = pontosComuns()
-  X.gravar(saida, { v = 9, atributos = atributosDasPecas(build.calcsTab.mainOutput), naoMede = naoMede(), itens2 = itens2, joias = joias, classe = build.spec.curClassName, ascensao = build.spec.curAscendClassName, nivel = build.characterLevel, atual = resumo(build.calcsTab.mainOutput),
+  local certoR, rot = pcall(function() return assert(loadfile("grilo-rotacao.lua"))(X, { itemNoSlot = itemNoSlot }).medir() end) if not certoR then log("parried", tostring(rot)) rot = nil end
+  X.gravar(saida, { v = 10, desligadas = desl, parried = rot, atributos = atributosDasPecas(build.calcsTab.mainOutput), naoMede = naoMede(), itens2 = itens2, joias = joias, classe = build.spec.curClassName, ascensao = build.spec.curAscendClassName, nivel = build.characterLevel, atual = resumo(build.calcsTab.mainOutput),
     arma = armaDoItem(itemNoSlot("Weapon 1")), habilidades = habs, impale = impale, itens = itens, nos = comum, ascensaoNos = asc, pontos = pts, pontosAsc = ptsAsc })
 end
 
@@ -295,21 +299,24 @@ function M.refino(pedido, saida)
   if math.abs(v - e.nota) > 1e-6 then log("a build não chegou igual", v, e.nota, dps(calcular(nil)), ehp(calcular(nil))) X.gravar(saida, { falhou = true }) return end
   X.gravar(saida, { melhora = refinar({}, e.pontos, true, pedido.tanto, nil, e.inicial) })
 end
--- Gema solta que pede mais atributo do que o personagem tem já está desligada no jogo (ex.: uma marca guardada no nível 20). Sem isto, o app gastava
--- pontos da árvore para ligá-la e o personagem piorava. Só sai da conta se não muda nenhum número de hoje; a pessoa é avisada.
+-- Gema que pede mais atributo do que o personagem tem em TODOS os conjuntos de armas está desligada no jogo, mas o Path of Building continua contando
+-- (ex.: uma marca que o personagem não consegue usar somava dano). Ela sai da conta sempre, mesmo que o número caia, e a pessoa é avisada de quanto caiu.
+-- A habilidade principal não é desligada aqui: a falta de atributo dela aparece como requisito que falta.
 function M.desligadas(principal)
-  local l = {}
-  local o = calcular(nil)
-  for i, gr in ipairs(build.skillsTab.socketGroupList) do if gr ~= principal and gr.enabled ~= false and not gr.source then for _, g in ipairs(gr.gemList or {}) do
+  local l, ATR2 = {}, { { "Str", "reqStr" }, { "Dex", "reqDex" }, { "Int", "reqInt" } }
+  local sets = { 1 } for n, s in ipairs({ "Weapon 1 Swap", "Weapon 1 Set 3" }) do local a, b = build.itemsTab.slots[s], build.itemsTab.slots[(s:gsub("Weapon 1", "Weapon 2"))] if a and (a.selItemId or 0) > 0 or b and (b.selItemId or 0) > 0 then sets[#sets + 1] = n + 1 end end
+  local tem = {} for _, n in ipairs(sets) do local ok, o = pcall(calcular, { weaponSet = n }) if ok and o then for _, a in ipairs(ATR2) do tem[a[1]] = max(tem[a[1]] or 0, o[a[1]] or 0) end end end
+  local o = calcular(nil) for _, a in ipairs(ATR2) do tem[a[1]] = max(tem[a[1]] or 0, o[a[1]] or 0) end
+  for _, gr in ipairs(build.skillsTab.socketGroupList) do if gr ~= principal and gr.enabled ~= false and not gr.source then for _, g in ipairs(gr.gemList or {}) do
     if g.gemData and g.enabled ~= false and not g.gemData.grantedEffect.support then
-      for _, a in ipairs({ { "Str", "reqStr" }, { "Dex", "reqDex" }, { "Int", "reqInt" } }) do
+      for _, a in ipairs(ATR2) do
         local pede = g[a[2]] or 0
-        if g.enabled ~= false and pede > (o[a[1]] or 0) then
+        if g.enabled ~= false and pede > tem[a[1]] then
+          local d0, e0 = dps(o), ehp(o)
           g.enabled = false build.skillsTab:ProcessSocketGroup(gr) reconstruir()
           local n = calcular(nil)
-          if math.abs(dps(n) - dps(o)) <= 1e-6 * max(1, dps(o)) and math.abs(ehp(n) - ehp(o)) <= 1e-6 * max(1, ehp(o)) and math.abs((n[a[1]] or 0) - (o[a[1]] or 0)) < 0.01 then
-            l[#l + 1] = { gema = g.gemData.name, atributo = a[1], pede = pede, tem = o[a[1]] or 0 } log("já desligada no jogo", g.gemData.name, pede, o[a[1]])
-          else g.enabled = true build.skillsTab:ProcessSocketGroup(gr) reconstruir() end
+          l[#l + 1] = { gema = g.gemData.name, atributo = a[1], pede = pede, tem = tem[a[1]], dano = r1(100 * (dps(n) / max(1, d0) - 1)), vida = r1(100 * (ehp(n) / max(1, e0) - 1)) }
+          log("desligada no jogo", g.gemData.name, pede, tem[a[1]], dps(n) - d0) o = n
         end
       end
     end
@@ -776,6 +783,7 @@ local function prepararPeca(arq, pedido)
   if pedido.principal then for i, gr in ipairs(build.skillsTab.socketGroupList) do local g = gemaAtiva(gr) if g and g.gemData and g.gemData.name == pedido.principal then build.mainSocketGroup = i break end end end
   local cfg = build.configTab.input cfg.conditionMoving = nil cfg.conditionBeenHitRecently = true -- a mesma régua da análise
   build.configTab:BuildModList() reconstruir()
+  M.desligadas(build.skillsTab.socketGroupList[build.mainSocketGroup]) -- a mesma regra em toda conta: o que o jogo desliga não soma
   return calcular(nil)
 end
 -- Mede uma peça nos espaços onde ela cabe. soSlot = só naquele espaço ("Joia" = qualquer encaixe da árvore).
