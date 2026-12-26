@@ -87,7 +87,7 @@ Conferido em 22 de dezembro de 2026, relendo as mensagens desde 18 de dezembro. 
 - O "hoje" e o "depois" usam a mesma régua: remontar a build sem trocar nada tem de dar 0% de ganho. Teste: `testar-casos.mjs`.
 - Único que existe mas está sem preço aparece com o motivo, não some calado. Teste: `testar-pedidos.mjs`.
 - Recálculo só entra no app onde rende mais. A antiga melhor fica: `otimizador/aplicar-recalculo.js`.
-- Build nova que só ganha com o chefe atordoado, com menos dano e quase a mesma vida, não entra. Teste: `testar-validade.js` confere as que ficaram.
+- Build nova que só ganha com o chefe atordoado, com menos dano e quase a mesma vida, não entra. A regra está em `otimizador/aplicar-recalculo.js`; ainda não tem teste próprio.
 - O app diz quem faz a maior parte do dano quando há um efeito sempre ligado (Sandblast). Teste: `testar-janelas.js`.
 - Proibido nesta noite: publicar versão e consultar o mercado real por conta própria.
 
