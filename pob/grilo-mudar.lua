@@ -470,6 +470,8 @@ function M.mudar(arq, pedido, saida)
   for _, s in ipairs(supJa) do proibidos[s.name] = nil end -- o que a pessoa já usa nesta habilidade pode ficar
   X.somarSuportes(meus)
   local parteAntes = mesmaGema and grVelho.mainActiveSkill
+  -- o grupo é remontado com a habilidade na frente e o gatilho no fim: a posição dela anda uma casa
+  if parteAntes and select(3, gemaAtiva(grVelho)) then parteAntes = max(1, parteAntes - 1) end
   local parteJa, parteJaCalcs = gemNova and copyTable(gemNova.statSet or {}), gemNova and copyTable(gemNova.statSetCalcs or {})
   local temJunto = false
   do local l = {} for _, g in ipairs(gemNova and grNovo.gemList or {}) do local ge = g.gemData and g.gemData.grantedEffect if ge and not ge.support and g ~= gemNova and g.enabled ~= false then l[#l + 1] = g end end X.junto(l) temJunto = #l > 0 end

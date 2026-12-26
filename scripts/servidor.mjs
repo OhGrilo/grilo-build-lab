@@ -295,7 +295,7 @@ async function validarMudanca(q) {
     if (!c.length) return null;
     m.sec = { arma: q.sec, uso, gema: escolhida, candidatas: c };
   }
-  return { p, m, saida: join(PERS, `${id}-${resumoHash('v29' + JSON.stringify(m) + new Date().toISOString().slice(0, 10)).slice(0, 10)}.json`) };
+  return { p, m, saida: join(PERS, `${id}-${resumoHash('v30' + JSON.stringify(m) + new Date().toISOString().slice(0, 10)).slice(0, 10)}.json`) };
 }
 // Linhas de cada item que dependem de pontos da árvore ou da ascensão: o cálculo não pode tirar.
 const arvoreLida = (() => { let a; return () => { if (!a) { const t = readFileSync(join(RAIZ, 'dados', 'arvore.js'), 'utf8'); a = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)); } return a; }; })();
