@@ -13,7 +13,9 @@ for (const f of arqs.filter(f => !f.endsWith('_endgame.json') && !f.startsWith('
   if (a && a.vencedor && igual(a.vencedor, b.vencedor)) { conta.campanha++; levar(f); continue; }
   const na = a && a.vencedor ? L.comNota(a.vencedor) : -Infinity, nb = L.comNota(b.vencedor);
   if (!L.falta(b.vencedor) && Math.abs(nb - na) <= 1e-6) { conta.campanha++; levar(f); continue; }
-  if (L.falta(b.vencedor) || nb < na) { conta.fica++; ficaram.add(f.split('-').slice(0, 2).join('-')); console.log('a antiga rende mais, fica:', f); continue; }
+  // A nota também conta rajada (alvo atordoado, congelado). Se a nova só ganha nisso e perde dano sustentado sem dar vida a mais (1%), a antiga fica.
+  const ea = a && a.vencedor && L.comEfeitos(a.vencedor), eb = L.comEfeitos(b.vencedor), soRajada = ea && eb.dps < ea.dps && eb.ehp < 1.01 * ea.ehp;
+  if (soRajada || L.falta(b.vencedor) || nb < na) { conta.fica++; ficaram.add(f.split('-').slice(0, 2).join('-')); console.log('a antiga rende mais, fica:', f); continue; }
   conta.nova++; levar(f);
 }
 for (const f of arqs.filter(f => f.endsWith('_endgame.json') && !f.startsWith('_'))) {
@@ -21,4 +23,6 @@ for (const f of arqs.filter(f => f.endsWith('_endgame.json') && !f.startsWith('_
   const melhor = !a || !a.vencedor || topo(b) >= topo(a) - 1e-6;
   if (!melhor || ficaram.has(quem)) { conta.endgameFica++; console.log('endgame antigo fica:', f, melhor ? '(uma busca dele não entrou)' : '(rende mais)'); continue; } conta.endgame++; levar(f);
 }
+// O manifesto novo só vale se todo resultado novo entrou: ele guarda a impressão digital de cada arquivo.
+if (!conta.fica && !conta.endgameFica && fs.existsSync(path.join(nova, '_endgame-manifesto.json'))) levar('_endgame-manifesto.json');
 console.log(gravar ? 'Gravado:' : 'Faria:', JSON.stringify(conta));

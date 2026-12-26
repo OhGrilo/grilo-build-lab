@@ -378,8 +378,11 @@ function montar(res, G) {
     if (ciclo && principal && principal.gema === v.gema) {
       const j = ciclo.enquanto, plural = ciclo.recurso !== 'glory' && ciclo.recurso !== 'combo';
       habilidades[0].como = `É o golpe forte: precisa de ${plural ? ciclo.precisa + ' ' + ciclo.nome.toLowerCase() : ciclo.precisa + ' de ' + ciclo.nome} para render tudo. Junte com ${j.gema}, solte e junte de novo.`;
+      // Quem faz a maior parte do dano? O disco da Sandblast é um reforço por cima dos golpes, e a pessoa precisa saber disso para escolher o que melhorar.
+      const parte = Math.round(100 * ciclo.dela / ciclo.dps), reforco = ciclo.dura > 0 && parte < 50;
+      if (reforco) habilidades[0].como = `Fica ligada por ${fmt(ciclo.dura)} segundos e bate sozinha por cima dos seus golpes: cerca de ${parte}% do dano. Os outros ${100 - parte}% vêm de ${j.gema}, então melhore as duas. Precisa de ${ciclo.precisa} de ${ciclo.nome}: junte com ${j.gema} e solte de novo antes de acabar.`;
       const ja = habilidades.findIndex(h => h.gema === j.gema); if (ja > 0) habilidades.splice(ja, 1);
-      if (abre(G[j.gema]) <= fz.niveis[1]) habilidades.splice(1, 0, { gema: j.gema, papel: 'Para juntar ' + (plural ? 'cargas' : ciclo.nome), suportes: (Array.isArray(j.suportes) ? j.suportes : []).filter(x => (abre(G[x]) > 1 ? abre(G[x]) : (G[x] && G[x].nivelItem) || 1) <= fz.niveis[1]), como: comoUsar(j.gema, j.tags, 'area').replace('Use para limpar grupos de monstros.', `Use enquanto junta ${plural ? 'as cargas' : ciclo.nome}: é com ela que você passa a maior parte da luta.`), dps: ultima ? Math.round(j.dps) : undefined });
+      if (abre(G[j.gema]) <= fz.niveis[1]) habilidades.splice(1, 0, { gema: j.gema, papel: (reforco ? 'Maior parte do dano, e junta ' : 'Para juntar ') + (plural ? 'cargas' : ciclo.nome), suportes: (Array.isArray(j.suportes) ? j.suportes : []).filter(x => (abre(G[x]) > 1 ? abre(G[x]) : (G[x] && G[x].nivelItem) || 1) <= fz.niveis[1]), como: comoUsar(j.gema, j.tags, 'area').replace('Use para limpar grupos de monstros.', `Use enquanto junta ${plural ? 'as cargas' : ciclo.nome}: é com ela que você passa a maior parte da luta.`), dps: ultima ? Math.round(j.dps) : undefined });
       for (const f of fontes) if (!f.espirito && (f.nivel || 1) <= fz.niveis[1]) habilidades.push({ gema: f.nome, papel: 'Dá cargas', suportes: [], como: `Dá carga ${f.quando}.` });
     }
     const segunda = !(ciclo && principal && principal.gema === v.gema) && hs.find(h => h !== principal && h !== area && h.gema !== (habilidades[1] && habilidades[1].gema));
@@ -441,7 +444,7 @@ function montar(res, G) {
     const combo = [];
     const opcao = ascensaoFase.some(x => (window.ARVORE.nos[x.id] || {}).n === 'Path Seeker') && caminhoDoPathSeeker(v.principal.map(String).filter(id => window.ARVORE.nos[id]), v);
     if (opcao) dicas.unshift(`Em Path Seeker, escolha a opção "${opcao}". Parte desta árvore começa no início dessa classe.`);
-    if (ciclo && principal && principal.gema === v.gema) combo.push(`${ciclo.enquanto.gema} até juntar ${ciclo.recurso === 'glory' || ciclo.recurso === 'combo' ? ciclo.nome : 'as cargas'}`, `${v.gema} para descarregar, e recomece`);
+    if (ciclo && principal && principal.gema === v.gema) combo.push(`${ciclo.enquanto.gema} até juntar ${ciclo.recurso === 'glory' || ciclo.recurso === 'combo' ? ciclo.nome : 'as cargas'}`, ciclo.dura > 0 ? `${v.gema} para deixar o efeito ligado, e continue com ${ciclo.enquanto.gema}` : `${v.gema} para descarregar, e recomece`);
     else if (principal) combo.push(`${principal.gema} no alvo principal`);
     if (habilidades[1] && habilidades[1].papel === 'Limpar grupos') combo.push(`${habilidades[1].gema} em grupos de monstros`);
     if (buffsFase.length) combo.push(`Mantenha ligado: ${buffsFase.map(b => b.gema).join(', ')}`);
