@@ -41,6 +41,7 @@ try {
   teste('achou o caminho sem trocar peça: runa na bota e na espada', semPeca && certa(semPeca) && semPeca.trocas.every(t => t.tipo === 'runa') && semPeca.dano > -4 && semPeca.dano < 0, semPeca && [nome(semPeca), semPeca.dano]);
   teste('reconhece melhoria mesmo sem ganho de dano nem de vida', boas.some(s => s.dano <= 0 && Math.abs(s.vida) < 0.1));
   teste('fonte que só vale às vezes é recusada, com o motivo', r.descartadas.some(d => d.nome === 'Shackles of the Wretched' && /às vezes/.test(d.motivo)));
+  teste('único que existe mas está sem preço aparece com o motivo, e não some calado', r.descartadas.some(d => /não tem preço/.test(d.motivo)), r.descartadas.map(d => d.nome + ': ' + d.motivo));
   teste('a resposta não leva o texto interno das peças', !JSON.stringify(r).includes('"cru"'));
   console.log(`  ${boas.length} caminhos certos de ${r.solucoes.length}; menor perda ${boas[0] && boas[0].dano}% (${boas[0] && nome(boas[0])}); sem trocar peça ${semPeca && semPeca.dano}%`);
 

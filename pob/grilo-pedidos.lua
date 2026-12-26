@@ -25,7 +25,7 @@ local MED = {
   imune_queimadura = imune("queimadura", "Ignite", { "Ignite", "Elemental Ailment" }),
   imune_sangramento = imune("sangramento", "Bleed", { "Bleed", "Corrupted Blood" }),
   imune_veneno = imune("veneno", "Poison", { "Poison" }),
-  imune_atordoamento = imune("atordoamento", "Stun", { "Stun" }),
+  imune_atordoamento = imune("atordoamento leve (Light Stun)", "Stun", { "Stun" }),
   imune_maim = bandeira("Maim", "MaimImmunity", { "Maim" }),
   imune_hinder = bandeira("Hinder", "HinderImmunity", { "Hinder" }),
   imune_corrupted_blood = bandeira("Corrupted Blood", "CorruptedBloodImmunity", { "Corrupted Blood" }),
@@ -126,8 +126,9 @@ function P.responder(pedido)
     elseif f.linha and (not e.m.imune or falaDeImunidade(f.linha)) then descarta(e, f.nome, f.linha, e.m.imune and (condicao(f.linha) and "só vale às vezes" or "não dá esta imunidade") or "fica em " .. r1(t) .. e.m.un .. ", e você já tem " .. r1(antes) .. e.m.un) end
   end
   local todosUnicos
+  local function temPreco(u) return not pedido.precos or not next(pedido.precos) or pedido.precos[(u.title or "") .. "|" .. (u.baseName or "")] or pedido.precos[u.title or ""] end
   local function unicos()
-    if not todosUnicos then todosUnicos = {} for _, u in pairs(main.uniqueDB.list) do if u.base and (not pedido.precos or not next(pedido.precos) or pedido.precos[(u.title or "") .. "|" .. (u.baseName or "")] or pedido.precos[u.title or ""]) then todosUnicos[#todosUnicos + 1] = u end end
+    if not todosUnicos then todosUnicos = {} for _, u in pairs(main.uniqueDB.list) do if u.base then todosUnicos[#todosUnicos + 1] = u end end
       table.sort(todosUnicos, function(a, b) return (a.title or "") .. (a.baseName or "") < (b.title or "") .. (b.baseName or "") end) end
     return todosUnicos
   end
@@ -140,6 +141,7 @@ function P.responder(pedido)
   local function fontesDe(e)
     local t = {}
     -- únicos
+    local semPreco = 0
     if pedido.unicos ~= false then for _, u in ipairs(unicos()) do
       local todas = {} for _, m in ipairs(u.explicitModLines or {}) do if m.line then todas[#todas + 1] = m.line end end for _, m in ipairs(u.implicitModLines or {}) do if m.line then todas[#todas + 1] = m.line end end
       local l = fala(e, todas)
@@ -149,7 +151,10 @@ function P.responder(pedido)
           local atual = O.original[s]
           if I.cabe(u, s) and not (atual and atual.title == u.title) and not (s:find("^Weapon") and atual and (atual.type ~= u.type or (atual.base.subType or "") ~= (u.base.subType or ""))) and copiasDe(u.title, s) < (I.limiteDe(u) or 99) and (u.requirements and u.requirements.level or 0) <= L then
             if s:find("^Jewel") then joia = true end
-            local ok, i = pcall(X.unicos.versao, u, function(x) return valor(calcular({ repSlotName = s, repItem = x })) end)
+            -- único sem preço não é medido, mas a pessoa fica sabendo que ele existe
+            local tp, ok, i = temPreco(u)
+            if tp then ok, i = pcall(X.unicos.versao, u, function(x) return valor(calcular({ repSlotName = s, repItem = x })) end)
+            elseif semPreco < 8 then semPreco = semPreco + 1 descarta(e, u.title, l, "existe, mas não tem preço no poe.ninja agora: pode não haver nenhum à venda") end
             if ok and i then provar(e, { tipo = "unico", slot = s, item = i, nome = u.title, base = u.baseName, linha = l, preco = preco(u) }, { repSlotName = s, repItem = i }, t) end
           end
         end end
