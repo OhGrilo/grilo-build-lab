@@ -41,6 +41,14 @@ export function itensPadrao() {
     unico('sem-cotacao', 'Heart of the Well', 'Diamond', 3, 'mirror', ['6% increased Skill Speed', 'Gain 10% of Damage as Extra Chaos Damage', '8% chance to inflict Bleeding', '8% chance to Poison on Hit'])
   ];
 }
+// Botas para o teste de "Quero exatamente isto": uma serve, uma tem a velocidade mas perde defesa, uma é lenta.
+export function botasDoPedido() {
+  return [
+    raro('bota-certa', 'armour.boots', 'Blacksteel Sabatons', 2, 'divine', ['35% increased Movement Speed', '80% increased Armour and Evasion', '+120 to maximum Life', '+40% to Cold Resistance', '+30% to Lightning Resistance', '+33 to Strength'], { nome: 'Bota Certa' }),
+    raro('bota-fraca', 'armour.boots', 'Blacksteel Sabatons', 40, 'exalted', ['35% increased Movement Speed', '+60 to maximum Life'], { nome: 'Bota Fraca' }),
+    raro('bota-lenta', 'armour.boots', 'Blacksteel Sabatons', 1, 'divine', ['30% increased Movement Speed', '80% increased Armour and Evasion', '+150 to maximum Life', '+40% to Cold Resistance', '+40% to Lightning Resistance', '+33 to Strength'], { nome: 'Bota Lenta' })
+  ];
+}
 export async function criarMercado(itens = itensPadrao(), porta = 0) {
   const buscas = new Map(), pedidos = [], estado = { itens, recusar: null, pausar: 0 }; let n = 0;
   const div = x => x.preco / (CAMBIO[x.moeda] || Infinity), mod = d => ({ description: d });
@@ -56,7 +64,7 @@ export async function criarMercado(itens = itensPadrao(), porta = 0) {
         let l = estado.itens.filter(x => b.name ? x.nome === b.name && x.base === b.type : x.raridade === 'Rare' && x.cat === (tf.category || {}).option);
         if (pr && pr.max) l = l.filter(x => (pr.option === 'divine' ? div(x) : div(x) * CAMBIO.exalted) <= pr.max + 1e-6);
         for (const g of b.stats || []) { const tem = (x, y) => atributo(x, y.id) >= Math.max(1e-9, (y.value || {}).min || 0); l = l.filter(x => g.type === 'count' ? g.filters.filter(y => tem(x, y)).length >= g.value.min : g.filters.every(y => tem(x, y))); }
-        for (const [k, y] of Object.entries((f.equipment_filters || {}).filters || {})) l = l.filter(x => dps(x, k === 'pdps') >= y.min);
+        for (const [k, y] of Object.entries((f.equipment_filters || {}).filters || {})) if (/dps$/.test(k)) l = l.filter(x => dps(x, k === 'pdps') >= y.min);
         for (const k of ['dps', 'pdps']) if (sort && sort[k]) l.sort((a, z) => dps(z, k === 'pdps') - dps(a, k === 'pdps'));
         const st = Object.keys(sort || {}).find(k => k.startsWith('stat.')); if (st) l.sort((a, z) => atributo(z, st.slice(5)) - atributo(a, st.slice(5)));
         if (sort && sort.price) l.sort((a, z) => div(a) - div(z));

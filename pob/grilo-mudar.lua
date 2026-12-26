@@ -857,7 +857,7 @@ function M.anuncios(arq, pedido, saida)
   if pedido.ofertas then -- ofertas reais (grilo-ofertas.lua): candidatos ou simular
     prepararPeca(arq, pedido)
     local O = assert(loadfile("grilo-ofertas.lua"))(X, { SLOTS = SLOTS, itemNoSlot = itemNoSlot, ignorada = ignorada, resumo = resumo, daKeystone = daKeystone, faltaRes = faltaRes })
-    X.gravar(saida, O[pedido.ofertas == "simular" and "simular" or "candidatos"](pedido)) return
+    X.gravar(saida, O[pedido.ofertas == "simular" and "simular" or (pedido.ofertas == "melhoria" or pedido.ofertas == "equipar") and pedido.ofertas or "candidatos"](pedido)) return
   end
   local runa = {}
   for _, r in pairs(data.itemMods.Runes) do for _, e in pairs(r) do if type(e) == "table" then for _, l in ipairs(e) do if type(l) == "string" then

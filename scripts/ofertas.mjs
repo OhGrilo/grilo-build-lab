@@ -153,6 +153,8 @@ export function criar({ PERS, rodarLua, precos }) {
       trabalhos.set(chave, t); limitar(trabalhos, 12); comecar(t); return [202, resposta(t, o)];
     },
     ver(id, q) { const t = trabalhos.get(id); return t ? [200, resposta(t, q ? { ...lerPedido(q), orcamento: q.orcamento === undefined ? t.o.orcamento : lerPedido(q).orcamento } : t.o)] : [404, 'Peça as ofertas de novo.']; },
+    // O anúncio que a pessoa comprou, com a posição em que ele foi medido.
+    anuncio(id, oferta) { const t = trabalhos.get(id), a = t && t.anuncios.get(oferta); if (!a || !a.sim) return null; const x = O.avaliarAnuncio(a.sim, a, t.hoje, contexto(t, t.o)); return x.slot ? { ...a, slot: x.slot } : null; },
     // Antes de abrir a oferta: ela ainda existe, pelo mesmo preço?
     async conferir(id, oferta) {
       const t = trabalhos.get(id), a = t && t.anuncios.get(oferta); if (!a) return [404, 'Peça as ofertas de novo.'];

@@ -14,6 +14,7 @@ import { buscar as buscarMercado, precosDe, guardarEm as limiteDoMercadoEm } fro
 import { lerEntrada, baixarXml, precos, precosDeTudo } from './ninja.mjs';
 import * as drops from './drops.mjs';
 import { criar as criarOfertas } from './ofertas.mjs';
+import { criarPedidos } from './pedidos.mjs';
 import { atualizar, lerManifesto, MANIFESTO, REINICIAR } from './atualizar-app.mjs';
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -135,7 +136,7 @@ function abrirMercado(link) {
 async function lerPersonagem(id) {
   const saida = join(PERS, id + '.json'), arq = join(PERS, id + '.xml'); let p = await lerJson(saida);
   if (p && p.v !== 9 && existsSync(arq) && await rodarLua(['grilo-otimizar.lua', 'personagem', arq, saida + '.tmp'], 90e3) && existsSync(saida + '.tmp')) {
-    p = { ...await lerJson(saida + '.tmp'), id, nome: p.nome, liga: p.liga };
+    p = { ...await lerJson(saida + '.tmp'), id, nome: p.nome, liga: p.liga, ...(p.veioDe ? { veioDe: p.veioDe } : {}) };
     await rm(saida + '.tmp', { force: true }); await writeFile(saida, JSON.stringify(p));
   }
   return p;
@@ -167,6 +168,17 @@ async function importar(link) {
   } finally { importando = false; }
 }
 const ofertas = criarOfertas({ PERS, rodarLua, precos });
+// O personagem depois de uma troca: um personagem novo, lido do zero, com o de antes guardado para poder voltar.
+async function salvarNovo(p, xml, trocas, r) {
+  const id = resumoHash(xml), arq = join(PERS, id + '.xml'), saida = join(PERS, id + '.json');
+  await writeFile(arq, xml);
+  if (!await rodarLua(['grilo-otimizar.lua', 'personagem', arq, saida + '.tmp'], 90e3) || !existsSync(saida + '.tmp')) return [500, 'Não consegui ler o personagem depois da troca.'];
+  const novo = { ...await lerJson(saida + '.tmp'), id, nome: p.nome, liga: p.liga, veioDe: { id: p.id, trocas, antes: { dps: r.antes.dps, ehp: r.antes.ehp }, historico: [...((p.veioDe || {}).historico || []), { id: p.id, trocas }].slice(-30) } };
+  await rm(saida + '.tmp', { force: true }); await writeFile(saida, JSON.stringify(novo));
+  return [200, novo];
+}
+const precosComRunas = async liga => { try { return await precosDeTudo(liga); } catch { return precos(liga); } };
+const pedidos = criarPedidos({ PERS, rodarLua, precos: precosComRunas, lerPersonagem, buscarMercado, salvarNovo });
 // Peça copiada do jogo ou do mercado: mede na build da pessoa. O texto só vai para o leitor de itens do Path of Building.
 let medindo = false;
 async function medirPeca(q) {
@@ -457,12 +469,28 @@ async function api(req, res, url) {
     const r = await lerJson(v.saida);
     return json(200, r ? { estado: 'pronto', mudanca: r } : situacao(v.saida));
   }
-  if (req.method === 'POST' && (url.pathname === '/api/importar' || url.pathname === '/api/mudar' || url.pathname === '/api/abrir' || url.pathname === '/api/peca' || url.pathname === '/api/anuncios' || url.pathname === '/api/mercado' || url.pathname === '/api/ofertas' || url.pathname === '/api/oferta')) {
+  if (req.method === 'POST' && (url.pathname === '/api/importar' || url.pathname === '/api/mudar' || url.pathname === '/api/abrir' || url.pathname === '/api/peca' || url.pathname === '/api/anuncios' || url.pathname === '/api/mercado' || url.pathname === '/api/ofertas' || url.pathname === '/api/oferta' || url.pathname === '/api/melhoria' || url.pathname === '/api/melhoria/anuncios' || url.pathname === '/api/equipar')) {
     if (!ORIGENS.has(req.headers.origin) || !/^application\/json\b/.test(req.headers['content-type'] || '')) return json(403, { estado: 'erro', erro: 'Pedido recusado.' });
-    const corpo = await lerCorpo(req, url.pathname === '/api/importar' ? 6e5 : url.pathname === '/api/peca' ? 8000 : url.pathname === '/api/anuncios' || url.pathname === '/api/ofertas' ? 4e5 : url.pathname === '/api/mercado' ? 20000 : 2048);
+    const corpo = await lerCorpo(req, url.pathname === '/api/importar' ? 6e5 : url.pathname === '/api/peca' ? 8000 : url.pathname === '/api/anuncios' || url.pathname === '/api/ofertas' || url.pathname === '/api/melhoria/anuncios' ? 4e5 : url.pathname === '/api/mercado' ? 20000 : 2048);
     if (url.pathname === '/api/ofertas') {
       const p = typeof corpo.id === 'string' && ID.test(corpo.id) ? await lerPersonagem(corpo.id) : null; if (!p) return json(404, { erro: 'Leia o personagem de novo.' });
       const [cod, r] = typeof corpo.ver === 'string' ? ofertas.ver(corpo.ver, corpo) : ofertas.pedir(p, corpo); return json(cod, typeof r === 'string' ? { erro: r } : r);
+    }
+    if (url.pathname === '/api/melhoria' || url.pathname === '/api/equipar') {
+      const p = typeof corpo.id === 'string' && ID.test(corpo.id) ? await lerPersonagem(corpo.id) : null; if (!p) return json(404, { erro: 'Leia o personagem de novo.' });
+      if (url.pathname === '/api/equipar' && typeof corpo.trabalho === 'string') { const a = ofertas.anuncio(corpo.trabalho, String(corpo.oferta || '')); if (!a) return json(404, { erro: 'Peça as ofertas de novo.' }); corpo.trocas = [{ slot: a.slot, topo: a.topo, linhas: a.marcadas, corrompido: a.corrompido, nome: a.nome }]; } else delete corpo.trocas;
+      const [cod, r] = url.pathname === '/api/equipar' ? await pedidos.equipar(p, corpo) : typeof corpo.ver === 'string' ? pedidos.ver(corpo.ver) : pedidos.pedir(p, corpo); return json(cod, typeof r === 'string' ? { erro: r } : r);
+    }
+    if (url.pathname === '/api/melhoria/anuncios') {
+      const alvo = [String(corpo.pedido || ''), corpo.solucao, String(corpo.slot || '')], limpo = t => typeof t === 'string' ? t.replace(/[^\n\x20-\uffff]/g, '').slice(0, 400) : '';
+      let cod, r;
+      if (Array.isArray(corpo.anuncios)) { // página colada pela pessoa
+        const an = corpo.anuncios.slice(0, 100).map(a => ({ topo: limpo(a && a.topo), linhas: Array.isArray(a && a.linhas) ? a.linhas.slice(0, 40).map(l => limpo(l).replace(/\n/g, ' ')) : [], corrompido: Boolean(a && a.corrompido), nome: limpo(a && a.nome).slice(0, 80), preco: a && a.preco && typeof a.preco.valor === 'number' ? { valor: a.preco.valor, moeda: limpo(a.preco.moeda).slice(0, 20) } : null, vendedor: limpo(a && a.vendedor).slice(0, 80) })).filter(a => /^Rarity: (?:Rare|Unique)\n/.test(a.topo) && a.linhas.length);
+        [cod, r] = an.length ? await pedidos.conferir(...alvo, an) : [400, 'Não achei anúncios neste texto.'];
+      } else if (corpo.aceitou !== true) [cod, r] = [403, 'Ligue a consulta ao mercado antes, ou cole a página de resultados.'];
+      else if (!corpo.consulta || typeof corpo.consulta !== 'object' || JSON.stringify(corpo.consulta).length > 8000 || typeof corpo.liga !== 'string' || !/^[\w '.-]{2,60}$/.test(corpo.liga)) [cod, r] = [400, 'Não consegui montar a busca.'];
+      else [cod, r] = await pedidos.mercado(...alvo, corpo.liga, corpo.consulta);
+      return json(cod, typeof r === 'string' ? { erro: r } : r);
     }
     if (url.pathname === '/api/oferta') { const [cod, r] = await ofertas.conferir(String(corpo.trabalho || ''), String(corpo.oferta || '')); return json(cod, typeof r === 'string' ? { erro: r } : r); }
     if (url.pathname === '/api/abrir') return abrirMercado(corpo.link) ? json(200, { ok: true }) : json(400, { erro: 'Link recusado.' });

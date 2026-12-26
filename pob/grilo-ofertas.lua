@@ -419,4 +419,9 @@ function O.candidatos(pedido)
   res.hoje, res.falta0, res.nivel, res.conjuntos, res.pecas = O.hoje, O.falta0, L, #O.sets, pecas()
   return res
 end
+-- "Quero exatamente isto": as exigências da pessoa (grilo-pedidos.lua) usam as mesmas trocas e as mesmas medidas daqui.
+O.interno = { linhasTodas = linhasTodas, numeros = numeros, trocar = trocarDeVerdade, fotografar = fotografar, faltas = faltas, limiteDe = limiteDe, ficha = ficha, cabe = cabe, concede = concede, semEfeito = semEfeito, vestindo = atributosVestindo, exigencia = exigencia, montar = montarItem,
+  esquecer = function() vazias = {} end, seguir = function() seguirPrincipal(O.principal, O.parte) end }
+function O.melhoria(pedido) return assert(loadfile("grilo-pedidos.lua"))(X, H, O).responder(pedido) end
+function O.equipar(pedido) return assert(loadfile("grilo-pedidos.lua"))(X, H, O).equipar(pedido) end
 return O
