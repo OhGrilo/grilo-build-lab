@@ -79,6 +79,10 @@
    "ascPor": [
     "Beidat's Hand"
    ],
+   "escadaInicio": {
+    "dps": 220063.77891818,
+    "ehp": 30906.704052807
+   },
    "escada": [
     {
      "slot": "Arma",
@@ -3622,6 +3626,10 @@
    "pontosMudam": 0,
    "ascTirar": [],
    "ascPor": [],
+   "escadaInicio": {
+    "dps": 294470.53557932,
+    "ehp": 28555.768730963
+   },
    "escada": [
     {
      "slot": "Arma",
@@ -6913,6 +6921,10 @@
    "pontosMudam": 9,
    "ascTirar": [],
    "ascPor": [],
+   "escadaInicio": {
+    "dps": 220842.88340035,
+    "ehp": 30633.833776684
+   },
    "escada": [
     {
      "slot": "Arma",
@@ -10325,6 +10337,10 @@
    "pontosMudam": 9,
    "ascTirar": [],
    "ascPor": [],
+   "escadaInicio": {
+    "dps": 220842.88340035,
+    "ehp": 30633.833776684
+   },
    "escada": [
     {
      "slot": "Arma",
@@ -13727,6 +13743,10 @@
       "sai": "Chaos Attunement"
      }
     ],
+    "antes": {
+     "dps": 1593608.8305941,
+     "ehp": 90574.342178928
+    },
     "dano": 5
    },
    "dps": 1678115,
@@ -13777,6 +13797,10 @@
    "pontosMudam": 91,
    "ascTirar": [],
    "ascPor": [],
+   "escadaInicio": {
+    "dps": 68635.635615385,
+    "ehp": 24225.012821757
+   },
    "escada": [
     {
      "slot": "Arma",
@@ -17335,6 +17359,10 @@
       "sai": "Chaos Attunement"
      }
     ],
+    "antes": {
+     "dps": 2434611.5552607,
+     "ehp": 128913.76514937
+    },
     "dano": 3
    },
    "dps": 2498841,
@@ -17384,6 +17412,10 @@
    "pontosMudam": 101,
    "ascTirar": [],
    "ascPor": [],
+   "escadaInicio": {
+    "dps": 99495.909207698,
+    "ehp": 40723.802406519
+   },
    "escada": [
     {
      "slot": "Arma",
@@ -21106,6 +21138,10 @@
       "sai": "Fire Mastery"
      }
     ],
+    "antes": {
+     "dps": 1808654.8720524,
+     "ehp": 128627.69837017
+    },
     "dano": 2
    },
    "dps": 1846626,
@@ -21171,6 +21207,10 @@
    "ascPor": [
     "Maraketh Artefacts"
    ],
+   "escadaInicio": {
+    "dps": 95019.421991167,
+    "ehp": 32981.5776033
+   },
    "escada": [
     {
      "slot": "Arma",
@@ -25139,6 +25179,10 @@
       "sai": "Fire Mastery"
      }
     ],
+    "antes": {
+     "dps": 1676538.5709656,
+     "ehp": 123676.11373848
+    },
     "dano": 2
    },
    "dps": 1711745,
@@ -25197,6 +25241,10 @@
    "ascPor": [
     "Companion Damage"
    ],
+   "escadaInicio": {
+    "dps": 85190.165925657,
+    "ehp": 30836.271542602
+   },
    "escada": [
     {
      "slot": "Arma",
@@ -28926,6 +28974,10 @@
       "sai": "Chaos Attunement"
      }
     ],
+    "antes": {
+     "dps": 2874083.5485989,
+     "ehp": 106875.03865825
+    },
     "dano": 5
    },
    "dps": 3027978,
@@ -28956,6 +29008,10 @@
    "pontosMudam": 47,
    "ascTirar": [],
    "ascPor": [],
+   "escadaInicio": {
+    "dps": 137330.19213239,
+    "ehp": 30539.302537917
+   },
    "escada": [
     {
      "slot": "Arma",
@@ -32714,6 +32770,10 @@
       "sai": "Fire Mastery"
      }
     ],
+    "antes": {
+     "dps": 2209824.9441188,
+     "ehp": 130841.26968481
+    },
     "dano": 2
    },
    "dps": 2253266,
@@ -32748,6 +32808,10 @@
    "pontosMudam": 57,
    "ascTirar": [],
    "ascPor": [],
+   "escadaInicio": {
+    "dps": 129854.39962375,
+    "ehp": 26714.250141483
+   },
    "escada": [
     {
      "slot": "Arma",
@@ -36187,6 +36251,10 @@
       "sai": "Eternal Flame II"
      }
     ],
+    "antes": {
+     "dps": 3496789.4572986,
+     "ehp": 101527.19192614
+    },
     "dano": 5
    },
    "dps": 3672349,
@@ -36250,6 +36318,10 @@
     "Armour",
     "Stone Skin"
    ],
+   "escadaInicio": {
+    "dps": 178411.07476844,
+    "ehp": 34415.667010269
+   },
    "escada": [
     {
      "slot": "Arma",
@@ -39781,6 +39853,10 @@
       "sai": "Chaos Attunement"
      }
     ],
+    "antes": {
+     "dps": 2027538.4392712,
+     "ehp": 100439.00101188
+    },
     "dano": 6
    },
    "dps": 2141209,
@@ -39844,6 +39920,10 @@
     "Jade Heritage",
     "Warcry Speed"
    ],
+   "escadaInicio": {
+    "dps": 97169.025352164,
+    "ehp": 29220.04555735
+   },
    "escada": [
     {
      "slot": "Arma",
@@ -43521,6 +43601,10 @@
       "sai": "Chaos Attunement"
      }
     ],
+    "antes": {
+     "dps": 2442622.616768,
+     "ehp": 101231.72452616
+    },
     "dano": 6
    },
    "dps": 2580635,
@@ -43582,6 +43666,10 @@
    "ascPor": [
     "Molten Symbol"
    ],
+   "escadaInicio": {
+    "dps": 108614.41756991,
+    "ehp": 28458.222444154
+   },
    "escada": [
     {
      "slot": "Arma",
@@ -47376,6 +47464,10 @@
       "sai": "Chaos Attunement"
      }
     ],
+    "antes": {
+     "dps": 2821464.8449135,
+     "ehp": 126037.83730919
+    },
     "dano": 5
    },
    "dps": 2973069,
@@ -47389,6 +47481,10 @@
    "pontosMudam": 0,
    "ascTirar": [],
    "ascPor": [],
+   "escadaInicio": {
+    "dps": 210997.84871925,
+    "ehp": 27402.670611385
+   },
    "escada": [
     {
      "slot": "Arma",
@@ -50498,6 +50594,10 @@
       "sai": "Fire Mastery"
      }
     ],
+    "antes": {
+     "dps": 3657871.5547948,
+     "ehp": 137896.31576434
+    },
     "dano": 1
    },
    "dps": 3706041,
@@ -50526,6 +50626,10 @@
    "pontosMudam": 36,
    "ascTirar": [],
    "ascPor": [],
+   "escadaInicio": {
+    "dps": 200496.51996307,
+    "ehp": 35175.581183396
+   },
    "escada": [
     {
      "slot": "Arma",
@@ -53919,6 +54023,10 @@
       "sai": "Fire Mastery"
      }
     ],
+    "antes": {
+     "dps": 2760453.4881458,
+     "ehp": 105844.91680558
+    },
     "dano": 1
    },
    "dps": 2801830,
@@ -53932,6 +54040,10 @@
    "pontosMudam": 0,
    "ascTirar": [],
    "ascPor": [],
+   "escadaInicio": {
+    "dps": 205181.04407037,
+    "ehp": 26133.77896262
+   },
    "escada": [
     {
      "slot": "Arma",
@@ -56891,6 +57003,10 @@
       "sai": "Fire Exposure"
      }
     ],
+    "antes": {
+     "dps": 2367693.8460821,
+     "ehp": 118588.31868234
+    },
     "dano": 7
    },
    "dps": 2544260,
@@ -56947,6 +57063,10 @@
     "Elemental Damage",
     "Elemental Surge"
    ],
+   "escadaInicio": {
+    "dps": 110462.68138984,
+    "ehp": 30362.372154186
+   },
    "escada": [
     {
      "slot": "Arma",
@@ -60434,6 +60554,10 @@
       "sai": "Fire Attunement"
      }
     ],
+    "antes": {
+     "dps": 1952539.0292939,
+     "ehp": 106394.8235423
+    },
     "dano": 20
    },
    "dps": 2352592,
@@ -60492,6 +60616,10 @@
    "pontosMudam": 101,
    "ascTirar": [],
    "ascPor": [],
+   "escadaInicio": {
+    "dps": 67930.198999952,
+    "ehp": 29136.830957168
+   },
    "escada": [
     {
      "slot": "Arma",
@@ -64092,6 +64220,10 @@
       "sai": "Fire Mastery"
      }
     ],
+    "antes": {
+     "dps": 2748958.8067539,
+     "ehp": 143606.34442787
+    },
     "dano": 1
    },
    "dps": 2789539,
@@ -64142,6 +64274,10 @@
    "pontosMudam": 102,
    "ascTirar": [],
    "ascPor": [],
+   "escadaInicio": {
+    "dps": 128985.17140835,
+    "ehp": 25716.765650677
+   },
    "escada": [
     {
      "slot": "Arma",
@@ -67761,6 +67897,10 @@
       "sai": "Fire Exposure"
      }
     ],
+    "antes": {
+     "dps": 1999553.0022753,
+     "ehp": 55958.617936454
+    },
     "dano": 2
    },
    "dps": 2039979,
@@ -67803,6 +67943,10 @@
    "pontosMudam": 71,
    "ascTirar": [],
    "ascPor": [],
+   "escadaInicio": {
+    "dps": 113131.7616521,
+    "ehp": 25486.385720526
+   },
    "escada": [
     {
      "slot": "Arma",
@@ -71202,6 +71346,10 @@
       "sai": "Fire Mastery"
      }
     ],
+    "antes": {
+     "dps": 2042787.3000041,
+     "ehp": 89986.324038817
+    },
     "dano": 2
    },
    "dps": 2081675,
@@ -71256,6 +71404,10 @@
    "pontosMudam": 113,
    "ascTirar": [],
    "ascPor": [],
+   "escadaInicio": {
+    "dps": 94850.733642252,
+    "ehp": 24087.292501581
+   },
    "escada": [
     {
      "slot": "Arma",
@@ -74687,6 +74839,10 @@
       "sai": "Swift Affliction II"
      }
     ],
+    "antes": {
+     "dps": 11286291.501523,
+     "ehp": 107435.82885335
+    },
     "dano": 3
    },
    "dps": 11632242,
@@ -74700,6 +74856,10 @@
    "pontosMudam": 0,
    "ascTirar": [],
    "ascPor": [],
+   "escadaInicio": {
+    "dps": 336721.85359877,
+    "ehp": 26300.604992439
+   },
    "escada": [
     {
      "slot": "Arma",
@@ -77992,6 +78152,10 @@
       "sai": "Chaos Attunement"
      }
     ],
+    "antes": {
+     "dps": 2625731.2993477,
+     "ehp": 94868.768280613
+    },
     "dano": 4
    },
    "dps": 2743153,
@@ -78005,6 +78169,10 @@
    "pontosMudam": 0,
    "ascTirar": [],
    "ascPor": [],
+   "escadaInicio": {
+    "dps": 126302.21385339,
+    "ehp": 33343.178189471
+   },
    "escada": [
     {
      "slot": "Arma",
@@ -80958,6 +81126,10 @@
       "sai": "Fire Mastery"
      }
     ],
+    "antes": {
+     "dps": 3505284.4469961,
+     "ehp": 97449.395959635
+    },
     "dano": 2
    },
    "dps": 3563166,
@@ -80995,6 +81167,10 @@
    "pontosMudam": 76,
    "ascTirar": [],
    "ascPor": [],
+   "escadaInicio": {
+    "dps": 140307.09420177,
+    "ehp": 25144.109032122
+   },
    "escada": [
     {
      "slot": "Arma",
@@ -84560,6 +84736,10 @@
       "sai": "Physical Mastery"
      }
     ],
+    "antes": {
+     "dps": 1866298.4777717,
+     "ehp": 128762.65141392
+    },
     "dano": 6
    },
    "dps": 1973043,
@@ -84614,6 +84794,10 @@
     "Chaos Damage",
     "Chaos Damage"
    ],
+   "escadaInicio": {
+    "dps": 106493.75416667,
+    "ehp": 32410.724287766
+   },
    "escada": [
     {
      "slot": "Arma",
@@ -87739,6 +87923,10 @@
       "sai": "Chaos Attunement"
      }
     ],
+    "antes": {
+     "dps": 3489572.4020703,
+     "ehp": 119327.73795153
+    },
     "dano": 4
    },
    "dps": 3636539,
@@ -87752,6 +87940,10 @@
    "pontosMudam": 0,
    "ascTirar": [],
    "ascPor": [],
+   "escadaInicio": {
+    "dps": 157087.66050089,
+    "ehp": 26818.908810738
+   },
    "escada": [
     {
      "slot": "Arma",
@@ -90864,6 +91056,10 @@
       "sai": "Fire Mastery"
      }
     ],
+    "antes": {
+     "dps": 3255746.1853222,
+     "ehp": 104333.08688617
+    },
     "dano": 2
    },
    "dps": 3314012,
@@ -90904,6 +91100,10 @@
    "pontosMudam": 65,
    "ascTirar": [],
    "ascPor": [],
+   "escadaInicio": {
+    "dps": 122942.14987154,
+    "ehp": 32611.663696254
+   },
    "escada": [
     {
      "slot": "Arma",

@@ -200,13 +200,13 @@ function montarEndgame(eg, v, nosClasse) {
   const nomesAsc = (a, b) => [...a].filter(id => !b.has(id) && nosClasse[id]).map(id => nosClasse[id].n);
   const SLOT = { 'Weapon 1': 'Arma', 'Weapon 2': { gigante: 'Segunda arma', arqueiro: 'Varinha', selvagem: 'Cetro', instrumentos: 'Foco' }[w.pacote] || 'Mão secundária', Helmet: 'Capacete', 'Body Armour': 'Peitoral', Gloves: 'Luvas', Boots: 'Botas', Amulet: 'Amuleto', 'Ring 1': 'Anel', 'Ring 2': 'Segundo anel', 'Ring 3': 'Terceiro anel (Unfurled Finger)', Belt: 'Cinto' };
   return {
-    mesma, gema: w.gema, arma: nomeArma(w), suportes: w.suportes || [], linhagem: eg.linhagem && Array.isArray(eg.linhagem.trocas) ? { trocas: eg.linhagem.trocas, dano: Math.round(100 * (eg.linhagem.dps / Math.max(1, eg.linhagem.antes.dps) - 1)) } : null,
+    mesma, gema: w.gema, arma: nomeArma(w), suportes: w.suportes || [], linhagem: eg.linhagem && Array.isArray(eg.linhagem.trocas) ? { trocas: eg.linhagem.trocas, antes: { dps: eg.linhagem.antes.dps, ehp: eg.linhagem.antes.ehp }, dano: Math.round(100 * (eg.linhagem.dps / Math.max(1, eg.linhagem.antes.dps) - 1)) } : null,
     dps: Math.round(w.topo.dps), ehp: Math.round(w.topo.ehp),
     esta: esta ? { dps: Math.round(esta.dps), ehp: Math.round(esta.ehp) } : null,
     tirar: mesma ? [] : dif(pv, pw), por: mesma ? [] : dif(pw, pv),
     pontosMudam: mesma ? 0 : (v.principal || []).map(String).filter(id => !new Set((w.principal || []).map(String)).has(id)).length,
     ascTirar: mesma ? [] : nomesAsc(av, aw), ascPor: mesma ? [] : nomesAsc(aw, av),
-    escada: ((eg.escada || {}).passos || []).map(x => ({ slot: SLOT[x.slot] || x.slot, slotEn: x.slot, base: x.base, tipo: x.tipo || null, sub: x.sub || null, unico: x.unico || null, busca: Array.isArray(x.busca) ? x.busca : [], naoLidas: Array.isArray(x.naoLidas) ? x.naoLidas : [], linhas: Array.isArray(x.linhas) ? x.linhas : [], dano: x.dano, defesa: x.defesa })),
+    escadaInicio: (eg.escada || {}).inicio || null, escada: ((eg.escada || {}).passos || []).map(x => ({ slot: SLOT[x.slot] || x.slot, slotEn: x.slot, base: x.base, tipo: x.tipo || null, sub: x.sub || null, unico: x.unico || null, busca: Array.isArray(x.busca) ? x.busca : [], naoLidas: Array.isArray(x.naoLidas) ? x.naoLidas : [], linhas: Array.isArray(x.linhas) ? x.linhas : [], dano: x.dano, defesa: x.defesa })),
     ranking: (eg.candidatas || []).slice(0, 6).map(f => ({ gema: f.gema, arma: nomeArma(f), dps: Math.round(f.dps), ehp: Math.round(f.ehp) })),
     migracao: mesma || !eg.migracao ? undefined : migracaoDoGuia(eg.migracao, SLOT, nosClasse),
     aviso: eg.aproveitado || undefined, ordemAcertada: eg.ordemAcertada || undefined,
