@@ -135,7 +135,7 @@ function abrirMercado(link) {
 // Personagem lido por uma versão antiga do app é lido de novo do mesmo arquivo.
 async function lerPersonagem(id) {
   const saida = join(PERS, id + '.json'), arq = join(PERS, id + '.xml'); let p = await lerJson(saida);
-  if (p && p.v !== 11 && existsSync(arq) && await rodarLua(['grilo-otimizar.lua', 'personagem', arq, saida + '.tmp'], 90e3) && existsSync(saida + '.tmp')) {
+  if (p && p.v !== 12 && existsSync(arq) && await rodarLua(['grilo-otimizar.lua', 'personagem', arq, saida + '.tmp'], 90e3) && existsSync(saida + '.tmp')) {
     p = { ...await lerJson(saida + '.tmp'), id, nome: p.nome, liga: p.liga, ...(p.veioDe ? { veioDe: p.veioDe } : {}) };
     await rm(saida + '.tmp', { force: true }); await writeFile(saida, JSON.stringify(p));
   }
@@ -295,7 +295,7 @@ async function validarMudanca(q) {
     if (!c.length) return null;
     m.sec = { arma: q.sec, uso, gema: escolhida, candidatas: c };
   }
-  return { p, m, saida: join(PERS, `${id}-${resumoHash('v30' + JSON.stringify(m) + new Date().toISOString().slice(0, 10)).slice(0, 10)}.json`) };
+  return { p, m, saida: join(PERS, `${id}-${resumoHash('v32' + JSON.stringify(m) + new Date().toISOString().slice(0, 10)).slice(0, 10)}.json`) };
 }
 // Linhas de cada item que dependem de pontos da árvore ou da ascensão: o cálculo não pode tirar.
 const arvoreLida = (() => { let a; return () => { if (!a) { const t = readFileSync(join(RAIZ, 'dados', 'arvore.js'), 'utf8'); a = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)); } return a; }; })();

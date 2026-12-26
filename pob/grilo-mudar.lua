@@ -32,13 +32,15 @@ local function gemaAtiva(gr)
   return meta, im
 end
 -- A mesma habilidade pode estar em dois grupos (ex.: Living Bomb em dois gatilhos). Vale o grupo que mais causa dano.
+-- A régua (X.usarGrupo) precisa saber qual é a habilidade: sem isso o "hoje" sai sem as partes que o "depois" conta (ex.: a Comet com infusão), e o ganho parece maior do que é.
 local function usarPrincipal(nome)
+  X.usarGrupo(build.skillsTab.socketGroupList[build.mainSocketGroup])
   if not nome then return end
   local l = {} for i, gr in ipairs(build.skillsTab.socketGroupList) do local g = gemaAtiva(gr) if g and g.gemData and g.gemData.name == nome then l[#l + 1] = i end end
   if #l == 0 then return end
   local melhor, md = l[1], -1
-  if #l > 1 then for _, i in ipairs(l) do build.mainSocketGroup = i reconstruir() local ok, d = pcall(function() return dps(build.calcsTab.mainOutput) end) if ok and d > md then melhor, md = i, d end end end
-  build.mainSocketGroup = melhor reconstruir()
+  if #l > 1 then for _, i in ipairs(l) do build.mainSocketGroup = i X.usarGrupo(build.skillsTab.socketGroupList[i]) reconstruir() local ok, d = pcall(function() return dps(build.calcsTab.mainOutput) end) if ok and d > md then melhor, md = i, d end end end
+  build.mainSocketGroup = melhor X.usarGrupo(build.skillsTab.socketGroupList[melhor]) reconstruir()
 end
 local function suportesDe(gr)
   local t = {}
@@ -172,7 +174,7 @@ function M.personagem(arq, saida)
   for i, gr in ipairs(build.skillsTab.socketGroupList) do
     local g, _, gat = gemaAtiva(gr)
     if g and g.gemData then
-      build.mainSocketGroup = i reconstruir()
+      build.mainSocketGroup = i X.usarGrupo(gr) reconstruir()
       local ok, d = pcall(function() return dps(build.calcsTab.mainOutput) end)
       habs[#habs + 1] = { gema = g.gemData.name, gatilho = gat and gat.gemData.name or nil, nivel = g.level, qualidade = g.quality, suportes = nomes(suportesDe(gr)), dps = ok and d or 0, grupo = i, tipo = g.gemData.gemType, tags = g.gemData.tagString }
     end
@@ -183,10 +185,12 @@ function M.personagem(arq, saida)
     -- ataque básico que vem com a arma (sem suportes) não é a build de ninguém
     if ((x.tipo == "Attack" or x.tipo == "Spell") and #x.suportes >= 2 or x.grupo == principal) and (not melhor or x.dps > melhor.dps) then melhor = x end end
   if melhor and (not doSite or melhor.dps > 1.3 * doSite.dps) then principal = melhor.grupo end
-  build.mainSocketGroup = principal reconstruir()
+  local grP = build.skillsTab.socketGroupList[principal]
+  build.mainSocketGroup = principal X.usarGrupo(nil) reconstruir() local soPob = dps(calcular(nil)) X.usarGrupo(grP) reconstruir()
+  local comPartes = dps(calcular(nil)) local estimado = soPob > 0 and math.abs(comPartes / soPob - 1) > 0.02 and { pob = soPob, app = comPartes } or nil
   local desl = M.desligadas(build.skillsTab.socketGroupList[principal])
   -- com gema desligada, o que se lê de cada habilidade mudou: mede de novo
-  if #desl > 0 then for _, x in ipairs(habs) do build.mainSocketGroup = x.grupo reconstruir() local ok, d = pcall(function() return dps(build.calcsTab.mainOutput) end) x.dps = ok and d or 0 end build.mainSocketGroup = principal reconstruir() end
+  if #desl > 0 then for _, x in ipairs(habs) do build.mainSocketGroup = x.grupo X.usarGrupo(build.skillsTab.socketGroupList[x.grupo]) reconstruir() local ok, d = pcall(function() return dps(build.calcsTab.mainOutput) end) x.dps = ok and d or 0 end build.mainSocketGroup = principal X.usarGrupo(grP) reconstruir() end
   local impale
   for _, x in ipairs(habs) do
     local gr = build.skillsTab.socketGroupList[x.grupo]
@@ -215,7 +219,7 @@ function M.personagem(arq, saida)
   local comum, asc = nos()
   local pts, ptsAsc = pontosComuns()
   local certoR, rot = pcall(function() return assert(loadfile("grilo-rotacao.lua"))(X, { itemNoSlot = itemNoSlot }).medir() end) if not certoR then log("parried", tostring(rot)) rot = nil end
-  X.gravar(saida, { v = 11, desligadas = desl, parried = rot, atributos = atributosDasPecas(build.calcsTab.mainOutput), naoMede = naoMede(), itens2 = itens2, joias = joias, classe = build.spec.curClassName, ascensao = build.spec.curAscendClassName, nivel = build.characterLevel, atual = resumo(build.calcsTab.mainOutput),
+  X.gravar(saida, { v = 12, estimado = estimado, desligadas = desl, parried = rot, atributos = atributosDasPecas(build.calcsTab.mainOutput), naoMede = naoMede(), itens2 = itens2, joias = joias, classe = build.spec.curClassName, ascensao = build.spec.curAscendClassName, nivel = build.characterLevel, atual = resumo(build.calcsTab.mainOutput),
     arma = armaDoItem(itemNoSlot("Weapon 1")), habilidades = habs, impale = impale, itens = itens, nos = comum, ascensaoNos = asc, pontos = pts, pontosAsc = ptsAsc })
 end
 
@@ -470,17 +474,19 @@ function M.mudar(arq, pedido, saida)
   for _, s in ipairs(supJa) do proibidos[s.name] = nil end -- o que a pessoa já usa nesta habilidade pode ficar
   X.somarSuportes(meus)
   local parteAntes = mesmaGema and grVelho.mainActiveSkill
-  -- o grupo é remontado com a habilidade na frente e o gatilho no fim: a posição dela anda uma casa
-  if parteAntes and select(3, gemaAtiva(grVelho)) then parteAntes = max(1, parteAntes - 1) end
-  local parteJa, parteJaCalcs = gemNova and copyTable(gemNova.statSet or {}), gemNova and copyTable(gemNova.statSetCalcs or {})
+  -- build de gatilho: o grupo é remontado com a gema de gatilho na frente e a magia dentro, como a pessoa usa
+  local gatilho = mesmaGema and gemNova and select(3, gemaAtiva(grVelho)) or nil
+  local frente, gemFrente = gatilho and gatilho.gemData or gemaNova, gatilho or gemNova
+  local parteJa, parteJaCalcs = gemFrente and copyTable(gemFrente.statSet or {}), gemFrente and copyTable(gemFrente.statSetCalcs or {})
   local temJunto = false
-  do local l = {} for _, g in ipairs(gemNova and grNovo.gemList or {}) do local ge = g.gemData and g.gemData.grantedEffect if ge and not ge.support and g ~= gemNova and g.enabled ~= false then l[#l + 1] = g end end X.junto(l) temJunto = #l > 0 end
-  local function montar(sup) X.montarGrupo(gemaNova, nivel, sup, extras, qual, gemNova and gemNova.corruptLevel) X.melhorParte(parteAntes)
+  do local l = {} for _, g in ipairs(gemNova and grNovo.gemList or {}) do local ge = g.gemData and g.gemData.grantedEffect if ge and not ge.support and g ~= gemFrente and g.enabled ~= false then l[#l + 1] = g end end X.junto(l) temJunto = #l > 0 end
+  local function montar(sup) X.montarGrupo(frente, gatilho and gatilho.level or nivel, sup, extras, gatilho and gatilho.quality or qual, gemFrente and gemFrente.corruptLevel) X.melhorParte(parteAntes)
     -- parte da habilidade que a pessoa escolheu no Path of Building (ex.: terceiro golpe)
     if mesmaGema then local g = X.grupo().gemList[1] g.statSet, g.statSetCalcs = parteJa, parteJaCalcs if temJunto then X.grupo().mainActiveSkill = parteAntes end reconstruir() end
   end
   montar(supJa)
   log("base", floor(res.antes.dps), floor(dps(calcular(nil))))
+  if mesmaGema then res.remontada = r1(100 * (dps(calcular(nil)) / max(1e-6, res.antes.dps) - 1)) end -- remontar o grupo sem trocar nada tem de dar o mesmo dano: o teste confere
   local antesSup, notaJa = supJa, nota(calcular(nil))
   local fixosNome = {}
   local function escolherSuportes()
@@ -577,6 +583,7 @@ function M.mudar(arq, pedido, saida)
     if pedido.so == "gemas" then sup = escolherSuportes() else fazArvore() end
     local c = resumo(nil) c.suportesAntes, c.suportesDepois = nomes(antesSup), nomes(suportesDe(X.grupo()))
     if pedido.so ~= "gemas" then c.antes, c.depois, c.ordem = comum0, (nos()), ordem end
+    c.remontada = res.remontada
     X.gravar(saida, { caminho = c }) return
   end
   if not soItens then fazArvore() end
