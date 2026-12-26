@@ -84,6 +84,7 @@ node testes/testar-janelas.js
 node testes/testar-alcance.mjs
 node testes/testar-item-arvore.mjs
 node testes/testar-casos.mjs
+node testes/testar-pedidos.mjs
 node testes/testar-percurso.js
 ```
 
@@ -180,6 +181,14 @@ Tudo isto está escrito dentro de `pob/`. Se trocar a cópia do Path of Building
 - **Um salto de dano de repente é suspeito.** Abra a conta com `luajit grilo-otimizar.lua abrir <classe> <asc> <arquivo>` antes de aceitar.
 - **Repetição que é do jogo:** a Flameblast perdeu a recarga no patch 1.0.0 e rende quase o dobro das rivais antes de qualquer item. Ela repete em várias ascensões com staff, e a conta foi conferida à mão.
 - `rodar-armas.js` só refaz os arquivos `_melhor`. As builds com habilidade escolhida pelo nome precisam ser refeitas à parte.
+
+## Pedido livre, compra feita e gema desligada
+
+- `pob/grilo-pedidos.lua` e `scripts/pedidos.mjs`: "Quero exatamente isto". Cada caminho é vestido no personagem e conferido. Não aceite um caminho só porque a linha existe na peça.
+- Runa presa (`isSocketBound`) não sai depois de posta. Runa "Legacy of X" é forjada com um Aldur's Legacy e o único X.
+- `salvarNovo` em `scripts/servidor.mjs` cria um personagem novo a cada "já equipei". O antigo fica guardado para o "Desfazer".
+- `M.desligadas` em `pob/grilo-mudar.lua` vale em toda conta de personagem: gema sem atributo em nenhum conjunto de armas sai, mesmo que o dano caia. O Path of Building e o poe.ninja continuam contando.
+- `pob/grilo-rotacao.lua`: estimativa do Parried. Não some isso ao dano nem use para escolher a build. O que falta provar está em `docs/interacoes-a-testar.md`.
 
 ## Limites conhecidos
 

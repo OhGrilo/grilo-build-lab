@@ -74,6 +74,17 @@ Conferido em 22 de dezembro de 2026, relendo as mensagens desde 18 de dezembro. 
 - As 7 etapas pedidas em 25/12: `docs/relatorio-etapas.md`. Motor, começar do zero, migração e mercado feitos; especialistas parcial.
 - Falta autorização para refazer as 24 buscas que descartaram uma build mais forte. Comando: `otimizador/recalcular-lista.js`.
 
+## Noite de 25 para 26/12/2026 (na branch, sem publicar)
+
+- **"Quero exatamente isto":** a pessoa escolhe o que quer (velocidade, imunidade, resistência, atributo, vida, armadura, evasão, desvio, Espírito, dano ou qualquer linha do jogo), diz se é obrigatório ou "se der", e o app procura em únicos, raros, runas, joias, unção e árvore. Melhoria de utilidade vale mesmo com dano e vida iguais. Teste: `testar-pedidos.mjs`.
+- Imunidade a congelamento (Freeze) e a lentidão do frio (Chill) são pedidos separados. Imunidade com condição não conta como permanente.
+- **"Já equipei: recalcular tudo":** depois da compra, o personagem é refeito e árvore, gemas, joias e peças são reavaliadas juntas, sem outro clique.
+- Gema que o jogo desliga por falta de atributo sai da conta, com aviso de quanto o dano cai. Teste: `testar-casos.mjs`.
+- Parried e Greentusk aparecem como estimativa, nunca dentro do dano. Teste: `testar-casos.mjs`.
+- O que o app não consegue provar vai para `docs/interacoes-a-testar.md`, em vez de ser eliminado.
+- "Do zero ao endgame" ganhou a etapa intermediária e o investimento máximo. Teste: `testar-caminho.js`.
+- Proibido nesta noite: publicar versão e consultar o mercado real por conta própria.
+
 ## O que não dá para prometer
 
 - O Path of Building não calcula Squire e Impale. Nesses casos o app tem que avisar, não inventar número.
