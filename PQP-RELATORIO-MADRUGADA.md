@@ -87,7 +87,7 @@ Rodados depois do resultado final. A exceção é a busca completa: ela começou
 | Árvore | 6.123 ok |
 | Fontes de recurso | 2.730 ok |
 | Descoberta | 391 ok |
-| Caminho do zero | 321 ok |
+| Caminho do zero | 326 ok |
 | Migração | 211 ok, 21 rotas |
 | Ligações entre peças | 120 ok |
 | Objetivos | 113 ok |
@@ -159,13 +159,14 @@ O dano é a estimativa do app contra chefe, com base no Path of Building. Custo:
 | Ascensão | Antes | Agora | Dano | Vida efetiva |
 |---|---|---|---|---|
 | Master at Arms | Rolling Slam, maça e escudo | Sunder, duas maças grandes | 58.327 → 165.311 | 101.059 → 36.314 |
-| Amazon | Rapid Assault, lança | Rolling Slam, duas maças grandes | 128.853 → 114.027 | 31.817 → 32.573 |
 | Tactician | Sunder, maça de 2 mãos | Rolling Slam, maça de 2 mãos | 132.296 → 145.296 | 31.640 → 34.550 |
 | Witchhunter | Sunder, maça de 2 mãos | Sunder, árvore melhor | 118.534 → 131.049 | 34.737 → 35.071 |
 | Pathfinder | Rapid Assault, lança | Rolling Slam, duas maças grandes | 126.768 → 129.820 | 36.670 → 33.357 |
 | Smith of Kitava | Rolling Slam, maça e escudo | Rolling Slam, duas maças grandes | 90.472 → 102.288 | 32.908 → 28.452 |
 
-**Atenção à Amazon:** o guia novo tem 11,5% menos dano sustentado. Ele ganha a nota pela rajada, quando o chefe está atordoado. A de lança continua no app, na escolha de arma.
+**Amazon continua na lança, por escolha do dono.** Rapid Assault com lança (128.853 de dano e 31.817 de vida efetiva) e Rolling Slam com maça (114.027 e 32.573) empatam na nota do app. A maça só alcançava a lança pela rajada, com o chefe atordoado. Ela continua na escolha de arma.
+
+**Atenção ao Pathfinder:** a maça também passa a lança por causa da rajada. No dano sustentado ganha só 2,4%, e perde 9% de vida efetiva.
 
 ### Endgame
 
@@ -251,16 +252,16 @@ Em `docs/evidencias-mercado/`:
 
 ## 9. Arquivos modificados
 
-Em relação à 0.3.4: 547 arquivos.
+Em relação à 0.3.4: 548 arquivos.
 
 - **Resultados e dados do motor:** 465 arquivos em `otimizador/`.
 - **Testes:** 24 arquivos.
 - **Guias e documentos:** `guias/gerados.js`, 1 em `dados/`, 5 documentos e 13 telas em `docs/`.
-- **Código (35):** `app/app.js`, `app/estilo.css`, `motor/caminho.js`, `motor/combinar.js`, `motor/explicar.js`, `motor/janelas.js`, `motor/objetivos.js`, `motor/ofertas.js`, `otimizador/acertar-ordem.js`, `otimizador/alcance.js`, `otimizador/aplicar-recalculo.js`, `otimizador/comparar-endgame.js`, `otimizador/comparar-recalculo.js`, `otimizador/madrugada.js`, `otimizador/migrar.js`, `otimizador/montar-guias.js`, `otimizador/ordem.js`, `otimizador/recalcular-lista.js`, `otimizador/validade.js`, `pob/grilo-alcance.lua`, `pob/grilo-arvore.lua`, `pob/grilo-ciclo.lua`, `pob/grilo-migrar.lua`, `pob/grilo-mudar.lua`, `pob/grilo-ofertas.lua`, `pob/grilo-otimizar.lua`, `pob/grilo-pedidos.lua`, `pob/grilo-rotacao.lua`, `pob/grilo-unicos.lua`, `scripts/mercado.mjs`, `scripts/ninja.mjs`, `scripts/ofertas.mjs`, `scripts/partes.mjs`, `scripts/pedidos.mjs`, `scripts/servidor.mjs`.
+- **Código (36):** `app/app.js`, `app/estilo.css`, `motor/caminho.js`, `motor/combinar.js`, `motor/explicar.js`, `motor/janelas.js`, `motor/objetivos.js`, `motor/ofertas.js`, `otimizador/acertar-ordem.js`, `otimizador/alcance.js`, `otimizador/aplicar-recalculo.js`, `otimizador/comparar-endgame.js`, `otimizador/comparar-recalculo.js`, `otimizador/lista.js`, `otimizador/madrugada.js`, `otimizador/migrar.js`, `otimizador/montar-guias.js`, `otimizador/ordem.js`, `otimizador/recalcular-lista.js`, `otimizador/validade.js`, `pob/grilo-alcance.lua`, `pob/grilo-arvore.lua`, `pob/grilo-ciclo.lua`, `pob/grilo-migrar.lua`, `pob/grilo-mudar.lua`, `pob/grilo-ofertas.lua`, `pob/grilo-otimizar.lua`, `pob/grilo-pedidos.lua`, `pob/grilo-rotacao.lua`, `pob/grilo-unicos.lua`, `scripts/mercado.mjs`, `scripts/ninja.mjs`, `scripts/ofertas.mjs`, `scripts/partes.mjs`, `scripts/pedidos.mjs`, `scripts/servidor.mjs`.
 
 ## 10. Commit
 
-Branch `mercado-e-migracao`, só neste computador. Commit do resultado conferido: `5aed949`. A branch principal não foi tocada.
+Branch `mercado-e-migracao`, só neste computador. Commit do resultado conferido: `ff24695`. A branch principal não foi tocada.
 
 ## 11. Recomendações
 
@@ -268,7 +269,6 @@ Branch `mercado-e-migracao`, só neste computador. Commit do resultado conferido
 2. Testar no jogo, nesta ordem: Spell Echo (muda builds de magia de todas as classes), Sandblast (17 builds) e Parried com Greentusk.
 3. Se cada repetição acertar com dano inteiro, pôr isso no motor e recalcular as builds de magia, inclusive o endgame.
 4. Conferir no jogo a Gemling de 11,6 milhões antes de alguém gastar cerca de 595 Divines nela.
-5. Decidir se o guia principal da Amazon volta para a lança.
 
 ## Fontes
 
