@@ -38,4 +38,15 @@ function M.medir()
   r.fontes, r.habilidade, r.gasta, r.naMao, r.golpes, r.dps, r.soma = fontes, ge.name, ge.skillTypes[SkillType.SkillConsumesParried] and true or nil, naMao or nil, s, X.dps(o), soma
   return r
 end
+-- Magia que se repete (Spell Echo, Zarokh's Refrain): o Path of Building conta a perda de velocidade e a recarga, mas não os lançamentos a mais.
+-- ESTIMATIVA à parte, se toda repetição acertar o alvo com o dano inteiro: lançamentos por segundo de verdade x (1 + repetições).
+function M.repeticao(vel, recarga, n) local livre = vel if recarga and recarga > 0 then livre = math.min(vel, 1 / recarga) end return livre * n / max(1e-6, vel) end
+function M.eco()
+  local o, ms = X.calcular(nil), build.calcsTab.mainEnv.player.mainSkill
+  if not ms or not ms.skillTypes or not ms.skillTypes[SkillType.Cascadable] or (o.Repeats or 1) <= 1 then return nil end
+  local quem for _, e in ipairs(ms.effectList or {}) do local ge = e.grantedEffect if ge and ge.support then for _, ss in ipairs(ge.statSets or {}) do for _, c in ipairs(ss.constantStats or {}) do if c[1] == "support_spell_echo_number_of_echo_cascades" then quem = ge.name end end end end end
+  if not quem then return nil end
+  local v = M.repeticao(o.Speed or 1, o.Cooldown, o.Repeats)
+  return { suporte = quem, vezes = o.Repeats - 1, recarga = o.Cooldown, lancamentos = o.Speed, conta = X.dps(o), estimado = X.dps(o) * v, mais = 100 * (v - 1) }
+end
 return M

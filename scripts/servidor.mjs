@@ -135,7 +135,7 @@ function abrirMercado(link) {
 // Personagem lido por uma versão antiga do app é lido de novo do mesmo arquivo.
 async function lerPersonagem(id) {
   const saida = join(PERS, id + '.json'), arq = join(PERS, id + '.xml'); let p = await lerJson(saida);
-  if (p && p.v !== 12 && existsSync(arq) && await rodarLua(['grilo-otimizar.lua', 'personagem', arq, saida + '.tmp'], 90e3) && existsSync(saida + '.tmp')) {
+  if (p && p.v !== 13 && existsSync(arq) && await rodarLua(['grilo-otimizar.lua', 'personagem', arq, saida + '.tmp'], 90e3) && existsSync(saida + '.tmp')) {
     p = { ...await lerJson(saida + '.tmp'), id, nome: p.nome, liga: p.liga, ...(p.veioDe ? { veioDe: p.veioDe } : {}) };
     await rm(saida + '.tmp', { force: true }); await writeFile(saida, JSON.stringify(p));
   }

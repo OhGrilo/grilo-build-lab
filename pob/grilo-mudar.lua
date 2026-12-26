@@ -219,7 +219,8 @@ function M.personagem(arq, saida)
   local comum, asc = nos()
   local pts, ptsAsc = pontosComuns()
   local certoR, rot = pcall(function() return assert(loadfile("grilo-rotacao.lua"))(X, { itemNoSlot = itemNoSlot }).medir() end) if not certoR then log("parried", tostring(rot)) rot = nil end
-  X.gravar(saida, { v = 12, estimado = estimado, desligadas = desl, parried = rot, atributos = atributosDasPecas(build.calcsTab.mainOutput), naoMede = naoMede(), itens2 = itens2, joias = joias, classe = build.spec.curClassName, ascensao = build.spec.curAscendClassName, nivel = build.characterLevel, atual = resumo(build.calcsTab.mainOutput),
+  local certoE, eco = pcall(function() return assert(loadfile("grilo-rotacao.lua"))(X, { itemNoSlot = itemNoSlot }).eco() end) if not certoE then log("eco", tostring(eco)) eco = nil end
+  X.gravar(saida, { v = 13, eco = eco, estimado = estimado, desligadas = desl, parried = rot, atributos = atributosDasPecas(build.calcsTab.mainOutput), naoMede = naoMede(), itens2 = itens2, joias = joias, classe = build.spec.curClassName, ascensao = build.spec.curAscendClassName, nivel = build.characterLevel, atual = resumo(build.calcsTab.mainOutput),
     arma = armaDoItem(itemNoSlot("Weapon 1")), habilidades = habs, impale = impale, itens = itens, nos = comum, ascensaoNos = asc, pontos = pts, pontosAsc = ptsAsc })
 end
 

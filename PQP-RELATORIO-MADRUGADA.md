@@ -26,3 +26,4 @@
 | Opção vazia no pedido | "Opção 1" sem nada para fazer | Não aparece |
 | "Imune a atordoamento" | A linha do jogo vale só para o atordoamento leve | Nome corrigido |
 | "Tudo junto" igual aparecia como "mas menos" | Texto errado | "Mesmo resultado" |
+| Spell Echo e Zarokh's Refrain | O Path of Building não soma as repetições, e o app sugeria tirar o suporte com ganho inflado | Estimativa à parte e aviso antes da troca. O motor de busca ainda não soma: nenhuma das 397 builds usa esses suportes |

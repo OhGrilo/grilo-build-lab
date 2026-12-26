@@ -1,6 +1,6 @@
 // Casos obrigatórios medidos no personagem de teste, com o Path of Building: Greentusk no conjunto auxiliar e único repetido. Sem internet. (uns 40 s)
 import { mkdtemp, writeFile, readFile, rm } from 'node:fs/promises';
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
@@ -27,7 +27,7 @@ try {
   // Gema que pede mais atributo do que se tem está desligada no jogo: sai da conta mesmo quando somava dano, e o app diz quanto.
   const marca = '<Skill enabled="true" includeInFullDPS="nil" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true"><Gem count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemDespair" level="20" nameSpec="Despair" quality="0" skillId="DespairPlayer" variantId="Despair"/></Skill>';
   const orig = await readFile(join(RAIZ, 'testes/ficha/duelist-ma.xml'), 'utf8'), fim = orig.lastIndexOf('</SkillSet>'); await writeFile(join(d, 'm.xml'), orig.slice(0, fim) + marca + orig.slice(fim)); await writeFile(join(d, 'o.xml'), orig);
-  const ler = async n => { const q = spawnSync(L.LUAJIT, ['grilo-otimizar.lua', 'personagem', join(d, n + '.xml'), join(d, n + '.json')], { cwd: L.POB, stdio: 'ignore', windowsHide: true, timeout: 120e3 }); return q.status === 0 ? JSON.parse(await readFile(join(d, n + '.json'), 'utf8')) : null; }, com = await ler('m'), sem = await ler('o');
+  const ler = async n => { const q = await new Promise(ok => { const p = spawn(L.LUAJIT, ['grilo-otimizar.lua', 'personagem', join(d, n + '.xml'), join(d, n + '.json')], { cwd: L.POB, stdio: 'ignore', windowsHide: true, timeout: 120e3 }); p.on('close', status => ok({ status })); p.on('error', () => ok({ status: -1 })); }); return q.status === 0 ? JSON.parse(await readFile(join(d, n + '.json'), 'utf8')) : null; }, [com, sem] = await Promise.all([ler('m'), ler('o')]);
   teste('a gema sem atributo é desligada e avisada', com && com.desligadas.some(x => x.gema === 'Despair' && x.atributo === 'Int' && x.pede > x.tem), com && com.desligadas); teste('com ela ou sem ela, o personagem dá o mesmo número', com && sem && Math.abs(com.atual.dps - sem.atual.dps) < 1 && Math.abs(com.atual.ehp - sem.atual.ehp) < 1, com && [com.atual.dps, sem.atual.dps]);
   teste('quem não tem gema assim não recebe aviso', sem && sem.desligadas.length === 0);
   // Gatilho (Cast on X): quem age é a gema de dentro. A de gatilho nunca é a habilidade principal, e com a mesma habilidade em dois grupos vale o que mais causa dano.
@@ -37,6 +37,12 @@ try {
   // Melhorar uma build de gatilho não pode desmontar o gatilho: era assim que toda sugestão zerava ou derrubava o dano.
   await writeFile(join(d, 'pg'), JSON.stringify({ principal: 'Living Bomb', gema: 'Living Bomb', asc: 'Master at Arms', arma: 'sword2', foco: 'itens', so: 'gemas', precos: {}, porItem: 10 })); const mg = spawnSync(L.LUAJIT, ['grilo-otimizar.lua', 'mudar', join(d, 'g.xml'), join(d, 'pg'), join(d, 'sg')], { cwd: L.POB, stdio: 'ignore', windowsHide: true, timeout: 120e3 }), cg = mg.status === 0 ? JSON.parse(await readFile(join(d, 'sg'), 'utf8')).caminho : null;
   console.log('  gatilho: remontar o grupo muda o dano em', cg && cg.remontada + '%'); teste('melhorar a build de gatilho mantém o gatilho', cg && cg.dps > 0 && Math.abs(cg.remontada) < 1, [mg.status, cg && cg.remontada, cg && cg.dps]);
+  // Repetição de magia: 4 lançamentos a cada 5 s valem 0,8 por segundo; Spell Echo dobra os lançamentos. É estimativa e não entra no dano.
+  // Medido: a mesma Comet, sem e com Spell Echo. O dano principal não soma a repetição; a estimativa dobra os lançamentos.
+  { const abre = orig.indexOf('>', orig.lastIndexOf('<SkillSet')) + 1, com = async (n, sup) => { await writeFile(join(d, n + '.xml'), (orig.slice(0, abre) + gr([g1('Comet', 'Comet').replace('level="20"', 'level="14"'), ...sup]).replaceAll('="2"', '="1"') + orig.slice(fim)).replace(/mainSocketGroup="\d+"/, 'mainSocketGroup="1"')); return ler(n); };
+    const [e0, e1] = await Promise.all([com('e0', []), com('e1', ['<Gem count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" level="1" nameSpec="Spell Echo" quality="0"/>'])]), x = e1 && e1.eco;
+    console.log('  repetição:', x && `${x.suporte}, conta ${Math.round(x.conta)}, com as repetições ${Math.round(x.estimado)}`);
+    teste('magia sem repetição não ganha estimativa', e0 && e0.habilidades.find(h => h.principal).gema === 'Comet' && !e0.eco, e0 && [e0.eco, e0.habilidades.find(h => h.principal)]); teste('Spell Echo: estimativa de duas vezes, fora do dano principal', x && x.suporte === 'Spell Echo' && x.vezes === 1 && x.conta > 0 && Math.abs(x.estimado / x.conta - 2) < 0.02 && Math.abs(e1.atual.dps - x.conta) < 1, x); }
   // Parried: estimativa à parte, com os dois casos, vinda da Greentusk no terceiro conjunto
   const z = sem && sem.parried; console.log('  Parried:', z && `se dura ${z.seDura.toFixed(1)}%, se o golpe gasta ${z.seGasta.toFixed(1)}%`);
   teste('acha quem aplica o Parried', z && z.fontes.some(f => f.peca === 'Greentusk' && f.conjunto === 3)); teste('duas Greentusk somam a duração', z && z.dura > 3 && z.dura <= 6.01, z && z.dura);
