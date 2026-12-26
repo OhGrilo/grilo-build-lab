@@ -83,6 +83,10 @@ Conferido em 22 de dezembro de 2026, relendo as mensagens desde 18 de dezembro. 
 - Parried e Greentusk aparecem como estimativa, nunca dentro do dano. Teste: `testar-casos.mjs`.
 - O que o app não consegue provar vai para `docs/interacoes-a-testar.md`, em vez de ser eliminado.
 - "Do zero ao endgame" ganhou a etapa intermediária e o investimento máximo. Teste: `testar-caminho.js`.
+- Build de gatilho (Cast on...): "Melhorar" mantém a gema de gatilho e a magia dentro dela. Teste: `testar-casos.mjs`.
+- O "hoje" e o "depois" usam a mesma régua: remontar a build sem trocar nada tem de dar 0% de ganho. Teste: `testar-casos.mjs`.
+- Único que existe mas está sem preço aparece com o motivo, não some calado. Teste: `testar-pedidos.mjs`.
+- Recálculo só entra no app onde rende mais. A antiga melhor fica: `otimizador/aplicar-recalculo.js`.
 - Proibido nesta noite: publicar versão e consultar o mercado real por conta própria.
 
 ## O que não dá para prometer
