@@ -269,7 +269,9 @@ function P.responder(pedido)
     local v, i = medir(textos())
     local linhas, total = {}, {}
     if ehJoia then for _, x in ipairs(usadas) do linhas[#linhas + 1] = { linha = x.linha, id = x.id, min = valorDe(x.linha), fica = x.fica } end else linhas, total = F.paraBusca(base, i, usadas) end
-    return { tipo = "rara", slot = s, item = i, nome = "Rara", base = base.baseName, linhas = linhas, total = total, texto = textos(), nota = v }
+    -- a conta supõe as runas de hoje também na peça nova: quem compra precisa saber, porque runa posta não sai da peça antiga
+    local runas = {} if not ehJoia then for _, t in ipairs({ "runeModLines", "enchantModLines" }) do for _, m in ipairs(base[t] or {}) do if not m.line:find("^Bonded") then runas[#runas + 1] = m.line end end end end
+    return { tipo = "rara", runas = #runas > 0 and runas or nil, runasNomes = #runas > 0 and velho.runes and #velho.runes > 0 and velho.runes or nil, slot = s, item = i, nome = "Rara", base = base.baseName, linhas = linhas, total = total, texto = textos(), nota = v }
   end
 
   ---------------------------------------------------------------- vestir, conferir e desfazer
@@ -416,7 +418,7 @@ function P.responder(pedido)
         restaurar(mexe) -- daqui em diante, o personagem de antes: é com ele que cada peça nova tem de ser vestida
         for _, x in ipairs(lista) do
           local it = x.item local de = x.slot and O.original[x.slot]
-          r.trocas[#r.trocas + 1] = { tipo = x.tipo, slot = x.slot, nome = x.nome, base = x.base, linha = x.linha, linhas = x.linhas, total = x.total, texto = x.texto, condicao = x.condicao, preco = x.preco, cru = it and it:BuildRaw() or nil, tira = x.tira, presa = x.presa, feita = x.feita, naPeca = x.naPeca, no = x.no, pontos = x.pontos, sai = x.sai, antes = I.ficha(de), depois = I.ficha(it),
+          r.trocas[#r.trocas + 1] = { tipo = x.tipo, slot = x.slot, nome = x.nome, base = x.base, linha = x.linha, linhas = x.linhas, total = x.total, texto = x.texto, condicao = x.condicao, preco = x.preco, cru = it and it:BuildRaw() or nil, runas = x.runas, runasNomes = x.runasNomes, tira = x.tira, presa = x.presa, feita = x.feita, naPeca = x.naPeca, no = x.no, pontos = x.pontos, sai = x.sai, antes = I.ficha(de), depois = I.ficha(it),
             naoVeste = it and (function() local certo, v = pcall(I.vestindo, x.slot) if not certo then return nil end local e2 = I.exigencia(it, v.mult, nil, x.slot) for _, k in ipairs({ "Str", "Dex", "Int" }) do if e2[k] > v.atr[k] + 0.01 then return { atributo = k, pede = e2[k], tem = floor(v.atr[k]) } end end end)() or nil,
             perdeHabilidades = de and it and (function() local tem2, t2 = {}, {} for _, h in ipairs(I.concede(it)) do tem2[h] = true end for _, h in ipairs(I.concede(de)) do if not tem2[h] then t2[#t2 + 1] = h end end return #t2 > 0 and t2 or nil end)() or nil }
         end

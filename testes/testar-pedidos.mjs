@@ -36,6 +36,7 @@ try {
   teste('há caminho que atende tudo sem perder defesa', boas.length > 0, r.solucoes.map(s => [nome(s), s.perdas]));
   teste('em toda solução certa: 35% na bota, imune, resistências no teto, requisito em dia', boas.every(s => s.exigencias.every(e => e.ok) && ['fogo', 'frio', 'raio'].every(k => s.numeros[k] >= 75) && s.numeros.imunes.includes('congelamento') && s.numeros.ehp >= 0.97 * r.hoje.ehp && s.numeros.falta <= r.hoje.falta + 0.01));
   teste('imune a congelamento não vira imune à lentidão do frio', boas.some(s => s.numeros.imunes.includes('congelamento') && !s.numeros.imunes.includes('lentidão do frio')) && r.solucoes.filter(s => s.trocas.some(t => t.nome === 'Dream Fragments')).every(s => s.numeros.imunes.includes('lentidão do frio')));
+  teste('peça rara avisa que a conta usa as runas de hoje', r.solucoes.flatMap(s => s.trocas).filter(t => t.tipo === 'rara' && /\{enchant\}(?!Bonded)/.test(t.cru || '')).every(t => (t.runas || []).length > 0));
   const semPeca = r.solucoes.find(s => (s.marcas || []).includes('sem trocar nenhuma peça'));
   teste('achou o caminho sem trocar peça: runa na bota e na espada', semPeca && certa(semPeca) && semPeca.trocas.every(t => t.tipo === 'runa') && semPeca.dano > -4 && semPeca.dano < 0, semPeca && [nome(semPeca), semPeca.dano]);
   teste('reconhece melhoria mesmo sem ganho de dano nem de vida', boas.some(s => s.dano <= 0 && Math.abs(s.vida) < 0.1));
