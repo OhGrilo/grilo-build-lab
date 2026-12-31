@@ -812,67 +812,127 @@
         e.outra ? h('p', {}, etiqueta('aviso', 'Precisa'), ` ${e.outra}. Sem isso, esta ligação não funciona.`) : null, botao(e.cria, e.usa))),
       ps.length ? h('div', { class: 'achado' }, h('b', {}, 'Pontos que valem mais juntos'), h('ul', {}, ps.map(x => h('li', {}, `${nomeDe(x.a)} + ${nomeDe(x.b)} `, botao([x.a], [x.b]))))) : null);
   }
+  const CORES_FASE = ['#8fc3ea', '#6fdcc6', '#b3e07a', '#e8c27f', '#f29a6b', '#d68cf0', '#f6e2b9'];
   function abaArvore(guia, p) {
-    const { plano } = rotaDoGuia(guia);
+    const { plano, asc } = rotaDoGuia(guia);
     const pts = pontosDisponiveis(p);
     const faseDoNo = new Map(); const ordemNo = new Map();
+    const passoDoNo = new Map();
     let k = 0;
-    for (const s of plano.passos) if (!s.erro) for (const n of s.nos) { faseDoNo.set(n.id, s.fase); ordemNo.set(n.id, ++k); }
+    for (const s of plano.passos) if (!s.erro) {
+      if (s.id != null) passoDoNo.set(String(s.id), s);
+      for (const n of s.nos) { faseDoNo.set(n.id, s.fase); ordemNo.set(n.id, ++k); }
+    }
     faseDoNo.set(plano.inicio, 0); ordemNo.set(plano.inicio, 0);
-    const alvosIds = new Set(plano.passos.filter(s => !s.erro).map(s => s.id));
+    const alvosIds = new Set(plano.passos.filter(s => !s.erro).map(s => String(s.id)));
     // Nós de conjunto de armas da variação escolhida na aba "Conjuntos de armas".
     const ac = analiseConjuntos(guia, p);
     const conjDoNo = new Map();
-    if (ac && ac.alternativaVence && ac.vista) for (const c of ac.vista.conjuntos) for (const s of c.rota.passos) if (!s.erro && s.cabe) { for (const n of s.nos) if (!conjDoNo.has(n.id)) conjDoNo.set(n.id, c.nome); if (s.custo) alvosIds.add(s.id); }
+    if (ac && ac.alternativaVence && ac.vista) for (const c of ac.vista.conjuntos) for (const s of c.rota.passos) if (!s.erro && s.cabe) { for (const n of s.nos) if (!conjDoNo.has(n.id)) conjDoNo.set(n.id, c.nome); if (s.custo) alvosIds.add(String(s.id)); }
     const s2 = guia.conjunto2 && guia.conjunto2.vale && guia.conjunto2.pontos ? guia.conjunto2 : null;
-    if (s2) for (const id of s2.soII) if (A.nos[id] && !faseDoNo.has(id)) { conjDoNo.set(id, 'II'); if (A.nos[id].f & 3) alvosIds.add(id); }
+    if (s2) for (const id of s2.soII) if (A.nos[id] && !faseDoNo.has(id)) { conjDoNo.set(id, 'II'); if (A.nos[id].f & 3) alvosIds.add(String(id)); }
+
+    const ids = Object.keys(A.nos).filter(id => !A.nos[id].a);
+    const vista = { inteira: false, porFase: false, esc: 1, ox: 0, oy: 0, liga: null, sel: null, expandido: false };
+    let buscaLista = []; let buscaIdx = 0; let buscaSet = new Set();
+
     const canvas = h('canvas', { role: 'img', 'aria-label': 'Árvore passiva com a rota do guia destacada' });
     const dica = h('div', { class: 'dica-no' });
-    const mapa = h('div', { class: 'mapa' }, canvas, dica);
-    const vista = { inteira: false, esc: 1, ox: 0, oy: 0, liga: null };
-    const ids = Object.keys(A.nos).filter(id => !A.nos[id].a);
-    function enquadrar() {
-      const lista = vista.liga ? [...vista.liga.de, ...vista.liga.para] : vista.inteira ? ids : [...faseDoNo.keys(), ...conjDoNo.keys()];
+    const mapa = h('div', { class: 'mapa arvore-mapa' }, canvas, dica);
+
+    function enquadrar(listaAlvo) {
+      const lista = listaAlvo || (vista.liga ? [...vista.liga.de, ...vista.liga.para] : vista.inteira ? ids : [...faseDoNo.keys(), ...conjDoNo.keys()]);
       let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-      for (const id of lista) { const n = A.nos[id]; x0 = Math.min(x0, n.x); y0 = Math.min(y0, n.y); x1 = Math.max(x1, n.x); y1 = Math.max(y1, n.y); }
-      const w = canvas.clientWidth || 800, hh = canvas.clientHeight || 460, pad = vista.liga ? 70 : 40;
+      for (const id of lista) { const n = A.nos[id]; if (!n) continue; x0 = Math.min(x0, n.x); y0 = Math.min(y0, n.y); x1 = Math.max(x1, n.x); y1 = Math.max(y1, n.y); }
+      if (!isFinite(x0)) return;
+      const w = canvas.clientWidth || 800, hh = canvas.clientHeight || 560, pad = vista.liga ? 70 : 48;
       vista.esc = Math.min((w - pad * 2) / Math.max(1, x1 - x0), (hh - pad * 2) / Math.max(1, y1 - y0));
       vista.ox = w / 2 - (x0 + x1) / 2 * vista.esc; vista.oy = hh / 2 - (y0 + y1) / 2 * vista.esc;
       if (vista.liga && vista.esc > .25) { vista.esc = .25; vista.ox = w / 2 - (x0 + x1) / 2 * vista.esc; vista.oy = hh / 2 - (y0 + y1) / 2 * vista.esc; }
     }
     const tela = n => [n.x * vista.esc + vista.ox, n.y * vista.esc + vista.oy];
+    const corDoNo = id => vista.porFase ? CORES_FASE[(faseDoNo.get(id) || 0) % CORES_FASE.length] : COR_ARVORE;
+    const losango = (c, x, y, r) => { c.beginPath(); c.moveTo(x, y - r); c.lineTo(x + r, y); c.lineTo(x, y + r); c.lineTo(x - r, y); c.closePath(); };
+
     function pintar() {
       const dpr = window.devicePixelRatio || 1, w = canvas.clientWidth, hh = canvas.clientHeight;
+      if (!w || !hh) return;
       canvas.width = w * dpr; canvas.height = hh * dpr;
       const c = canvas.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, hh);
-      c.lineWidth = 1; c.strokeStyle = 'rgba(140,170,200,.13)'; c.beginPath();
+      const filtrando = buscaSet.size > 0;
+
+      // Arestas base
+      c.lineWidth = 1; c.strokeStyle = filtrando ? 'rgba(140,170,200,.06)' : (vista.inteira ? 'rgba(140,170,200,.14)' : 'rgba(140,170,200,.08)');
+      c.beginPath();
       for (const id of ids) { const n = A.nos[id]; const [x, y] = tela(n); for (const o of n.l) if (o > id && !A.nos[o].a) { const [x2, y2] = tela(A.nos[o]); c.moveTo(x, y); c.lineTo(x2, y2); } }
       c.stroke();
+
+      // Arestas da rota principal
       for (const id of faseDoNo.keys()) {
-        const n = A.nos[id]; const [x, y] = tela(n);
-        for (const o of n.l) if (faseDoNo.has(o) && o > id) { const [x2, y2] = tela(A.nos[o]); c.strokeStyle = COR_ARVORE; c.globalAlpha = ordemNo.get(id) <= pts && ordemNo.get(o) <= pts ? 1 : .45; c.lineWidth = 3; c.beginPath(); c.moveTo(x, y); c.lineTo(x2, y2); c.stroke(); }
+        const n = A.nos[id]; if (!n) continue; const [x, y] = tela(n);
+        for (const o of n.l) if (faseDoNo.has(o) && o > id) {
+          const [x2, y2] = tela(A.nos[o]);
+          c.strokeStyle = corDoNo(o);
+          const pego = ordemNo.get(id) <= pts && ordemNo.get(o) <= pts;
+          c.globalAlpha = filtrando ? .22 : (vista.porFase ? (pego ? .95 : .55) : (pego ? 1 : .38));
+          c.lineWidth = pego ? 3.4 : 2.6;
+          c.beginPath(); c.moveTo(x, y); c.lineTo(x2, y2); c.stroke();
+        }
       }
       c.globalAlpha = 1;
+
+      // Arestas de conjuntos de armas (tracejado)
       c.setLineDash([5, 4]);
-      for (const [id, nome] of conjDoNo) { const n = A.nos[id]; const [x, y] = tela(n); for (const o of n.l) if ((conjDoNo.get(o) === nome && o > id) || faseDoNo.has(o)) { const [x2, y2] = tela(A.nos[o]); c.strokeStyle = CORES_CONJ[nome] || '#fff'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(x, y); c.lineTo(x2, y2); c.stroke(); } }
-      c.setLineDash([]);
+      for (const [id, nome] of conjDoNo) {
+        const n = A.nos[id]; if (!n) continue; const [x, y] = tela(n);
+        for (const o of n.l) if ((conjDoNo.get(o) === nome && o > id) || faseDoNo.has(o)) {
+          const [x2, y2] = tela(A.nos[o]);
+          c.strokeStyle = CORES_CONJ[nome] || '#fff'; c.lineWidth = 2.5;
+          c.globalAlpha = filtrando ? .25 : .95;
+          c.beginPath(); c.moveTo(x, y); c.lineTo(x2, y2); c.stroke();
+        }
+      }
+      c.setLineDash([]); c.globalAlpha = 1;
+
+      // Nós
+      const zoomF = Math.max(.65, Math.min(2.3, vista.esc * 18));
       for (const id of ids) {
         const n = A.nos[id]; const [x, y] = tela(n);
-        if (x < -10 || y < -10 || x > w + 10 || y > hh + 10) continue;
-        const naRota = faseDoNo.has(id), notavel = n.f & 1, chave = n.f & 2;
-        const r = (chave ? 6 : notavel ? 4.5 : 2.2) * Math.max(.6, Math.min(2.2, vista.esc * 18));
-        c.beginPath(); c.arc(x, y, r, 0, 7);
-        c.fillStyle = naRota ? (ordemNo.get(id) <= pts ? COR_ARVORE : '#0b131c') : (notavel ? '#4a5b6d' : '#33424f');
+        if (x < -16 || y < -16 || x > w + 16 || y > hh + 16) continue;
+        const naRota = faseDoNo.has(id), noConj = conjDoNo.has(id), naBusca = buscaSet.has(id), sel = vista.sel === id;
+        const notavel = n.f & 1, chave = n.f & 2, joia = n.f & 4;
+        const r = (chave ? 7.2 : joia ? 5.6 : notavel ? 4.8 : 2.1) * zoomF;
+        const corRota = corDoNo(id);
+
+        c.globalAlpha = filtrando && !naBusca && !sel ? (naRota || noConj ? .35 : .18) : 1;
+        if (joia) losango(c, x, y, r); else { c.beginPath(); c.arc(x, y, r, 0, 7); }
+        c.fillStyle = naRota ? (ordemNo.get(id) <= pts ? corRota : '#0b131c') : (notavel || chave ? '#4a5b6d' : '#2e3c48');
         c.fill();
-        if (naRota) { c.lineWidth = 2; c.strokeStyle = COR_ARVORE; c.stroke(); }
-        else if (conjDoNo.has(id)) { c.lineWidth = 2.5; c.strokeStyle = CORES_CONJ[conjDoNo.get(id)] || '#fff'; c.stroke(); }
+
+        if (naRota) { c.lineWidth = chave ? 2.6 : 2; c.strokeStyle = corRota; c.stroke(); }
+        else if (noConj) { c.lineWidth = 2.5; c.strokeStyle = CORES_CONJ[conjDoNo.get(id)] || '#fff'; c.stroke(); }
+        else if (chave || joia) { c.lineWidth = 1.2; c.strokeStyle = '#6f8499'; c.stroke(); }
+
+        if (chave) {
+          c.beginPath(); c.arc(x, y, r + 3, 0, 7);
+          c.lineWidth = 1.2; c.strokeStyle = naRota ? corRota : 'rgba(232,194,127,.45)'; c.stroke();
+        }
+        if (naBusca) {
+          c.beginPath(); c.arc(x, y, r + 5.5, 0, 7);
+          c.lineWidth = 2.5; c.strokeStyle = '#7fd6ff'; c.stroke();
+        }
+        if (sel) {
+          c.beginPath(); c.arc(x, y, r + 7, 0, 7);
+          c.lineWidth = 3; c.strokeStyle = '#ffffff'; c.stroke();
+        }
       }
+      c.globalAlpha = 1;
+
       c.font = '600 12px system-ui'; c.textAlign = 'center';
       if (vista.liga) {
         const { de, para } = vista.liga;
         c.strokeStyle = 'rgba(255,255,255,.55)'; c.lineWidth = 1.5; c.setLineDash([3, 5]); c.beginPath();
         const perto = (a, l) => l.reduce((m, b) => { const d = (A.nos[a].x - A.nos[b].x) ** 2 + (A.nos[a].y - A.nos[b].y) ** 2; return !m || d < m.d ? { b, d } : m; }, null);
-        // Cada ponto se liga ao parceiro mais próximo; ligar todos com todos vira um borrão.
         for (const [l, outros] of [[de, para], [para, de]]) for (const a of l) { const m = perto(a, outros); if (m) { c.moveTo(...tela(A.nos[a])); c.lineTo(...tela(A.nos[m.b])); } }
         c.stroke(); c.setLineDash([]);
         const escritos = [];
@@ -886,21 +946,81 @@
         }
         return;
       }
+
+      // Rótulos sem sobreposição: prioridade para selecionado, próximo alvo, keystones e notáveis da rota.
       const prox = plano.passos.find(s => !s.erro && !s.opcional && s.acumulado > pts);
-      // Só os notáveis e o próximo alvo têm nome no desenho; os outros aparecem ao passar o mouse.
-      for (const id of alvosIds) { if (!(A.nos[id].f & 3) && !(prox && prox.id === id)) continue; const [x, y] = tela(A.nos[id]); c.lineWidth = 4; c.strokeStyle = '#0a121b'; const nome = Rota.noDaClasse(A, id, plano.classe).n; c.strokeText(nome, x, y - 10); c.fillStyle = '#f6e2b9'; c.fillText(nome, x, y - 10); }
+      const rotular = new Set();
+      if (vista.sel && A.nos[vista.sel]) rotular.add(vista.sel);
+      if (prox && prox.id != null && A.nos[prox.id]) rotular.add(String(prox.id));
+      for (const id of buscaLista.slice(0, 12)) rotular.add(id);
+      for (const id of alvosIds) if (A.nos[id] && (A.nos[id].f & 3)) rotular.add(id);
+      const escritos = [];
+      for (const id of rotular) {
+        const n = A.nos[id]; if (!n) continue;
+        const [x, y] = tela(n);
+        if (x < 20 || y < 24 || x > w - 20 || y > hh - 10) continue;
+        const nome = Rota.noDaClasse(A, id, plano.classe).n;
+        const larg = c.measureText(nome).width / 2;
+        if (id !== vista.sel && (!prox || String(prox.id) !== id) && escritos.some(t => Math.abs(t.y - y) < 15 && Math.abs(t.x - x) < t.larg + larg + 8)) continue;
+        escritos.push({ x, y, larg });
+        c.lineWidth = 4; c.strokeStyle = '#0a121b'; c.strokeText(nome, x, y - 12);
+        c.fillStyle = id === vista.sel ? '#ffffff' : buscaSet.has(id) ? '#7fd6ff' : '#f6e2b9';
+        c.fillText(nome, x, y - 12);
+      }
     }
-    let arrasto = null;
-    canvas.addEventListener('pointerdown', e => { arrasto = { x: e.clientX, y: e.clientY, ox: vista.ox, oy: vista.oy }; canvas.setPointerCapture(e.pointerId); });
-    canvas.addEventListener('pointerup', () => { arrasto = null; });
+
+    // Painel lateral de detalhes do nó selecionado
+    const cardSel = h('div', { class: 'arvore-sel', hidden: true });
+    function atualizarCardSel() {
+      if (!vista.sel || !A.nos[vista.sel]) { cardSel.hidden = true; return; }
+      const id = vista.sel, raw = A.nos[id], n = Rota.noDaClasse(A, id, plano.classe);
+      const tipo = (raw.f & 2) ? 'Keystone' : (raw.f & 4) ? 'Socket de Joia' : (raw.f & 1) ? 'Notável' : (raw.f & 8) ? 'Atributo' : 'Passiva';
+      const passo = passoDoNo.get(id);
+      cardSel.hidden = false;
+      cardSel.replaceChildren(
+        h('div', { class: 'arvore-sel-topo' },
+          h('div', {}, h('b', {}, n.n), ' ', etiqueta('info', tipo),
+            faseDoNo.has(id) ? [' ', etiqueta(ordemNo.get(id) <= pts ? 'ok' : 'aviso', `ponto ${ordemNo.get(id)} · fase ${faseDoNo.get(id) + 1}`)] : null,
+            conjDoNo.has(id) ? [' ', etiqueta('e-info', `Set ${conjDoNo.get(id)}`)] : null),
+          h('button', { type: 'button', class: 'btn-mini', 'aria-label': 'Fechar seleção', onclick: () => { vista.sel = null; atualizarCardSel(); pintar(); } }, '×')),
+        (n.s || []).length ? h('ul', { class: 'linhas' }, n.s.map(s => h('li', {}, s))) : h('p', {}, 'Sem atributos adicionais.'),
+        passo && passo.motivo ? h('p', { class: 'porque' }, passo.motivo) : null
+      );
+    }
+
+    function focarNo(id, selecionar = true) {
+      const n = A.nos[id]; if (!n) return;
+      if (selecionar) { vista.sel = String(id); atualizarCardSel(); }
+      const w = canvas.clientWidth || 800, hh = canvas.clientHeight || 560;
+      vista.esc = Math.max(vista.esc, 0.085);
+      vista.ox = w / 2 - n.x * vista.esc; vista.oy = hh / 2 - n.y * vista.esc;
+      pintar();
+    }
+
+    // Eventos do canvas (arraste, clique, hover, zoom)
+    let arrasto = null, moveu = false;
+    canvas.addEventListener('pointerdown', e => { arrasto = { x: e.clientX, y: e.clientY, ox: vista.ox, oy: vista.oy }; moveu = false; canvas.setPointerCapture(e.pointerId); });
+    canvas.addEventListener('pointerup', e => {
+      if (!arrasto) return;
+      const foiClique = !moveu && Math.hypot(e.clientX - arrasto.x, e.clientY - arrasto.y) < 5;
+      arrasto = null;
+      if (!foiClique) return;
+      const b = canvas.getBoundingClientRect(), mx = e.clientX - b.left, my = e.clientY - b.top;
+      let melhor = null, dist = 196;
+      for (const id of ids) { const [x, y] = tela(A.nos[id]); const d = (x - mx) ** 2 + (y - my) ** 2; if (d < dist) { dist = d; melhor = id; } }
+      vista.sel = melhor; atualizarCardSel(); pintar();
+    });
     canvas.addEventListener('pointermove', e => {
       const b = canvas.getBoundingClientRect(), mx = e.clientX - b.left, my = e.clientY - b.top;
-      if (arrasto) { vista.ox = arrasto.ox + e.clientX - arrasto.x; vista.oy = arrasto.oy + e.clientY - arrasto.y; pintar(); return; }
+      if (arrasto) {
+        if (Math.hypot(e.clientX - arrasto.x, e.clientY - arrasto.y) >= 5) moveu = true;
+        vista.ox = arrasto.ox + e.clientX - arrasto.x; vista.oy = arrasto.oy + e.clientY - arrasto.y; pintar(); return;
+      }
       let melhor = null, dist = 144;
       for (const id of ids) { const [x, y] = tela(A.nos[id]); const d = (x - mx) ** 2 + (y - my) ** 2; if (d < dist) { dist = d; melhor = id; } }
       if (!melhor) { dica.style.display = 'none'; return; }
       const n = Rota.noDaClasse(A, melhor, plano.classe);
-      dica.replaceChildren(h('b', {}, n.n), faseDoNo.has(melhor) ? h('div', { class: 'ouro' }, `Rota: ponto ${ordemNo.get(melhor)} · fase ${faseDoNo.get(melhor) + 1}`) : null, conjDoNo.has(melhor) ? h('div', { class: 'ouro' }, `Ponto de conjunto de armas ${conjDoNo.get(melhor)}`) : null, ...(n.s || []).map(s => h('div', {}, s)));
+      dica.replaceChildren(h('b', {}, n.n), faseDoNo.has(melhor) ? h('div', { class: 'ouro' }, `Rota: ponto ${ordemNo.get(melhor)} · fase ${faseDoNo.get(melhor) + 1}`) : null, conjDoNo.has(melhor) ? h('div', { class: 'ouro' }, `Conjunto de armas ${conjDoNo.get(melhor)}`) : null, ...(n.s || []).map(s => h('div', {}, s)));
       dica.style.display = 'block'; dica.style.left = Math.min(mx + 14, b.width - 290) + 'px'; dica.style.top = (my + 14) + 'px';
     });
     canvas.addEventListener('pointerleave', () => { dica.style.display = 'none'; });
@@ -909,27 +1029,147 @@
       const b = canvas.getBoundingClientRect(), mx = e.clientX - b.left, my = e.clientY - b.top, f = e.deltaY < 0 ? 1.2 : 1 / 1.2;
       vista.ox = mx - (mx - vista.ox) * f; vista.oy = my - (my - vista.oy) * f; vista.esc *= f; pintar();
     }, { passive: false });
-    requestAnimationFrame(() => { enquadrar(); pintar(); });
-    const botaoVista = h('button', { onclick: () => { vista.inteira = !vista.inteira; botaoVista.textContent = vista.inteira ? 'Ver só a rota' : 'Ver árvore inteira'; enquadrar(); pintar(); } }, 'Ver árvore inteira');
-    const avisoLiga = h('p', { hidden: true }, h('b', {}, 'Branco'), ': de onde vem. Azul: onde rende. ', h('button', { onclick: () => { vista.liga = null; avisoLiga.hidden = true; enquadrar(); pintar(); } }, 'Voltar para a rota'));
+
+    // Busca com holofote
+    const campoBusca = h('input', { type: 'search', placeholder: 'Buscar nó ou atributo (ex: life, crit, giant)...', 'aria-label': 'Buscar na árvore passiva' });
+    const infoBusca = h('span', { class: 'arvore-busca-info' });
+    function aplicarBusca(termo) {
+      const q = (termo || '').trim().toLowerCase();
+      buscaLista = []; buscaSet = new Set(); buscaIdx = 0;
+      if (q.length >= 2) {
+        const naRota = [], fora = [];
+        for (const id of ids) {
+          const n = Rota.noDaClasse(A, id, plano.classe);
+          const txt = (n.n + ' ' + (n.s || []).join(' ')).toLowerCase();
+          if (txt.includes(q)) (faseDoNo.has(id) ? naRota : fora).push(id);
+        }
+        buscaLista = [...naRota, ...fora];
+        buscaSet = new Set(buscaLista);
+      }
+      infoBusca.textContent = q.length >= 2 ? (buscaLista.length ? `${buscaLista.length} nós` : 'nenhum') : '';
+      btnAnt.disabled = btnProx.disabled = buscaLista.length === 0;
+      if (buscaLista.length) focarNo(buscaLista[0], false); else pintar();
+    }
+    const pularBusca = d => { if (!buscaLista.length) return; buscaIdx = (buscaIdx + d + buscaLista.length) % buscaLista.length; infoBusca.textContent = `${buscaIdx + 1}/${buscaLista.length}`; focarNo(buscaLista[buscaIdx], true); };
+    const btnAnt = h('button', { type: 'button', class: 'btn-mini', disabled: true, title: 'Resultado anterior', onclick: () => pularBusca(-1) }, '‹');
+    const btnProx = h('button', { type: 'button', class: 'btn-mini', disabled: true, title: 'Próximo resultado', onclick: () => pularBusca(1) }, '›');
+    campoBusca.addEventListener('input', () => aplicarBusca(campoBusca.value));
+    campoBusca.addEventListener('keydown', e => { if (e.key === 'Enter' && buscaLista.length) { e.preventDefault(); pularBusca(e.shiftKey ? -1 : 1); } });
+
+    const botaoVista = h('button', { type: 'button', class: 'btn-mini', onclick: () => { vista.inteira = !vista.inteira; botaoVista.textContent = vista.inteira ? 'Só a rota' : 'Árvore inteira'; enquadrar(); pintar(); } }, 'Árvore inteira');
+    const botaoCor = h('button', { type: 'button', class: 'btn-mini', onclick: () => { vista.porFase = !vista.porFase; botaoCor.textContent = vista.porFase ? 'Cor: por fase' : 'Cor: progresso'; pintar(); } }, 'Cor: progresso');
+    const zoom = f => { const w = canvas.clientWidth || 800, hh = canvas.clientHeight || 560; vista.ox = w / 2 - (w / 2 - vista.ox) * f; vista.oy = hh / 2 - (hh / 2 - vista.oy) * f; vista.esc *= f; pintar(); };
+    const layout = h('div', { class: 'arvore-layout' });
+    const botaoExpandir = h('button', { type: 'button', class: 'btn-mini', onclick: () => { vista.expandido = !vista.expandido; layout.classList.toggle('expandido', vista.expandido); botaoExpandir.textContent = vista.expandido ? 'Mostrar painel' : 'Expandir mapa'; requestAnimationFrame(() => { enquadrar(); pintar(); }); } }, 'Expandir mapa');
+    const avisoLiga = h('p', { class: 'arvore-aviso-liga', hidden: true }, h('b', {}, 'Branco'), ': de onde vem. ', h('b', { style: 'color:#7fd6ff' }, 'Azul'), ': onde rende. ', h('button', { type: 'button', class: 'btn-mini', onclick: () => { vista.liga = null; avisoLiga.hidden = true; enquadrar(); pintar(); } }, 'Voltar para a rota'));
     const verLiga = (de, para) => { vista.liga = { de, para }; avisoLiga.hidden = false; enquadrar(); pintar(); mapa.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
+
+    // Painel lateral com 3 sub-abas: Roteiro (por fase), Resumo, Ligações
     const idxAtual = faseDoNivel(guia, p.nivel);
     const atrib = planoAtributosDaFase(guia, p, idxAtual);
-    return [
-      h('section', { class: 'painel' },
-        h('div', { class: 'linha-item', style: null }, h('div', {}, h('h2', {}, 'Árvore passiva'), h('p', {}, `Rota calculada nos dados reais (patch ${A.patch}): ${plano.passos.filter(s => !s.opcional && !s.erro).reduce((t, s) => t + s.custo, 0)} pontos no plano principal${plano.passos.some(s => s.opcional) ? ', mais ' + plano.passos.filter(s => s.opcional && !s.erro).reduce((t, s) => t + s.custo, 0) + ' opcionais' : ''}. No nível ${p.nivel} você tem ${pts}. Arraste para mover, use a roda do mouse para aproximar e passe o mouse para ver cada ponto.`)), botaoVista),
-        avisoLiga, mapa,
-        h('div', { class: 'legenda' }, h('span', {}, h('i', { class: 'cor-arvore' }), 'Árvore principal'), ac && ac.alternativaVence && ac.vista ? ac.vista.conjuntos.map(cj => h('span', {}, h('i', { class: 'conj-' + cj.nome }), `Conjunto ${cj.nome} (tracejado) · ${ac.vista.nome}`)) : null, s2 ? h('span', {}, h('i', { class: 'conj-II' }), `Set secundário (tracejado) · ${s2.arma}`) : null, h('span', {}, 'Cheio = já coberto pelos seus pontos; vazado = falta pegar.'))),
-      guia.calculo ? ligacoesDe(guia.calculo.ligacoes, verLiga) : null,
-      h('section', { class: 'painel lista-alvos' }, h('h2', {}, 'Ordem dos pontos'),
-        h('p', {}, `Nós "Atributo": ${atrib.plan.livres ? 'dos que você já tem, ' + textoDistribuicao(atrib.plan) + '.' : 'escolha o que a aba Agora indicar.'}`),
-        plano.passos.map(s => {
-          const st = s.erro ? 'erro' : s.acumulado <= pts ? 'feito' : (s === plano.passos.find(x => !x.erro && x.acumulado > pts) ? 'proximo' : 'futuro');
-          return h('div', { class: 'alvo-linha' },
-            h('b', { class: st }, (st === 'feito' ? '✓ ' : st === 'proximo' ? '→ ' : '') + s.nome), s.erro ? etiqueta('erro', s.erro) : ` · +${s.custo} (total ${s.acumulado}) · fase ${s.fase + 1}`, s.opcional ? etiqueta('info', 'opcional') : null,
-            s.nos ? descreverCaminho(s) : null);
-        }))
-    ];
+    const proximoPasso = plano.passos.find(x => !x.erro && x.acumulado > pts);
+    const porFase = [];
+    for (const s of plano.passos) {
+      const f = s.fase || 0;
+      if (!porFase[f]) porFase[f] = [];
+      porFase[f].push(s);
+    }
+    const roteiroEl = h('div', { class: 'arvore-lista' },
+      h('p', { class: 'arvore-dica-atrib' }, h('b', {}, 'Nós "Atributo": '), atrib.plan.livres ? 'dos que você já tem, ' + textoDistribuicao(atrib.plan) + '.' : 'escolha o que a aba Agora indicar.'),
+      porFase.map((passosFase, f) => {
+        if (!passosFase || !passosFase.length) return null;
+        const custoFase = passosFase.filter(s => !s.erro).reduce((t, s) => t + s.custo, 0);
+        const ultimo = passosFase.filter(s => !s.erro).slice(-1)[0];
+        const feita = ultimo && ultimo.acumulado <= pts;
+        const fInfo = (guia.fases && guia.fases[f]) || {};
+        return h('details', { class: 'fase-grupo', open: f === idxAtual || (!feita && passosFase.includes(proximoPasso)) },
+          h('summary', {},
+            h('i', { class: `cor-fase-${f % 7}` }),
+            h('b', {}, `Fase ${f + 1}${fInfo.nome ? ` · ${fInfo.nome}` : ''}`),
+            h('span', { class: 'fase-meta' }, `${custoFase} pts`, feita ? ' · ✓' : '')),
+          passosFase.map(s => {
+            const st = s.erro ? 'erro' : s.acumulado <= pts ? 'feito' : (s === proximoPasso ? 'proximo' : 'futuro');
+            const clicavel = s.id != null && A.nos[s.id];
+            return h('div', {
+              class: 'alvo-linha' + (clicavel ? ' clicavel' : ''),
+              onclick: clicavel ? () => focarNo(String(s.id), true) : null
+            },
+              h('b', { class: st }, (st === 'feito' ? '✓ ' : st === 'proximo' ? '→ ' : '') + s.nome),
+              s.erro ? etiqueta('erro', s.erro) : h('small', {}, ` · +${s.custo} (total ${s.acumulado})`),
+              s.opcional ? [' ', etiqueta('info', 'opcional')] : null,
+              s.nos ? descreverCaminho(s) : null);
+          })
+        );
+      }),
+      asc && asc.passos && asc.passos.length ? h('details', { class: 'fase-grupo' },
+        h('summary', {}, h('b', {}, `Ascensão (${asc.passos.length} passos)`)),
+        asc.passos.map(s => h('div', { class: 'alvo-linha' }, h('b', {}, s.nome), h('small', {}, ` · ponto ${s.acumulado} de 8 · fase ${(s.fase || 0) + 1}`), s.motivo ? h('p', {}, s.motivo) : null))) : null
+    );
+
+    const destaques = [...alvosIds].filter(id => A.nos[id] && (A.nos[id].f & 6));
+    const resumoEl = h('div', { class: 'arvore-resumo' },
+      guia.arvoreSoma ? arvoreLida(guia.arvoreSoma, [], 'O que a árvore acumula') : h('p', {}, 'Resumo indisponível para esta build.'),
+      destaques.length ? h('div', { class: 'arvore-chips' },
+        h('h3', {}, 'Keystones e Joias na rota'),
+        destaques.map(id => h('button', { type: 'button', class: 'btn-mini', onclick: () => focarNo(id, true) }, Rota.noDaClasse(A, id, plano.classe).n))) : null
+    );
+    const ligEl = h('div', { class: 'arvore-ligacoes' },
+      guia.calculo ? (ligacoesDe(guia.calculo.ligacoes, verLiga) || h('p', {}, 'Sem ligações especiais registradas nesta build.')) : h('p', {}, 'Sem dados de ligações.')
+    );
+
+    let subAba = 'roteiro';
+    const subCorpo = h('div', { class: 'arvore-subcorpo' }, roteiroEl);
+    const btnsSub = [
+      ['roteiro', 'Roteiro', roteiroEl],
+      ['resumo', 'Resumo', resumoEl],
+      ['ligacoes', 'Ligações', ligEl]
+    ].map(([id, label, el]) => {
+      const b = h('button', {
+        type: 'button',
+        'aria-selected': id === subAba ? 'true' : 'false',
+        onclick: () => {
+          subAba = id;
+          btnsSub.forEach(x => x.setAttribute('aria-selected', x.dataset.id === id ? 'true' : 'false'));
+          subCorpo.replaceChildren(el);
+        }
+      }, label);
+      b.dataset.id = id;
+      return b;
+    });
+
+    const barra = h('div', { class: 'arvore-barra' },
+      h('div', { class: 'arvore-busca' }, campoBusca, infoBusca, btnAnt, btnProx),
+      h('div', { class: 'arvore-controles' },
+        botaoCor, botaoVista,
+        h('button', { type: 'button', class: 'btn-mini', title: 'Aproximar', onclick: () => zoom(1.25) }, '+'),
+        h('button', { type: 'button', class: 'btn-mini', title: 'Afastar', onclick: () => zoom(0.8) }, '−'),
+        h('button', { type: 'button', class: 'btn-mini', title: 'Centralizar na rota', onclick: () => { vista.liga = null; avisoLiga.hidden = true; enquadrar(); pintar(); } }, 'Centralizar'),
+        botaoExpandir
+      )
+    );
+
+    const legenda = h('div', { class: 'legenda' },
+      h('span', {}, h('i', { class: 'cor-arvore' }), 'Rota principal'),
+      ac && ac.alternativaVence && ac.vista ? ac.vista.conjuntos.map(cj => h('span', {}, h('i', { class: 'conj-' + cj.nome }), `Conjunto ${cj.nome} · ${ac.vista.nome}`)) : null,
+      s2 ? h('span', {}, h('i', { class: 'conj-II' }), `Set II · ${s2.arma}`) : null,
+      h('span', {}, '◆ Joia · ◎ Keystone · Cheio = já coberto; vazado = falta pegar.')
+    );
+
+    const palco = h('div', { class: 'arvore-palco' }, barra, avisoLiga, mapa, legenda);
+    const painelLateral = h('aside', { class: 'painel arvore-painel' },
+      cardSel,
+      h('div', { class: 'arvore-subabas', role: 'tablist' }, btnsSub),
+      subCorpo
+    );
+    layout.replaceChildren(palco, painelLateral);
+
+    requestAnimationFrame(() => { enquadrar(); pintar(); });
+    return h('section', { class: 'painel arvore-secao' },
+      h('div', { class: 'arvore-cabecalho' },
+        h('h2', {}, 'Árvore passiva'),
+        h('p', {}, `Patch ${A.patch}: ${plano.passos.filter(s => !s.opcional && !s.erro).reduce((t, s) => t + s.custo, 0)} pontos no plano principal${plano.passos.some(s => s.opcional) ? ' + ' + plano.passos.filter(s => s.opcional && !s.erro).reduce((t, s) => t + s.custo, 0) + ' opcionais' : ''}. Nível ${p.nivel} (${pts} pts). Clique num nó ou passo para inspecionar.`)),
+      layout
+    );
   }
 
   // Como sair da build da campanha e chegar na do endgame sem ficar no meio do caminho com uma build que não funciona.

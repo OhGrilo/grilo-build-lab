@@ -51,6 +51,42 @@ ol.combo{margin:6px 0;padding-left:22px}ol.combo li{margin:6px 0}
 .feito{color:var(--menta)}.futuro{color:#7f91a3}.proximo{color:var(--ouro)}
 .mapa{position:relative;background:radial-gradient(ellipse at center,#14303b,#0a121b 70%);border-radius:10px;overflow:hidden;touch-action:none}
 .mapa canvas{display:block;width:100%;height:460px;cursor:grab}
+.arvore-secao{padding:16px}
+.arvore-cabecalho{margin-bottom:10px}
+.arvore-cabecalho h2{margin-bottom:2px}
+.arvore-cabecalho p{margin:0;font-size:14px}
+.arvore-layout{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:14px;align-items:start}
+.arvore-layout.expandido{grid-template-columns:1fr}
+.arvore-layout.expandido .arvore-painel{display:none}
+.arvore-layout.expandido .arvore-mapa canvas{height:72vh;min-height:540px}
+.arvore-palco{min-width:0}
+.arvore-mapa canvas{height:580px}
+.arvore-barra{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.arvore-busca{display:flex;gap:4px;align-items:center;flex:1 1 260px;min-width:0}
+.arvore-busca input{min-height:36px;padding:6px 10px;font-size:14px}
+.arvore-busca-info{font-size:12px;color:var(--suave);white-space:nowrap;padding:0 4px}
+.arvore-controles{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.btn-mini{min-height:34px;padding:4px 10px;font-size:13px;border-radius:6px;white-space:nowrap}
+.btn-mini:disabled{opacity:.4;cursor:default}
+.arvore-aviso-liga{margin:4px 0 8px;font-size:13px}
+.arvore-painel{padding:12px;margin-bottom:0;max-height:660px;overflow-y:auto;background:#0f1721}
+.arvore-subabas{display:flex;gap:4px;margin-bottom:10px;border-bottom:1px solid var(--borda);padding-bottom:8px}
+.arvore-subabas button{flex:1;min-height:36px;padding:6px 8px;font-size:13px;background:none;border-color:transparent}
+.arvore-subabas button[aria-selected=true]{background:#2a251c;border-color:var(--ouro);color:#f6d79f}
+.arvore-sel{background:#152131;border:1px solid var(--ouro);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.arvore-sel-topo{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px}
+.arvore-dica-atrib{font-size:13px;margin:0 0 10px}
+.fase-grupo{border:1px solid var(--borda);border-radius:8px;margin-bottom:8px;background:#111a25}
+.fase-grupo>summary{display:flex;align-items:center;gap:8px;cursor:pointer;padding:9px 10px;font-size:14px;list-style:none}
+.fase-grupo>summary::-webkit-details-marker{display:none}
+.fase-grupo>summary i{width:10px;height:10px;border-radius:50%;flex:0 0 10px}
+.fase-grupo .fase-meta{margin-left:auto;font-size:12px;color:var(--suave)}
+.fase-grupo .alvo-linha{padding:8px 10px;border-top:1px solid var(--borda);font-size:14px}
+.alvo-linha.clicavel{cursor:pointer}
+.alvo-linha.clicavel:hover{background:#162333}
+.arvore-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.arvore-chips h3{flex:1 0 100%;margin:4px 0}
+.arvore-resumo .painel,.arvore-ligacoes .painel{padding:12px;margin-bottom:10px}
 .dica-no{position:absolute;pointer-events:none;max-width:280px;background:#0b131c;border:1px solid var(--ouro);border-radius:8px;padding:8px 10px;font-size:13px;display:none}
 .legenda{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;margin:8px 0}
 .cor-fase-0{background:#8fc3ea}.cor-fase-1{background:#6fdcc6}.cor-fase-2{background:#b3e07a}.cor-fase-3{background:#e8c27f}.cor-fase-4{background:#f29a6b}.cor-fase-5{background:#d68cf0}.cor-fase-6{background:#f6e2b9}
@@ -76,6 +112,9 @@ footer button{min-height:36px;padding:6px 10px;font-size:13px}
   .grade,.grade.meio{grid-template-columns:1fr}
   h1{font-size:25px}
   .mapa canvas{height:360px}
+  .arvore-layout{grid-template-columns:1fr}
+  .arvore-mapa canvas{height:400px}
+  .arvore-painel{max-height:none}
   .abas button{padding:8px 10px;font-size:14px}
 }
 @media (max-width:420px){.mais[open]{grid-template-columns:1fr}.preco{width:76px}.linha-item{flex-wrap:wrap}}
